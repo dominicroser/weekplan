@@ -229,55 +229,55 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 #noteTools button:active { background: #fff; }
 #noteTools button[data-cmd=pink] { color: var(--pink); font-weight: 700; }
 #noteClose { width: 22px; height: 22px; border: none; background: transparent; cursor: pointer; font-size: 15px; line-height: 1; color: #8a7c2e; padding: 0; }
-#noteBody { position: absolute; inset: 7px; padding: 5px 7px; overflow: auto; background: #f0e39c; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); font-family: 'Inter', sans-serif; font-size: 12.5px; line-height: 1.45; color: #3a3320; outline: none; -webkit-user-select: text; user-select: text; cursor: text; }
-#noteBody:empty:before { content: 'Quick notes…'; color: #b3a86a; }
-#noteBody a[href] { color: #1f56b8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; overflow-wrap: anywhere; }   /* v264: links (click / tap opens) */
+:is(#noteBody, .nsPrev) { position: absolute; inset: 7px; padding: 5px 7px; overflow: auto; background: #f0e39c; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); font-family: 'Inter', sans-serif; font-size: 12.5px; line-height: 1.45; color: #3a3320; outline: none; -webkit-user-select: text; user-select: text; cursor: text; }
+:is(#noteBody, .nsPrev):empty:before { content: 'Quick notes…'; color: #b3a86a; }
+:is(#noteBody, .nsPrev) a[href] { color: #1f56b8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; overflow-wrap: anywhere; }   /* v264: links (click / tap opens) */
 /* ── note layout (v236): one column grid for every kind of line ──
    [grip --gw][fold --fd][marker --mk] text. Every <li> draws its own marker in its left padding (--mk wide), so all text of one level
    starts on one vertical line whatever the marker (dot, ▾/▸, tick box, number). A sub-list is indented by exactly one marker column,
    so a child's marker starts where its parent's text starts. ::after = the marker; ::before = the grip (hover) + the fold column,
    which carries ▾/▸ only for lines whose marker is something else (a tick box or a number) — a plain bullet with sub-items shows ▾/▸
    as its marker. gripHit() and the click handler read the same three variables. */
-#noteBody { --mk: 19px; --fd: 12px; --gw: 11px; --gsz: 8px 12px; --gpos: left 1px center; --mkfs: 12.5px; --bx: 0.85em; --bxg: 4px; }
-#noteBody ul, #noteBody ol { margin: 2px 0 2px calc(var(--gw) + var(--fd)); padding: 0; }   /* top level: room for grip + fold column */
-#noteBody li > ul, #noteBody li > ol { margin: 0; }                                                     /* inner sub-list (li > ul): the li's padding already indents it */
-#noteBody ul > ul, #noteBody ul > ol, #noteBody ol > ul, #noteBody ol > ol { margin: 0 0 0 var(--mk); }   /* Chrome's sibling sub-list (li + ul) */
-#noteBody li { position: relative; list-style: none; padding-left: var(--mk); }
-#noteBody li::after { content: ""; position: absolute; left: 0; top: 0; width: var(--mk); height: 1.45em; height: 1lh; box-sizing: border-box;
+:is(#noteBody, .nsPrev) { --mk: 16px; --fd: 9px; --gw: 8px; --gsz: 6px 10px; --gpos: left 1px center; --mkfs: 12.5px; --bx: 0.85em; --bxg: 4px; }
+:is(#noteBody, .nsPrev) ul, :is(#noteBody, .nsPrev) ol { margin: 2px 0 2px calc(var(--gw) + var(--fd)); padding: 0; }   /* top level: room for grip + fold column */
+:is(#noteBody, .nsPrev) li > ul, :is(#noteBody, .nsPrev) li > ol { margin: 0; }                                                     /* inner sub-list (li > ul): the li's padding already indents it */
+:is(#noteBody, .nsPrev) ul > ul, :is(#noteBody, .nsPrev) ul > ol, :is(#noteBody, .nsPrev) ol > ul, :is(#noteBody, .nsPrev) ol > ol { margin: 0 0 0 var(--mk); }   /* Chrome's sibling sub-list (li + ul) */
+:is(#noteBody, .nsPrev) li { position: relative; list-style: none; padding-left: var(--mk); }
+:is(#noteBody, .nsPrev) li::after { content: ""; position: absolute; left: 0; top: 0; width: var(--mk); height: 1.45em; height: 1lh; box-sizing: border-box;
   background: radial-gradient(circle at 50% 50%, currentColor 0 2.2px, transparent 2.6px); font-size: var(--mkfs); font-weight: 400; font-style: normal; text-align: center; user-select: none; -webkit-user-select: none; }
-#noteBody ul ul li::after, #noteBody ol ul li::after { background: radial-gradient(circle at 50% 50%, transparent 0 1.5px, currentColor 1.8px 2.6px, transparent 3px); }   /* level 2: ring */
-#noteBody ul ul ul li::after, #noteBody ol ul ul li::after { background: linear-gradient(currentColor, currentColor) center / 4.5px 4.5px no-repeat; }   /* level 3+: square */
-#noteBody ol { counter-reset: nli; }
-#noteBody ol > li { counter-increment: nli; }
-#noteBody ol > li:not(.chk)::after { content: counter(nli) "."; background: none; text-align: right; padding-right: 4px; width: calc(var(--mk) + 12px); left: -12px; }
+:is(#noteBody, .nsPrev) ul ul li::after, :is(#noteBody, .nsPrev) ol ul li::after { background: radial-gradient(circle at 50% 50%, transparent 0 1.5px, currentColor 1.8px 2.6px, transparent 3px); }   /* level 2: ring */
+:is(#noteBody, .nsPrev) ul ul ul li::after, :is(#noteBody, .nsPrev) ol ul ul li::after { background: linear-gradient(currentColor, currentColor) center / 4.5px 4.5px no-repeat; }   /* level 3+: square */
+:is(#noteBody, .nsPrev) ol { counter-reset: nli; }
+:is(#noteBody, .nsPrev) ol > li { counter-increment: nli; }
+:is(#noteBody, .nsPrev) ol > li:not(.chk)::after { content: counter(nli) "."; background: none; text-align: right; padding-right: 4px; width: calc(var(--mk) + 12px); left: -12px; }
 /* collapsible bullets: a bullet with sub-bullets shows ▾ (open) / ▸ (folded) as its marker; click it to fold */
-#noteBody ul > li.hasKids:not(.chk)::after { content: "\25BE"; background: none; color: currentColor; cursor: pointer; }   /* v239: ▾ / ▸ in the bullet colour (currentColor = the line's own colour, incl. priority colours) */
-#noteBody ul > li.hasKids.collapsed:not(.chk)::after { content: "\25B8"; color: currentColor; font-weight: 700; }
-#noteBody li.collapsed > ul, #noteBody li.collapsed > ol, #noteBody li.collapsed + ul, #noteBody li.collapsed + ol { display: none; }
+:is(#noteBody, .nsPrev) ul > li.hasKids:not(.chk)::after { content: "\25BE"; background: none; color: currentColor; cursor: pointer; }   /* v239: ▾ / ▸ in the bullet colour (currentColor = the line's own colour, incl. priority colours) */
+:is(#noteBody, .nsPrev) ul > li.hasKids.collapsed:not(.chk)::after { content: "\25B8"; color: currentColor; font-weight: 700; }
+:is(#noteBody, .nsPrev) li.collapsed > ul, :is(#noteBody, .nsPrev) li.collapsed > ol, :is(#noteBody, .nsPrev) li.collapsed + ul, :is(#noteBody, .nsPrev) li.collapsed + ol { display: none; }
 /* tick boxes (v227): a <li class="chk"> shows an empty box as its marker; ticking moves the item to the dump note's "Ticked" section */
-#noteBody li.chk::after { content: ""; left: calc(var(--mk) - var(--bxg) - var(--bx)); top: 0.3em; top: calc((1lh - var(--bx)) / 2); width: var(--bx); height: var(--bx); border: 1.5px solid #6b6230; border-radius: 3px; background: rgba(255,255,255,0.55); padding: 0; cursor: pointer; }
+:is(#noteBody, .nsPrev) li.chk::after { content: ""; left: calc(var(--mk) - var(--bxg) - var(--bx)); top: 0.3em; top: calc((1lh - var(--bx)) / 2); width: var(--bx); height: var(--bx); border: 1.5px solid #6b6230; border-radius: 3px; background: rgba(255,255,255,0.55); padding: 0; cursor: pointer; }
 /* line styles (v228): priority colour pr1..pr5, sBold = "today", sHl = "discuss with others", sIt = italic — classes on the <li>, so they save and sync with the note.
    Nested lines inside a styled line (Firefox's li>ul structure) are reset so a style never leaks to sub-items. */
-#noteBody li.pr1 { color: #7b1fa2; } #noteBody li.pr2 { color: #1a3a8f; } #noteBody li.pr3 { color: #1f74c9; } #noteBody li.pr4 { color: #1b6630; } #noteBody li.pr5 { color: #2e8b38; }
-#noteBody li:is(.pr1,.pr2,.pr3,.pr4,.pr5) li:not(.pr1,.pr2,.pr3,.pr4,.pr5) { color: #3a3320; }
-#noteBody li.sBold { font-weight: 700; } #noteBody li.sBold li:not(.sBold) { font-weight: 400; }
-#noteBody li.sIt { font-style: italic; } #noteBody li.sIt li:not(.sIt) { font-style: normal; }
-#noteBody li.sHl { background-color: var(--hl); background-clip: content-box; border-radius: 4px; }
-#noteBody li.sHl > ul, #noteBody li.sHl > ol { background-color: var(--nbg, #f0e39c); }
-#noteBody { --hl: rgba(255, 255, 255, 0.62); --grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cg fill='%237a6e2a' fill-opacity='.65'%3E%3Ccircle cx='2' cy='2' r='1.2'/%3E%3Ccircle cx='6' cy='2' r='1.2'/%3E%3Ccircle cx='2' cy='6' r='1.2'/%3E%3Ccircle cx='6' cy='6' r='1.2'/%3E%3Ccircle cx='2' cy='10' r='1.2'/%3E%3Ccircle cx='6' cy='10' r='1.2'/%3E%3C/g%3E%3C/svg%3E"); }
+:is(#noteBody, .nsPrev) li.pr1 { color: #7b1fa2; } :is(#noteBody, .nsPrev) li.pr2 { color: #1a3a8f; } :is(#noteBody, .nsPrev) li.pr3 { color: #1f74c9; } :is(#noteBody, .nsPrev) li.pr4 { color: #1b6630; } :is(#noteBody, .nsPrev) li.pr5 { color: #2e8b38; }
+:is(#noteBody, .nsPrev) li:is(.pr1,.pr2,.pr3,.pr4,.pr5) li:not(.pr1,.pr2,.pr3,.pr4,.pr5) { color: #3a3320; }
+:is(#noteBody, .nsPrev) li.sBold { font-weight: 700; } :is(#noteBody, .nsPrev) li.sBold li:not(.sBold) { font-weight: 400; }
+:is(#noteBody, .nsPrev) li.sIt { font-style: italic; } :is(#noteBody, .nsPrev) li.sIt li:not(.sIt) { font-style: normal; }
+:is(#noteBody, .nsPrev) li.sHl { background-color: var(--hl); background-clip: content-box; border-radius: 4px; }
+:is(#noteBody, .nsPrev) li.sHl > ul, :is(#noteBody, .nsPrev) li.sHl > ol { background-color: var(--nbg, #f0e39c); }
+:is(#noteBody, .nsPrev) { --hl: rgba(255, 255, 255, 0.62); --grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cg fill='%237a6e2a' fill-opacity='.65'%3E%3Ccircle cx='2' cy='2' r='1.2'/%3E%3Ccircle cx='6' cy='2' r='1.2'/%3E%3Ccircle cx='2' cy='6' r='1.2'/%3E%3Ccircle cx='6' cy='6' r='1.2'/%3E%3Ccircle cx='2' cy='10' r='1.2'/%3E%3Ccircle cx='6' cy='10' r='1.2'/%3E%3C/g%3E%3C/svg%3E"); }
 /* drag grip ⠿ + fold column, drawn by the line's ::before (no extra DOM in the editable note). The box reaches from the grip to the line's own
    left edge, so hover stays continuous. Hover-only with a mouse, always shown on touch. */
-#noteBody li::before { content: ""; position: absolute; left: calc(-1 * (var(--gw) + var(--fd))); top: 0; width: calc(var(--gw) + var(--fd)); height: 1.45em; height: 1lh;
+:is(#noteBody, .nsPrev) li::before { content: ""; position: absolute; left: calc(-1 * (var(--gw) + var(--fd))); top: 0; width: calc(var(--gw) + var(--fd)); height: 1.45em; height: 1lh;
   padding-left: var(--gw); box-sizing: border-box; text-align: center; font-size: var(--mkfs); font-weight: 400; font-style: normal; color: #8a7c2e; user-select: none; -webkit-user-select: none;
   background-repeat: no-repeat; background-position: var(--gpos); background-size: var(--gsz); }
-#noteBody li.chk.hasKids::before, #noteBody ol > li.hasKids::before { content: "\25BE"; color: currentColor; cursor: pointer; }   /* ▾ for lines whose marker is a box / number */
-#noteBody li.chk.hasKids.collapsed::before, #noteBody ol > li.hasKids.collapsed::before { content: "\25B8"; color: currentColor; font-weight: 700; }
-@media (hover: hover) { #noteBody li:hover::before { background-image: var(--grip); } }
-#noteBody li::before { cursor: default; }   /* v254: arrow (not the text I-beam) over the ⠿ grip; ▾/▸ in the fold column keep their pointer (more specific rules) */
-#noteBody.onGrip, #noteBody.onGrip li, #noteBody.onGrip li::before, #noteBody.onGrip li::after { cursor: default !important; }   /* exact grip area (gripHit), also where ▾ shares the ::before */
-@media (hover: none) { #noteBody li::before { background-image: var(--grip); } }
-#noteBody li.ndSrc { opacity: 0.35; }
-#noteBody li.ndSrc + ul, #noteBody li.ndSrc + ol { opacity: 0.35; }
+:is(#noteBody, .nsPrev) li.chk.hasKids::before, :is(#noteBody, .nsPrev) ol > li.hasKids::before { content: "\25BE"; color: currentColor; cursor: pointer; }   /* ▾ for lines whose marker is a box / number */
+:is(#noteBody, .nsPrev) li.chk.hasKids.collapsed::before, :is(#noteBody, .nsPrev) ol > li.hasKids.collapsed::before { content: "\25B8"; color: currentColor; font-weight: 700; }
+@media (hover: hover) { :is(#noteBody, .nsPrev) li:hover::before { background-image: var(--grip); } }
+:is(#noteBody, .nsPrev) li::before { cursor: default; }   /* v254: arrow (not the text I-beam) over the ⠿ grip; ▾/▸ in the fold column keep their pointer (more specific rules) */
+:is(#noteBody, .nsPrev).onGrip, :is(#noteBody, .nsPrev).onGrip li, :is(#noteBody, .nsPrev).onGrip li::before, :is(#noteBody, .nsPrev).onGrip li::after { cursor: default !important; }   /* exact grip area (gripHit), also where ▾ shares the ::before */
+@media (hover: none) { :is(#noteBody, .nsPrev) li::before { background-image: var(--grip); } }
+:is(#noteBody, .nsPrev) li.ndSrc { opacity: 0.35; }
+:is(#noteBody, .nsPrev) li.ndSrc + ul, :is(#noteBody, .nsPrev) li.ndSrc + ol { opacity: 0.35; }
 #noteDrop { position: fixed; height: 0; border-top: 2.5px solid #1f74c9; z-index: 90; pointer-events: none; display: none; }
 #noteDrop::before { content: ""; position: absolute; left: -4px; top: -5.5px; width: 7px; height: 7px; border-radius: 50%; background: #1f74c9; }
 body.noteDragging, body.noteDragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
@@ -306,14 +306,14 @@ body.tabDragging, body.tabDragging * { cursor: grabbing !important; }
 #noteTools2 { display: flex; gap: 2px; align-self: flex-end; flex-shrink: 0; }
 #noteTools2 button { width: 22px; height: 20px; border: 1px solid var(--line); background: var(--panel); border-radius: 5px; cursor: pointer; font-size: 11px; line-height: 1; color: var(--ink2); padding: 0; }
 #noteTools2 button:hover { background: var(--panel2); }
-#noteDock #noteBody { border-radius: 0 6px 6px 6px; }
+#noteDock :is(#noteBody, .nsPrev) { border-radius: 0 6px 6px 6px; }
 #noteTools2 button[data-nc=big] { font-size: 12px; }
 body.mv #noteTools2 button[data-nc=big] { display: none; }
 /* v237: the large note over the grid (⤢) */
 body.noteBig #notePanel { position: fixed; z-index: 85; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 44px rgba(0,0,0,0.3); padding: 10px 14px 14px; box-sizing: border-box; display: flex; flex-direction: column; }
 body.noteBig #noteDock { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-body.noteBig #noteDock #noteBody { height: auto !important; flex: 1 1 auto; min-height: 0; resize: none; font-size: 14px; padding: 12px 16px; --mk: 21px; --fd: 13px; --gw: 12px; --mkfs: 14px; --bx: 0.86em; --bxg: 5px; }
-body.noteBig #noteBody li { margin: 2px 0; }
+body.noteBig #noteDock :is(#noteBody, .nsPrev) { height: auto !important; flex: 1 1 auto; min-height: 0; resize: none; font-size: 14px; padding: 10px 12px 10px 6px; --mk: 18px; --fd: 10px; --gw: 9px; --mkfs: 14px; --bx: 0.86em; --bxg: 5px; }
+body.noteBig :is(#noteBody, .nsPrev) li { margin: 2px 0; }
 body.noteBig #tickedWrap { max-height: 28%; overflow: auto; flex-shrink: 0; }
 body.noteBig #noteTools2 button { width: 26px; height: 23px; font-size: 12px; }
 body.noteBig .nTab { font-size: 12px; padding: 3px 10px; max-width: 160px; }
@@ -400,27 +400,27 @@ body.mv #mvHead { display: flex; align-items: center; gap: 10px; position: stick
 #mvRefresh, .mvHBtn { width: 38px; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 17px; color: var(--ink2); cursor: pointer; }
 body.mvBusy #rbInner > :not(#mvHead) { opacity: 0.5; pointer-events: none; }
 body.mvBusy .mvSync::after { content: "syncing…"; }
-body.mv-note #noteDock #noteBody { height: auto !important; min-height: 55vh; resize: none; font-size: 17px; line-height: 1.5; padding: 10px 12px; }
-body.mv-note #noteDock #noteBody { padding-left: 8px; }
-body.mv-note #noteBody { --mk: 27px; --fd: 15px; --gw: 19px; --gsz: 11px 16px; --gpos: left 4px center; --mkfs: 17px; --bx: 0.88em; --bxg: 6px; }   /* phone: wider grip / fold / marker columns = bigger targets */
-body.mv-note #noteBody li { margin: 5px 0; }   /* more air between lines → easier to hit the right one */
+body.mv-note #noteDock :is(#noteBody, .nsPrev) { height: auto !important; min-height: 55vh; resize: none; font-size: 17px; line-height: 1.5; padding: 10px 12px; }
+body.mv-note #noteDock :is(#noteBody, .nsPrev) { padding-left: 8px; }
+body.mv-note :is(#noteBody, .nsPrev) { --mk: 27px; --fd: 15px; --gw: 19px; --gsz: 11px 16px; --gpos: left 4px center; --mkfs: 17px; --bx: 0.88em; --bxg: 6px; }   /* phone: wider grip / fold / marker columns = bigger targets */
+body.mv-note :is(#noteBody, .nsPrev) li { margin: 5px 0; }   /* more air between lines → easier to hit the right one */
 @media (pointer: fine) {   /* v237: ?view=note opened with a mouse (a second window next to Plapp on the laptop): laptop-sized text and targets */
-  html body.mv-note #noteDock #noteBody { font-size: 14px; padding: 10px 14px; min-height: calc(100vh - 150px); }
-  html body.mv-note #noteBody { --mk: 21px; --fd: 13px; --gw: 12px; --gsz: 8px 12px; --gpos: left 2px center; --mkfs: 14px; --bx: 0.86em; --bxg: 5px; }
-  html body.mv-note #noteBody li { margin: 2px 0; }
-  html body.mv-note #noteBody ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, currentColor 0 2.4px, transparent 2.8px); }
-  html body.mv-note #noteBody ul ul > li:not(.chk):not(.hasKids)::after, html body.mv-note #noteBody ol ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, transparent 0 1.6px, currentColor 1.9px 2.8px, transparent 3.2px); }
-  html body.mv-note #noteBody ul ul ul > li:not(.chk):not(.hasKids)::after { background: linear-gradient(currentColor, currentColor) center / 5px 5px no-repeat; }
+  html body.mv-note #noteDock :is(#noteBody, .nsPrev) { font-size: 14px; padding: 10px 14px; min-height: calc(100vh - 150px); }
+  html body.mv-note :is(#noteBody, .nsPrev) { --mk: 21px; --fd: 13px; --gw: 12px; --gsz: 8px 12px; --gpos: left 2px center; --mkfs: 14px; --bx: 0.86em; --bxg: 5px; }
+  html body.mv-note :is(#noteBody, .nsPrev) li { margin: 2px 0; }
+  html body.mv-note :is(#noteBody, .nsPrev) ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, currentColor 0 2.4px, transparent 2.8px); }
+  html body.mv-note :is(#noteBody, .nsPrev) ul ul > li:not(.chk):not(.hasKids)::after, html body.mv-note :is(#noteBody, .nsPrev) ol ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, transparent 0 1.6px, currentColor 1.9px 2.8px, transparent 3.2px); }
+  html body.mv-note :is(#noteBody, .nsPrev) ul ul ul > li:not(.chk):not(.hasKids)::after { background: linear-gradient(currentColor, currentColor) center / 5px 5px no-repeat; }
   html body.mv-note #noteTools2 button { width: 28px; height: 25px; font-size: 12px; }
   html body.mv-note .nTab { font-size: 12.5px; padding: 3px 10px; } html body.mv-note .nTab.on { padding-top: 5px; }
   html body.mv-note .mvTitle { font-size: 16px; }
   html body.mv-note #mvRefresh, html body.mv-note .mvHBtn { width: 30px; height: 28px; font-size: 14px; }
   html body.mv-note .sPop .sPr { width: 26px; height: 26px; } html body.mv-note .sPop .sTg { padding: 3px 9px; font-size: 13px; }
 }
-body.mv-note #noteBody li::after { background-size: auto; }
-body.mv-note #noteBody ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, currentColor 0 3px, transparent 3.4px); }
-body.mv-note #noteBody ul ul > li:not(.chk):not(.hasKids)::after, body.mv-note #noteBody ol ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, transparent 0 2px, currentColor 2.3px 3.3px, transparent 3.7px); }
-body.mv-note #noteBody ul ul ul > li:not(.chk):not(.hasKids)::after { background: linear-gradient(currentColor, currentColor) center / 6px 6px no-repeat; }
+body.mv-note :is(#noteBody, .nsPrev) li::after { background-size: auto; }
+body.mv-note :is(#noteBody, .nsPrev) ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, currentColor 0 3px, transparent 3.4px); }
+body.mv-note :is(#noteBody, .nsPrev) ul ul > li:not(.chk):not(.hasKids)::after, body.mv-note :is(#noteBody, .nsPrev) ol ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, transparent 0 2px, currentColor 2.3px 3.3px, transparent 3.7px); }
+body.mv-note :is(#noteBody, .nsPrev) ul ul ul > li:not(.chk):not(.hasKids)::after { background: linear-gradient(currentColor, currentColor) center / 6px 6px no-repeat; }
 body.mv-note .sPop { width: min(310px, 92vw); }
 body.mv-note .sPop .sPr { width: 34px; height: 34px; font-size: 12px; }
 body.mv-note .sPop .sTg { padding: 7px 12px; font-size: 15px; }
@@ -889,7 +889,7 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 /* Docked note (drag the bottom-right corner to resize; the bar follows its width) */
 #stickyNote { display: none !important; }
 #noteDock { display: block; }
-#noteDock #noteBody { position: static; inset: auto; width: 100%; height: 150px; min-height: 80px; resize: vertical; display: block; }
+#noteDock :is(#noteBody, .nsPrev) { position: static; inset: auto; width: 100%; height: 150px; min-height: 80px; resize: vertical; display: block; }
 .rbCollapse { align-self: flex-end; border: 1px solid var(--line); background: var(--panel); color: var(--ink2); border-radius: 6px; width: 24px; height: 20px; cursor: pointer; font-size: 13px; line-height: 1; padding: 0; }
 .rbCollapse:hover { background: var(--panel2); }
 .rbReopen { position: fixed; top: 88px; right: 0; z-index: 30; border: 1px solid var(--line); border-right: none; background: var(--panel); color: var(--ink2); border-radius: 8px 0 0 8px; width: 20px; height: 44px; cursor: pointer; display: none; font-size: 13px; }
@@ -1028,6 +1028,40 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .clName { white-space: nowrap; }
 .clRule { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--ink2); }
 .clDesc { color: var(--ink2); }
+
+/* ── v273 layout: buttons row at the top of the side bar, note in the lower half of Fri + Sat, notes listed one below the other ── */
+#rbTop { display: flex; align-items: center; gap: 4px; flex-shrink: 0; min-width: 0; }
+#rbTop .iconBtn { width: 26px; height: 26px; border: 2px solid #9aa0a8; border-radius: 7px; font-size: 13px; flex: 0 1 26px; min-width: 19px; padding: 0; }
+#rbTop #rbZoom { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; }
+#rbTop #rbZoom .zBtn { width: 26px; height: 26px; border: 2px solid #9aa0a8; font-size: 15px; flex: 0 1 26px; min-width: 19px; }
+#rbTop .tbStat { height: 26px; flex: 1 1 0; min-width: 34px; max-width: 64px; justify-content: center; padding: 0 3px; font-size: 11.5px; border-radius: 7px; }
+#rbTop #rbUndo, #rbTop #rbRedo { border-width: 1px; font-size: 14px; }
+body.mv #rbTop { display: none !important; }
+#deadlinePanel.dlNone { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
+#deadlinePanel.dlNone .rbHd { margin-bottom: 0; }
+:is(#noteBody, .nsPrev) { padding: 5px 7px 5px 3px; }
+#noteGridGrip { display: none; }
+#noteTools2 button[data-nc=stack], #noteTools2 button[data-nc=place] { font-size: 11px; }
+#noteTools2 button.on { background: var(--panel2); border-color: #9aa0a8; color: var(--ink); }
+body.noteGrid:not(.noteBig) #notePanel { position: absolute; z-index: 25; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.16); padding: 5px 6px 6px; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0; }
+body.noteGrid #noteTop { flex-direction: row; align-items: flex-end; gap: 6px; }
+body.noteGrid #noteTools2 { align-self: center; margin-bottom: 3px; }
+body.noteGrid:not(.noteBig) #noteGridGrip { display: block; position: absolute; left: 30%; right: 30%; bottom: -5px; height: 9px; cursor: ns-resize; border-radius: 5px; z-index: 2; }
+body.noteGrid:not(.noteBig) #noteGridGrip::after { content: ""; position: absolute; left: 50%; top: 3px; width: 34px; height: 3px; margin-left: -17px; border-radius: 2px; background: #b8bec6; }
+body.noteGrid:not(.noteBig) #noteGridGrip:hover::after { background: #8a929c; }
+body.noteGrid #noteDock { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.noteGrid #noteDock #noteBody { height: auto !important; flex: 1 1 auto; min-height: 0; resize: none; }
+body.noteGrid #tickedWrap { max-height: 28%; overflow: auto; flex-shrink: 0; }
+body.noteStack #noteDock { display: block; overflow-y: auto; overscroll-behavior: contain; }
+body.noteStack #noteDock #noteBody, body.noteStack #noteDock .nsPrev { position: static; height: auto !important; min-height: 2.6em; overflow: visible; resize: none; flex: none; border-radius: 0 6px 6px 6px; }
+body.noteStack #noteDock::after { content: ""; display: block; height: calc(100% - 1.5em); }   /* room below the last note, so any note can be scrolled to the top */
+body.noteStack #noteDock .nsPrev { cursor: text; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+body.noteStack #noteDock .nsPrev li::before { background-image: none !important; }
+body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
+.nsHd { display: flex; align-items: center; gap: 5px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--ink2); padding: 7px 2px 2px; cursor: pointer; user-select: none; }
+.nsHd:first-child { display: none; }   /* the first note's name is the leftmost tab right above it */
+.nsHd.on { color: var(--ink); font-weight: 800; }
+.nsDot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
 </style>
 </head>
 <body class="notranslate">
@@ -1035,8 +1069,6 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
   <div id="gridWrap">
     <div id="topBar">
       <div id="tbTimer"></div>
-      <div id="tbMails" class="tbStat" title="Mails timed today">Mails <b>0:00</b></div>
-      <div id="tbGrowth" class="tbStat" title="Growth timed today">Growth <b>0:00</b></div>
       <form id="cmdForm">
         <input id="cmdInput" placeholder="&#9638; Scheduler" autocomplete="off">
         <div id="cmdHelp">
@@ -1051,12 +1083,6 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
         </div>
       </form>
       <button class="iconBtn" id="viewBtn" title="Switch between week and single-day view" style="display:none;width:auto;padding:0 9px;">Week</button>
-      <div id="rbZoom">
-        <button class="iconBtn zBtn" id="rbZoomOut" title="Shorter cells — see more hours">&minus;</button>
-        <button class="iconBtn zBtn" id="rbZoomIn" title="Taller cells — see fewer hours">+</button>
-      </div>
-      <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
-      <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
     </div>
     <div class="weekNav">
       <button id="weekPrev" title="Previous week">&#9664;</button>
@@ -1075,6 +1101,18 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
       <div class="rbPanel" id="mvHabits"></div>
       <div class="rbPanel" id="mvTimer"></div>
       <div class="rbPanel" id="mvToday"></div>
+      <div id="rbTop">
+        <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
+        <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
+        <div id="rbZoom">
+          <button class="iconBtn zBtn" id="rbZoomOut" title="Shorter cells — see more hours">&minus;</button>
+          <button class="iconBtn zBtn" id="rbZoomIn" title="Taller cells — see fewer hours">+</button>
+        </div>
+        <div id="tbMails" class="tbStat" title="Mails timed today"><b>0:00</b></div>
+        <div id="tbGrowth" class="tbStat" title="Growth timed today"><b>0:00</b></div>
+        <button class="iconBtn" id="rbUndo" title="Undo (Ctrl+Z)">&#8630;</button>
+        <button class="iconBtn" id="rbRedo" title="Redo (Ctrl+Y)">&#8631;</button>
+      </div>
       <div class="rbPanel" id="sgPanel"></div>
       <div class="rbPanel" id="streakPanel">
         <div id="streakBody"></div>
@@ -1084,7 +1122,7 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
         <div id="deadlineBody"></div>
       </div>
       <div class="rbPanel" id="notePanel">
-        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button></div></div>
+        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button><button data-nc="place" title="Put the note in the side bar">&#8689;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
         <div id="noteDock"></div>
         <div id="tickedWrap"></div>
       </div>
@@ -1093,8 +1131,6 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
         <div id="syncDot" title="Sync status"></div>
         <div id="rbTools">
           <button class="iconBtn" id="rbReports" title="Reports &amp; activity">📊</button>
-          <button class="iconBtn" id="rbUndo" title="Undo (Ctrl+Z)">&#8630;</button>
-          <button class="iconBtn" id="rbRedo" title="Redo (Ctrl+Y)">&#8631;</button>
         </div>
       </div>
     </div>
@@ -1323,7 +1359,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v272 */
+/* build v275 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -2569,7 +2605,7 @@ if (IS_BROWSER) (function () {
     const cn = curNote();
     body.style.background = noteBg(cn.color); body.style.setProperty("--nbg", noteBg(cn.color));
     if (force || document.activeElement !== body || body.dataset.nid !== cn.id) { noteGuard = null; body.innerHTML = cn.html || ""; body.dataset.nid = cn.id; decorateNoteLists(); if (cleanNoteStyles(body) | fixGhostLines(body) | noteLinkify(body, false)) { decorateNoteLists(); cn.html = body.innerHTML; nhDirty.add(cn.id); saveNoteSoon(); } }   // v235: old pasted-in layout junk is removed once, and saved · v264: addresses already in the note become links (once, saved)
-    renderNoteTabs(); renderTicked();
+    renderNoteTabs(); renderTicked(); renderNoteStack();
   }
 
   /* ── grid scaffold ── */
@@ -2729,8 +2765,8 @@ if (IS_BROWSER) (function () {
       const hToday = habitToday(), habitDaySum = (cats) => { const ids = new Set(cats.map((c) => c.id)); let t = 0; for (const w of state.weeks) for (const b of (w.blocks || [])) if (b.kind === "actual" && b.endMs != null && ids.has(b.catId) && habitDayOf(b) === hToday) t += (b.endMs - b.startMs) / 3600000; return t; };
       const mVal = habitDaySum(mailCats), gVal = habitDaySum(growthCats);   // the habit day: after midnight but before the day's start time it's still yesterday's totals
       const mEl = $("tbMails"), gEl = $("tbGrowth");
-      if (mEl) { mEl.style.color = "#111"; mEl.innerHTML = 'Mails <b style="margin-left:5px;color:' + (mCat ? mCat.color : "#d6336c") + '">' + (todayInWeek ? fmtHM(mVal) : "—") + "</b>"; }
-      if (gEl) { gEl.style.color = "#111"; gEl.innerHTML = 'Growth <b style="margin-left:5px;color:' + (gCat ? gCat.color : "#5aa2e6") + '">' + (todayInWeek ? fmtHM(gVal) : "—") + "</b>"; } }
+      if (mEl) { mEl.style.color = "#111"; mEl.innerHTML = '<b style="color:' + (mCat ? mCat.color : "#d6336c") + '">' + (todayInWeek ? fmtHM(mVal) : "—") + "</b>"; }
+      if (gEl) { gEl.style.color = "#111"; gEl.innerHTML = '<b style="color:' + (gCat ? gCat.color : "#5aa2e6") + '">' + (todayInWeek ? fmtHM(gVal) : "—") + "</b>"; } }
     ensureSnapshot();   // keep today's baseline captured (shown in the Reports modal)
 
     // v251: the task-box panel (left bar, ☰ in the top bar) was removed — tasks are added with the Masterplan’s “+”, planned / starred / dragged
@@ -3074,7 +3110,7 @@ if (IS_BROWSER) (function () {
     let lbl;
     if (viewDay >= 0) { const cl = colList(), a = cl[0], b = cl[cl.length - 1]; const da = dateOfCell(state.anchorMonday, state.currentWeek, a).getDate(); lbl = DAYS[a] + " " + da + (b !== a ? " – " + DAYS[b] + " " + dateOfCell(state.anchorMonday, state.currentWeek, b).getDate() : ""); }
     else lbl = "" + isoWeek(dateOfCell(state.anchorMonday, state.currentWeek, 0));
-    $("weekLabel").textContent = lbl; renderDayHeaders(); renderPool(); renderBlocks(); renderNote(false); updateRunBar(); renderRightBar(); renderMv();
+    $("weekLabel").textContent = lbl; if (typeof noteGridOn !== "undefined") requestAnimationFrame(layoutChrome); renderDayHeaders(); renderPool(); renderBlocks(); renderNote(false); updateRunBar(); renderRightBar(); renderMv();
   }
 
   /* ── pointer ── */
@@ -3096,6 +3132,14 @@ if (IS_BROWSER) (function () {
     const rep = buildReport(state); let done = 0;
     for (let d = 0; d < DAYS.length; d++) { const ds = ymd(dateOfCell(state.anchorMonday, state.currentWeek, d)); if (rep.days[ds] && rep.days[ds].byCat[cat.id]) done += rep.days[ds].byCat[cat.id]; }
     return Math.max(1, Math.round((weekBudget(cat, state.currentWeek) - done) * SPH));
+  }
+  /* v275 (owner request 2 Dec 2026): a new block dropped into a free gap that is shorter than its usual length (only 15 / 30 / 45 min until
+     the next block of that day) gets the gap's length. Dropped onto an existing block, or with Ctrl/Cmd (push the others down) → as before. */
+  function fitGap(day, slot, len) {
+    const B = curBlocks().filter((b) => b.day === day);
+    if (B.some((b) => b.startSlot <= slot && slot < b.startSlot + b.lenSlots)) return len;
+    let next = TOTAL_SLOTS; for (const b of B) if (b.startSlot > slot && b.startSlot < next) next = b.startSlot;
+    return Math.max(1, Math.min(len, next - slot));
   }
   function startNewDrag(e, cat, maxSlots) {   // v265: maxSlots = the task's Open time in slots (Stretch Goal drag) — a block is never longer than what's left
     let len = placeLen(cat); if (maxSlots != null && maxSlots > 0) len = Math.min(len, maxSlots);
@@ -3134,7 +3178,7 @@ if (IS_BROWSER) (function () {
       if (pp) {
         let pStart, pLen;
         if (drag.mode === "move") { pLen = drag.lenSlots; pStart = Math.max(0, Math.min(pp.slot - drag.grabOffset, TOTAL_SLOTS - pLen)); }
-        else { pLen = Math.max(1, Math.min(drag.lenSlots, TOTAL_SLOTS - pp.slot)); pStart = pp.slot; }
+        else { pLen = Math.max(1, Math.min(drag.lenSlots, TOTAL_SLOTS - pp.slot)); pStart = pp.slot; if (!(e.ctrlKey || e.metaKey)) pLen = fitGap(pp.day, pStart, pLen); }
         showPreview(pp.dayIdx, pStart, pLen, drag.color);
       } else clearPreview();
     } else if (drag.mode === "resize" || drag.mode === "resizeTop") {
@@ -3173,7 +3217,8 @@ if (IS_BROWSER) (function () {
     if (d.mode === "new") {
       if (pos) {
         snap();
-        const len = Math.max(1, Math.min(d.lenSlots, TOTAL_SLOTS - pos.slot));
+        let len = Math.max(1, Math.min(d.lenSlots, TOTAL_SLOTS - pos.slot));
+        if (!(e.ctrlKey || e.metaKey)) len = fitGap(pos.day, pos.slot, len);   // v275
         if (e.ctrlKey || e.metaKey) { if (!pushOverlapsDown(pos.day, pos.slot, len, null)) toast("Not enough room left in the day to push the others down"); }   // Ctrl/Cmd-drop → shove overlapping blocks down
         curBlocks().push({ id: state.nextId++, catId: d.catId, day: pos.day, startSlot: pos.slot, lenSlots: len });
         commit();
@@ -3209,7 +3254,7 @@ if (IS_BROWSER) (function () {
     const pos = gridPos(e.clientX, e.clientY);
     if (armedCat && pos) {
       const cat = state.categories.find((c) => c.id === armedCat);
-      if (cat) { const len = Math.max(1, Math.min(placeLen(cat), TOTAL_SLOTS - pos.slot)); snap(); curBlocks().push({ id: state.nextId++, catId: armedCat, day: pos.day, startSlot: pos.slot, lenSlots: len }); armedCat = null; commit(); return; }
+      if (cat) { const len = fitGap(pos.day, pos.slot, Math.max(1, Math.min(placeLen(cat), TOTAL_SLOTS - pos.slot))); snap(); curBlocks().push({ id: state.nextId++, catId: armedCat, day: pos.day, startSlot: pos.slot, lenSlots: len }); armedCat = null; commit(); return; }
       armedCat = null;
     }
     if (selectedId != null) { selectedId = null; renderBlocks(); }
@@ -3949,6 +3994,8 @@ if (IS_BROWSER) (function () {
       if (c === "up" || c === "down") moveNoteLine(c === "up" ? -1 : 1);
       else if (c === "style") toggleStylePop();
       else if (c === "big") setNoteBig(!noteBig);
+      else if (c === "place") { ui.notePlace = noteGridOn ? "side" : "grid"; saveUI(); layoutChrome(); if (ui.notePlace === "grid" && !noteGridOn) toast("The note goes into the grid only in the week view when Fri + Sat are wide enough."); }
+      else if (c === "stack") { ui.noteStack = ui.noteStack === false; saveUI(); renderNoteStack(); }
       else noteCmd(c);
     });
   });
@@ -5648,7 +5695,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v272";
+  const BUILD = "v275";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -6135,7 +6182,7 @@ if (IS_BROWSER) (function () {
   }
   function renderMvTimer() {
     const host = $("mvTimer"); if (!host) return;
-    let h = '<div class="mvStats"><div class="tbStat">' + $("tbMails").innerHTML + '</div><div class="tbStat">' + $("tbGrowth").innerHTML + "</div></div>";
+    let h = '<div class="mvStats"><div class="tbStat">Mails&nbsp;' + $("tbMails").innerHTML + '</div><div class="tbStat">Growth&nbsp;' + $("tbGrowth").innerHTML + "</div></div>";   // v273: the side-bar pills show only the times
     const run = state.timer && state.categories.find((x) => x.id === state.timer.catId);
     if (state.timer) {
       const col = run ? run.color : "#888";
@@ -6217,7 +6264,7 @@ if (IS_BROWSER) (function () {
       placeNoteBig(); const hadCaret = !!noteCaretNode(); body.focus({ preventScroll: true });
       if (!hadCaret) { const lis = Array.from(body.querySelectorAll("li")).filter((li) => li.offsetParent !== null), last = lis[lis.length - 1]; if (last) caretToLineEnd(last); else placeCaret(body, true); }   // no caret yet → end of the last visible line
     }
-    else { ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; }); if (document.activeElement === body) body.blur(); }
+    else { ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; }); if (document.activeElement === body) body.blur(); layoutChrome(); }
   }
   window.addEventListener("resize", () => { if (noteBig) placeNoteBig(); });
   document.addEventListener("pointerdown", (e) => {   // a click outside the large note closes it (not on dialogs, popovers or the toast)
@@ -6228,7 +6275,7 @@ if (IS_BROWSER) (function () {
     const body = $("noteBody");
     if (body) {
       if (ui.noteH) body.style.height = ui.noteH + "px";
-      if (window.ResizeObserver) { let t = null; new ResizeObserver(() => { const h = body.offsetHeight; if (!h || noteBig || MV) return; ui.noteH = h; if (t) clearTimeout(t); t = setTimeout(saveUI, 400); }).observe(body); }
+      if (window.ResizeObserver) { let t = null; new ResizeObserver(() => { const h = body.offsetHeight; if (!h || noteBig || MV || noteGridOn) return; ui.noteH = h; if (t) clearTimeout(t); t = setTimeout(saveUI, 400); }).observe(body); }
     }
     const grip = $("rbGrip"), bar = $("rightBar");
     if (grip && bar) grip.addEventListener("pointerdown", (e) => {
@@ -6240,6 +6287,101 @@ if (IS_BROWSER) (function () {
   }
   function renderRightBar() { applyRightBar(); renderStreak(); renderDeadlines(); }
   function dockNote() { const dock = $("noteDock"), body = $("noteBody"); if (dock && body && body.parentElement !== dock) dock.appendChild(body); }
+
+  /* v273 (owner request 2 Dec 2026): screen layout
+     • the top bar holds only the timer and the scheduler and ends at Thursday's right edge;
+     • 🐝 📅 − + Mails Growth ↶ ↷ sit in one row at the top of the side bar (#rbTop, shrinks to the bar's width);
+     • the sticky note sits over the Fri + Sat columns, from the top of the screen down (v274; v273 had it in the lower half) (ui.notePlace
+       "grid", default; ⇱ in the note tools sends it back to the side bar) — only in the week view with Fri + Sat wide enough, never in the
+       phone views. It covers the Fri / Sat headers and the upper part of their visible hours (scroll the grid to see them); its bottom edge
+       can be dragged (ui.noteGridFrac, 15–85 % of the grid's height). The panel then lives in #gridWrap
+       (positioned against it — inside the side bar it would sit in a scrolling container);
+     • there, all notes are listed one below the other (ui.noteStack, ☰ toggles): the selected one is the editable #noteBody, the others are
+       look-alike read-only copies (.nsPrev, same CSS via :is(#noteBody, .nsPrev)); clicking into one selects it with the caret at that spot. */
+  let noteGridOn = false;
+  function layoutChrome() {
+    if (MV) return;
+    const tb = $("topBar"), g = $("grid"), gs = $("gridScroll"), gw = $("gridWrap"); if (!tb || !g || !gs || !gw) return;
+    const six = viewDay < 0 && colList().length === 6, colW = g.clientWidth ? (g.clientWidth - LABEL_W) / 6 : 0;
+    if (six && colW > 0) { const gr = g.getBoundingClientRect(), tr = tb.getBoundingClientRect(); tb.style.width = Math.max(300, Math.round(gr.left + LABEL_W + 4 * colW - tr.left - 4)) + "px"; }
+    else tb.style.width = "";
+    const want = six && ui.notePlace !== "side" && 2 * colW >= 250 && gs.clientHeight >= 240;
+    if (want !== noteGridOn) moveNotePanel(want);
+    if (!want || noteBig) return;
+    const p = $("notePanel"), wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect();
+    // v274: the note sits on top — from the top of the screen (the space above Fri / Sat beside the top bar) down to ui.noteGridFrac of the
+    // grid's height; Fri / Sat show their grid below it (no day headers needed there)
+    const frac = Math.min(0.85, Math.max(0.15, +ui.noteGridFrac || 0.5)), top = 4, bottom = Math.round(sr.top - wr.top + sr.height * frac);
+    p.style.left = Math.round(gr.left - wr.left + LABEL_W + 4 * colW + 2) + "px"; p.style.width = Math.round(2 * colW - 4) + "px";
+    p.style.top = top + "px"; p.style.height = Math.max(160, bottom - top) + "px";
+  }
+  function moveNotePanel(on) {
+    const p = $("notePanel"), body = $("noteBody"); if (!p || !body) return;
+    if (document.activeElement === body) { saveNoteHtml(); body.blur(); }
+    noteGridOn = on; document.body.classList.toggle("noteGrid", on);
+    if (on) $("gridWrap").appendChild(p);
+    else { $("rbInner").insertBefore(p, $("rbFooter")); ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; }); if (ui.noteH) body.style.height = ui.noteH + "px"; }
+    if (on) body.style.height = "";
+    const pb = $("noteTools2").querySelector('[data-nc="place"]');
+    if (pb) { pb.innerHTML = on ? "&#8689;" : "&#8690;"; pb.title = on ? "Put the note in the side bar" : "Put the note into the grid (lower half of Fri + Sat)"; }
+    renderNoteStack();
+  }
+  let nsSig = "", nsActive = null, nsKeepScroll = false;
+  function renderNoteStack() {
+    const dock = $("noteDock"), body = $("noteBody"); if (!dock || !body) return;
+    const on = noteGridOn && ui.noteStack !== false && !MV;
+    document.body.classList.toggle("noteStack", on);
+    const sb = $("noteTools2") && $("noteTools2").querySelector('[data-nc="stack"]');
+    if (sb) { sb.classList.toggle("on", on); sb.style.display = noteGridOn ? "" : "none"; sb.title = on ? "Show only the selected note" : "All notes one below the other (scroll down to reach the next one)"; }
+    if (!on) { dock.querySelectorAll(".nsHd, .nsPrev").forEach((e) => e.remove()); nsSig = ""; return; }
+    const cn = curNote(), notes = state.notes || [];
+    const sig = cn.id + "\u0001" + notes.map((n) => n.id + "\u0002" + (n.name || "") + "\u0002" + (n.color || "") + "\u0002" + (n.id === cn.id ? "" : (n.html || ""))).join("\u0001");
+    if (sig === nsSig && dock.querySelector(".nsHd")) return;
+    nsSig = sig;
+    dock.querySelectorAll(".nsHd, .nsPrev").forEach((e) => e.remove());
+    const ai = notes.findIndex((n) => n.id === cn.id);
+    const hdOf = (n, i) => { const d = document.createElement("div"); d.className = "nsHd" + (i === ai ? " on" : ""); d.dataset.nid = n.id; d.innerHTML = '<span class="nsDot" style="background:' + noteTabCol(n.color) + '"></span>' + esc(n.name || "Note"); return d; };
+    const pvOf = (n) => { const d = document.createElement("div"); d.className = "nsPrev"; d.dataset.nid = n.id; d.style.background = noteBg(n.color); d.style.setProperty("--nbg", noteBg(n.color)); d.innerHTML = n.html || ""; return d; };
+    notes.forEach((n, i) => {
+      if (i < ai) { dock.insertBefore(hdOf(n, i), body); dock.insertBefore(pvOf(n), body); }
+      else if (i === ai) dock.insertBefore(hdOf(n, i), body);
+      else { dock.appendChild(hdOf(n, i)); dock.appendChild(pvOf(n)); }
+    });
+    if (nsActive !== cn.id) {   // a different note was selected (tab): bring its heading to the top — unless it was clicked in the list
+      const first = nsActive === null; nsActive = cn.id;
+      if (!first && !nsKeepScroll) { const hd = dock.querySelector('.nsHd[data-nid="' + cn.id + '"]'); if (hd) dock.scrollTop = Math.max(0, dock.scrollTop + hd.getBoundingClientRect().top - dock.getBoundingClientRect().top - 2); }
+    }
+    nsKeepScroll = false;
+  }
+  function noteStackClick(e) {
+    const t = e.target.closest && e.target.closest(".nsPrev, .nsHd"), dock = $("noteDock");
+    if (!t || !dock || !dock.contains(t) || e.button > 0) return;
+    e.preventDefault();
+    const id = t.dataset.nid, pt = t.classList.contains("nsPrev") ? { x: e.clientX, y: e.clientY } : null, st = dock.scrollTop, body = $("noteBody");
+    if (id !== curNote().id) { nsKeepScroll = !!pt; switchNote(id); if (pt) dock.scrollTop = st; }
+    body.focus({ preventScroll: true });
+    let r = null;
+    if (pt) { try { if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(pt.x, pt.y); else if (document.caretPositionFromPoint) { const cp = document.caretPositionFromPoint(pt.x, pt.y); if (cp) { r = document.createRange(); r.setStart(cp.offsetNode, cp.offset); } } } catch (er) {} }
+    if (r && body.contains(r.startContainer)) { r.collapse(true); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    else { placeCaret(body, !pt ? false : true); if (!pt) { const hd = dock.querySelector('.nsHd[data-nid="' + id + '"]'); if (hd) dock.scrollTop = Math.max(0, dock.scrollTop + hd.getBoundingClientRect().top - dock.getBoundingClientRect().top - 2); } }
+  }
+  function setupNoteGrid() {
+    if (MV) return;
+    const dock = $("noteDock"); if (dock) dock.addEventListener("pointerdown", noteStackClick);
+    const grip = $("noteGridGrip");
+    if (grip) grip.addEventListener("pointerdown", (e) => {
+      if (!noteGridOn || noteBig) return;
+      e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (er) {}
+      const move = (ev) => { const sr = $("gridScroll").getBoundingClientRect(); ui.noteGridFrac = Math.min(0.85, Math.max(0.15, (ev.clientY - sr.top) / sr.height)); layoutChrome(); };   // v274: bottom edge
+      const up = () => { grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up); saveUI(); };
+      grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
+    });
+    let raf = 0; const again = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; layoutChrome(); }); };
+    window.addEventListener("resize", again);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(again); ro.observe($("gridScroll")); ro.observe($("gridWrap")); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    layoutChrome();
+  }
 
   function streakWeekHtml(weekIdx, main) {
     const s = computeWeekStats(weekIdx), today = ymd(new Date());
@@ -6329,6 +6471,7 @@ if (IS_BROWSER) (function () {
   function renderDeadlines() {
     const host = $("deadlineBody"); if (!host) return;
     const list = (state.deadlines || []).slice().sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    { const pnl = $("deadlinePanel"); if (pnl) pnl.classList.toggle("dlNone", !list.length); }   // v273: the empty text sits on the + line
     if (!list.length) { host.innerHTML = '<div class="dlEmpty">No deadlines. Click + to add one.</div>'; return; }
     const today = ymd(new Date());
     let h = '<table class="dlTable"><tbody>';
@@ -7036,7 +7179,7 @@ if (IS_BROWSER) (function () {
     const msg = "Habit table: 7th column (Sunday · + · averages) from " + fmtDeadline(state.sunFrom) + (moved.length ? " · " + moved.join(" · ") : "");
     console.log("[habit update] " + msg); setTimeout(() => { try { toast(msg); } catch (e) {} }, 1500);
   }
-  loadLocal(); seedHabits(); applyHabitFix(); applyEthanol7(); applySunCol(); applyUtKeep(); seedColors(); mergeSplitBlocks(); buildGrid(); dockNote(); renderAll(); renderNote(true); (state.notes || []).forEach((n) => nhDirty.add(n.id)); applyRightBar(); setupNoteResize(); checkReminder(); setupFillHandle();
+  loadLocal(); seedHabits(); applyHabitFix(); applyEthanol7(); applySunCol(); applyUtKeep(); seedColors(); mergeSplitBlocks(); buildGrid(); dockNote(); renderAll(); renderNote(true); (state.notes || []).forEach((n) => nhDirty.add(n.id)); applyRightBar(); setupNoteResize(); setupNoteGrid(); checkReminder(); setupFillHandle();
   document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d && !mpFillGuard) d.close(); })); // click outside to close (mpFillGuard blocks the phantom click after a drag-fill)
   if (state.timer) startTimerLoop();
   if (!MV) { let tries = 0; const ask = () => { if (state.trackerStart || tries++ > 8) return; if (document.querySelector("dialog[open]") || document.visibilityState !== "visible" || document.activeElement === $("noteBody")) { setTimeout(ask, 5000); return; } askTrackerStart(); }; setTimeout(ask, 6000); }   // v264: no tracker start yet → ask (once per start, after the cloud had time to bring one)
