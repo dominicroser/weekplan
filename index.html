@@ -1031,11 +1031,30 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 
 /* ── v273 layout: buttons row at the top of the side bar, note in the lower half of Fri + Sat, notes listed one below the other ── */
 #rbTop { display: flex; align-items: center; gap: 4px; flex-shrink: 0; min-width: 0; }
-#rbTop .iconBtn { width: 26px; height: 26px; border: 2px solid #9aa0a8; border-radius: 7px; font-size: 13px; flex: 0 1 26px; min-width: 19px; padding: 0; }
+/* v276: thin dark-grey borders for all of the row; ⚙ and the sync dot moved up here (🐝 📅 back in the top bar) */
+#rbTop .iconBtn { width: 26px; height: 26px; border: 1px solid #5f6670; border-radius: 7px; font-size: 13px; color: var(--ink); flex: 0 1 26px; min-width: 19px; padding: 0; }
 #rbTop #rbZoom { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; }
-#rbTop #rbZoom .zBtn { width: 26px; height: 26px; border: 2px solid #9aa0a8; font-size: 15px; flex: 0 1 26px; min-width: 19px; }
-#rbTop .tbStat { height: 26px; flex: 1 1 0; min-width: 34px; max-width: 64px; justify-content: center; padding: 0 3px; font-size: 11.5px; border-radius: 7px; }
-#rbTop #rbUndo, #rbTop #rbRedo { border-width: 1px; font-size: 14px; }
+#rbTop #rbZoom .zBtn { width: 26px; height: 26px; border: 1px solid #5f6670; font-size: 15px; font-weight: 600; flex: 0 1 26px; min-width: 19px; }
+#rbTop .tbStat { height: 26px; flex: 1 1 0; min-width: 34px; max-width: 64px; justify-content: center; padding: 0 3px; font-size: 11.5px; border: 1px solid #5f6670; border-radius: 7px; }
+#rbTop .tbStat b { font-weight: 700; }
+#rbTop #rbUndo, #rbTop #rbRedo { font-size: 14px; }
+#rbTop #syncDot { margin: 0 1px 0 2px; }
+#rbFooter { display: none !important; }
+/* v277: the side bar's content over Fri + Sat, the note filling the side bar */
+#fsPanel { display: none; }
+body.panelsFS #fsPanel { display: block; position: absolute; z-index: 25; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.16); box-sizing: border-box; }
+body.panelsFS #fsInner { position: absolute; inset: 0; overflow-y: auto; padding: 8px 10px 12px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; border-radius: 10px; }
+#fsGrip { display: none; }
+body.panelsFS #fsGrip { display: block; position: absolute; left: 30%; right: 30%; bottom: -5px; height: 9px; cursor: ns-resize; border-radius: 5px; z-index: 2; }
+body.panelsFS #fsGrip::after { content: ""; position: absolute; left: 50%; top: 3px; width: 34px; height: 3px; margin-left: -17px; border-radius: 2px; background: #b8bec6; }
+body.panelsFS #fsGrip:hover::after { background: #8a929c; }
+body.panelsFS #rbTop .tbStat { max-width: 80px; }
+body.panelsFS #notePanel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.panelsFS #noteDock { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.panelsFS #noteDock #noteBody { height: auto !important; flex: 1 1 auto; min-height: 0; resize: none; }
+body.panelsFS #tickedWrap { max-height: 28%; overflow: auto; flex-shrink: 0; }
+body.panelsFS.noteStack #noteDock { display: block; overflow-y: auto; }
+body.panelsFS #rbInner { padding-bottom: 10px; }   /* v276: ⚙ and the dot moved to the top row, 📊 hidden for now — nothing left down here */
 body.mv #rbTop { display: none !important; }
 #deadlinePanel.dlNone { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
 #deadlinePanel.dlNone .rbHd { margin-bottom: 0; }
@@ -1083,6 +1102,8 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
         </div>
       </form>
       <button class="iconBtn" id="viewBtn" title="Switch between week and single-day view" style="display:none;width:auto;padding:0 9px;">Week</button>
+      <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
+      <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
     </div>
     <div class="weekNav">
       <button id="weekPrev" title="Previous week">&#9664;</button>
@@ -1091,6 +1112,7 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
     </div>
     <div id="dayHeaderRow"></div>
     <div id="gridScroll"><div id="gridInner"><div id="grid"></div></div></div>
+    <div id="fsPanel"><div id="fsInner"></div><div id="fsGrip" title="Drag: taller / shorter"></div></div>
     <aside id="pool"></aside>
     <div id="checkPop"></div>
   </div>
@@ -1102,8 +1124,6 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
       <div class="rbPanel" id="mvTimer"></div>
       <div class="rbPanel" id="mvToday"></div>
       <div id="rbTop">
-        <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
-        <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
         <div id="rbZoom">
           <button class="iconBtn zBtn" id="rbZoomOut" title="Shorter cells — see more hours">&minus;</button>
           <button class="iconBtn zBtn" id="rbZoomIn" title="Taller cells — see fewer hours">+</button>
@@ -1112,6 +1132,8 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
         <div id="tbGrowth" class="tbStat" title="Growth timed today"><b>0:00</b></div>
         <button class="iconBtn" id="rbUndo" title="Undo (Ctrl+Z)">&#8630;</button>
         <button class="iconBtn" id="rbRedo" title="Redo (Ctrl+Y)">&#8631;</button>
+        <button class="iconBtn" id="settingsBtn" title="Settings">&#9881;</button>
+        <div id="syncDot" title="Sync status"></div>
       </div>
       <div class="rbPanel" id="sgPanel"></div>
       <div class="rbPanel" id="streakPanel">
@@ -1122,15 +1144,13 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
         <div id="deadlineBody"></div>
       </div>
       <div class="rbPanel" id="notePanel">
-        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button><button data-nc="place" title="Put the note in the side bar">&#8689;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
+        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button><button data-nc="place" title="Swap: note ↔ tables over Fri + Sat">&#8644;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
         <div id="noteDock"></div>
         <div id="tickedWrap"></div>
       </div>
       <div id="rbFooter">
-        <button class="iconBtn" id="settingsBtn" title="Settings">&#9881;</button>
-        <div id="syncDot" title="Sync status"></div>
         <div id="rbTools">
-          <button class="iconBtn" id="rbReports" title="Reports &amp; activity">📊</button>
+          <button class="iconBtn" id="rbReports" title="Reports &amp; activity" style="display:none">📊</button>
         </div>
       </div>
     </div>
@@ -1359,7 +1379,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v275 */
+/* build v279 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -3110,7 +3130,7 @@ if (IS_BROWSER) (function () {
     let lbl;
     if (viewDay >= 0) { const cl = colList(), a = cl[0], b = cl[cl.length - 1]; const da = dateOfCell(state.anchorMonday, state.currentWeek, a).getDate(); lbl = DAYS[a] + " " + da + (b !== a ? " – " + DAYS[b] + " " + dateOfCell(state.anchorMonday, state.currentWeek, b).getDate() : ""); }
     else lbl = "" + isoWeek(dateOfCell(state.anchorMonday, state.currentWeek, 0));
-    $("weekLabel").textContent = lbl; if (typeof noteGridOn !== "undefined") requestAnimationFrame(layoutChrome); renderDayHeaders(); renderPool(); renderBlocks(); renderNote(false); updateRunBar(); renderRightBar(); renderMv();
+    $("weekLabel").textContent = lbl; if (typeof layoutMode !== "undefined") requestAnimationFrame(layoutChrome); renderDayHeaders(); renderPool(); renderBlocks(); renderNote(false); updateRunBar(); renderRightBar(); renderMv();
   }
 
   /* ── pointer ── */
@@ -3994,7 +4014,7 @@ if (IS_BROWSER) (function () {
       if (c === "up" || c === "down") moveNoteLine(c === "up" ? -1 : 1);
       else if (c === "style") toggleStylePop();
       else if (c === "big") setNoteBig(!noteBig);
-      else if (c === "place") { ui.notePlace = noteGridOn ? "side" : "grid"; saveUI(); layoutChrome(); if (ui.notePlace === "grid" && !noteGridOn) toast("The note goes into the grid only in the week view when Fri + Sat are wide enough."); }
+      else if (c === "place") { ui.fsWhat = layoutMode === "noteFS" ? "panels" : "note"; saveUI(); layoutChrome(); }   // v277: ⇄ swaps what sits over Fri + Sat
       else if (c === "stack") { ui.noteStack = ui.noteStack === false; saveUI(); renderNoteStack(); }
       else noteCmd(c);
     });
@@ -5695,7 +5715,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v275";
+  const BUILD = "v279";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -6275,7 +6295,7 @@ if (IS_BROWSER) (function () {
     const body = $("noteBody");
     if (body) {
       if (ui.noteH) body.style.height = ui.noteH + "px";
-      if (window.ResizeObserver) { let t = null; new ResizeObserver(() => { const h = body.offsetHeight; if (!h || noteBig || MV || noteGridOn) return; ui.noteH = h; if (t) clearTimeout(t); t = setTimeout(saveUI, 400); }).observe(body); }
+      if (window.ResizeObserver) { let t = null; new ResizeObserver(() => { const h = body.offsetHeight; if (!h || noteBig || MV || layoutMode !== "classic") return; ui.noteH = h; if (t) clearTimeout(t); t = setTimeout(saveUI, 400); }).observe(body); }
     }
     const grip = $("rbGrip"), bar = $("rightBar");
     if (grip && bar) grip.addEventListener("pointerdown", (e) => {
@@ -6298,41 +6318,71 @@ if (IS_BROWSER) (function () {
        (positioned against it — inside the side bar it would sit in a scrolling container);
      • there, all notes are listed one below the other (ui.noteStack, ☰ toggles): the selected one is the editable #noteBody, the others are
        look-alike read-only copies (.nsPrev, same CSS via :is(#noteBody, .nsPrev)); clicking into one selects it with the caret at that spot. */
-  let noteGridOn = false;
+  /* v277 (owner experiment 2 Dec 2026): three arrangements (layoutMode)
+       "panelsFS" — default: the side bar's content (button row, Stretch Goal table, streak tracker, deadlines) sits over Fri + Sat
+                    (#fsPanel → #fsInner, from the top of the screen down; as tall as its content until the bottom edge is dragged
+                    → ui.fsFrac of the grid's height);
+                    the sticky note fills the side bar;
+       "noteFS"   — v274–v276: the note over Fri + Sat (ui.noteGridFrac), the rest in the side bar;
+       "classic"  — everything in the side bar (week view not shown with 6 columns, or Fri + Sat too narrow / grid too short).
+     ⇄ in the note tools switches between the first two (ui.fsWhat "panels" / "note"). Nodes are moved only when they change place; the
+     note is saved and blurred first if it itself moves. The notes are listed one below the other (☰) in both Fri+Sat arrangements. */
+  let layoutMode = "classic", noteGridOn = false;
+  const FS_PANELS = ["rbTop", "sgPanel", "streakPanel", "deadlinePanel"];
   function layoutChrome() {
     if (MV) return;
     const tb = $("topBar"), g = $("grid"), gs = $("gridScroll"), gw = $("gridWrap"); if (!tb || !g || !gs || !gw) return;
     const six = viewDay < 0 && colList().length === 6, colW = g.clientWidth ? (g.clientWidth - LABEL_W) / 6 : 0;
-    if (six && colW > 0) { const gr = g.getBoundingClientRect(), tr = tb.getBoundingClientRect(); tb.style.width = Math.max(300, Math.round(gr.left + LABEL_W + 4 * colW - tr.left - 4)) + "px"; }
-    else tb.style.width = "";
-    const want = six && ui.notePlace !== "side" && 2 * colW >= 250 && gs.clientHeight >= 240;
-    if (want !== noteGridOn) moveNotePanel(want);
-    if (!want || noteBig) return;
-    const p = $("notePanel"), wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect();
-    // v274: the note sits on top — from the top of the screen (the space above Fri / Sat beside the top bar) down to ui.noteGridFrac of the
-    // grid's height; Fri / Sat show their grid below it (no day headers needed there)
-    const frac = Math.min(0.85, Math.max(0.15, +ui.noteGridFrac || 0.5)), top = 4, bottom = Math.round(sr.top - wr.top + sr.height * frac);
-    p.style.left = Math.round(gr.left - wr.left + LABEL_W + 4 * colW + 2) + "px"; p.style.width = Math.round(2 * colW - 4) + "px";
-    p.style.top = top + "px"; p.style.height = Math.max(160, bottom - top) + "px";
+    const fsOk = six && 2 * colW >= 250 && gs.clientHeight >= 240;
+    const mode = !fsOk ? "classic" : ui.fsWhat === "note" ? "noteFS" : "panelsFS";
+    /* v278 (owner request 2 Dec 2026): on Fridays and Saturdays the overlay moves to Wed + Thu, so today's column stays free — v279: only
+       while the current week is shown (other weeks: Fri + Sat as usual). It then starts just below the top bar (from the top of the screen it would leave only Mon–Tue for the timer and the
+       scheduler), and the top bar spans the whole width. */
+    const late = fsLateNow(), c0 = late ? 2 : 4;
+    layoutLate = late && mode !== "classic";
+    if (six && colW > 0 && mode !== "classic" && !late) { const gr = g.getBoundingClientRect(), tr = tb.getBoundingClientRect(); tb.style.width = Math.max(300, Math.round(gr.left + LABEL_W + 4 * colW - tr.left - 4)) + "px"; }   // ends where the overlay begins
+    else tb.style.width = "";   // nothing above Fri / Sat (narrow window) or the overlay sits below the top bar (Fri / Sat) → full width
+    document.body.classList.toggle("fsLate", layoutLate);
+    if (mode !== layoutMode) applyLayoutMode(mode);
+    if (mode === "classic" || (mode === "noteFS" && noteBig)) return;
+    const el = mode === "noteFS" ? $("notePanel") : $("fsPanel"), wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect();
+    // from the top of the screen (the space above Fri / Sat beside the top bar) down to a share of the grid's height
+    const fr = mode === "noteFS" ? (+ui.noteGridFrac || 0.5) : (+ui.fsFrac || 0.55), frac = Math.min(0.85, Math.max(0.15, fr)), top = late ? Math.round(tb.getBoundingClientRect().bottom - wr.top + 2) : 4;
+    let bottom = Math.round(sr.top - wr.top + sr.height * frac);
+    if (mode === "panelsFS" && !ui.fsFrac) { const fi = $("fsInner"); if (fi) bottom = Math.min(top + fi.scrollHeight + 2, Math.round(sr.top - wr.top + sr.height * 0.85)); }   // not dragged yet → as tall as its content
+    el.style.left = Math.round(gr.left - wr.left + LABEL_W + c0 * colW + 2) + "px"; el.style.width = Math.round(2 * colW - 4) + "px";
+    el.style.top = top + "px"; el.style.height = Math.max(160, bottom - top) + "px";
   }
-  function moveNotePanel(on) {
-    const p = $("notePanel"), body = $("noteBody"); if (!p || !body) return;
-    if (document.activeElement === body) { saveNoteHtml(); body.blur(); }
-    noteGridOn = on; document.body.classList.toggle("noteGrid", on);
-    if (on) $("gridWrap").appendChild(p);
-    else { $("rbInner").insertBefore(p, $("rbFooter")); ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; }); if (ui.noteH) body.style.height = ui.noteH + "px"; }
-    if (on) body.style.height = "";
+  let layoutLate = false;
+  function fsLateNow() { const now = new Date(), wd = now.getDay(); if (wd !== 5 && wd !== 6) return false; return cellForDate(state.anchorMonday, now).weekIdx === state.currentWeek; }   // today is Fri / Sat and this week is shown
+  setInterval(() => { if (!MV && document.visibilityState === "visible" && layoutMode !== "classic" && fsLateNow() !== layoutLate) layoutChrome(); }, 60000);   // midnight Thu → Fri / Sat → Sun: move over
+  function applyLayoutMode(mode) {
+    const p = $("notePanel"), body = $("noteBody"), rb = $("rbInner"), foot = $("rbFooter"), fsIn = $("fsInner"), gw = $("gridWrap"); if (!p || !body || !rb) return;
+    const noteHome = mode === "noteFS" ? gw : rb;
+    const noteMoves = p.parentElement !== noteHome || (noteHome === rb && p.nextElementSibling !== foot && mode === "classic");
+    if (noteMoves && document.activeElement === body) { saveNoteHtml(); body.blur(); }
+    layoutMode = mode; noteGridOn = mode === "noteFS";
+    document.body.classList.toggle("noteGrid", mode === "noteFS");
+    document.body.classList.toggle("panelsFS", mode === "panelsFS");
+    const panels = FS_PANELS.map((id) => $(id)).filter(Boolean);
+    if (mode === "panelsFS") panels.forEach((x) => { if (x.parentElement !== fsIn) fsIn.appendChild(x); });
+    else panels.forEach((x) => { if (x.parentElement !== rb) rb.insertBefore(x, mode === "classic" && p.parentElement === rb ? p : foot); });
+    if (mode === "noteFS") { if (p.parentElement !== gw) gw.appendChild(p); }
+    else if (p.parentElement !== rb || (mode === "classic" && p.nextElementSibling !== foot)) rb.insertBefore(p, foot);
+    if (mode !== "noteFS") ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; });
+    if (mode !== "panelsFS") { const f = $("fsPanel"); if (f) ["left", "top", "width", "height"].forEach((k) => { f.style[k] = ""; }); }
+    body.style.height = mode === "classic" && ui.noteH ? ui.noteH + "px" : "";
     const pb = $("noteTools2").querySelector('[data-nc="place"]');
-    if (pb) { pb.innerHTML = on ? "&#8689;" : "&#8690;"; pb.title = on ? "Put the note in the side bar" : "Put the note into the grid (lower half of Fri + Sat)"; }
+    if (pb) { pb.style.display = mode === "classic" ? "none" : ""; pb.title = mode === "noteFS" ? "Swap: tables over Fri + Sat, note in the side bar" : "Swap: note over Fri + Sat, tables in the side bar"; }
     renderNoteStack();
   }
   let nsSig = "", nsActive = null, nsKeepScroll = false;
   function renderNoteStack() {
     const dock = $("noteDock"), body = $("noteBody"); if (!dock || !body) return;
-    const on = noteGridOn && ui.noteStack !== false && !MV;
+    const on = layoutMode !== "classic" && ui.noteStack !== false && !MV;
     document.body.classList.toggle("noteStack", on);
     const sb = $("noteTools2") && $("noteTools2").querySelector('[data-nc="stack"]');
-    if (sb) { sb.classList.toggle("on", on); sb.style.display = noteGridOn ? "" : "none"; sb.title = on ? "Show only the selected note" : "All notes one below the other (scroll down to reach the next one)"; }
+    if (sb) { sb.classList.toggle("on", on); sb.style.display = layoutMode !== "classic" ? "" : "none"; sb.title = on ? "Show only the selected note" : "All notes one below the other (scroll down to reach the next one)"; }
     if (!on) { dock.querySelectorAll(".nsHd, .nsPrev").forEach((e) => e.remove()); nsSig = ""; return; }
     const cn = curNote(), notes = state.notes || [];
     const sig = cn.id + "\u0001" + notes.map((n) => n.id + "\u0002" + (n.name || "") + "\u0002" + (n.color || "") + "\u0002" + (n.id === cn.id ? "" : (n.html || ""))).join("\u0001");
@@ -6368,13 +6418,15 @@ if (IS_BROWSER) (function () {
   function setupNoteGrid() {
     if (MV) return;
     const dock = $("noteDock"); if (dock) dock.addEventListener("pointerdown", noteStackClick);
-    const grip = $("noteGridGrip");
-    if (grip) grip.addEventListener("pointerdown", (e) => {
-      if (!noteGridOn || noteBig) return;
-      e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (er) {}
-      const move = (ev) => { const sr = $("gridScroll").getBoundingClientRect(); ui.noteGridFrac = Math.min(0.85, Math.max(0.15, (ev.clientY - sr.top) / sr.height)); layoutChrome(); };   // v274: bottom edge
-      const up = () => { grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up); saveUI(); };
-      grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
+    [["noteGridGrip", "noteFS", "noteGridFrac"], ["fsGrip", "panelsFS", "fsFrac"]].forEach(([gid, md, key]) => {
+      const grip = $(gid); if (!grip) return;
+      grip.addEventListener("pointerdown", (e) => {
+        if (layoutMode !== md || (md === "noteFS" && noteBig)) return;
+        e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (er) {}
+        const move = (ev) => { const sr = $("gridScroll").getBoundingClientRect(); ui[key] = Math.min(0.85, Math.max(0.15, (ev.clientY - sr.top) / sr.height)); layoutChrome(); };   // bottom edge
+        const up = () => { grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up); saveUI(); };
+        grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
+      });
     });
     let raf = 0; const again = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; layoutChrome(); }); };
     window.addEventListener("resize", again);
