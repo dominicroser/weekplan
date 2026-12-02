@@ -1119,6 +1119,33 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 .nsHd:first-child { display: none; }   /* the first note's name is the leftmost tab right above it */
 .nsHd.on { color: var(--ink); font-weight: 800; }
 .nsDot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+/* ── v283 (owner requests 2 Dec 2026) ── */
+.rbDiv { height: 4px; margin: 0 2px; border-radius: 4px; background: #0f9c8d; }   /* plain teal, rounded ends (was a gradient) */
+@media (min-width: 761px) {
+  body:not(.mv) #rbInner { padding-top: 0; }
+  body:not(.mv) .rbDivTop { margin-top: 10px; margin-bottom: 4px; }   /* centred on the week arrows; the Stretch table then starts level with the grid */
+  body:not(.mv) #rightBar { border-left: none; }                       /* no line left of the side bar — the grid's scroll bar separates enough */
+  body:not(.mv) #gridWrap { padding-right: 6px; }                       /* (was 14 px) */
+  body:not(.mv) #sgPanel .sgWrap { margin-top: 0; }  body:not(.mv) #sgPanel .sgTable { margin-top: 0; }   /* table's top line level with the grid's top line */
+}
+.blockX { z-index: 4; }   /* the × sat partly under the top resize strip — its upper half started a resize / opened the times instead of deleting */
+.weekNav button { font-size: 11px; }                                    /* day names, dates, week number and arrows one size smaller */
+#weekLabel { font-size: 10px; }
+.dayHeader, .dayHeader .dnum { font-size: 10px; }
+/* top bar: 🐝 📅 Timer | Scheduler | Mails Growth − + ⚙ ● ↶ ↷ — the right group spans exactly the side bar's width (fitTopRight) */
+#tbRight { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; min-width: min-content; }
+#tbRight #rbZoom { display: contents; }
+#topBar #tbRight .iconBtn, #topBar #tbRight #rbZoom .zBtn { flex: 1 1 0; width: auto; min-width: 28px; }
+#topBar #tbRight .tbStat { flex: 1 1 0; min-width: max-content; justify-content: center; padding: 0 6px; }
+#topBar #tbRight #viewBtn { flex: 0 0 auto; }
+/* running timer pill (v286: elapsed · name · start-time chip, no word "since"): the start time sits in a shaded chip, not bold, a touch darker */
+.poolTimerPill .ptSince { flex-shrink: 0; display: inline-flex; align-items: center; height: 20px; padding: 0 1px; border-radius: 5px; background: rgba(0,0,0,0.16); font-weight: 500; color: rgba(255,255,255,0.82); }
+.poolTimerPill .ptSince .ptStartIn { width: 40px; padding: 0 3px; background: transparent; border-color: transparent; font-weight: 400; color: rgba(255,255,255,0.7); text-align: left; }
+.poolTimerPill .ptSince .ptStartIn:hover { background: rgba(0,0,0,0.12); border-color: transparent; }
+.poolTimerPill .ptSince .ptStartIn:focus { background: #fff; color: #1f2328; border-color: #0f9c8d; }
+.poolTimerPill.inkDark .ptSince { color: rgba(26,26,26,0.72); }
+.poolTimerPill.inkDark .ptSince .ptStartIn { color: rgba(26,26,26,0.9); }
+.poolTimerPill.inkDark .ptSince .ptStartIn:focus { color: #1f2328; }
 </style>
 </head>
 <body class="notranslate">
@@ -1126,8 +1153,6 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
       <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
       <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
       <div id="tbTimer"></div>
-      <div id="tbMails" class="tbStat" title="Mails timed today"><b>0:00</b></div>
-      <div id="tbGrowth" class="tbStat" title="Growth timed today"><b>0:00</b></div>
       <form id="cmdForm" autocomplete="off">
         <input id="cmdInput" placeholder="&#9638; Scheduler" autocomplete="off">
         <div id="cmdHelp">
@@ -1141,6 +1166,9 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
           <div class="chH2">Time: <code>10-11am · 10:30-11 · 1030-1130</code>, or only the start: <code>9 · 900 · 715 · 22:30 · 7pm</code> → 1 h (a Zug 15 min). A bare time is 24-hour: 9 = 9:00, 630 = 6:30, 1830 = 18:30, 7 = 7:00 (evening: 19 or 7pm). <code>E</code> = Event. Days: <code>mon · mon-fri · every day</code>. Weeks: <code>this week · whole masterplan · weeks 38-51</code>. Prefix <code>delete</code> to remove. No space needed before the colon.</div>
         </div>
       </form>
+      <div id="tbRight">
+      <div id="tbMails" class="tbStat" title="Mails timed today"><b>0:00</b></div>
+      <div id="tbGrowth" class="tbStat" title="Growth timed today"><b>0:00</b></div>
       <button class="iconBtn" id="viewBtn" title="Switch between week and single-day view" style="display:none;width:auto;padding:0 9px;">Week</button>
       <div id="rbZoom">
         <button class="iconBtn zBtn" id="rbZoomOut" title="Shorter cells — see more hours">&minus;</button>
@@ -1150,6 +1178,7 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
       <button class="iconBtn" id="syncBtn" title="Sync status"><span id="syncDot"></span></button>
       <button class="iconBtn" id="rbUndo" title="Undo (Ctrl+Z)">&#8630;</button>
       <button class="iconBtn" id="rbRedo" title="Redo (Ctrl+Y)">&#8631;</button>
+      </div>
 </div>
 <div id="body">
   <div id="gridWrap">
@@ -1170,6 +1199,7 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
       <div class="rbPanel" id="mvHabits"></div>
       <div class="rbPanel" id="mvTimer"></div>
       <div class="rbPanel" id="mvToday"></div>
+      <div class="rbDiv rbDivTop"></div>
       <div class="rbPanel" id="sgPanel"></div>
       <div class="rbDiv"></div>
       <div class="rbPanel" id="streakPanel">
@@ -1180,6 +1210,7 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
         <div class="rbHd"><button class="rbAdd" id="dlAdd" title="Add deadline">+</button></div>
         <div id="deadlineBody"></div>
       </div>
+      <div class="rbDiv rbDivEnd"></div>
       <div class="rbPanel" id="notePanel">
         <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button></div><button id="noteFlip" type="button"></button></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
         <div id="noteDock"></div>
@@ -1416,7 +1447,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v282 */
+/* build v286 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -2808,7 +2839,7 @@ if (IS_BROWSER) (function () {
       if (!(di < todayIdx || bEnd <= nowSlotS)) continue;            // block hasn't ended yet
       // always-check once past: one-offs, events, assigned events, and annotated task blocks — shown by their own name
       if (b.oneoff) { checkBlocks.push({ b, name: b.name }); continue; }
-      if (b.event) { checkBlocks.push({ b, name: b.name }); continue; }
+      if (b.event) { if (!evTracked(b, curBlocks()) && !evTimed(b, chkDates[di])) checkBlocks.push({ b, name: b.name }); continue; }   // v283–v285: tracked enough as its task → nothing to ask
       const c = chkById[b.catId]; if (!c || c.archived || c.parent) continue;
       if (b.label) { checkBlocks.push({ b, c, name: b.label + " (" + c.name + ")" }); continue; }
       const ds = chkDates[di];
@@ -3033,8 +3064,8 @@ if (IS_BROWSER) (function () {
     if (state.timer) {
       const tc = state.categories.find((x) => x.id === state.timer.catId);
       const pill = document.createElement("div"); pill.className = "poolTimerPill";
-      { const tcol = tc ? tc.color : "#888"; pill.style.background = tcol; pill.style.color = textOn(tcol); pill.style.borderColor = "#000"; }   // running pill keeps the running task's colour
-      pill.innerHTML = '<span class="ptName"></span><span class="ptFrom">since</span><input class="ptStartIn" spellcheck="false" autocomplete="off" title="Started at — type another time (9:40, 940, 9.40) and press Enter; Esc cancels"><span class="runElapsed"></span>' +
+      { const tcol = tc ? tc.color : "#888"; pill.style.background = tcol; pill.style.color = textOn(tcol); pill.style.borderColor = "#000"; if (textOn(tcol) !== "#ffffff") pill.classList.add("inkDark"); }   // running pill keeps the running task's colour
+      pill.innerHTML = '<span class="runElapsed"></span><span class="ptName"></span><span class="ptSince"><input class="ptStartIn" spellcheck="false" autocomplete="off" title="Started at — type another time (9:40, 940, 9.40) and press Enter; Esc cancels"></span>' +
         '<button class="ptBtn ptStop" title="Stop timer (log it)">⏹</button>' +
         '<button class="ptBtn ptDel" title="Discard the current timing (do not log it)">✕</button>';
       pill.querySelector(".ptName").textContent = tc ? tc.name : "?";
@@ -3055,6 +3086,35 @@ if (IS_BROWSER) (function () {
 
   /* ── blocks ── */
   function dispCat(b, catById) { const c = catById[b.catId]; if (!c) return null; return (c.parent && catById[c.parent]) ? catById[c.parent] : c; }   // child blocks show as their parent on the grid
+  /* Events assigned to a task (e.g. "ege-class" on the task ege) — owner requests v283–v286:
+     • v286: once over, they are no longer drawn on the grid (nor listed on the phone's Today) — whatever was timed (evOver). Plain events
+       (no task) stay. They stay in the data (planned hours unchanged).
+     • The pink check-off list asks about one that is over unless the time tracked on its task (or sub-tasks) INSIDE the event's time adds up
+       to at least its length minus 15 min (evTracked; v285: only the part of a session within the event counts, overlapping sessions once;
+       unlike task blocks, where an overlapping session counts in full), and not while the task's timer is running (evTimed).
+     wi = the week the blocks belong to (default: the week shown). */
+  function evOver(ev, wi) {
+    if (!ev || !ev.event || !ev.catId) return false;
+    const d0 = dateOfCell(state.anchorMonday, wi == null ? state.currentWeek : wi, DAYS.indexOf(ev.day));
+    return msAt(ymd(d0), (ev.startSlot + ev.lenSlots) * SLOT_MIN) <= Date.now();
+  }
+  function evTracked(ev, blocks, wi) {
+    if (!evOver(ev, wi)) return false;   // (1) over
+    const d0 = dateOfCell(state.anchorMonday, wi == null ? state.currentWeek : wi, DAYS.indexOf(ev.day)), ee = ev.startSlot + ev.lenSlots;
+    const isOf = (cid) => { for (let i = 0, c = cid; c && i < 8; i++) { if (c === ev.catId) return true; const cc = state.categories.find((x) => x.id === c); c = cc && cc.parent; } return false; };
+    const ds = ymd(d0), es = msAt(ds, ev.startSlot * SLOT_MIN), en = msAt(ds, ee * SLOT_MIN), iv = [];
+    for (const a of (blocks || [])) if (a.kind === "actual" && a.startMs != null && a.endMs != null && isOf(a.catId)) { const s0 = Math.max(es, a.startMs), e0 = Math.min(en, a.endMs); if (e0 > s0) iv.push([s0, e0]); }
+    iv.sort((x, y) => x[0] - y[0]); let ms = 0, cs = -Infinity, ce = -Infinity;
+    for (const [s0, e0] of iv) { if (s0 > ce) { if (ce > cs) ms += ce - cs; cs = s0; ce = e0; } else ce = Math.max(ce, e0); }
+    if (ce > cs) ms += ce - cs;
+    return ms / 60000 >= ev.lenSlots * SLOT_MIN - 15 - 1e-6;   // (2) at most 15 min short
+  }
+  function evTimed(ev, ds) {   // the running timer is on the event's task and started before the event ended (same day)
+    if (!ev || !ev.event || !ev.catId || !state.timer) return false;
+    const t = new Date(state.timer.startMs); if (ymd(t) !== ds) return false;
+    let ok = false; for (let i = 0, c = state.timer.catId; c && i < 8; i++) { if (c === ev.catId) { ok = true; break; } const cc = state.categories.find((x) => x.id === c); c = cc && cc.parent; }
+    return ok && (t.getHours() * 60 + t.getMinutes()) / SLOT_MIN < ev.startSlot + ev.lenSlots - 1e-4;
+  }
   function blockName(b, catById) { if (b.oneoff) return b.name || "?"; if (b.event) return b.name || "Event"; const c = dispCat(b, catById); const nm = c ? c.name : "?"; return b.label ? nm + " (" + b.label + ")" : nm; }   // annotated task → "Task (label)" on the grid
   function blockColor(b, catById) { if (b.oneoff) return b.color || GREY; if (b.event) return EVENT_COLOR; const c = dispCat(b, catById); return c ? c.color : "#888"; }
 
@@ -3103,7 +3163,7 @@ if (IS_BROWSER) (function () {
       const colDate = dateOfCell(state.anchorMonday, state.currentWeek, di);
       const cmp = colDate.getTime() - todayMid.getTime(); // <0 past, 0 today, >0 future
       if (cmp !== 0) { const pc = document.createElement("div"); pc.className = "pastDayCol"; pc.style.cssText = "left:" + colCss(ci).left + ";width:" + colCss(ci).width + ";"; layer.appendChild(pc); }   // teal wash over the whole past-day column
-      let dayBlocks = blocks.filter((b) => b.day === day && (b.event || b.oneoff || catById[b.catId]));
+      let dayBlocks = blocks.filter((b) => b.day === day && (b.event || b.oneoff || catById[b.catId]) && !evOver(b));   // v286: an event assigned to a task leaves the grid once over
       if (cmp < 0) dayBlocks = dayBlocks.filter((b) => b.kind === "actual" || b.event);                                  // past day: actual + events
       else if (cmp > 0) dayBlocks = dayBlocks.filter((b) => b.kind !== "actual");                                         // future day: plans + events
       else dayBlocks = dayBlocks.filter((b) => b.kind === "actual" || (b.startSlot + b.lenSlots) > nowSlot);   // today: drop plans & meetings already elapsed
@@ -5881,7 +5941,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v282";
+  const BUILD = "v286";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -6327,7 +6387,7 @@ if (IS_BROWSER) (function () {
         rows.push({ b, s: sMin, e: Math.min(1440, sMin + len), act: true, len }); tracked += len;
       } else if (b.day === DAYS[cell.dayIdx]) {
         const sMin = b.startSlot * SLOT_MIN, len = b.lenSlots * SLOT_MIN;
-        rows.push({ b, s: sMin, e: sMin + len, act: false, len }); if (!b.event || b.catId) planned += len;
+        if (!evOver(b, cell.weekIdx)) rows.push({ b, s: sMin, e: sMin + len, act: false, len }); if (!b.event || b.catId) planned += len;   // v283: assigned event → its tracked session instead
       }
     }
     rows.sort((a, b) => (a.s - b.s) || ((a.act ? 1 : 0) - (b.act ? 1 : 0)));
@@ -6522,9 +6582,19 @@ if (IS_BROWSER) (function () {
     const want = Math.max(+ui.rightBarW || 264, Math.ceil(tw + chrome));
     if (Math.abs(rb.offsetWidth - want) > 1) rb.style.width = want + "px";
   }
+  /* v283: the buttons right of the scheduler (Mails, Growth, − + ⚙ ● ↶ ↷) span exactly the side bar's content width */
+  function fitTopRight() {
+    const tr = $("tbRight"), tb = $("topBar"), sg = $("sgPanel"); if (!tr || !tb) return;
+    if (MV || window.innerWidth <= 760 || !sg || !sg.offsetWidth) { tr.style.width = ""; tr.style.marginLeft = ""; tb.style.paddingRight = ""; return; }
+    const r = sg.getBoundingClientRect();
+    tb.style.paddingRight = Math.max(4, Math.round(window.innerWidth - r.right)) + "px"; tr.style.width = Math.round(r.width) + "px";
+    // v284: the scheduler ends where the grid ends (right edge of the grid box); the room up to the side bar's buttons stays empty
+    const gs = $("gridScroll"), gap = parseFloat(getComputedStyle(tb).columnGap) || 6;
+    tr.style.marginLeft = gs && gs.offsetWidth ? Math.max(0, Math.round(r.left - gap - gs.getBoundingClientRect().right)) + "px" : "";
+  }
   function layoutChrome() {
     if (MV) return;
-    fitSideBar();
+    fitSideBar(); fitTopRight();
     const g = $("grid"), gs = $("gridScroll"), gw = $("gridWrap"); if (!g || !gs || !gw) return;
     const plan = notePlan(), mode = plan.ok ? "noteGrid" : "classic";
     if (JSON.stringify(plan.w) !== JSON.stringify(COLW)) { COLW = plan.w; buildGrid(); renderDayHeaders(); renderBlocks(); }
