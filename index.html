@@ -41,10 +41,10 @@ input:focus { outline: 1px solid rgba(43,108,176,0.5); }
 header { display: flex; align-items: center; gap: 10px; padding: 12px 16px 9px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 /* compact week switcher, tucked into the 40px gutter to the left of the day headers (absolute → doesn't push the grid down) */
-.weekNav { position: absolute; top: 48px; left: 1px; width: 40px; height: 24px; display: flex; align-items: center; justify-content: center; gap: 0; z-index: 40; background: var(--bg); }   /* z-index keeps the week arrows clickable above the pool / check-off overlays */
+.weekNav { position: absolute; top: 0; left: 1px; width: 40px; height: 24px; display: flex; align-items: center; justify-content: center; gap: 0; z-index: 40; background: var(--bg); }   /* z-index keeps the week arrows clickable above the pool / check-off overlays */
 .weekNav button { background: transparent; border: none; color: var(--ink2); width: 14px; height: 22px; padding: 0; font-size: 13px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .weekNav button:hover { color: var(--ink); }
-#weekLabel { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 400; line-height: 1; color: var(--ink2); min-width: 13px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0; }
+#weekLabel { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; line-height: 1; color: var(--ink2); min-width: 13px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0;  position: relative; top: -1px; }   /* v280: bold, digits centred on the arrows (they sit low in their line box) */
 #cmdForm { flex: 1; min-width: 200px; display: flex; }
 #cmdInput { flex: 1; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; transition: width 0.12s ease, box-shadow 0.12s ease; }
 /* while typing, the pill spills past the left pool's edge, out over the grid; it snaps back on Enter/blur */
@@ -67,6 +67,7 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 
 /* ── Layout ── */
 #body { display: flex; align-items: stretch; height: 100vh; height: 100dvh; overflow: hidden; }
+@media (min-width: 761px) { body:not(.mv) #body { height: calc(100vh - 46px); height: calc(100dvh - 46px); } }   /* v280: the top bar sits above (full width) */
 /* ── top bar (above the grid only) ── */
 #topBar { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 2px; flex-shrink: 0; overflow: visible; min-height: 46px; box-sizing: border-box; }
 #topBar #cmdForm { flex: 1 1 auto; min-width: 120px; padding: 0; position: relative; }
@@ -84,10 +85,10 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 .tbStat { flex-shrink: 0; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; white-space: nowrap; padding: 0 8px; height: 34px; display: inline-flex; align-items: center; box-sizing: border-box; border: 2px solid #9aa0a8; border-radius: 8px; }   /* same border as the scheduler pill */
 .tbStat b { font-weight: 800; font-variant-numeric: tabular-nums; }
 /* ── task-box pool: floats over the grid, toggled by the ▸ button ── */
-#pool { position: absolute; top: 52px; left: 44px; width: 272px; max-height: calc(100% - 60px); box-sizing: border-box; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); padding: 8px 11px 12px; display: none; flex-direction: column; gap: 6px; overflow-y: auto; z-index: 30; }
+#pool { position: absolute; top: 4px; left: 44px; width: 272px; max-height: calc(100% - 60px); box-sizing: border-box; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); padding: 8px 11px 12px; display: none; flex-direction: column; gap: 6px; overflow-y: auto; z-index: 30; }
 #pool.open { display: flex; }
 /* check-off popup: floats over the grid top-left (clears the week-nav) so most of the grid stays visible */
-#checkPop { position: absolute; top: 52px; left: 44px; width: 230px; max-height: calc(100% - 60px); box-sizing: border-box; background: var(--bg); border: 5px solid #e60d84; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); padding: 8px 9px; display: none; flex-direction: column; gap: 3px; overflow-y: auto; z-index: 28; }
+#checkPop { position: absolute; top: 4px; left: 44px; width: 230px; max-height: calc(100% - 60px); box-sizing: border-box; background: var(--bg); border: 5px solid #e60d84; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); padding: 8px 9px; display: none; flex-direction: column; gap: 3px; overflow-y: auto; z-index: 28; }
 #checkPop.show { display: flex; }
 #checkPop .checkRow { padding: 6px 4px; font-size: 13px; }   /* more whitespace between items so you don't misclick */
 #checkPop .checkRow .checkName { font-size: 13px; }
@@ -191,7 +192,7 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 /* ── Grid ── */
 #gridWrap { position: relative; flex: 1; padding: 0 14px 0 2px; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
 #dayHeaderRow { display: flex; align-items: center; min-height: 24px; margin-bottom: 6px; }
-.dayHeader { flex: 1; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink2); letter-spacing: 0.04em; font-family: 'Inter', sans-serif; text-transform: uppercase; }
+.dayHeader { flex: 1 1 0%; min-width: 0; overflow: hidden; white-space: nowrap; text-align: center; font-size: 11px; font-weight: 700; color: var(--ink2); letter-spacing: 0.04em; font-family: 'Inter', sans-serif; text-transform: uppercase; }
 #gridScroll { flex: 1; min-height: 0; overflow: auto; border-radius: 8px; border: 1px solid var(--line); }
 #dayHeaderRow, #gridScroll { transition: margin-left .16s ease; }
 #gridWrap.poolOpen #dayHeaderRow, #gridWrap.poolOpen #gridScroll { margin-left: 322px; }   /* task-box pool is open → slide the days right so Monday sits beside the pool, not under it */
@@ -655,9 +656,9 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .budDel:hover { color: #c53030; }
 
 /* ── time tracking ── */
-.dayHeader .dnum { font-weight: 400; color: var(--ink3); font-size: 13px; margin-left: 2px; }
+.dayHeader .dnum { font-weight: 400; color: var(--ink3); font-size: 11px; margin-left: 2px; }
 .todayCol { position: absolute; top: 0; bottom: 0; background: transparent; pointer-events: none; z-index: 1; }   /* present day → no shading */
-.pastDayCol { position: absolute; top: 0; bottom: 0; background: rgba(150,214,205,0.32); pointer-events: none; z-index: 1; }   /* past days → teal-tinted wash across the whole column */
+.pastDayCol { position: absolute; top: 0; bottom: 0; background: rgba(120,200,189,0.5); pointer-events: none; z-index: 1; }   /* v281: every day except today → teal wash across the whole column (was: past days only, 0.32) */
 .nowLine { position: absolute; height: 3px; background: #111; opacity: 0.92; pointer-events: none; z-index: 8; border-radius: 2px; }
 .nowLine::before { content: ""; position: absolute; left: -1px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #111; }
 /* plan & actual task blocks: no extra border, for a cleaner look */
@@ -1040,6 +1041,43 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 #rbTop #rbUndo, #rbTop #rbRedo { font-size: 14px; }
 #rbTop #syncDot { margin: 0 1px 0 2px; }
 #rbFooter { display: none !important; }
+/* ── v282: blocks are edited right on the grid (click the name → task, anywhere else → times); the action bar is gone ── */
+.block:not(.live) .blockLabel { align-self: flex-start; max-width: calc(100% - 13px); pointer-events: auto; cursor: text; }
+.block:not(.live) .blockTime { align-self: flex-start; max-width: 100%; pointer-events: auto; cursor: text; }
+.block:not(.live) .blockLabel:hover, .block:not(.live) .blockTime:hover { text-decoration: underline dotted; text-underline-offset: 2px; }
+.block.editing { outline: 2px solid #0f9c8d; outline-offset: 1px; z-index: 6; }
+.blkEd { position: fixed; z-index: 120; height: 21px; box-sizing: border-box; margin: 0; padding: 1px 5px; border: 1.5px solid #0f9c8d; border-radius: 5px; background: #fff; color: #1f2328; font: 700 11.5px 'Inter', sans-serif; box-shadow: 0 3px 12px rgba(0,0,0,0.25); outline: none; }
+.blkEd.time { font-weight: 600; font-variant-numeric: tabular-nums; }
+#actionBar { display: none !important; }
+/* the running timer's start time, typed right in the pill */
+.poolTimerPill .ptFrom { flex-shrink: 0; font-weight: 600; opacity: 0.8; }
+.poolTimerPill .ptStartIn { flex: 0 0 auto; width: 42px; height: 20px; box-sizing: border-box; margin: 0; padding: 0 2px; border: 1px solid transparent; border-radius: 4px; background: rgba(0,0,0,0.14); color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: center; cursor: text; }
+.poolTimerPill .ptStartIn:hover { border-color: currentColor; }
+.poolTimerPill .ptStartIn:focus { background: #fff; color: #1f2328; border-color: #0f9c8d; outline: none; }
+/* ── v281: the big button that moves the note between Fri + Sat and Mon – Wed (same row as the tabs, at the right) ── */
+#noteFlip { display: none; }
+body.noteGrid:not(.noteBig) #noteFlip { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: flex-end; height: 26px; margin-bottom: 1px; padding: 0 10px; border: 1.5px solid #3a3f46; border-radius: 7px; background: #d3eeea; color: var(--ink); font: 700 11.5px 'Inter', sans-serif; white-space: nowrap; cursor: pointer; }
+body.noteGrid:not(.noteBig) #noteFlip:hover { background: #bfe6e0; }
+#noteTop.ntWrap { flex-wrap: wrap; row-gap: 3px; }   /* not enough room for tabs + tools + button in one row: tools get their own row above */
+#noteTop.ntWrap #noteTools2 { order: -1; flex-basis: 100%; justify-content: flex-end; margin-bottom: 0; }
+.maskKey { -webkit-text-security: disc; }   /* v281: the cloud key is a text field drawn as dots — a real password field made browsers offer to save "passwords" */
+/* ── v280: one top bar across the whole width, everything in one style ── */
+#topBar { position: relative; z-index: 50; gap: 6px; padding: 6px 10px 6px 8px; height: 46px; }
+#topBar .iconBtn { width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; color: var(--ink); font-size: 14px; }
+#topBar .iconBtn, #topBar .tbStat, #topBar #cmdInput, #tbTimer .poolTimerPill, #tbTimer .poolStartIn { border: 1.5px solid #3a3f46 !important; }
+#topBar #rbZoom { display: flex; gap: 6px; flex-shrink: 0; margin-left: 0; }
+#topBar #rbZoom .zBtn { width: 34px; height: 34px; font-size: 16px; font-weight: 600; }
+#topBar .tbStat { height: 34px; border-radius: 8px; padding: 0 9px; }
+#topBar .tbStat b { font-weight: 800; }
+#topBar #syncBtn { display: inline-flex; align-items: center; justify-content: center; }
+#topBar #syncDot { width: 11px; height: 11px; }
+#topBar #rbUndo, #topBar #rbRedo { font-size: 15px; }
+body.mv #topBar { display: none !important; }
+/* side bar: table — teal divider — streaks — teal divider — deadlines */
+.rbDiv { flex-shrink: 0; height: 4px; margin: 0 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(15,156,141,0.15), #0f9c8d 18%, #0f9c8d 82%, rgba(15,156,141,0.15)); }
+body.mv .rbDiv { display: none !important; }
+/* note over grid columns: starts below the day names */
+body.noteGrid:not(.noteBig) #notePanel { box-shadow: 0 6px 22px rgba(0,0,0,0.14); }
 /* v277: the side bar's content over Fri + Sat, the note filling the side bar */
 #fsPanel { display: none; }
 body.panelsFS #fsPanel { display: block; position: absolute; z-index: 25; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.16); box-sizing: border-box; }
@@ -1084,11 +1122,13 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 </style>
 </head>
 <body class="notranslate">
-<div id="body">
-  <div id="gridWrap">
-    <div id="topBar">
+<div id="topBar">
+      <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
+      <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
       <div id="tbTimer"></div>
-      <form id="cmdForm">
+      <div id="tbMails" class="tbStat" title="Mails timed today"><b>0:00</b></div>
+      <div id="tbGrowth" class="tbStat" title="Growth timed today"><b>0:00</b></div>
+      <form id="cmdForm" autocomplete="off">
         <input id="cmdInput" placeholder="&#9638; Scheduler" autocomplete="off">
         <div id="cmdHelp">
           <div class="chH"><b>&lt;what&gt; : &lt;when&gt;</b> — before the colon, up to three comma-separated parts in any order: a masterplan task · a free name · the word “Event”.</div>
@@ -1102,9 +1142,17 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
         </div>
       </form>
       <button class="iconBtn" id="viewBtn" title="Switch between week and single-day view" style="display:none;width:auto;padding:0 9px;">Week</button>
-      <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
-      <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
-    </div>
+      <div id="rbZoom">
+        <button class="iconBtn zBtn" id="rbZoomOut" title="Shorter cells — see more hours">&minus;</button>
+        <button class="iconBtn zBtn" id="rbZoomIn" title="Taller cells — see fewer hours">+</button>
+      </div>
+      <button class="iconBtn" id="settingsBtn" title="Settings">&#9881;</button>
+      <button class="iconBtn" id="syncBtn" title="Sync status"><span id="syncDot"></span></button>
+      <button class="iconBtn" id="rbUndo" title="Undo (Ctrl+Z)">&#8630;</button>
+      <button class="iconBtn" id="rbRedo" title="Redo (Ctrl+Y)">&#8631;</button>
+</div>
+<div id="body">
+  <div id="gridWrap">
     <div class="weekNav">
       <button id="weekPrev" title="Previous week">&#9664;</button>
       <span id="weekLabel">1</span>
@@ -1112,7 +1160,6 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
     </div>
     <div id="dayHeaderRow"></div>
     <div id="gridScroll"><div id="gridInner"><div id="grid"></div></div></div>
-    <div id="fsPanel"><div id="fsInner"></div><div id="fsGrip" title="Drag: taller / shorter"></div></div>
     <aside id="pool"></aside>
     <div id="checkPop"></div>
   </div>
@@ -1123,28 +1170,18 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
       <div class="rbPanel" id="mvHabits"></div>
       <div class="rbPanel" id="mvTimer"></div>
       <div class="rbPanel" id="mvToday"></div>
-      <div id="rbTop">
-        <div id="rbZoom">
-          <button class="iconBtn zBtn" id="rbZoomOut" title="Shorter cells — see more hours">&minus;</button>
-          <button class="iconBtn zBtn" id="rbZoomIn" title="Taller cells — see fewer hours">+</button>
-        </div>
-        <div id="tbMails" class="tbStat" title="Mails timed today"><b>0:00</b></div>
-        <div id="tbGrowth" class="tbStat" title="Growth timed today"><b>0:00</b></div>
-        <button class="iconBtn" id="rbUndo" title="Undo (Ctrl+Z)">&#8630;</button>
-        <button class="iconBtn" id="rbRedo" title="Redo (Ctrl+Y)">&#8631;</button>
-        <button class="iconBtn" id="settingsBtn" title="Settings">&#9881;</button>
-        <div id="syncDot" title="Sync status"></div>
-      </div>
       <div class="rbPanel" id="sgPanel"></div>
+      <div class="rbDiv"></div>
       <div class="rbPanel" id="streakPanel">
         <div id="streakBody"></div>
       </div>
+      <div class="rbDiv"></div>
       <div class="rbPanel" id="deadlinePanel">
         <div class="rbHd"><button class="rbAdd" id="dlAdd" title="Add deadline">+</button></div>
         <div id="deadlineBody"></div>
       </div>
       <div class="rbPanel" id="notePanel">
-        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button><button data-nc="place" title="Swap: note ↔ tables over Fri + Sat">&#8644;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
+        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button></div><button id="noteFlip" type="button"></button></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
         <div id="noteDock"></div>
         <div id="tickedWrap"></div>
       </div>
@@ -1260,7 +1297,7 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
   <label>Project URL</label>
   <input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
   <label>Publishable / anon key</label>
-  <input type="password" id="sbKey" autocomplete="off">
+  <input type="text" id="sbKey" class="maskKey" autocomplete="off" spellcheck="false">
   <label>Plan code (same on all devices)</label>
   <input type="text" id="sbPid" autocomplete="off">
   <div class="btnRow">
@@ -1379,7 +1416,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v279 */
+/* build v282 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -2166,7 +2203,7 @@ if (IS_BROWSER) (function () {
 
   /* ── Supabase ── */
   function sbHeaders() { return { apikey: cfg.key, Authorization: "Bearer " + cfg.key, "Content-Type": "application/json" }; }
-  function setDot(cls, title) { const d = $("syncDot"); d.className = cls || ""; d.title = title || "Sync status"; }
+  function setDot(cls, title) { const d = $("syncDot"); d.className = cls || ""; d.title = title || "Sync status"; const b = $("syncBtn"); if (b) b.title = d.title; }
   const syncOn = () => !!(cfg && cfg.url && cfg.key && cfg.pid);
   const sameVer = (a, b) => !!a && !!b && Date.parse(a) === Date.parse(b);
   async function fetchRow(cols) {
@@ -2566,6 +2603,27 @@ if (IS_BROWSER) (function () {
     }
     else { saveLocal(); schedulePush(); renderAll(); toast("Too short (under 1 min) — not logged"); }
   }
+  /* v282: the running pill shows "since 14:05" — click the time, type another (9:40, 940, 9.40, 2pm), Enter or click away saves, Esc cancels.
+     A time later than now counts as yesterday if that is at most 6 h ago (a timer running past midnight), otherwise it is refused. */
+  function wireTimerStart(si) {
+    if (!si || !state.timer) return;
+    const show = () => { if (state.timer) si.value = clock(state.timer.startMs); };
+    let fresh = false, esc = false; show();
+    si.addEventListener("focus", () => { fresh = true; si.select(); });
+    si.addEventListener("mouseup", (e) => { if (fresh) { e.preventDefault(); fresh = false; } });
+    si.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); si.blur(); } else if (e.key === "Escape") { e.preventDefault(); esc = true; si.blur(); } });
+    si.addEventListener("blur", () => { fresh = false; if (!esc) setTimerStart(si.value); esc = false; show(); });
+  }
+  function setTimerStart(v) {
+    if (!state.timer) return false;
+    v = (v || "").trim(); if (!v || v === clock(state.timer.startMs)) return true;
+    const p = parseStartTime(v); if (!p || p.error) { toast("Type a time like 9:40, 940 or 9.40"); return false; }
+    const d = new Date(); d.setHours(Math.floor(p.startMin / 60), p.startMin % 60, 0, 0);
+    let ms = d.getTime(); const now = Date.now();
+    if (ms > now) { if (now - (ms - 864e5) <= 6 * 36e5) ms -= 864e5; else { toast("That is later than now"); return false; } }
+    state.timer.startMs = ms; localUpdatedAt = Date.now(); saveLocal(); schedulePush(); updateTimerDisplay(); renderBlocks();
+    return true;
+  }
   function adjustTimerStart() {
     if (!state.timer) return;
     const cur = new Date(state.timer.startMs);
@@ -2644,7 +2702,7 @@ if (IS_BROWSER) (function () {
       html += '<div class="slotLine" style="top:' + i * SLOT_PX + "px;border-top:1px solid " + (isHour ? "var(--gridHour)" : "var(--gridLine)") + ';">' + (isHour ? '<span class="timeLabel">' + slotLabel(i) + "</span>" : "") + "</div>";
     }
     const NC = colList().length;
-    for (let di = 1; di < NC; di++) html += '<div class="colSep" style="left:calc(' + LABEL_W + "px + " + (di / NC) + " * (100% - " + LABEL_W + 'px));"></div>';
+    for (let di = 1; di < NC; di++) html += '<div class="colSep" style="left:' + colCss(di).left + ';"></div>';
     html += '<div id="blocksLayer"></div>';
     grid.innerHTML = html;
   }
@@ -2969,20 +3027,20 @@ if (IS_BROWSER) (function () {
     });
     // SECTION 3: timer pill area — running pill (if timing) + the always-visible "start a timer" pill (white bg, all-black border/font).
     document.querySelectorAll(".taskMenu.floatMenu").forEach((m) => m.remove());   // drop any stale floating menu from a previous render
+    { const ae = document.activeElement; if (state.timer && ae && ae.classList && ae.classList.contains("ptStartIn") && $("tbTimer") && $("tbTimer").contains(ae)) return; }   // v282: typing a start time — leave the pill alone
     const pillSec = document.createElement("div"); pillSec.className = "pillSec";
     const timerHost = $("tbTimer"); if (timerHost) { timerHost.innerHTML = ""; timerHost.appendChild(pillSec); } else pool.appendChild(pillSec);   // timer now lives in the top bar
     if (state.timer) {
       const tc = state.categories.find((x) => x.id === state.timer.catId);
       const pill = document.createElement("div"); pill.className = "poolTimerPill";
       { const tcol = tc ? tc.color : "#888"; pill.style.background = tcol; pill.style.color = textOn(tcol); pill.style.borderColor = "#000"; }   // running pill keeps the running task's colour
-      pill.innerHTML = '<span class="ptName"></span><span class="runElapsed"></span>' +
+      pill.innerHTML = '<span class="ptName"></span><span class="ptFrom">since</span><input class="ptStartIn" spellcheck="false" autocomplete="off" title="Started at — type another time (9:40, 940, 9.40) and press Enter; Esc cancels"><span class="runElapsed"></span>' +
         '<button class="ptBtn ptStop" title="Stop timer (log it)">⏹</button>' +
-        '<button class="ptBtn ptEdit" title="Edit the start time">✎</button>' +
         '<button class="ptBtn ptDel" title="Discard the current timing (do not log it)">✕</button>';
       pill.querySelector(".ptName").textContent = tc ? tc.name : "?";
       pill.querySelector(".runElapsed").textContent = fmtClock(Date.now() - state.timer.startMs);
       pill.querySelector(".ptStop").addEventListener("click", () => toggleTimer(state.timer.catId));
-      pill.querySelector(".ptEdit").addEventListener("click", adjustTimerStart);
+      wireTimerStart(pill.querySelector(".ptStartIn"));
       pill.querySelector(".ptDel").addEventListener("click", discardTimer);
       pillSec.appendChild(pill);
     }
@@ -3016,11 +3074,11 @@ if (IS_BROWSER) (function () {
     const todayCol = (!isSun && tcell.weekIdx === state.currentWeek) ? list.indexOf(tcell.dayIdx) : -1;
     if (todayCol >= 0) {
       const hl = document.createElement("div"); hl.className = "todayCol";
-      hl.style.cssText = "left:calc(" + LABEL_W + "px + " + (todayCol / NC) + " * (100% - " + LABEL_W + "px));width:calc((100% - " + LABEL_W + "px) / " + NC + ");";
+      hl.style.cssText = "left:" + colCss(todayCol).left + ";width:" + colCss(todayCol).width + ";";
       layer.appendChild(hl);
       const now = new Date(); const y = ((now.getHours() * 60 + now.getMinutes()) / SLOT_MIN) * SLOT_PX;
       const nl = document.createElement("div"); nl.className = "nowLine";
-      nl.style.cssText = "top:" + y + "px;left:calc(" + LABEL_W + "px + " + (todayCol / NC) + " * (100% - " + LABEL_W + "px));width:calc((100% - " + LABEL_W + "px) / " + NC + ");";
+      nl.style.cssText = "top:" + y + "px;left:" + colCss(todayCol).left + ";width:" + colCss(todayCol).width + ";";
       layer.appendChild(nl);
       // live, growing block for the running timer
       const tcat = state.timer && catById[state.timer.catId];
@@ -3032,7 +3090,7 @@ if (IS_BROWSER) (function () {
           if (eSlot > sSlot) {
             const color = tcat.color, ink = textOn(color);
             const lb = document.createElement("div"); lb.id = "liveBlock"; lb.className = "block actual live";
-            lb.style.cssText = "background:" + color + ";color:" + ink + ";top:" + (sSlot * SLOT_PX + 1) + "px;height:" + Math.max(3, (eSlot - sSlot) * SLOT_PX - 2) + "px;left:calc(" + LABEL_W + "px + " + (todayCol / NC) + " * (100% - " + LABEL_W + "px) + 1px);width:calc((100% - " + LABEL_W + "px) / " + NC + " - 3px);pointer-events:none;";
+            lb.style.cssText = "background:" + color + ";color:" + ink + ";top:" + (sSlot * SLOT_PX + 1) + "px;height:" + Math.max(3, (eSlot - sSlot) * SLOT_PX - 2) + "px;left:" + colCss(todayCol, 0, 1, 1).left + ";width:" + colCss(todayCol, 0, 1, 1).width + ";pointer-events:none;";
             lb.innerHTML = '<span class="blockLabel">' + tcat.name.replace(/</g, "&lt;") + '</span><span class="blockTime">' + clock(state.timer.startMs) + "–" + clock(Date.now()) + "</span>";
             layer.appendChild(lb);
           }
@@ -3044,7 +3102,7 @@ if (IS_BROWSER) (function () {
       const day = DAYS[di];
       const colDate = dateOfCell(state.anchorMonday, state.currentWeek, di);
       const cmp = colDate.getTime() - todayMid.getTime(); // <0 past, 0 today, >0 future
-      if (cmp < 0) { const pc = document.createElement("div"); pc.className = "pastDayCol"; pc.style.cssText = "left:calc(" + LABEL_W + "px + " + (ci / NC) + " * (100% - " + LABEL_W + "px));width:calc((100% - " + LABEL_W + "px) / " + NC + ");"; layer.appendChild(pc); }   // teal wash over the whole past-day column
+      if (cmp !== 0) { const pc = document.createElement("div"); pc.className = "pastDayCol"; pc.style.cssText = "left:" + colCss(ci).left + ";width:" + colCss(ci).width + ";"; layer.appendChild(pc); }   // teal wash over the whole past-day column
       let dayBlocks = blocks.filter((b) => b.day === day && (b.event || b.oneoff || catById[b.catId]));
       if (cmp < 0) dayBlocks = dayBlocks.filter((b) => b.kind === "actual" || b.event);                                  // past day: actual + events
       else if (cmp > 0) dayBlocks = dayBlocks.filter((b) => b.kind !== "actual");                                         // future day: plans + events
@@ -3073,12 +3131,11 @@ if (IS_BROWSER) (function () {
         const el = document.createElement("div");
         el.className = "block" + (b.event ? " event" : "") + (isAct ? " actual" : " plan") + (selectedId === b.id ? " selected" : "") + (cmp < 0 ? " pastBlock" : "");
         el.dataset.id = b.id;
-        const frac = ci / NC + p.col / (NC * p.nCols);
+        const cg = colCss(ci, p.col, p.nCols, 1);
         el.style.cssText =
           "background:" + color + ";color:" + ink +
           ";top:" + (vs * SLOT_PX + 1) + "px;height:" + hPx + "px" +
-          ";left:calc(" + LABEL_W + "px + " + frac + " * (100% - " + LABEL_W + "px) + 1px)" +
-          ";width:calc((100% - " + LABEL_W + "px) / " + (NC * p.nCols) + " - 3px);";
+          ";left:" + cg.left + ";width:" + cg.width + ";";
         if (b.event && b.catId && dispCat(b, catById)) el.style.boxShadow = "0 1px 3px rgba(0,0,0,0.18), inset -8px 0 0 0 " + dispCat(b, catById).color; // event assigned to a task → band on the right in that task's colour
         const nm = blockName(b, catById);
         const tLabel = isAct && b.startMs ? (clock(b.startMs) + "–" + clock(b.endMs)) : (minLabel(vs) + "–" + minLabel(vs + vl));
@@ -3109,20 +3166,109 @@ if (IS_BROWSER) (function () {
   }
   function findBlock(id) { return curBlocks().find((b) => b.id === id); }
 
-  function renderActionBar() {
-    const bar = $("actionBar"); const b = findBlock(selectedId);
-    if (!b) { bar.classList.remove("show"); return; }
-    const catById = {}; for (const c of state.categories) catById[c.id] = c;
-    $("abInfo").textContent = blockName(b, catById) + " · " + slotLabel(b.startSlot) + "–" + slotLabel(b.startSlot + b.lenSlots);
-    bar.classList.add("show");
+  function renderActionBar() { $("actionBar").classList.remove("show"); placeBlockEditor(); }   // v282: the action bar is retired (CSS hides it too)
+  /* v282 (owner request): edit a block right on the grid, no bar, no pencil. Click its name → change the task (inline autocomplete like the
+     timer field; "Task (label)" keeps a label; events and one-offs are renamed instead; a block split over sub-tasks opens the full editor).
+     Click anywhere else on it — e.g. its times — → type new times: "9:30–11", "930-11", "1400-1530", or just a start ("16", "4pm": the block
+     keeps its length). Planned blocks snap to 15 min, tracked ones keep the exact minutes. Enter or a click elsewhere saves, Esc cancels,
+     Tab hops name ↔ times. The field floats over the block (fixed position), so the grid can re-render underneath while you type. */
+  let blkEd = null;
+  function blkEl(id) { const l = $("blocksLayer"); return l ? l.querySelector('.block[data-id="' + id + '"]') : null; }
+  function blkZone(id, x, y) {
+    const el = blkEl(id), lb = el && el.querySelector(".blockLabel"); if (!lb) return "time";
+    const r = lb.getBoundingClientRect();
+    return x >= r.left - 2 && x <= r.right + 4 && y >= r.top - 3 && y <= r.bottom + 2 ? "name" : "time";
   }
+  function blockEdValue(b, kind) {
+    const cbi = {}; for (const c of state.categories) cbi[c.id] = c;
+    if (kind === "name") return blockName(b, cbi);
+    const el = blkEl(b.id), t = el && el.querySelector(".blockTime"); if (t) return t.textContent;
+    return b.kind === "actual" && b.startMs != null ? clock(b.startMs) + "\u2013" + clock(b.endMs) : hhmm(b.startSlot * SLOT_MIN) + "\u2013" + (b.startSlot + b.lenSlots >= TOTAL_SLOTS ? "24:00" : hhmm((b.startSlot + b.lenSlots) * SLOT_MIN));
+  }
+  function openBlockEditor(id, kind) {
+    if (blkEd) finishBlockEditor(true, true);
+    const b = findBlock(id); if (!b || !blkEl(id)) return;
+    if (kind === "name" && b.split) { selectedId = id; openEdit(); return; }
+    const inp = document.createElement("input"); inp.type = "text"; inp.className = "blkEd " + kind; inp.spellcheck = false; inp.setAttribute("autocomplete", "off");
+    const orig = blockEdValue(b, kind); inp.value = orig;
+    inp.title = kind === "time" ? "New times (9:30–11, 1400-1530) or just a new start (keeps the length) · Enter saves · Esc cancels · Tab → name"
+      : (b.event || b.oneoff) ? "New name · Enter saves · Esc cancels · Tab → times" : "Task — type to pick · Enter saves · Esc cancels · Tab → times";
+    document.body.appendChild(inp);
+    blkEd = { id, kind, inp, orig };
+    placeBlockEditor(); inp.focus(); inp.select();
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); finishBlockEditor(true); }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); finishBlockEditor(false); }
+      else if (e.key === "Tab") { e.preventDefault(); const ed = blkEd; if (ed && finishBlockEditor(true)) { const b2 = findBlock(ed.id); const nk = ed.kind === "name" ? "time" : "name"; if (b2 && !(nk === "name" && b2.split)) openBlockEditor(ed.id, nk); } }
+    });
+    inp.addEventListener("blur", () => { if (blkEd && blkEd.inp === inp) finishBlockEditor(true, true); });
+    if (kind === "name" && !b.event && !b.oneoff) inp.addEventListener("input", (e) => {   // fill in the first matching task, the rest selected
+      if (e.inputType && e.inputType.indexOf("delete") >= 0) return;
+      const q = inp.value; if (!q || q.indexOf("(") >= 0) return;
+      const ql = q.toLowerCase(), el = eligibleTasks(), all = el.concat(state.categories.filter((c) => !c.archived && el.indexOf(c) < 0));
+      const c = all.find((x) => { const n = (x.name || "").toLowerCase(); return n.startsWith(ql) && n.length > ql.length; });
+      if (c) { inp.value = c.name; try { inp.setSelectionRange(q.length, c.name.length); } catch (_) {} }
+    });
+  }
+  function placeBlockEditor() {
+    if (!blkEd) return;
+    const ed = blkEd, el = blkEl(ed.id);
+    if (!el) { blkEd = null; ed.inp.remove(); return; }   // the block is gone (deleted, other week)
+    el.classList.add("editing");
+    const er = el.getBoundingClientRect(), a = el.querySelector(ed.kind === "name" ? ".blockLabel" : ".blockTime"), ar = a ? a.getBoundingClientRect() : null;
+    const top = ed.kind === "name" ? (ar ? ar.top : er.top) - 4 : ar ? ar.top - 6 : er.top + Math.min(er.height, 13);
+    const w = Math.max(er.width - 4, ed.kind === "name" ? 150 : 108), gs = $("gridScroll").getBoundingClientRect();
+    ed.inp.style.left = Math.round(Math.min(er.left + 2, window.innerWidth - w - 4)) + "px"; ed.inp.style.top = Math.round(top) + "px"; ed.inp.style.width = Math.round(w) + "px";
+    ed.inp.style.visibility = top + 14 < gs.top || top > gs.bottom - 6 ? "hidden" : "";
+  }
+  function finishBlockEditor(save, fromBlur) {
+    const ed = blkEd; if (!ed) return true;
+    const ok = save ? applyBlockEdit(ed) : true;
+    if (!ok && !fromBlur) { ed.inp.focus(); ed.inp.select(); return false; }   // Enter on something unreadable: stay, to fix it
+    if (blkEd === ed) blkEd = null;
+    ed.inp.remove(); const el = blkEl(ed.id); if (el) el.classList.remove("editing");
+    return ok;
+  }
+  function applyBlockEdit(ed) {
+    const b = findBlock(ed.id); if (!b) return true;
+    const v = ed.inp.value.trim(); if (!v || v === ed.orig) return true;
+    if (ed.kind === "name") {
+      if (b.event || b.oneoff) { snap(); b.name = v; commit(); return true; }
+      const m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(v), nm = (m ? m[1] : v).trim(), lab = m ? m[2].trim() : "", nl = nm.toLowerCase();
+      const cats = state.categories.filter((c) => !c.archived);
+      const c = nl && (cats.find((x) => (x.name || "").toLowerCase() === nl) || cats.find((x) => (x.name || "").toLowerCase().startsWith(nl)));
+      if (!c) { toast("No task called \u201c" + nm + "\u201d"); return false; }
+      snap(); b.catId = c.id; if (lab) b.label = lab; else delete b.label; commit(); return true;
+    }
+    let sMin, eMin; const r = parseTimeRange(v);
+    if (r && !r.error) { sMin = r.startMin; eMin = r.endMin; }
+    else if (!r) { const p = parseStartTime(v); if (!p || p.error) { toast("Type times like 9:30\u201311 or 1400-1530, or just a new start"); return false; } sMin = p.startMin; eMin = sMin + (b.kind === "actual" && b.startMs != null ? Math.max(1, Math.round((b.endMs - b.startMs) / 60000)) : b.lenSlots * SLOT_MIN); }
+    else { toast("Type times like 9:30\u201311 or 1400-1530, or just a new start"); return false; }
+    if (eMin > 1440) { toast("A block can\u2019t run past midnight"); return false; }
+    snap();
+    let sw = null;   // an event keeps its Switch right before it
+    if (b.event) { const swCat = state.categories.find((c) => (c.name || "").trim().toLowerCase() === "switch"); if (swCat) sw = curBlocks().find((x) => x.catId === swCat.id && x.day === b.day && (x.startSlot + x.lenSlots) === b.startSlot); }
+    if (b.kind === "actual") {
+      const dateStr = b.date || ymd(dateOfCell(state.anchorMonday, state.currentWeek, DAYS.indexOf(b.day)));
+      const st = msAt(dateStr, sMin); let en = msAt(dateStr, eMin); if (en <= st) en = st + 60000;
+      b.date = dateStr; b.startMs = st; b.endMs = en; const ss = actualSlots(st, en); b.startSlot = ss.startSlot; b.lenSlots = ss.lenSlots;
+    } else {
+      let ssl = Math.round(sMin / SLOT_MIN), esl = Math.round(eMin / SLOT_MIN); if (esl <= ssl) esl = ssl + 1;
+      ssl = Math.max(0, Math.min(ssl, TOTAL_SLOTS - 1)); esl = Math.max(ssl + 1, Math.min(esl, TOTAL_SLOTS));
+      b.startSlot = ssl; b.lenSlots = esl - ssl;
+    }
+    if (sw) sw.startSlot = Math.max(0, b.startSlot - sw.lenSlots);
+    commit(); return true;
+  }
+  window.addEventListener("resize", () => placeBlockEditor());
+  $("gridScroll").addEventListener("scroll", () => placeBlockEditor(), { passive: true });
   function renderDayHeaders() {
     const now = new Date(), isSun = now.getDay() === 0, tc = cellForDate(state.anchorMonday, now);
     let html = '<div style="width:' + LABEL_W + 'px;flex-shrink:0;"></div>';
     for (const d of colList()) {
       const dt = dateOfCell(state.anchorMonday, state.currentWeek, d);
       const isToday = !isSun && tc.weekIdx === state.currentWeek && tc.dayIdx === d;
-      html += '<div class="dayHeader' + (isToday ? " today" : "") + '">' + DAYS[d] + '<span class="dnum">' + dt.getDate() + "</span></div>";
+      html += '<div class="dayHeader' + (isToday ? " today" : "") + '"' + (COLW ? ' style="flex:' + colWeight(colList().indexOf(d)) + ' 1 0%;"' : "") + ">" + DAYS[d] + '<span class="dnum">' + dt.getDate() + "</span></div>";
     }
     $("dayHeaderRow").innerHTML = html;
   }
@@ -3133,13 +3279,22 @@ if (IS_BROWSER) (function () {
     $("weekLabel").textContent = lbl; if (typeof layoutMode !== "undefined") requestAnimationFrame(layoutChrome); renderDayHeaders(); renderPool(); renderBlocks(); renderNote(false); updateRunBar(); renderRightBar(); renderMv();
   }
 
+  /* v280: day columns of different widths (COLW = weights per shown column, null = equal) — set by layoutChrome for the note over the grid */
+  let COLW = null;
+  function colWeight(ci) { return COLW && COLW.length === colList().length ? COLW[ci] : 1; }
+  function colFrac(ci) { const n = colList().length; if (!COLW || COLW.length !== n) return { s: ci / n, w: 1 / n }; const t = COLW.reduce((a, b) => a + b, 0); let a = 0; for (let i = 0; i < ci; i++) a += COLW[i]; return { s: a / t, w: COLW[ci] / t }; }
+  function colCss(ci, sub, nSub, inset) {   // CSS left / width of column ci (or of its sub-lane sub of nSub), inset = the 1 px / 3 px gap of blocks
+    const f = colFrac(ci), k = nSub || 1, s = f.s + f.w * (sub || 0) / k, w = f.w / k, R = "(100% - " + LABEL_W + "px)";
+    return { left: "calc(" + LABEL_W + "px + " + s + " * " + R + (inset ? " + 1px" : "") + ")", width: "calc(" + w + " * " + R + (inset ? " - 3px" : "") + ")" };
+  }
+  function colAtX(f) { const n = colList().length; if (f < 0) return -1; for (let i = 0; i < n; i++) { const c = colFrac(i); if (f < c.s + c.w) return i; } return f < 1.0001 ? n - 1 : n; }
+
   /* ── pointer ── */
   function gridPos(clientX, clientY) {
     const rect = grid.getBoundingClientRect();
     const x = clientX - rect.left, y = clientY - rect.top;
     const list = colList(), NC = list.length;
-    const colW = (rect.width - LABEL_W) / NC;
-    const col = Math.floor((x - LABEL_W) / colW);
+    const col = colAtX((x - LABEL_W) / Math.max(1, rect.width - LABEL_W));   // v280: columns can differ in width
     if (col < 0 || col >= NC) return null;
     if (y < -20 || y > rect.height + 20) return null;
     let slot = Math.floor(y / SLOT_PX); slot = Math.max(0, Math.min(TOTAL_SLOTS - 1, slot));
@@ -3180,8 +3335,8 @@ if (IS_BROWSER) (function () {
     previewEl.style.background = color || "#888";
     previewEl.style.top = (startSlot * SLOT_PX + 1) + "px";
     previewEl.style.height = (lenSlots * SLOT_PX - 2) + "px";
-    previewEl.style.left = "calc(" + LABEL_W + "px + " + (dayIdx / ND) + " * (100% - " + LABEL_W + "px) + 1px)";
-    previewEl.style.width = "calc((100% - " + LABEL_W + "px) / " + ND + " - 3px)";
+    const pci = Math.max(0, colList().indexOf(dayIdx)), pg = colCss(pci, 0, 1, 1);
+    previewEl.style.left = pg.left; previewEl.style.width = pg.width;
   }
   function autoScroll(clientY) { const sc = $("gridScroll"); const r = sc.getBoundingClientRect(); if (clientY < r.top + 34) sc.scrollTop -= 10; else if (clientY > r.bottom - 34) sc.scrollTop += 10; }
 
@@ -3245,7 +3400,7 @@ if (IS_BROWSER) (function () {
       }
     } else if (d.mode === "move") {
       const el = $("blocksLayer").querySelector('[data-id="' + d.blockId + '"]'); if (el) el.classList.remove("dragging");
-      if (!d.moved) { selectedId = selectedId === d.blockId ? null : d.blockId; renderBlocks(); }
+      if (!d.moved) { const z = blkZone(d.blockId, e.clientX, e.clientY); renderBlocks(); openBlockEditor(d.blockId, z); }   // v282: click = edit right there
       else if (pos) { snap(); const b = findBlock(d.blockId); if (b) {
           let sw = null;   // an event drags its preceding Switch along
           if (b.event) { const swCat = state.categories.find((c) => (c.name || "").trim().toLowerCase() === "switch"); if (swCat) sw = curBlocks().find((x) => x.catId === swCat.id && x.day === b.day && (x.startSlot + x.lenSlots) === b.startSlot); }
@@ -3264,7 +3419,7 @@ if (IS_BROWSER) (function () {
             else { undoStack.pop(); b2.lenSlots = d.origLen; b2.startSlot = d.origStart; syncActualMs(b2); localUpdatedAt = Date.now(); saveLocal(); schedulePush(); renderAll(); }
           });
         } else if (rb) { syncActualMs(rb); commit(); }
-      }
+      } else if (Math.abs(e.clientX - d.startX) + Math.abs(e.clientY - d.startY) < 6) openBlockEditor(d.blockId, blkZone(d.blockId, e.clientX, e.clientY));   // v282: a click on the edge strip (it overlaps the name / time) is a click too
     }
   });
   document.addEventListener("pointercancel", () => { if (!drag) return; drag = null; ghost.style.display = "none"; clearPreview(); renderAll(); });
@@ -3323,6 +3478,7 @@ if (IS_BROWSER) (function () {
   }
   $("abEdit").addEventListener("click", openEdit);
   $("editCancel").addEventListener("click", () => $("editDialog").close());
+  $("editDialog").addEventListener("close", () => { selectedId = null; });   // v282: the dialog is only reached from a split block's name now
   $("editDelete").addEventListener("click", () => { const id = selectedId, b = findBlock(id), doDel = () => { snap(); removeBlock(id); selectedId = null; commit(); $("editDialog").close(); }; if (b && isPastBlock(b)) confirmBox("Do you really want to delete this past block?", (ok) => { if (ok) doDel(); }); else doDel(); });
   $("editSave").addEventListener("click", () => {
     const b = findBlock(selectedId); if (!b) { $("editDialog").close(); return; }
@@ -3828,10 +3984,20 @@ if (IS_BROWSER) (function () {
   function applyGridZoom(scrollToStart) {
     if (viewDay >= 0) return;   // day view keeps its own fixed zoom
     SLOT_PX = weekSlotPx(); buildGrid(); renderAll();
-    if (scrollToStart) $("gridScroll").scrollTop = ZOOM[zoomLevel()].start * SPH * SLOT_PX;
+    if (scrollToStart) scrollGridHome();
+  }
+  /* v281: where the grid opens (start, − / +, Week ↔ Day): 2 hours before now when the week shown is this week (Mon – Sat; a day view only
+     for today), so the running and the last blocks are in view; any other week / day: the zoom level's start hour (day view: 6:00) as before.
+     Also when Plapp comes back after ≥ 30 min in the background. */
+  function scrollGridHome() {
+    const gs = $("gridScroll"); if (!gs) return;
+    const now = new Date(), tc = cellForDate(state.anchorMonday, now);
+    const here = now.getDay() !== 0 && tc.weekIdx === state.currentWeek && (viewDay < 0 || viewDay === tc.dayIdx);
+    if (here) gs.scrollTop = Math.max(0, Math.round(((now.getHours() - 2) * 60 + now.getMinutes()) / 60 * SPH * SLOT_PX));
+    else gs.scrollTop = viewDay >= 0 ? 6 * SPH * SLOT_PX - 8 : ZOOM[zoomLevel()].start * SPH * SLOT_PX;
   }
   function bumpZoom(dir) { ui.gridZoom = Math.max(0, Math.min(ZOOM.length - 1, zoomLevel() + dir)); saveUI(); applyGridZoom(true); }   // dir +1 = shorter cells / more hours, −1 = taller / fewer
-  function setView() { $("viewBtn").textContent = viewDay >= 0 ? "Day" : "Week"; if (viewDay >= 0) { SLOT_PX = SLOT_PX_DAY; buildGrid(); renderAll(); $("gridScroll").scrollTop = 6 * SPH * SLOT_PX - 8; } else { applyGridZoom(true); } }
+  function setView() { $("viewBtn").textContent = viewDay >= 0 ? "Day" : "Week"; if (viewDay >= 0) { SLOT_PX = SLOT_PX_DAY; buildGrid(); renderAll(); scrollGridHome(); } else { applyGridZoom(true); } }
   $("viewBtn").addEventListener("click", () => {
     if (viewDay >= 0) viewDay = -1;
     else { const tc = cellForDate(state.anchorMonday, new Date()); viewDay = (tc.weekIdx === state.currentWeek && new Date().getDay() !== 0) ? tc.dayIdx : 0; }
@@ -3925,6 +4091,7 @@ if (IS_BROWSER) (function () {
       const n = { id: "n" + Date.now().toString(36), name: "Note " + (state.notes.length + 1), color, html: "" };
       state.notes.push(n); mvLeftmost = false; ui.activeNote = n.id; saveUI(); commit(); renderNote(true); openNotePop(true);
     });
+    fitNoteTop();   // v281: more / longer tabs may need the two-row top
   }
   /* v236: drag a tab left / right to reorder the notes (mouse: just drag; touch: hold ~⅓ s, then drag — a quick swipe still scrolls the tabs).
      The tab follows the pointer and the others make room; the new order is state.notes' order (synced, undoable). */
@@ -4014,7 +4181,6 @@ if (IS_BROWSER) (function () {
       if (c === "up" || c === "down") moveNoteLine(c === "up" ? -1 : 1);
       else if (c === "style") toggleStylePop();
       else if (c === "big") setNoteBig(!noteBig);
-      else if (c === "place") { ui.fsWhat = layoutMode === "noteFS" ? "panels" : "note"; saveUI(); layoutChrome(); }   // v277: ⇄ swaps what sits over Fri + Sat
       else if (c === "stack") { ui.noteStack = ui.noteStack === false; saveUI(); renderNoteStack(); }
       else noteCmd(c);
     });
@@ -5121,7 +5287,7 @@ if (IS_BROWSER) (function () {
     $("syncStatus").textContent = ""; dlg.showModal();
     try { const n = storageUse(), bi = $("buildInfo"); if (bi) { bi.textContent = "build " + BUILD + " · on this device: " + Math.round(n / 1000) + " of about 5,000 KB" + (storeFail ? " — FULL, not saving!" : n > 4e6 ? " — nearly full" : "") + (casOff ? " · safe save: off" : ""); bi.style.color = storeFail || n > 4e6 ? "#c0392b" : ""; } } catch (e) {}
   });
-  $("syncDot").addEventListener("click", () => $("settingsBtn").click());
+  $("syncBtn").addEventListener("click", () => $("settingsBtn").click());   // v280: the dot sits in a button
   $("closeSettings").addEventListener("click", () => dlg.close());
 
   /* ── Budgets / tasks table ── */
@@ -5715,7 +5881,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v279";
+  const BUILD = "v282";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -6310,7 +6476,7 @@ if (IS_BROWSER) (function () {
 
   /* v273 (owner request 2 Dec 2026): screen layout
      • the top bar holds only the timer and the scheduler and ends at Thursday's right edge;
-     • 🐝 📅 − + Mails Growth ↶ ↷ sit in one row at the top of the side bar (#rbTop, shrinks to the bar's width);
+     • (superseded in v280: all buttons are in the full-width top bar; #rbTop no longer exists)
      • the sticky note sits over the Fri + Sat columns, from the top of the screen down (v274; v273 had it in the lower half) (ui.notePlace
        "grid", default; ⇱ in the note tools sends it back to the side bar) — only in the week view with Fri + Sat wide enough, never in the
        phone views. It covers the Fri / Sat headers and the upper part of their visible hours (scroll the grid to see them); its bottom edge
@@ -6318,62 +6484,71 @@ if (IS_BROWSER) (function () {
        (positioned against it — inside the side bar it would sit in a scrolling container);
      • there, all notes are listed one below the other (ui.noteStack, ☰ toggles): the selected one is the editable #noteBody, the others are
        look-alike read-only copies (.nsPrev, same CSS via :is(#noteBody, .nsPrev)); clicking into one selects it with the caret at that spot. */
-  /* v277 (owner experiment 2 Dec 2026): three arrangements (layoutMode)
-       "panelsFS" — default: the side bar's content (button row, Stretch Goal table, streak tracker, deadlines) sits over Fri + Sat
-                    (#fsPanel → #fsInner, from the top of the screen down; as tall as its content until the bottom edge is dragged
-                    → ui.fsFrac of the grid's height);
-                    the sticky note fills the side bar;
-       "noteFS"   — v274–v276: the note over Fri + Sat (ui.noteGridFrac), the rest in the side bar;
-       "classic"  — everything in the side bar (week view not shown with 6 columns, or Fri + Sat too narrow / grid too short).
-     ⇄ in the note tools switches between the first two (ui.fsWhat "panels" / "note"). Nodes are moved only when they change place; the
-     note is saved and blurred first if it itself moves. The notes are listed one below the other (☰) in both Fri+Sat arrangements. */
-  let layoutMode = "classic", noteGridOn = false;
-  const FS_PANELS = ["rbTop", "sgPanel", "streakPanel", "deadlinePanel"];
+  /* v280 (owner request 2 Dec 2026): the top bar spans the whole width (side bar below it); the side bar holds the Stretch Goal table,
+     the streak tracker and the deadlines (teal dividers); the sticky note sits over grid columns (layoutMode "noteGrid"):
+       current week, Mon / Tue / Wed → over Fri + Sat, made wider by narrowing other days — Mon: Wed + Thu half width; Tue: Mon at 25 %,
+       Thu at 75 %; Wed: Mon + Tue half width (Fri + Sat get 1.5 each);
+       current week, Thu – Sun → over Mon – Wed (equal widths);
+       any other week → over Fri + Sat, equal widths.
+     It starts below the day names (all six stay visible) and runs to the bottom of the grid (ui.noteColFrac, draggable bottom edge).
+     "classic" (no 6-column week view, Fri + Sat < 250 px, grid < 200 px tall, phone views): note in the side bar under the deadlines. */
+  let layoutMode = "classic", noteGridOn = false, noteColsNow = [4, 5];
+  /* v281: the big button at the right of the tabs row moves the note to the other place — Fri + Sat ↔ Mon – Wed — without changing any
+     column's width. It holds for the week shown, until midnight (ui.noteFlip = { d: that day, w: that week }); then the day's rule again. */
+  function noteFlipOn() { const f = ui.noteFlip; return !!(f && f.d === ymd(new Date()) && f.w === state.currentWeek); }
+  function notePlan() { const p = notePlanAuto(); if (p.ok && noteFlipOn()) p.cols = p.cols[0] === 4 ? [0, 1, 2] : [4, 5]; return p; }
+  function fitNoteTop() {   // tabs, tools and the button in one row if they fit; otherwise the tools go on a row of their own above
+    const top = $("noteTop"), tabs = $("noteTabs"); if (!top || !tabs) return;
+    top.classList.remove("ntWrap");
+    if (document.body.classList.contains("noteGrid") && !document.body.classList.contains("noteBig") && tabs.scrollWidth > tabs.clientWidth + 1) top.classList.add("ntWrap");
+  }
+  function notePlanAuto() {
+    const g = $("grid"), gs = $("gridScroll");
+    const six = viewDay < 0 && colList().length === 6, colW = g && g.clientWidth ? (g.clientWidth - LABEL_W) / 6 : 0;
+    if (MV || !six || 2 * colW < 250 || !gs || gs.clientHeight < 200) return { ok: false, w: null, cols: [4, 5] };
+    const now = new Date(), wd = now.getDay();
+    if (cellForDate(state.anchorMonday, now).weekIdx !== state.currentWeek) return { ok: true, w: null, cols: [4, 5] };
+    if (wd === 1) return { ok: true, w: [1, 1, 0.5, 0.5, 1.5, 1.5], cols: [4, 5] };
+    if (wd === 2) return { ok: true, w: [0.25, 1, 1, 0.75, 1.5, 1.5], cols: [4, 5] };
+    if (wd === 3) return { ok: true, w: [0.5, 0.5, 1, 1, 1.5, 1.5], cols: [4, 5] };
+    return { ok: true, w: null, cols: [0, 1, 2] };   // Thu, Fri, Sat, Sun (Sunday counts to the week before)
+  }
+  /* v280: the side bar is never narrower than the Stretch Goal table needs (its natural width, at most 420 px) — on a small screen the
+     table used to be cut off at the right (the Plan column). A wider width dragged by hand (ui.rightBarW) still wins. */
+  function fitSideBar() {
+    const rb = $("rightBar"), inner = $("rbInner"), t = document.querySelector("#sgPanel table"); if (!rb || !inner || !t || !t.offsetWidth) return;
+    const w0 = t.style.width; t.style.width = "max-content"; const tw = Math.min(420, t.offsetWidth); t.style.width = w0;
+    const cs = getComputedStyle(inner), chrome = rb.offsetWidth - inner.clientWidth + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    const want = Math.max(+ui.rightBarW || 264, Math.ceil(tw + chrome));
+    if (Math.abs(rb.offsetWidth - want) > 1) rb.style.width = want + "px";
+  }
   function layoutChrome() {
     if (MV) return;
-    const tb = $("topBar"), g = $("grid"), gs = $("gridScroll"), gw = $("gridWrap"); if (!tb || !g || !gs || !gw) return;
-    const six = viewDay < 0 && colList().length === 6, colW = g.clientWidth ? (g.clientWidth - LABEL_W) / 6 : 0;
-    const fsOk = six && 2 * colW >= 250 && gs.clientHeight >= 240;
-    const mode = !fsOk ? "classic" : ui.fsWhat === "note" ? "noteFS" : "panelsFS";
-    /* v278 (owner request 2 Dec 2026): on Fridays and Saturdays the overlay moves to Wed + Thu, so today's column stays free — v279: only
-       while the current week is shown (other weeks: Fri + Sat as usual). It then starts just below the top bar (from the top of the screen it would leave only Mon–Tue for the timer and the
-       scheduler), and the top bar spans the whole width. */
-    const late = fsLateNow(), c0 = late ? 2 : 4;
-    layoutLate = late && mode !== "classic";
-    if (six && colW > 0 && mode !== "classic" && !late) { const gr = g.getBoundingClientRect(), tr = tb.getBoundingClientRect(); tb.style.width = Math.max(300, Math.round(gr.left + LABEL_W + 4 * colW - tr.left - 4)) + "px"; }   // ends where the overlay begins
-    else tb.style.width = "";   // nothing above Fri / Sat (narrow window) or the overlay sits below the top bar (Fri / Sat) → full width
-    document.body.classList.toggle("fsLate", layoutLate);
+    fitSideBar();
+    const g = $("grid"), gs = $("gridScroll"), gw = $("gridWrap"); if (!g || !gs || !gw) return;
+    const plan = notePlan(), mode = plan.ok ? "noteGrid" : "classic";
+    if (JSON.stringify(plan.w) !== JSON.stringify(COLW)) { COLW = plan.w; buildGrid(); renderDayHeaders(); renderBlocks(); }
+    noteColsNow = plan.cols;
     if (mode !== layoutMode) applyLayoutMode(mode);
-    if (mode === "classic" || (mode === "noteFS" && noteBig)) return;
-    const el = mode === "noteFS" ? $("notePanel") : $("fsPanel"), wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect();
-    // from the top of the screen (the space above Fri / Sat beside the top bar) down to a share of the grid's height
-    const fr = mode === "noteFS" ? (+ui.noteGridFrac || 0.5) : (+ui.fsFrac || 0.55), frac = Math.min(0.85, Math.max(0.15, fr)), top = late ? Math.round(tb.getBoundingClientRect().bottom - wr.top + 2) : 4;
-    let bottom = Math.round(sr.top - wr.top + sr.height * frac);
-    if (mode === "panelsFS" && !ui.fsFrac) { const fi = $("fsInner"); if (fi) bottom = Math.min(top + fi.scrollHeight + 2, Math.round(sr.top - wr.top + sr.height * 0.85)); }   // not dragged yet → as tall as its content
-    el.style.left = Math.round(gr.left - wr.left + LABEL_W + c0 * colW + 2) + "px"; el.style.width = Math.round(2 * colW - 4) + "px";
-    el.style.top = top + "px"; el.style.height = Math.max(160, bottom - top) + "px";
+    const fb = $("noteFlip"); if (fb) { const left = plan.cols[0] === 4; fb.textContent = left ? "\u25C0 Mon \u2013 Wed" : "Fri + Sat \u25B6"; fb.title = "Move the note over " + (left ? "Mon \u2013 Wed" : "Fri + Sat") + " (column widths stay; back to the usual place at midnight)"; }
+    fitNoteTop();
+    if (mode === "classic" || noteBig) return;
+    const p = $("notePanel"), wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect(), span = gr.width - LABEL_W;
+    const c0 = plan.cols[0], c1 = plan.cols[plan.cols.length - 1], f0 = colFrac(c0), f1 = colFrac(c1);
+    const frac = Math.min(1, Math.max(0.15, +ui.noteColFrac || 1)), top = Math.round(sr.top - wr.top + 2);
+    p.style.left = Math.round(gr.left - wr.left + LABEL_W + f0.s * span + 2) + "px"; p.style.width = Math.round((f1.s + f1.w - f0.s) * span - 4) + "px";
+    p.style.top = top + "px"; p.style.height = Math.max(160, Math.round(sr.height * frac - 4)) + "px";
   }
-  let layoutLate = false;
-  function fsLateNow() { const now = new Date(), wd = now.getDay(); if (wd !== 5 && wd !== 6) return false; return cellForDate(state.anchorMonday, now).weekIdx === state.currentWeek; }   // today is Fri / Sat and this week is shown
-  setInterval(() => { if (!MV && document.visibilityState === "visible" && layoutMode !== "classic" && fsLateNow() !== layoutLate) layoutChrome(); }, 60000);   // midnight Thu → Fri / Sat → Sun: move over
+  setInterval(() => { if (!MV && document.visibilityState === "visible") layoutChrome(); }, 60000);   // midnight: the day's arrangement
   function applyLayoutMode(mode) {
-    const p = $("notePanel"), body = $("noteBody"), rb = $("rbInner"), foot = $("rbFooter"), fsIn = $("fsInner"), gw = $("gridWrap"); if (!p || !body || !rb) return;
-    const noteHome = mode === "noteFS" ? gw : rb;
-    const noteMoves = p.parentElement !== noteHome || (noteHome === rb && p.nextElementSibling !== foot && mode === "classic");
-    if (noteMoves && document.activeElement === body) { saveNoteHtml(); body.blur(); }
-    layoutMode = mode; noteGridOn = mode === "noteFS";
-    document.body.classList.toggle("noteGrid", mode === "noteFS");
-    document.body.classList.toggle("panelsFS", mode === "panelsFS");
-    const panels = FS_PANELS.map((id) => $(id)).filter(Boolean);
-    if (mode === "panelsFS") panels.forEach((x) => { if (x.parentElement !== fsIn) fsIn.appendChild(x); });
-    else panels.forEach((x) => { if (x.parentElement !== rb) rb.insertBefore(x, mode === "classic" && p.parentElement === rb ? p : foot); });
-    if (mode === "noteFS") { if (p.parentElement !== gw) gw.appendChild(p); }
-    else if (p.parentElement !== rb || (mode === "classic" && p.nextElementSibling !== foot)) rb.insertBefore(p, foot);
-    if (mode !== "noteFS") ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; });
-    if (mode !== "panelsFS") { const f = $("fsPanel"); if (f) ["left", "top", "width", "height"].forEach((k) => { f.style[k] = ""; }); }
-    body.style.height = mode === "classic" && ui.noteH ? ui.noteH + "px" : "";
-    const pb = $("noteTools2").querySelector('[data-nc="place"]');
-    if (pb) { pb.style.display = mode === "classic" ? "none" : ""; pb.title = mode === "noteFS" ? "Swap: tables over Fri + Sat, note in the side bar" : "Swap: note over Fri + Sat, tables in the side bar"; }
+    const p = $("notePanel"), body = $("noteBody"), rb = $("rbInner"), foot = $("rbFooter"), gw = $("gridWrap"); if (!p || !body || !rb) return;
+    const home = mode === "noteGrid" ? gw : rb;
+    if (p.parentElement !== home && document.activeElement === body) { saveNoteHtml(); body.blur(); }
+    layoutMode = mode; noteGridOn = mode === "noteGrid";
+    document.body.classList.toggle("noteGrid", noteGridOn);
+    if (noteGridOn) { if (p.parentElement !== gw) gw.appendChild(p); }
+    else { if (p.parentElement !== rb) rb.insertBefore(p, foot); ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; }); }
+    body.style.height = !noteGridOn && ui.noteH ? ui.noteH + "px" : "";
     renderNoteStack();
   }
   let nsSig = "", nsActive = null, nsKeepScroll = false;
@@ -6417,13 +6592,16 @@ if (IS_BROWSER) (function () {
   }
   function setupNoteGrid() {
     if (MV) return;
+    const fb = $("noteFlip");
+    if (fb) { fb.addEventListener("mousedown", (e) => e.preventDefault());   // typing in the note goes on after the move
+      fb.addEventListener("click", () => { ui.noteFlip = noteFlipOn() ? null : { d: ymd(new Date()), w: state.currentWeek }; saveUI(); layoutChrome(); }); }
     const dock = $("noteDock"); if (dock) dock.addEventListener("pointerdown", noteStackClick);
-    [["noteGridGrip", "noteFS", "noteGridFrac"], ["fsGrip", "panelsFS", "fsFrac"]].forEach(([gid, md, key]) => {
+    [["noteGridGrip", "noteGrid", "noteColFrac"]].forEach(([gid, md, key]) => {
       const grip = $(gid); if (!grip) return;
       grip.addEventListener("pointerdown", (e) => {
-        if (layoutMode !== md || (md === "noteFS" && noteBig)) return;
+        if (layoutMode !== md || noteBig) return;
         e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (er) {}
-        const move = (ev) => { const sr = $("gridScroll").getBoundingClientRect(); ui[key] = Math.min(0.85, Math.max(0.15, (ev.clientY - sr.top) / sr.height)); layoutChrome(); };   // bottom edge
+        const move = (ev) => { const sr = $("gridScroll").getBoundingClientRect(); ui[key] = Math.min(1, Math.max(0.15, (ev.clientY - sr.top) / sr.height)); layoutChrome(); };   // bottom edge
         const up = () => { grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up); saveUI(); };
         grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
       });
@@ -7236,7 +7414,16 @@ if (IS_BROWSER) (function () {
   if (state.timer) startTimerLoop();
   if (!MV) { let tries = 0; const ask = () => { if (state.trackerStart || tries++ > 8) return; if (document.querySelector("dialog[open]") || document.visibilityState !== "visible" || document.activeElement === $("noteBody")) { setTimeout(ask, 5000); return; } askTrackerStart(); }; setTimeout(ask, 6000); }   // v264: no tracker start yet → ask (once per start, after the cloud had time to bring one)
   setInterval(() => { if (document.visibilityState === "visible" && !drag && !noteAct) renderBlocks(); }, 15000); // advance now-line, slide plans & drop elapsed plans
-  if (viewDay >= 0) $("gridScroll").scrollTop = 6 * SPH * SLOT_PX - 8; else applyGridZoom(true);   // size week-view cells to the chosen hours-in-view and scroll to that range
+  if (viewDay >= 0) scrollGridHome(); else applyGridZoom(true);   // size week-view cells to the chosen hours-in-view; scroll to 2 h before now (v281)
+  { let hidAt = 0; document.addEventListener("visibilitychange", () => {   // v281: back after ≥ 30 min → the grid shows now again
+      if (document.visibilityState === "hidden") { hidAt = Date.now(); return; }
+      if (hidAt && Date.now() - hidAt >= 30 * 60000 && !drag && !document.querySelector("dialog[open]")) scrollGridHome();
+      hidAt = 0; }); }
+  /* v281: Plapp's text fields are not logins — keep browsers' password managers and autofill out of them (the settings dialog had a
+     password field for the cloud key; with it, Chrome took whatever was typed into another field as a user name and offered to save it). */
+  { const noFill = (el) => { if (!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName) || el.hasAttribute("data-lpignore")) return; if (!el.hasAttribute("autocomplete")) el.setAttribute("autocomplete", "off");
+      el.setAttribute("data-lpignore", "true"); el.setAttribute("data-1p-ignore", ""); el.setAttribute("data-bwignore", ""); el.setAttribute("data-form-type", "other"); };
+    document.querySelectorAll("input, textarea").forEach(noFill); document.addEventListener("focusin", (e) => noFill(e.target), true); }
   window.addEventListener("resize", () => { if (viewDay < 0) applyGridZoom(false); positionCheckPop(); });
   if (!syncedAt) { provisionalBase = JSON.stringify(state); dirty = false; }   // first sync ahead: only edits made from here on count as this device's
   guardedPull().then(() => { archiveOldTicked(); dailyBackup(); });
