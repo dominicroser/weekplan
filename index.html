@@ -1044,10 +1044,10 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
           <div class="chEx"><code>Growth : mon 10-11am</code> — schedule the task <b>Growth</b></div>
           <div class="chEx"><code>Growth, Fred : mon 10-11am</code> — Growth on the grid, shown as <b>“Growth (Fred)”</b></div>
           <div class="chEx"><code>Growth, Fred, Event : mon 10-11am</code> — an <b>event “Fred”</b> on the Growth task (+ switch)</div>
-          <div class="chEx"><code>Fred, Event : mon 10-11am</code> — a plain <b>event “Fred”</b> (+ switch)</div>
+          <div class="chEx"><code>Fred, Event : mon 10-11am</code> — a plain <b>event “Fred”</b> (+ switch); <code>Fred, E : mon 10</code> is the same, 1 h long</div>
           <div class="chEx"><code>chairs : mon 10-11am</code> — a one-off <b>“Off”</b> task “chairs”</div>
           <div class="chEx"><code>move Admin-Call : Thu 12:15-13:00 to Fri 7-8am</code> — <b>move</b> a block (add <code>weeks 39-51</code> to scope). Omit the target day to keep the same day.</div>
-          <div class="chH2">Time: <code>10-11am · 10:30-11 · 1030-1130 · 22:30</code> (a bare time is 24-hour: 630 = 6:30, 1830 = 18:30). Days: <code>mon · mon-fri · every day</code>. Weeks: <code>this week · whole masterplan · weeks 38-51</code>. Prefix <code>delete</code> to remove. No space needed before the colon.</div>
+          <div class="chH2">Time: <code>10-11am · 10:30-11 · 1030-1130</code>, or only the start: <code>9 · 900 · 715 · 22:30 · 7pm</code> → 1 h (a Zug 15 min). A bare time is 24-hour: 9 = 9:00, 630 = 6:30, 1830 = 18:30, 7 = 7:00 (evening: 19 or 7pm). <code>E</code> = Event. Days: <code>mon · mon-fri · every day</code>. Weeks: <code>this week · whole masterplan · weeks 38-51</code>. Prefix <code>delete</code> to remove. No space needed before the colon.</div>
         </div>
       </form>
       <button class="iconBtn" id="viewBtn" title="Switch between week and single-day view" style="display:none;width:auto;padding:0 9px;">Week</button>
@@ -1323,7 +1323,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v271 */
+/* build v272 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -1584,7 +1584,7 @@ function weekUsage(state, weekIdx, rep) {   // rep: buildReport(state), if the c
 }
 
 /* ── Time range ── */
-const TIME_RE = /(\d{1,2})(?:[:.]?(\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|until)\s*(\d{1,2})(?:[:.]?(\d{2}))?\s*(am|pm)?/i;
+const TIME_RE = /(\d{1,2})(?:[:.]?(\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|until)\s*(\d{1,2})(?:[:.]?(\d{2}))?\s*(am|pm)?(?!\d)/i;   // v272: (?!\d) — a 3-digit end (715-815, 9-930) was read as hour 81 / 93 → "time looks off"
 function parseTimeRange(text) {
   const m = TIME_RE.exec(text);
   if (!m) return null;
@@ -1603,6 +1603,24 @@ function parseTimeRange(text) {
   if (end <= start && end + 1440 - start <= 720) end += 1440; // crosses midnight (span ≤ 12h) → end lands on the next day
   if (end <= start || start < 0 || end > 2880) return { error: true, raw: m[0] };
   return { startMin: start, endMin: end, raw: m[0], hadMeridiem: !!(a1 || a2) };
+}
+
+/* v272: a start time on its own (no end) — "9", "900", "0715", "715", "9:30", "9.30", "18", "1830", "7pm", "7:30am".
+   Bare numbers are 24-hour like in ranges: 1–2 digits = the hour (9 → 09:00, 18 → 18:00), 3 digits = H MM (715 → 07:15),
+   4 digits = HH MM (1830 → 18:30). A number right after "week"/"wk"/"w" is not a time. Returns { startMin, raw, hadMeridiem } | { error } | null. */
+const START_RE = /(^|[^\w:.])(\d{1,4})(?:[:.](\d{2}))?\s*(am|pm)?(?![\w:.])/i;
+function parseStartTime(text) {
+  const m = START_RE.exec(text); if (!m) return null;
+  if (/\b(?:weeks?|wk|w)\s*$/i.test(text.slice(0, m.index + m[1].length))) return null;
+  const dg = m[2]; let H, M;
+  if (m[3] != null) { if (dg.length > 2) return { error: true, raw: m[0].slice(m[1].length) }; H = +dg; M = +m[3]; }
+  else if (dg.length <= 2) { H = +dg; M = 0; }
+  else if (dg.length === 3) { H = +dg[0]; M = +dg.slice(1); }
+  else { H = +dg.slice(0, 2); M = +dg.slice(2); }
+  const ap = m[4] ? m[4].toLowerCase() : null;
+  if (M > 59 || (ap ? (H < 1 || H > 12) : H > 23)) return { error: true, raw: m[0].slice(m[1].length) };
+  if (ap === "pm" && H < 12) H += 12; if (ap === "am" && H === 12) H = 0;
+  return { startMin: H * 60 + M, raw: m[0].slice(m[1].length).trim(), hadMeridiem: !!ap };
 }
 
 /* ── Days (Mon–Sat; Sunday dropped) ── */
@@ -1653,8 +1671,14 @@ function parseCommand(text, categories) {
   if (mpRe.test(src)) { scope = "all"; src = src.replace(mpRe, " "); }
   else if (twRe.test(src)) { scope = "week"; src = src.replace(twRe, " "); }
   else { const wkm = src.match(wkRe); if (wkm) { scope = "range"; wkFrom = +wkm[1]; wkTo = +wkm[2]; src = src.replace(wkm[0], " "); } }
-  const tr = parseTimeRange(src);
-  if (!tr && !del) return { error: "No time after the colon. E.g. “Growth : mon 10-11am”." };
+  const whatLow = text.slice(0, ci).toLowerCase();
+  let tr = parseTimeRange(src), startOnly = false;
+  if (!tr) {   // v272: only a start time → 1 h, a Zug 15 min
+    const st = parseStartTime(src);
+    if (st && st.error) return { error: "That time looks off — e.g. 9, 900, 0715, 9:30 or 7pm." };
+    if (st) { const dur = whatLow.split(",").some((x) => x.trim() === "zug") ? 15 : 60; tr = { startMin: st.startMin, endMin: st.startMin + dur, raw: st.raw, hadMeridiem: st.hadMeridiem }; startOnly = true; }
+  }
+  if (!tr && !del) return { error: "No time after the colon. E.g. “Growth : mon 10-11am” or “Growth : mon 9”." };
   if (tr && tr.error) return { error: "That time looks off (end must be after start)." };
   // bare times with no am/pm are read as 24-hour (630 → 6:30, 1830 → 18:30) — no current-half-of-day adjustment
   let sMin = tr ? tr.startMin : 0, eMin = tr ? tr.endMin : 0;
@@ -1669,13 +1693,13 @@ function parseCommand(text, categories) {
   const endSlotRaw = tr ? Math.round(eMin / SLOT_MIN) : 0;
   const lenSlots = tr ? Math.max(1, Math.min(TOTAL_SLOTS, endSlotRaw) - startSlot) : 0;
   const nextLen = tr ? Math.max(0, endSlotRaw - TOTAL_SLOTS) : 0;   // slots spilling past midnight
-  const ext = { del, scope, wkFrom, wkTo, hasTime: !!tr, days: pd.days, startSlot, lenSlots, nextLen };
+  const ext = { del, scope, wkFrom, wkTo, hasTime: !!tr, startOnly, days: pd.days, startSlot, lenSlots, nextLen };
   // classify the comma-separated "what" parts
   const parts = whatPart.split(",").map((s) => s.trim()).filter(Boolean);
   if (!parts.length) return { error: "Type the task or event name before the colon." };
   let isEvent = false, taskCat = null; const rest = [];
   for (const p of parts) {
-    if (p.toLowerCase() === "event") { isEvent = true; continue; }
+    if (p.toLowerCase() === "event" || (p.toLowerCase() === "e" && !categories.some((c) => (c.name || "").trim().toLowerCase() === "e"))) { isEvent = true; continue; }   // v272: ", E" / ", e" = ", Event"
     const m = categories.find((c) => (c.name || "").toLowerCase() === p.toLowerCase());
     if (m && !taskCat) { taskCat = m; continue; }
     rest.push(p);
@@ -1934,7 +1958,7 @@ function syncMergeById(b, l, r, path, ctx) {
 }
 
 if (!IS_BROWSER && typeof module !== "undefined") {
-  module.exports = { syncMerge3, syncMergeText, syncDeepEq, parseTimeRange, parseDays, parseCommand, layoutDay, mergeAdjacent, usedByCat, fmtH, fmtHM, slotLabel, textOn, pickColor, groupColorFor, GROUPS, GROUP_ORDER, parseCSV, csvToRows, migrate, defaultNote, ymd, parseYMD, mondayOf, weekDayIdx, cellForDate, dateOfCell, sessionToSlots, actualSlots, msAt, buildReport, weekUsage, groupContribs, TOTAL_SLOTS, DAYS };
+  module.exports = { syncMerge3, syncMergeText, syncDeepEq, parseTimeRange, parseStartTime, parseDays, parseCommand, layoutDay, mergeAdjacent, usedByCat, fmtH, fmtHM, slotLabel, textOn, pickColor, groupColorFor, GROUPS, GROUP_ORDER, parseCSV, csvToRows, migrate, defaultNote, ymd, parseYMD, mondayOf, weekDayIdx, cellForDate, dateOfCell, sessionToSlots, actualSlots, msAt, buildReport, weekUsage, groupContribs, TOTAL_SLOTS, DAYS };
 }
 
 /* ═══════════════ Browser app ═══════════════ */
@@ -3377,7 +3401,7 @@ if (IS_BROWSER) (function () {
         } else mWeeks = [state.currentWeek];
         snap();
         const fromLabels = fromR.days.map((di) => DAYS[di]);
-        const overlapsFrom = (b) => !fromR.hasTime || (b.startSlot < (fromR.startSlot + fromR.lenSlots) && fromR.startSlot < (b.startSlot + b.lenSlots));
+        const overlapsFrom = (b) => !fromR.hasTime || (fromR.startOnly ? (b.startSlot <= fromR.startSlot && fromR.startSlot < b.startSlot + b.lenSlots) : (b.startSlot < (fromR.startSlot + fromR.lenSlots) && fromR.startSlot < (b.startSlot + b.lenSlots)));   // v272: a lone time = the block running then
         const tName = (fromR.name || "").trim().toLowerCase(), tCat = fromR.cat ? fromR.cat.id : null;
         const matchFrom = (b) => { if (!fromLabels.includes(b.day) || b.kind === "actual") return false; if (!overlapsFrom(b)) return false; return (tCat && b.catId === tCat) || (tName && (b.name || "").trim().toLowerCase() === tName); };
         const swCat = state.categories.find((c) => (c.name || "").trim().toLowerCase() === "switch");
@@ -3393,7 +3417,7 @@ if (IS_BROWSER) (function () {
           for (const mb of matched) {
             const destLabels = toDaysGiven ? toR.days.map((di) => DAYS[di]) : [mb.day];
             for (const dl of destLabels) {
-              const nb = Object.assign({}, mb, { id: state.nextId++, day: dl, startSlot: toR.startSlot, lenSlots: toR.lenSlots });
+              const nb = Object.assign({}, mb, { id: state.nextId++, day: dl, startSlot: toR.startSlot, lenSlots: toR.startOnly ? Math.min(mb.lenSlots, TOTAL_SLOTS - toR.startSlot) : toR.lenSlots });   // v272: only a start time → keep the block's length
               delete nb.startMs; delete nb.endMs; delete nb.date;
               B.push(nb);
               if (nb.event) pushSw(B, dl, toR.startSlot);
@@ -3426,7 +3450,7 @@ if (IS_BROWSER) (function () {
     if (r.del) {   // bulk delete: remove matching task/meeting/event blocks (+ their Switch) on the given days/time across the target weeks
       const dayLabels = r.days.map((di) => DAYS[di]);
       const swCat = state.categories.find((c) => (c.name || "").trim().toLowerCase() === "switch");
-      const overlaps = (b) => !r.hasTime || (b.startSlot < (r.startSlot + r.lenSlots) && r.startSlot < (b.startSlot + b.lenSlots));
+      const overlaps = (b) => !r.hasTime || (r.startOnly ? (b.startSlot <= r.startSlot && r.startSlot < b.startSlot + b.lenSlots) : (b.startSlot < (r.startSlot + r.lenSlots) && r.startSlot < (b.startSlot + b.lenSlots)));   // v272: a lone time = the block running then
       // permissive delete: match by task (covers plan blocks + events assigned to it) OR by name (covers free events + one-offs), so you don't need the "Event" keyword to delete an event
       const tName = (r.name || "").trim().toLowerCase(), tCat = r.cat ? r.cat.id : null;
       const isTarget = (b) => {
@@ -5624,7 +5648,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v271";
+  const BUILD = "v272";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
