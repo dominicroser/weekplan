@@ -659,12 +659,14 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .dayHeader .dnum { font-weight: 400; color: var(--ink3); font-size: 11px; margin-left: 2px; }
 .todayCol { position: absolute; top: 0; bottom: 0; background: transparent; pointer-events: none; z-index: 1; }   /* present day → no shading */
 .pastDayCol { position: absolute; top: 0; bottom: 0; background: rgba(70,74,80,0.24); pointer-events: none; z-index: 1; }   /* v287: time that is over → grey (past days whole; today down to now / to the running timer's start), 2 px of white either side */
-.nowGlow { position: absolute; pointer-events: none; z-index: 1; background: rgba(255,255,255,0.82); box-shadow: inset 0 0 12px 5px rgba(255,203,25,0.85), 0 0 22px 9px rgba(255,203,25,0.58), 0 0 48px 18px rgba(255,214,60,0.26); animation: livePulse 1.8s ease-in-out infinite; }   /* v290: rounded, white-centred, yellow towards its edge and fading out further outside; v289: 14 px outer glow; v288: big oval halo */   /* v287: no timer → the current hour glows */
+/* v296: the glow sits ON TOP of the blocks (z 7, under the now line z 8): the yellow ring over everything; a static white wash (0.6 = 75 % of v295's 0.8) over the PAST part only — the day to the left + today above the now line */
+.nowGlowFill { position: absolute; pointer-events: none; z-index: 7; background: rgba(255,255,255,0.6); }
+.nowGlow { position: absolute; pointer-events: none; z-index: 7; background: transparent; box-shadow: inset 0 0 12px 5px rgba(255,203,25,0.85), 0 0 22px 9px rgba(255,203,25,0.58), 0 0 48px 18px rgba(255,214,60,0.26); animation: livePulse 1.8s ease-in-out infinite; }   /* v290: rounded, white-centred, yellow towards its edge and fading out further outside; v289: 14 px outer glow; v288: big oval halo */   /* v287: no timer → the current hour glows */
 /* v294: the now line is back, thinner (1.5 px; v292: 3 px) and without the dot at its left end (v293: no line at all) */
 .nowLine { position: absolute; height: 1.5px; background: #111; opacity: 0.92; pointer-events: none; z-index: 8; border-radius: 1px; }
 /* plan & actual task blocks: no extra border, for a cleaner look */
 .block.actual { box-shadow: 0 1px 3px rgba(0,0,0,0.22); }
-.block.live { z-index: 5; box-shadow: 0 1px 4px rgba(0,0,0,0.3); animation: livePulse 1.8s ease-in-out infinite; }   /* v288: the glow is the oval halo (.nowGlow) behind it */
+.block.live { z-index: 5; box-shadow: 0 1px 4px rgba(0,0,0,0.3); animation: livePulse 1.8s ease-in-out infinite; }   /* v296: the glow now lies on top of it; v288: the glow is the oval halo (.nowGlow) behind it */
 @keyframes livePulse { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
 .runBar { display: inline-flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; padding: 3px 6px 3px 11px; border-radius: 15px; white-space: nowrap; }
 .runBar .rbElapsed { font-variant-numeric: tabular-nums; opacity: 0.92; }
@@ -1490,7 +1492,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v295 */
+/* build v296 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -3212,8 +3214,14 @@ if (IS_BROWSER) (function () {
         const W = colCss(todayCol).width, L = colCss(todayCol).left, hr = SPH * SLOT_PX, g0 = $("grid");
         const gw = (g0 && g0.clientWidth ? (g0.clientWidth - LABEL_W) * colFrac(todayCol).w : 120) + 24;
         const D = Math.round(Math.min(Math.max(gw, hr + 40), 2 * hr + 40)), cy = y + 0.75;   // the middle of the 1.5-px now line (v294)
-        const ng = document.createElement("div"); ng.className = "nowGlow";
-        ng.style.cssText = "top:" + Math.round(cy - D / 2) + "px;height:" + D + "px;left:calc(" + L + " + (" + W + ") / 2 - " + (D / 2) + "px);width:" + D + "px;border-radius:50%;";
+        const top = Math.round(cy - D / 2), geo = "top:" + top + "px;height:" + D + "px;left:calc(" + L + " + (" + W + ") / 2 - " + (D / 2) + "px);width:" + D + "px;border-radius:50%;";
+        { // v296: the white wash, cut to the past: the day to the left (all of it) + today above the now line; future days / times stay unwashed
+          const nf = document.createElement("div"); nf.className = "nowGlowFill";
+          const ly = (cy - top).toFixed(1), cw = gw - 24, xl = Math.max(0, D / 2 - cw / 2).toFixed(1), xr = Math.min(D, D / 2 + cw / 2).toFixed(1);
+          nf.style.cssText = geo + "clip-path:polygon(0 0," + xr + "px 0," + xr + "px " + ly + "px," + xl + "px " + ly + "px," + xl + "px " + D + "px,0 " + D + "px);";
+          layer.appendChild(nf);
+        }
+        const ng = document.createElement("div"); ng.className = "nowGlow"; ng.style.cssText = geo;   // the pulsing yellow ring, over everything
         layer.appendChild(ng);
       }
     }
@@ -6005,7 +6013,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v295";
+  const BUILD = "v296";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
