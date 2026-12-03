@@ -660,7 +660,12 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .todayCol { position: absolute; top: 0; bottom: 0; background: transparent; pointer-events: none; z-index: 1; }   /* present day → no shading */
 .pastDayCol { position: absolute; top: 0; bottom: 0; background: rgba(70,74,80,0.24); pointer-events: none; z-index: 1; }   /* v287: time that is over → grey (past days whole; today down to now / to the running timer's start), 2 px of white either side */
 /* v296: the glow sits ON TOP of the blocks (z 7, under the now line z 8): the yellow ring over everything; a static white wash (0.6 = 75 % of v295's 0.8) over the PAST part only — the day to the left + today above the now line */
-.nowGlowFill { position: absolute; pointer-events: none; z-index: 7; background: rgba(255,255,255,0.6); }
+.nowGlowFill { position: absolute; pointer-events: none; z-index: 1; background: rgba(255,255,255,0.6); }   /* v297: under the blocks (z 2), above the grey past (moved to the end of the layer) */
+/* v297: each block in the washed (past) part gets its own wash (same circle, same cut) UNDER its writing; the writing sits on top on a soft chip of the block's own colour at 85 % (→ barely washed); outside the wash the chip is invisible */
+.blkWash { position: absolute; border-radius: 50%; overflow: hidden; pointer-events: none; z-index: 0; }
+.blkWash > i { position: absolute; inset: 0; background: rgba(255,255,255,0.6); }
+.block.washed .blockLabel, .block.washed .blockTime { position: relative; z-index: 1; background: var(--bw); box-shadow: 0 0 4px 2px var(--bw); border-radius: 3px; align-self: flex-start; max-width: calc(100% - 13px); }
+.block.washed .blockTime { opacity: 0.9; }
 .nowGlow { position: absolute; pointer-events: none; z-index: 7; background: transparent; box-shadow: inset 0 0 12px 5px rgba(255,203,25,0.85), 0 0 22px 9px rgba(255,203,25,0.58), 0 0 48px 18px rgba(255,214,60,0.26); animation: livePulse 1.8s ease-in-out infinite; }   /* v290: rounded, white-centred, yellow towards its edge and fading out further outside; v289: 14 px outer glow; v288: big oval halo */   /* v287: no timer → the current hour glows */
 /* v294: the now line is back, thinner (1.5 px; v292: 3 px) and without the dot at its left end (v293: no line at all) */
 .nowLine { position: absolute; height: 1.5px; background: #111; opacity: 0.92; pointer-events: none; z-index: 8; border-radius: 1px; }
@@ -1492,7 +1497,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v296 */
+/* build v298 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -3182,6 +3187,7 @@ if (IS_BROWSER) (function () {
     const todayDS = ymd(new Date());
     const minLabel = (slotF) => { const tm = Math.round(slotF * SLOT_MIN); return pad2(Math.floor(tm / 60)) + ":" + pad2(tm % 60); };
     const list = colList(), NC = list.length;
+    let nowWash = null;   // v297: the glow's wash, applied to the blocks once they are drawn
     // today column tint + now line
     const todayCol = (!isSun && tcell.weekIdx === state.currentWeek) ? list.indexOf(tcell.dayIdx) : -1;
     if (todayCol >= 0) {
@@ -3218,11 +3224,12 @@ if (IS_BROWSER) (function () {
         { // v296: the white wash, cut to the past: the day to the left (all of it) + today above the now line; future days / times stay unwashed
           const nf = document.createElement("div"); nf.className = "nowGlowFill";
           const ly = (cy - top).toFixed(1), cw = gw - 24, xl = Math.max(0, D / 2 - cw / 2).toFixed(1), xr = Math.min(D, D / 2 + cw / 2).toFixed(1);
-          nf.style.cssText = geo + "clip-path:polygon(0 0," + xr + "px 0," + xr + "px " + ly + "px," + xl + "px " + ly + "px," + xl + "px " + D + "px,0 " + D + "px);";
-          layer.appendChild(nf);
+          const poly = "polygon(0 0," + xr + "px 0," + xr + "px " + ly + "px," + xl + "px " + ly + "px," + xl + "px " + D + "px,0 " + D + "px)";
+          nf.style.cssText = geo + "clip-path:" + poly + ";";
+          layer.appendChild(nf); nowWash = { nf: nf, D: D, poly: poly, xl: +xl, xr: +xr, ly: +ly };
         }
         const ng = document.createElement("div"); ng.className = "nowGlow"; ng.style.cssText = geo;   // the pulsing yellow ring, over everything
-        layer.appendChild(ng);
+        layer.appendChild(ng); if (nowWash) nowWash.ng = ng;
       }
     }
     for (let ci = 0; ci < NC; ci++) {
@@ -3282,6 +3289,22 @@ if (IS_BROWSER) (function () {
         el.querySelector(".resizeHandle.bot").addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); startBlockDrag(e, b, "resize"); });
         el.addEventListener("pointerdown", (e) => { if (e.target.closest(".blockX") || e.target.closest(".resizeHandle")) return; e.preventDefault(); startBlockDrag(e, b, "move"); });
         layer.appendChild(el);
+      }
+    }
+    if (nowWash && nowWash.ng) {   // v297: wash under the blocks (after the grey past, so it lightens that); blocks it touches get their own wash below their writing
+      layer.appendChild(nowWash.nf);
+      const cl = nowWash.ng.offsetLeft, ct = nowWash.ng.offsetTop, D = nowWash.D, tl = cl + nowWash.xl, tr = cl + nowWash.xr, ly = ct + nowWash.ly;
+      for (const el of layer.querySelectorAll(".block")) {
+        const bl = el.offsetLeft, bt = el.offsetTop;
+        if (bl > cl + D || bl + el.offsetWidth < cl || bt > ct + D || bt + el.offsetHeight < ct) continue;   // nowhere near the circle
+        if (!(bl < tr - 1 && (bl < tl - 1 || bt < ly))) continue;                                           // only in the future part (a later day / below the line)
+        const w = document.createElement("div"); w.className = "blkWash";
+        w.style.cssText = "left:" + (cl - el.offsetLeft - el.clientLeft) + "px;top:" + (ct - el.offsetTop - el.clientTop) + "px;width:" + D + "px;height:" + D + "px;";
+        w.innerHTML = '<i style="clip-path:' + nowWash.poly + '"></i>';
+        el.insertBefore(w, el.firstChild); el.classList.add("washed");
+        const m = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).slice(0, 3); if (m.length === 3) el.style.setProperty("--bw", "rgba(" + m.join(",") + ",0.85)");
+        const a = el.querySelector(".blockLabel"), t = el.querySelector(".blockTime");   // v298: name and time on chips of the same width (the wider of the two)
+        if (a && t) { const mw = Math.ceil(Math.max(a.offsetWidth, t.offsetWidth)); a.style.minWidth = t.style.minWidth = mw + "px"; }
       }
     }
     renderActionBar();
@@ -6013,7 +6036,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v296";
+  const BUILD = "v298";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
