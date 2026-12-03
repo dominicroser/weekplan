@@ -659,9 +659,9 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .dayHeader .dnum { font-weight: 400; color: var(--ink3); font-size: 11px; margin-left: 2px; }
 .todayCol { position: absolute; top: 0; bottom: 0; background: transparent; pointer-events: none; z-index: 1; }   /* present day → no shading */
 .pastDayCol { position: absolute; top: 0; bottom: 0; background: rgba(70,74,80,0.24); pointer-events: none; z-index: 1; }   /* v287: time that is over → grey (past days whole; today down to now / to the running timer's start), 2 px of white either side */
-.nowGlow { position: absolute; pointer-events: none; z-index: 1; background: rgba(255,255,255,0.82); box-shadow: inset 0 0 12px 5px rgba(255,203,25,0.85), 0 0 14px 5px rgba(255,203,25,0.6); animation: livePulse 1.8s ease-in-out infinite; }   /* v289: a rounded, white-centred glow behind the blocks, yellow towards its edge, a little beyond the running block (at least an hour tall) or the current hour (v288: big oval halo) */   /* v287: no timer → the current hour glows */
-.nowLine { position: absolute; height: 3px; background: #111; opacity: 0.92; pointer-events: none; z-index: 8; border-radius: 2px; }
-.nowLine::before { content: ""; position: absolute; left: -1px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #111; }
+.nowGlow { position: absolute; pointer-events: none; z-index: 1; background: rgba(255,255,255,0.82); box-shadow: inset 0 0 12px 5px rgba(255,203,25,0.85), 0 0 22px 9px rgba(255,203,25,0.58), 0 0 48px 18px rgba(255,214,60,0.26); animation: livePulse 1.8s ease-in-out infinite; }   /* v290: rounded, white-centred, yellow towards its edge and fading out further outside; v289: 14 px outer glow; v288: big oval halo */   /* v287: no timer → the current hour glows */
+/* v294: the now line is back, thinner (1.5 px; v292: 3 px) and without the dot at its left end (v293: no line at all) */
+.nowLine { position: absolute; height: 1.5px; background: #111; opacity: 0.92; pointer-events: none; z-index: 8; border-radius: 1px; }
 /* plan & actual task blocks: no extra border, for a cleaner look */
 .block.actual { box-shadow: 0 1px 3px rgba(0,0,0,0.22); }
 .block.live { z-index: 5; box-shadow: 0 1px 4px rgba(0,0,0,0.3); animation: livePulse 1.8s ease-in-out infinite; }   /* v288: the glow is the oval halo (.nowGlow) behind it */
@@ -1490,7 +1490,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v289 */
+/* build v295 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -3187,7 +3187,7 @@ if (IS_BROWSER) (function () {
       hl.style.cssText = "left:" + colCss(todayCol).left + ";width:" + colCss(todayCol).width + ";";
       layer.appendChild(hl);
       const now = new Date(); const y = ((now.getHours() * 60 + now.getMinutes()) / SLOT_MIN) * SLOT_PX;
-      const nl = document.createElement("div"); nl.className = "nowLine";
+      const nl = document.createElement("div"); nl.className = "nowLine";   // v294: back (thin, no dot) — it's the only mark of now on top of a planned block
       nl.style.cssText = "top:" + y + "px;left:" + colCss(todayCol).left + ";width:" + colCss(todayCol).width + ";";
       layer.appendChild(nl);
       // live, growing block for the running timer
@@ -3206,14 +3206,14 @@ if (IS_BROWSER) (function () {
           }
         }
       }
-      { // v288: the halo — around the running block (at least an hour tall), or around the current hour when no block runs today
-        const lb = layer.querySelector("#liveBlock"), sd = lb && new Date(state.timer.startMs);
-        let a = now.getHours() * SPH, b = a + SPH;
-        if (lb) { a = (sd.getHours() * 60 + sd.getMinutes() + sd.getSeconds() / 60) / SLOT_MIN; b = Math.max((now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60) / SLOT_MIN, a + SPH); }
-        b = Math.min(TOTAL_SLOTS, b); if (b - a < SPH) a = Math.max(0, b - SPH);
-        const W = colCss(todayCol).width, L = colCss(todayCol).left, hp = (b - a) * SLOT_PX, gh = hp + 16;   // v289: 8 px above / below, 12 px either side, rounded corners
+      { // v288: the glow on today's column
+        // v291: a circle (v290: rounded rectangle). Diameter = the day's width + 24 px, kept between 1 h + 40 px and 2 h + 40 px
+        // v292: its centre is always the current time (v291: the last hour of the running block, or the current hour); moves with the now line
+        const W = colCss(todayCol).width, L = colCss(todayCol).left, hr = SPH * SLOT_PX, g0 = $("grid");
+        const gw = (g0 && g0.clientWidth ? (g0.clientWidth - LABEL_W) * colFrac(todayCol).w : 120) + 24;
+        const D = Math.round(Math.min(Math.max(gw, hr + 40), 2 * hr + 40)), cy = y + 0.75;   // the middle of the 1.5-px now line (v294)
         const ng = document.createElement("div"); ng.className = "nowGlow";
-        ng.style.cssText = "top:" + Math.round(a * SLOT_PX - 8) + "px;height:" + Math.round(gh) + "px;left:calc(" + L + " - 12px);width:calc(" + W + " + 24px);border-radius:" + Math.round(Math.min(26, gh * 0.35)) + "px;";
+        ng.style.cssText = "top:" + Math.round(cy - D / 2) + "px;height:" + D + "px;left:calc(" + L + " + (" + W + ") / 2 - " + (D / 2) + "px);width:" + D + "px;border-radius:50%;";
         layer.appendChild(ng);
       }
     }
@@ -6005,7 +6005,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v289";
+  const BUILD = "v295";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7530,6 +7530,25 @@ if (IS_BROWSER) (function () {
      Food → Ø Ethanol (the averages sit in the row right above their habit); rows: Mails right below Sport, Ethanol right above Phone. */
   /* v269 one-time (owner request 25 Nov 2026): "UT days: enter" on for Ethanol, Sleep, Phone and Silence (by name; Ø on for Ethanol only).
      Their old-style UT marks from this Monday on become the UT flag (so the reminder asks for the value); earlier weeks stay as they were. */
+  /* v294 one-time (owner request 3 Dec 2026): the Ethanol habit is relabelled "Fryer" with 🍟 — a pure relabel: same habit (id, rule,
+     entries), and the new name shows in every week, past ones included (all stored versions), unlike a normal edit, which bites next Monday. */
+  /* v295: named like the other habits — "🍟 Fryer" if they carry a word after their emoji, just "🍟" if they are emoji only
+     (majority of the other active habits; a tie goes by the habit's own old name). Re-runs once over v294's "🍟 Fryer" (fryerV 1 → 2). */
+  function applyFryer() {
+    if (!state || state.fryerV >= 2) return;
+    const re = /🍺|ethanol|🍟|fryer/i, word = (n) => /\p{L}/u.test(String(n || ""));
+    const act = (state.habits || []).filter((x) => !x.archived);
+    const h = act.find((x) => (x.type || "binary") === "numeric" && re.test(x.name || ""));
+    if (h) {
+      const others = act.filter((x) => x !== h), w = others.filter((x) => word(x.name)).length;
+      const label = others.length && w * 2 !== others.length ? w * 2 > others.length : word(h.name);
+      const nn = () => label ? "🍟 Fryer" : "🍟";
+      const was = h.name; h.name = nn(h.name);
+      for (const v of (state.habitVersions || [])) { const d = v.defs && v.defs[h.id]; if (d && re.test(d.name || "")) d.name = nn(d.name); }
+      console.log("[habit update] " + was + " → " + h.name);
+    }
+    state.fryerV = 2; saveLocal(); schedulePush();
+  }
   function applyUtKeep() {
     if (!state || state.utKeepV) return;
     const act = (state.habits || []).filter((h) => !h.archived), nm = (h) => h.name || "", mon = ymd(mondayOf(new Date())), hit = [];
@@ -7567,7 +7586,7 @@ if (IS_BROWSER) (function () {
     const msg = "Habit table: 7th column (Sunday · + · averages) from " + fmtDeadline(state.sunFrom) + (moved.length ? " · " + moved.join(" · ") : "");
     console.log("[habit update] " + msg); setTimeout(() => { try { toast(msg); } catch (e) {} }, 1500);
   }
-  loadLocal(); seedHabits(); applyHabitFix(); applyEthanol7(); applySunCol(); applyUtKeep(); seedColors(); mergeSplitBlocks(); buildGrid(); dockNote(); renderAll(); renderNote(true); (state.notes || []).forEach((n) => nhDirty.add(n.id)); applyRightBar(); setupNoteResize(); setupNoteGrid(); checkReminder(); setupFillHandle();
+  loadLocal(); seedHabits(); applyHabitFix(); applyEthanol7(); applySunCol(); applyUtKeep(); applyFryer(); seedColors(); mergeSplitBlocks(); buildGrid(); dockNote(); renderAll(); renderNote(true); (state.notes || []).forEach((n) => nhDirty.add(n.id)); applyRightBar(); setupNoteResize(); setupNoteGrid(); checkReminder(); setupFillHandle();
   document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d && !mpFillGuard) d.close(); })); // click outside to close (mpFillGuard blocks the phantom click after a drag-fill)
   if (state.timer) startTimerLoop();
   if (!MV) { let tries = 0; const ask = () => { if (state.trackerStart || tries++ > 8) return; if (document.querySelector("dialog[open]") || document.visibilityState !== "visible" || document.activeElement === $("noteBody")) { setTimeout(ask, 5000); return; } askTrackerStart(); }; setTimeout(ask, 6000); }   // v264: no tracker start yet → ask (once per start, after the cloud had time to bring one)
