@@ -199,7 +199,7 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 #grid { position: relative; background: var(--grid); border-radius: 8px; touch-action: pan-y pan-x; }
 .slotLine { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
 .timeLabel { position: absolute; left: 3px; top: -7px; font-size: 9.5px; color: var(--ink3); font-family: 'Inter', sans-serif; background: var(--grid); padding: 0 2px; }
-.colSep { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line2); pointer-events: none; }
+.colSep { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(55,60,66,0.30); pointer-events: none; z-index: 2; }   /* v287: thicker line between the days (was 1 px, 5 % black) */
 .block { position: absolute; border-radius: 5px; padding: 1px 5px; overflow: hidden; cursor: grab; box-shadow: 0 1px 3px rgba(0,0,0,0.18); display: flex; flex-direction: column; justify-content: flex-start; touch-action: none; z-index: 2; }
 .block.event { border: 1.5px dashed rgba(0,0,0,0.45); }
 .block.pastBlock::after { content: ""; position: absolute; inset: 0; background: rgba(150,214,205,0.42); border-radius: inherit; pointer-events: none; }   /* blocks on past days get a teal-tinted white frost */
@@ -658,12 +658,13 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 /* ── time tracking ── */
 .dayHeader .dnum { font-weight: 400; color: var(--ink3); font-size: 11px; margin-left: 2px; }
 .todayCol { position: absolute; top: 0; bottom: 0; background: transparent; pointer-events: none; z-index: 1; }   /* present day → no shading */
-.pastDayCol { position: absolute; top: 0; bottom: 0; background: rgba(120,200,189,0.5); pointer-events: none; z-index: 1; }   /* v281: every day except today → teal wash across the whole column (was: past days only, 0.32) */
+.pastDayCol { position: absolute; top: 0; bottom: 0; background: rgba(70,74,80,0.24); pointer-events: none; z-index: 1; }   /* v287: time that is over → grey (past days whole; today down to now / to the running timer's start), 2 px of white either side */
+.nowHour { position: absolute; pointer-events: none; z-index: 7; border-radius: 6px; box-shadow: 0 0 0 2px #fff3a8, 0 0 10px 3px rgba(255,204,0,0.85), 0 0 24px 9px rgba(255,224,102,0.45); }   /* v287: no timer → the current hour glows */
 .nowLine { position: absolute; height: 3px; background: #111; opacity: 0.92; pointer-events: none; z-index: 8; border-radius: 2px; }
 .nowLine::before { content: ""; position: absolute; left: -1px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #111; }
 /* plan & actual task blocks: no extra border, for a cleaner look */
 .block.actual { box-shadow: 0 1px 3px rgba(0,0,0,0.22); }
-.block.live { z-index: 3; box-shadow: 0 0 0 2px rgba(255,255,255,0.6), 0 1px 4px rgba(0,0,0,0.3); animation: livePulse 1.8s ease-in-out infinite; }
+.block.live { z-index: 5; box-shadow: 0 0 0 2px #fff3a8, 0 0 10px 3px rgba(255,204,0,0.85), 0 0 24px 9px rgba(255,224,102,0.45); animation: livePulse 1.8s ease-in-out infinite; }   /* v287: the running block glows yellow-white (was a white rim) */
 @keyframes livePulse { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
 .runBar { display: inline-flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; padding: 3px 6px 3px 11px; border-radius: 15px; white-space: nowrap; }
 .runBar .rbElapsed { font-variant-numeric: tabular-nums; opacity: 0.92; }
@@ -1146,6 +1147,56 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 .poolTimerPill.inkDark .ptSince { color: rgba(26,26,26,0.72); }
 .poolTimerPill.inkDark .ptSince .ptStartIn { color: rgba(26,26,26,0.9); }
 .poolTimerPill.inkDark .ptSince .ptStartIn:focus { color: #1f2328; }
+/* ── v287 (owner request 3 Dec 2026): dark side bar (Stretch table + note); streak tracker + deadlines in a dark panel over half of two days ── */
+@media (min-width: 761px) {
+  body:not(.mv) #rightBar, body:not(.mv) #pairPanel { --bg: #3e434a; --panel: #484e56; --panel2: #535a63; --ink: #eef0f3; --ink2: #c9ced5; --ink3: #a0a7b0;
+    --line: rgba(255,255,255,0.15); --line2: rgba(255,255,255,0.08); background: var(--bg); color: var(--ink); }
+  body:not(.mv) #rightBar :is(#noteDock, #tickedWrap) { --bg: #ffffff; --panel: #f5f6f8; --panel2: #eceef1; --ink: #1f2328; --ink2: #5b626b; --ink3: #8b919a;
+    --line: rgba(0,0,0,0.09); --line2: rgba(0,0,0,0.05); color: var(--ink); }   /* the note itself stays a light sheet */
+  body.pairGrid #rbDiv3 { display: none; }
+  body.pairGrid #notePanel { flex: 1 1 auto; min-height: 240px; display: flex; flex-direction: column; }
+  body.pairGrid #noteDock { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  body.pairGrid #noteDock #noteBody { height: auto !important; flex: 1 1 auto; min-height: 0; resize: none; }
+  body.pairGrid #tickedWrap { max-height: 28%; overflow: auto; flex-shrink: 0; }
+  body.pairGrid.noteStack #noteDock { display: block; overflow-y: auto; }
+  body.pairGrid #rbInner { padding-bottom: 10px; }
+  /* Stretch table on dark grey: same meanings, colours for a dark ground */
+  body:not(.mv) #sgPanel .sgTable th, body:not(.mv) #sgPanel .sgTable td { border-color: rgba(255,255,255,0.16); }
+  body:not(.mv) #sgPanel .sgTable thead th, body:not(.mv) #sgPanel .sgTable td, body:not(.mv) #sgPanel .sgBtn, body:not(.mv) #sgPanel .sgTable input.sgPlan { color: #eef0f3; }
+  body:not(.mv) #sgPanel .sgTable th.sgH:hover { background: rgba(255,255,255,0.08); }
+  body:not(.mv) #sgPanel .sgTable tr.sgMuted td { background: #4b5159; color: #a7aeb7; }
+  body:not(.mv) #sgPanel .sgTable tr.sgMuted .sgBtn, body:not(.mv) #sgPanel .sgTable tr.sgMuted input.sgPlan { color: #a7aeb7; }
+  body:not(.mv) #sgPanel .sgTable tr.sgSumW td { color: #9db8ff; }
+  body:not(.mv) #sgPanel .sgTable tr.sgSumF td { color: #62d98f; }
+  body:not(.mv) #sgPanel .sgTable tr.sgSumH td { color: #f2c94c; }
+  body:not(.mv) #sgPanel .sgTable tr.sgSumT td { color: #a7aeb7; }
+  body:not(.mv) #sgPanel .sgTable tr.sgSumA td { color: #ffffff; }
+  body:not(.mv) #sgPanel .sgTable tr.sgMutedFirst td, body:not(.mv) #sgPanel .sgTable tr.sgSumW td { border-top-color: rgba(255,255,255,0.45); }
+  body:not(.mv) #sgPanel .sgStar:not(.set) { -webkit-text-stroke-color: rgba(255,255,255,0.55); }
+  body:not(.mv) #sgPanel .sgTable input.sgPlan:focus { background: #fff; color: #1f2328; }
+  /* streak tracker: light entry boxes keep dark text; score / averages lighter */
+  body:not(.mv) :is(#rightBar, #pairPanel) .stCellIn, body:not(.mv) :is(#rightBar, #pairPanel) .stCell.stEntry { color: #1f2328; }
+  body:not(.mv) :is(#rightBar, #pairPanel) .stGrid th.stScoreCell.ok { color: #5fe08f; }
+  body:not(.mv) :is(#rightBar, #pairPanel) .stGrid th.stScoreCell.bad { color: #ff8a80; }
+  body:not(.mv) :is(#rightBar, #pairPanel) .stGrid td.stAvgW { color: #f19ab4; }
+  body:not(.mv) :is(#rightBar, #pairPanel) .stGrid th.stDayH.cut { color: #f0a54a; }
+  /* deadlines keep their orange / yellow rows with dark text */
+  body:not(.mv) :is(#rightBar, #pairPanel) .dlTable { --ink: #1f2328; --ink2: #5b626b; --ink3: #8b919a; --line: rgba(0,0,0,0.12); color: #1f2328; outline-color: rgba(255,255,255,0.3); }
+  /* note list headings (stacked notes) on the dark ground */
+  body:not(.mv) #rightBar .nsHd { color: #c9ced5; }
+  body:not(.mv) #rightBar .nsHd.on { color: #ffffff; }
+}
+#pairPanel { display: none; }
+body.pairGrid #pairPanel { display: flex; flex-direction: column; position: absolute; z-index: 25; border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.28); box-sizing: border-box; padding: 8px 10px 8px; }
+body.pairGrid #pairPanel .stWeek { margin-bottom: 2px; }  body.pairGrid #pairPanel .stBtnRow { margin-bottom: 2px; }   /* compact: the deadlines start higher up */
+#pairFlip { display: none; }
+body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22px; padding: 0 10px; border: 1.5px solid rgba(255,255,255,0.45); border-radius: 7px; background: rgba(255,255,255,0.10); color: #fff; font: 700 11px 'Inter', sans-serif; white-space: nowrap; cursor: pointer; }
+#pairFlip:hover { background: rgba(255,255,255,0.22); }
+#pairInner { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+#pairGrip { position: absolute; left: 30%; right: 30%; bottom: -5px; height: 9px; cursor: ns-resize; border-radius: 5px; z-index: 2; }
+#pairGrip::after { content: ""; position: absolute; left: 50%; top: 3px; width: 34px; height: 3px; margin-left: -17px; border-radius: 2px; background: #9aa2ac; }
+#pairGrip:hover::after { background: #d0d5db; }
+#gridPad { height: 0; background: repeating-linear-gradient(135deg, #f6f7f9 0 7px, #eff1f4 7px 14px); border-radius: 8px 8px 0 0; }   /* room above 0:00, so the covered days' early hours can be scrolled below the panel */
 </style>
 </head>
 <body class="notranslate">
@@ -1188,9 +1239,10 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
       <button id="weekNext" title="Next week">&#9654;</button>
     </div>
     <div id="dayHeaderRow"></div>
-    <div id="gridScroll"><div id="gridInner"><div id="grid"></div></div></div>
+    <div id="gridScroll"><div id="gridPad"></div><div id="gridInner"><div id="grid"></div></div></div>
     <aside id="pool"></aside>
     <div id="checkPop"></div>
+    <div id="pairPanel"><div id="pairInner"></div><div id="pairGrip" title="Drag to make this panel taller or shorter"></div></div>
   </div>
   <aside id="rightBar">
     <div id="rbGrip" title="Drag to change the side-bar width"></div>
@@ -1201,18 +1253,18 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
       <div class="rbPanel" id="mvToday"></div>
       <div class="rbDiv rbDivTop"></div>
       <div class="rbPanel" id="sgPanel"></div>
-      <div class="rbDiv"></div>
+      <div class="rbDiv" id="rbDiv1"></div>
       <div class="rbPanel" id="streakPanel">
         <div id="streakBody"></div>
       </div>
-      <div class="rbDiv"></div>
+      <div class="rbDiv" id="rbDiv2"></div>
       <div class="rbPanel" id="deadlinePanel">
-        <div class="rbHd"><button class="rbAdd" id="dlAdd" title="Add deadline">+</button></div>
+        <div class="rbHd"><button id="pairFlip" type="button"></button><button class="rbAdd" id="dlAdd" title="Add deadline">+</button></div>
         <div id="deadlineBody"></div>
       </div>
-      <div class="rbDiv rbDivEnd"></div>
+      <div class="rbDiv rbDivEnd" id="rbDiv3"></div>
       <div class="rbPanel" id="notePanel">
-        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button></div><button id="noteFlip" type="button"></button></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
+        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
         <div id="noteDock"></div>
         <div id="tickedWrap"></div>
       </div>
@@ -1447,7 +1499,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v286 */
+/* build v287 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -1512,6 +1564,12 @@ function actualSlots(startMs, endMs) {
 function slotLabel(slot) {
   const totalMin = Math.round(DAY_START_HOUR * 60 + slot * SLOT_MIN);
   return String(Math.floor(totalMin / 60)).padStart(2, "0") + ":" + String(totalMin % 60).padStart(2, "0");
+}
+function lightOnDark(hex) {   // v287: a colour lifted towards white (the darker, the more) so it reads on the dark side bar
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return hex;
+  const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, L = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  const t = L >= 0.62 ? 0 : Math.min(0.62, (0.62 - L) * 1.25), f = (x) => Math.round(x + (255 - x) * t).toString(16).padStart(2, "0");
+  return "#" + f(r) + f(g) + f(b);
 }
 function textOn(hex) {
   const c = (hex || "#888888").replace("#", "");
@@ -2640,7 +2698,7 @@ if (IS_BROWSER) (function () {
     if (!si || !state.timer) return;
     const show = () => { if (state.timer) si.value = clock(state.timer.startMs); };
     let fresh = false, esc = false; show();
-    si.addEventListener("focus", () => { fresh = true; si.select(); });
+    si.addEventListener("focus", () => { fresh = true; const c = si.value.indexOf(":"); if (c >= 0) si.setSelectionRange(c + 1, si.value.length); else si.select(); });   // v287: one click marks the minutes (what usually needs adjusting)
     si.addEventListener("mouseup", (e) => { if (fresh) { e.preventDefault(); fresh = false; } });
     si.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); si.blur(); } else if (e.key === "Escape") { e.preventDefault(); esc = true; si.blur(); } });
     si.addEventListener("blur", () => { fresh = false; if (!esc) setTimerStart(si.value); esc = false; show(); });
@@ -2962,7 +3020,8 @@ if (IS_BROWSER) (function () {
         const starColor = hasWp ? prio5Bg(+wp) : "transparent";
         const over = O < -0.0001;   // over → black row, white text (no minus sign); wins over the muted grey
         const rowCls = over ? "sgOver" : sgMuted(c) ? "sgMuted" : "";
-        const nameColor = over ? c.color : (isNoneGroup(c) ? "#6b6f76" : c.color);   // None tasks: their own light grey on black, darker grey on white
+        const nameColor0 = over ? c.color : (isNoneGroup(c) ? "#6b6f76" : c.color);   // None tasks: their own light grey on black, darker grey on white
+        const nameColor = MV ? nameColor0 : lightOnDark(nameColor0);   // v287: the side bar is dark grey — dark task colours lifted
         const openTxt = Math.abs(O) < 0.0001 ? "0:00" : fmtHM(Math.abs(O));
         const pCell = editable
           ? '<button class="sgBtn sgMinus" title="Open down to the previous quarter hour (−15 min if it’s on one)">−</button><input class="sgPlan" value="' + fmtHM(bw) + '" title="Planned this week — type to set"><button class="sgBtn sgPlus" title="Open up to the next quarter hour (+15 min if it’s on one)">+</button>'
@@ -3156,13 +3215,21 @@ if (IS_BROWSER) (function () {
           }
         }
       }
+      if (!layer.querySelector("#liveBlock")) {   // v287: no running block today → a glow around the current hour
+        const h0 = now.getHours() * SPH, nh = document.createElement("div"); nh.className = "nowHour";
+        nh.style.cssText = "top:" + (h0 * SLOT_PX + 1) + "px;height:" + (SPH * SLOT_PX - 2) + "px;left:" + colCss(todayCol, 0, 1, 1).left + ";width:" + colCss(todayCol, 0, 1, 1).width + ";";
+        layer.appendChild(nh);
+      }
     }
     for (let ci = 0; ci < NC; ci++) {
       const di = list[ci];
       const day = DAYS[di];
       const colDate = dateOfCell(state.anchorMonday, state.currentWeek, di);
       const cmp = colDate.getTime() - todayMid.getTime(); // <0 past, 0 today, >0 future
-      if (cmp !== 0) { const pc = document.createElement("div"); pc.className = "pastDayCol"; pc.style.cssText = "left:" + colCss(ci).left + ";width:" + colCss(ci).width + ";"; layer.appendChild(pc); }   // teal wash over the whole past-day column
+      { // v287: grey over time that is over — whole past days; today from midnight to now, or to the running timer's start
+        let cut = cmp < 0 ? TOTAL_SLOTS : 0;
+        if (cmp === 0) { const t0 = state.timer && new Date(state.timer.startMs); cut = !t0 ? nowSlot : ymd(t0) === todayDS ? (t0.getHours() * 60 + t0.getMinutes() + t0.getSeconds() / 60) / SLOT_MIN : 0; }
+        if (cut > 0) { const cc = colCss(ci), pc = document.createElement("div"); pc.className = "pastDayCol"; pc.style.cssText = "left:calc(" + cc.left + " + 2px);width:calc(" + cc.width + " - 4px);" + (cut < TOTAL_SLOTS ? "bottom:auto;height:" + Math.round(Math.min(cut, TOTAL_SLOTS) * SLOT_PX) + "px;" : ""); layer.appendChild(pc); } }
       let dayBlocks = blocks.filter((b) => b.day === day && (b.event || b.oneoff || catById[b.catId]) && !evOver(b));   // v286: an event assigned to a task leaves the grid once over
       if (cmp < 0) dayBlocks = dayBlocks.filter((b) => b.kind === "actual" || b.event);                                  // past day: actual + events
       else if (cmp > 0) dayBlocks = dayBlocks.filter((b) => b.kind !== "actual");                                         // future day: plans + events
@@ -4053,8 +4120,9 @@ if (IS_BROWSER) (function () {
     const gs = $("gridScroll"); if (!gs) return;
     const now = new Date(), tc = cellForDate(state.anchorMonday, now);
     const here = now.getDay() !== 0 && tc.weekIdx === state.currentWeek && (viewDay < 0 || viewDay === tc.dayIdx);
-    if (here) gs.scrollTop = Math.max(0, Math.round(((now.getHours() - 2) * 60 + now.getMinutes()) / 60 * SPH * SLOT_PX));
-    else gs.scrollTop = viewDay >= 0 ? 6 * SPH * SLOT_PX - 8 : ZOOM[zoomLevel()].start * SPH * SLOT_PX;
+    const pad = gridPadH();   // v287: room above 0:00 while the panel covers two days
+    if (here) gs.scrollTop = pad + Math.max(0, Math.round(((now.getHours() - 2) * 60 + now.getMinutes()) / 60 * SPH * SLOT_PX));
+    else gs.scrollTop = pad + (viewDay >= 0 ? 6 * SPH * SLOT_PX - 8 : ZOOM[zoomLevel()].start * SPH * SLOT_PX);
   }
   function bumpZoom(dir) { ui.gridZoom = Math.max(0, Math.min(ZOOM.length - 1, zoomLevel() + dir)); saveUI(); applyGridZoom(true); }   // dir +1 = shorter cells / more hours, −1 = taller / fewer
   function setView() { $("viewBtn").textContent = viewDay >= 0 ? "Day" : "Week"; if (viewDay >= 0) { SLOT_PX = SLOT_PX_DAY; buildGrid(); renderAll(); scrollGridHome(); } else { applyGridZoom(true); } }
@@ -5941,7 +6009,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v286";
+  const BUILD = "v287";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -6552,27 +6620,27 @@ if (IS_BROWSER) (function () {
        any other week → over Fri + Sat, equal widths.
      It starts below the day names (all six stay visible) and runs to the bottom of the grid (ui.noteColFrac, draggable bottom edge).
      "classic" (no 6-column week view, Fri + Sat < 250 px, grid < 200 px tall, phone views): note in the side bar under the deadlines. */
-  let layoutMode = "classic", noteGridOn = false, noteColsNow = [4, 5];
-  /* v281: the big button at the right of the tabs row moves the note to the other place — Fri + Sat ↔ Mon – Wed — without changing any
-     column's width. It holds for the week shown, until midnight (ui.noteFlip = { d: that day, w: that week }); then the day's rule again. */
-  function noteFlipOn() { const f = ui.noteFlip; return !!(f && f.d === ymd(new Date()) && f.w === state.currentWeek); }
-  function notePlan() { const p = notePlanAuto(); if (p.ok && noteFlipOn()) p.cols = p.cols[0] === 4 ? [0, 1, 2] : [4, 5]; return p; }
-  function fitNoteTop() {   // tabs, tools and the button in one row if they fit; otherwise the tools go on a row of their own above
-    const top = $("noteTop"), tabs = $("noteTabs"); if (!top || !tabs) return;
-    top.classList.remove("ntWrap");
-    if (document.body.classList.contains("noteGrid") && !document.body.classList.contains("noteBig") && tabs.scrollWidth > tabs.clientWidth + 1) top.classList.add("ntWrap");
-  }
-  function notePlanAuto() {
+  /* v287 (owner request 3 Dec 2026): layout "pairGrid" replaces v280's note over the grid. The side bar (dark grey) holds the Stretch
+     table and the sticky note, which fills the rest of its height; the streak tracker and the deadlines sit in a dark panel (#pairPanel)
+     over the top half of two day columns — current week Mon / Tue → over Fri + Sat; Wed – Sun → over Mon + Tue; any other week → over
+     Fri + Sat. The panel's button (#pairFlip) swaps the pair, for that week until midnight (ui.pairFlip = { d, w }). All six columns have
+     equal widths again (COLW null). The panel's bottom edge can be dragged (ui.pairFrac, 25–90 % of the grid's height, default 50 %).
+     #gridPad, as high as the panel, sits above 0:00 inside the grid's scroll box, so every hour of the covered days can be scrolled into
+     the free part below the panel. "classic" (no 6-column week view, the pair < 240 px, grid < 300 px tall, phone views): everything in
+     the side bar — table · streaks · deadlines · note. */
+  let layoutMode = "classic", noteGridOn = false, pairColsNow = [4, 5];
+  function pairFlipOn() { const f = ui.pairFlip; return !!(f && f.d === ymd(new Date()) && f.w === state.currentWeek); }
+  function fitNoteTop() { const top = $("noteTop"); if (top) top.classList.remove("ntWrap"); }   // (v281's one-row note top is gone with the note over the grid)
+  function pairPlan() {
     const g = $("grid"), gs = $("gridScroll");
     const six = viewDay < 0 && colList().length === 6, colW = g && g.clientWidth ? (g.clientWidth - LABEL_W) / 6 : 0;
-    if (MV || !six || 2 * colW < 250 || !gs || gs.clientHeight < 200) return { ok: false, w: null, cols: [4, 5] };
+    if (MV || !six || 2 * colW < 240 || !gs || gs.clientHeight < 300) return { ok: false, cols: [4, 5] };
     const now = new Date(), wd = now.getDay();
-    if (cellForDate(state.anchorMonday, now).weekIdx !== state.currentWeek) return { ok: true, w: null, cols: [4, 5] };
-    if (wd === 1) return { ok: true, w: [1, 1, 0.5, 0.5, 1.5, 1.5], cols: [4, 5] };
-    if (wd === 2) return { ok: true, w: [0.25, 1, 1, 0.75, 1.5, 1.5], cols: [4, 5] };
-    if (wd === 3) return { ok: true, w: [0.5, 0.5, 1, 1, 1.5, 1.5], cols: [4, 5] };
-    return { ok: true, w: null, cols: [0, 1, 2] };   // Thu, Fri, Sat, Sun (Sunday counts to the week before)
+    let cols = cellForDate(state.anchorMonday, now).weekIdx !== state.currentWeek || wd === 1 || wd === 2 ? [4, 5] : [0, 1];
+    if (pairFlipOn()) cols = cols[0] === 4 ? [0, 1] : [4, 5];
+    return { ok: true, cols };
   }
+  function gridPadH() { const p = $("gridPad"); return p ? p.offsetHeight : 0; }
   /* v280: the side bar is never narrower than the Stretch Goal table needs (its natural width, at most 420 px) — on a small screen the
      table used to be cut off at the right (the Plan column). A wider width dragged by hand (ui.rightBarW) still wins. */
   function fitSideBar() {
@@ -6596,35 +6664,41 @@ if (IS_BROWSER) (function () {
     if (MV) return;
     fitSideBar(); fitTopRight();
     const g = $("grid"), gs = $("gridScroll"), gw = $("gridWrap"); if (!g || !gs || !gw) return;
-    const plan = notePlan(), mode = plan.ok ? "noteGrid" : "classic";
-    if (JSON.stringify(plan.w) !== JSON.stringify(COLW)) { COLW = plan.w; buildGrid(); renderDayHeaders(); renderBlocks(); }
-    noteColsNow = plan.cols;
+    if (COLW) { COLW = null; buildGrid(); renderDayHeaders(); renderBlocks(); }   // v287: equal widths always
+    const plan = pairPlan(), mode = plan.ok ? "pairGrid" : "classic";
+    pairColsNow = plan.cols;
     if (mode !== layoutMode) applyLayoutMode(mode);
-    const fb = $("noteFlip"); if (fb) { const left = plan.cols[0] === 4; fb.textContent = left ? "\u25C0 Mon \u2013 Wed" : "Fri + Sat \u25B6"; fb.title = "Move the note over " + (left ? "Mon \u2013 Wed" : "Fri + Sat") + " (column widths stay; back to the usual place at midnight)"; }
-    fitNoteTop();
-    if (mode === "classic" || noteBig) return;
-    const p = $("notePanel"), wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect(), span = gr.width - LABEL_W;
-    const c0 = plan.cols[0], c1 = plan.cols[plan.cols.length - 1], f0 = colFrac(c0), f1 = colFrac(c1);
-    const frac = Math.min(1, Math.max(0.15, +ui.noteColFrac || 1)), top = Math.round(sr.top - wr.top + 2);
-    p.style.left = Math.round(gr.left - wr.left + LABEL_W + f0.s * span + 2) + "px"; p.style.width = Math.round((f1.s + f1.w - f0.s) * span - 4) + "px";
-    p.style.top = top + "px"; p.style.height = Math.max(160, Math.round(sr.height * frac - 4)) + "px";
+    const pad = $("gridPad"), pp = $("pairPanel");
+    const setPad = (h) => { if (!pad || Math.abs(pad.offsetHeight - h) < 0.5) return; const d = h - pad.offsetHeight; pad.style.height = h + "px"; gs.scrollTop = Math.max(0, gs.scrollTop + d); };   // keeps the hours in view where they were
+    if (mode === "classic") { setPad(0); fitSideBar(); fitTopRight(); return; }
+    const fb = $("pairFlip"); if (fb) { const toL = plan.cols[0] === 4; fb.textContent = toL ? "\u25C0 Mon + Tue" : "Fri + Sat \u25B6"; fb.title = "Move this panel over " + (toL ? "Mon + Tue" : "Fri + Sat") + " (back to the usual place at midnight)"; }
+    const wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect(), span = gr.width - LABEL_W;
+    const f0 = colFrac(plan.cols[0]), f1 = colFrac(plan.cols[1]);
+    const frac = Math.min(0.9, Math.max(0.25, +ui.pairFrac || 0.5)), top = Math.round(sr.top - wr.top + 2), h = Math.max(140, Math.round(gs.clientHeight * frac - 4));
+    pp.style.left = Math.round(gr.left - wr.left + LABEL_W + f0.s * span + 2) + "px"; pp.style.width = Math.round((f1.s + f1.w - f0.s) * span - 4) + "px";
+    pp.style.top = top + "px"; pp.style.height = h + "px";
+    setPad(h + 6);
+    fitSideBar(); fitTopRight();
   }
   setInterval(() => { if (!MV && document.visibilityState === "visible") layoutChrome(); }, 60000);   // midnight: the day's arrangement
   function applyLayoutMode(mode) {
-    const p = $("notePanel"), body = $("noteBody"), rb = $("rbInner"), foot = $("rbFooter"), gw = $("gridWrap"); if (!p || !body || !rb) return;
-    const home = mode === "noteGrid" ? gw : rb;
-    if (p.parentElement !== home && document.activeElement === body) { saveNoteHtml(); body.blur(); }
-    layoutMode = mode; noteGridOn = mode === "noteGrid";
-    document.body.classList.toggle("noteGrid", noteGridOn);
-    if (noteGridOn) { if (p.parentElement !== gw) gw.appendChild(p); }
-    else { if (p.parentElement !== rb) rb.insertBefore(p, foot); ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; }); }
-    body.style.height = !noteGridOn && ui.noteH ? ui.noteH + "px" : "";
+    const p = $("notePanel"), body = $("noteBody"), rb = $("rbInner"), foot = $("rbFooter"), pin = $("pairInner"), d3 = $("rbDiv3"); if (!p || !body || !rb || !pin || !d3) return;
+    const moving = [$("streakPanel"), $("rbDiv2"), $("deadlinePanel")], ae = document.activeElement;
+    if (ae && ae !== document.body && moving.some((el) => el && el.contains(ae))) ae.blur();
+    layoutMode = mode; noteGridOn = false;
+    document.body.classList.remove("noteGrid");
+    document.body.classList.toggle("pairGrid", mode === "pairGrid");
+    if (mode === "pairGrid") moving.forEach((el) => { if (el) pin.appendChild(el); });   // streaks · divider · deadlines → the panel over the grid
+    else moving.forEach((el) => { if (el) rb.insertBefore(el, d3); });                  // back: table · streaks · deadlines · note
+    if (p.parentElement !== rb) rb.insertBefore(p, foot);
+    ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; });
+    body.style.height = mode === "classic" && ui.noteH ? ui.noteH + "px" : "";
     renderNoteStack();
   }
   let nsSig = "", nsActive = null, nsKeepScroll = false;
   function renderNoteStack() {
     const dock = $("noteDock"), body = $("noteBody"); if (!dock || !body) return;
-    const on = layoutMode !== "classic" && ui.noteStack !== false && !MV;
+    const on = layoutMode === "pairGrid" && ui.noteStack !== false && !MV;
     document.body.classList.toggle("noteStack", on);
     const sb = $("noteTools2") && $("noteTools2").querySelector('[data-nc="stack"]');
     if (sb) { sb.classList.toggle("on", on); sb.style.display = layoutMode !== "classic" ? "" : "none"; sb.title = on ? "Show only the selected note" : "All notes one below the other (scroll down to reach the next one)"; }
@@ -6662,9 +6736,16 @@ if (IS_BROWSER) (function () {
   }
   function setupNoteGrid() {
     if (MV) return;
-    const fb = $("noteFlip");
-    if (fb) { fb.addEventListener("mousedown", (e) => e.preventDefault());   // typing in the note goes on after the move
-      fb.addEventListener("click", () => { ui.noteFlip = noteFlipOn() ? null : { d: ymd(new Date()), w: state.currentWeek }; saveUI(); layoutChrome(); }); }
+    const fb = $("pairFlip");
+    if (fb) fb.addEventListener("click", () => { ui.pairFlip = pairFlipOn() ? null : { d: ymd(new Date()), w: state.currentWeek }; saveUI(); layoutChrome(); });
+    const pg = $("pairGrip");
+    if (pg) pg.addEventListener("pointerdown", (e) => {
+      if (layoutMode !== "pairGrid") return;
+      e.preventDefault(); try { pg.setPointerCapture(e.pointerId); } catch (er) {}
+      const move = (ev) => { const sr = $("gridScroll").getBoundingClientRect(); ui.pairFrac = Math.min(0.9, Math.max(0.25, (ev.clientY - sr.top) / sr.height)); layoutChrome(); };
+      const up = () => { pg.removeEventListener("pointermove", move); pg.removeEventListener("pointerup", up); pg.removeEventListener("pointercancel", up); saveUI(); };
+      pg.addEventListener("pointermove", move); pg.addEventListener("pointerup", up); pg.addEventListener("pointercancel", up);
+    });
     const dock = $("noteDock"); if (dock) dock.addEventListener("pointerdown", noteStackClick);
     [["noteGridGrip", "noteGrid", "noteColFrac"]].forEach(([gid, md, key]) => {
       const grip = $(gid); if (!grip) return;
