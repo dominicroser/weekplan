@@ -21,7 +21,7 @@
 :root{
   --bg:#ffffff; --panel:#f5f6f8; --panel2:#eceef1; --ink:#1f2328; --ink2:#5b626b;
   --ink3:#8b919a; --line:rgba(0,0,0,0.09); --line2:rgba(0,0,0,0.05);
-  --accent:#2b6cb0; --grid:#ffffff; --gridLine:rgba(0,0,0,0.07); --gridHour:rgba(0,0,0,0.14);
+  --accent:#2b6cb0; --grid:#ffffff; --gridLine:rgba(0,0,0,0.07); --gridHour:rgba(0,0,0,0.21);   /* v299: hour lines a bit stronger (v298: 0.14) */
   --good:#2f855a; --over:#c05621; --overbg:#ffdcb0; --pink:#d6336c;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1497,7 +1497,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v298 */
+/* build v299 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -6036,7 +6036,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v298";
+  const BUILD = "v299";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
