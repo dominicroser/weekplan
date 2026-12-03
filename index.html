@@ -659,12 +659,12 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .dayHeader .dnum { font-weight: 400; color: var(--ink3); font-size: 11px; margin-left: 2px; }
 .todayCol { position: absolute; top: 0; bottom: 0; background: transparent; pointer-events: none; z-index: 1; }   /* present day → no shading */
 .pastDayCol { position: absolute; top: 0; bottom: 0; background: rgba(70,74,80,0.24); pointer-events: none; z-index: 1; }   /* v287: time that is over → grey (past days whole; today down to now / to the running timer's start), 2 px of white either side */
-.nowHour { position: absolute; pointer-events: none; z-index: 7; border-radius: 6px; box-shadow: 0 0 0 2px #fff3a8, 0 0 10px 3px rgba(255,204,0,0.85), 0 0 24px 9px rgba(255,224,102,0.45); }   /* v287: no timer → the current hour glows */
+.nowGlow { position: absolute; pointer-events: none; z-index: 1; background: rgba(255,255,255,0.82); box-shadow: inset 0 0 12px 5px rgba(255,203,25,0.85), 0 0 14px 5px rgba(255,203,25,0.6); animation: livePulse 1.8s ease-in-out infinite; }   /* v289: a rounded, white-centred glow behind the blocks, yellow towards its edge, a little beyond the running block (at least an hour tall) or the current hour (v288: big oval halo) */   /* v287: no timer → the current hour glows */
 .nowLine { position: absolute; height: 3px; background: #111; opacity: 0.92; pointer-events: none; z-index: 8; border-radius: 2px; }
 .nowLine::before { content: ""; position: absolute; left: -1px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #111; }
 /* plan & actual task blocks: no extra border, for a cleaner look */
 .block.actual { box-shadow: 0 1px 3px rgba(0,0,0,0.22); }
-.block.live { z-index: 5; box-shadow: 0 0 0 2px #fff3a8, 0 0 10px 3px rgba(255,204,0,0.85), 0 0 24px 9px rgba(255,224,102,0.45); animation: livePulse 1.8s ease-in-out infinite; }   /* v287: the running block glows yellow-white (was a white rim) */
+.block.live { z-index: 5; box-shadow: 0 1px 4px rgba(0,0,0,0.3); animation: livePulse 1.8s ease-in-out infinite; }   /* v288: the glow is the oval halo (.nowGlow) behind it */
 @keyframes livePulse { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
 .runBar { display: inline-flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; padding: 3px 6px 3px 11px; border-radius: 15px; white-space: nowrap; }
 .runBar .rbElapsed { font-variant-numeric: tabular-nums; opacity: 0.92; }
@@ -1061,7 +1061,8 @@ body.noteGrid:not(.noteBig) #noteFlip { display: inline-flex; align-items: cente
 body.noteGrid:not(.noteBig) #noteFlip:hover { background: #bfe6e0; }
 #noteTop.ntWrap { flex-wrap: wrap; row-gap: 3px; }   /* not enough room for tabs + tools + button in one row: tools get their own row above */
 #noteTop.ntWrap #noteTools2 { order: -1; flex-basis: 100%; justify-content: flex-end; margin-bottom: 0; }
-.maskKey { -webkit-text-security: disc; }   /* v281: the cloud key is a text field drawn as dots — a real password field made browsers offer to save "passwords" */
+.maskKey { -webkit-text-security: disc; }
+body:not(.mv) #notePanel > #noteTools2 { justify-content: flex-end; align-self: stretch; margin-top: 6px; }   /* v288: the note's tool buttons under the note (desktop) */   /* v281: the cloud key is a text field drawn as dots — a real password field made browsers offer to save "passwords" */
 /* ── v280: one top bar across the whole width, everything in one style ── */
 #topBar { position: relative; z-index: 50; gap: 6px; padding: 6px 10px 6px 8px; height: 46px; }
 #topBar .iconBtn { width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; color: var(--ink); font-size: 14px; }
@@ -1160,20 +1161,10 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
   body.pairGrid #tickedWrap { max-height: 28%; overflow: auto; flex-shrink: 0; }
   body.pairGrid.noteStack #noteDock { display: block; overflow-y: auto; }
   body.pairGrid #rbInner { padding-bottom: 10px; }
-  /* Stretch table on dark grey: same meanings, colours for a dark ground */
-  body:not(.mv) #sgPanel .sgTable th, body:not(.mv) #sgPanel .sgTable td { border-color: rgba(255,255,255,0.16); }
-  body:not(.mv) #sgPanel .sgTable thead th, body:not(.mv) #sgPanel .sgTable td, body:not(.mv) #sgPanel .sgBtn, body:not(.mv) #sgPanel .sgTable input.sgPlan { color: #eef0f3; }
-  body:not(.mv) #sgPanel .sgTable th.sgH:hover { background: rgba(255,255,255,0.08); }
-  body:not(.mv) #sgPanel .sgTable tr.sgMuted td { background: #4b5159; color: #a7aeb7; }
-  body:not(.mv) #sgPanel .sgTable tr.sgMuted .sgBtn, body:not(.mv) #sgPanel .sgTable tr.sgMuted input.sgPlan { color: #a7aeb7; }
-  body:not(.mv) #sgPanel .sgTable tr.sgSumW td { color: #9db8ff; }
-  body:not(.mv) #sgPanel .sgTable tr.sgSumF td { color: #62d98f; }
-  body:not(.mv) #sgPanel .sgTable tr.sgSumH td { color: #f2c94c; }
-  body:not(.mv) #sgPanel .sgTable tr.sgSumT td { color: #a7aeb7; }
-  body:not(.mv) #sgPanel .sgTable tr.sgSumA td { color: #ffffff; }
-  body:not(.mv) #sgPanel .sgTable tr.sgMutedFirst td, body:not(.mv) #sgPanel .sgTable tr.sgSumW td { border-top-color: rgba(255,255,255,0.45); }
-  body:not(.mv) #sgPanel .sgStar:not(.set) { -webkit-text-stroke-color: rgba(255,255,255,0.55); }
-  body:not(.mv) #sgPanel .sgTable input.sgPlan:focus { background: #fff; color: #1f2328; }
+  /* v288: the Stretch table keeps its usual colours on a very light grey (the side bar around it stays dark) */
+  body:not(.mv) #rightBar #sgPanel { --bg: #ffffff; --panel: #f5f6f8; --panel2: #eceef1; --ink: #1f2328; --ink2: #5b626b; --ink3: #8b919a; --line: rgba(0,0,0,0.09); --line2: rgba(0,0,0,0.05); color: var(--ink); }
+  body:not(.mv) #sgPanel .sgTable { background: #eceff2; }
+  body:not(.mv) #sgPanel .sgTable tr.sgMuted td { background: #dde1e6; }
   /* streak tracker: light entry boxes keep dark text; score / averages lighter */
   body:not(.mv) :is(#rightBar, #pairPanel) .stCellIn, body:not(.mv) :is(#rightBar, #pairPanel) .stCell.stEntry { color: #1f2328; }
   body:not(.mv) :is(#rightBar, #pairPanel) .stGrid th.stScoreCell.ok { color: #5fe08f; }
@@ -1193,7 +1184,7 @@ body.pairGrid #pairPanel .stWeek { margin-bottom: 2px; }  body.pairGrid #pairPan
 body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22px; padding: 0 10px; border: 1.5px solid rgba(255,255,255,0.45); border-radius: 7px; background: rgba(255,255,255,0.10); color: #fff; font: 700 11px 'Inter', sans-serif; white-space: nowrap; cursor: pointer; }
 #pairFlip:hover { background: rgba(255,255,255,0.22); }
 #pairInner { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-#pairGrip { position: absolute; left: 30%; right: 30%; bottom: -5px; height: 9px; cursor: ns-resize; border-radius: 5px; z-index: 2; }
+#pairGrip { position: absolute; left: 30%; right: 30%; bottom: -5px; height: 9px; cursor: ns-resize; border-radius: 5px; z-index: 2; }   /* drag: taller / shorter; double-click: back to the fitted height */
 #pairGrip::after { content: ""; position: absolute; left: 50%; top: 3px; width: 34px; height: 3px; margin-left: -17px; border-radius: 2px; background: #9aa2ac; }
 #pairGrip:hover::after { background: #d0d5db; }
 #gridPad { height: 0; background: repeating-linear-gradient(135deg, #f6f7f9 0 7px, #eff1f4 7px 14px); border-radius: 8px 8px 0 0; }   /* room above 0:00, so the covered days' early hours can be scrolled below the panel */
@@ -1259,7 +1250,7 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
       </div>
       <div class="rbDiv" id="rbDiv2"></div>
       <div class="rbPanel" id="deadlinePanel">
-        <div class="rbHd"><button id="pairFlip" type="button"></button><button class="rbAdd" id="dlAdd" title="Add deadline">+</button></div>
+        <div class="rbHd"><button class="rbAdd" id="dlAdd" title="Add deadline">+</button></div>
         <div id="deadlineBody"></div>
       </div>
       <div class="rbDiv rbDivEnd" id="rbDiv3"></div>
@@ -1499,7 +1490,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v287 */
+/* build v289 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -3021,7 +3012,7 @@ if (IS_BROWSER) (function () {
         const over = O < -0.0001;   // over → black row, white text (no minus sign); wins over the muted grey
         const rowCls = over ? "sgOver" : sgMuted(c) ? "sgMuted" : "";
         const nameColor0 = over ? c.color : (isNoneGroup(c) ? "#6b6f76" : c.color);   // None tasks: their own light grey on black, darker grey on white
-        const nameColor = MV ? nameColor0 : lightOnDark(nameColor0);   // v287: the side bar is dark grey — dark task colours lifted
+        const nameColor = nameColor0;   // (v287 lifted the colours for a dark table; v288: the table is light grey again)
         const openTxt = Math.abs(O) < 0.0001 ? "0:00" : fmtHM(Math.abs(O));
         const pCell = editable
           ? '<button class="sgBtn sgMinus" title="Open down to the previous quarter hour (−15 min if it’s on one)">−</button><input class="sgPlan" value="' + fmtHM(bw) + '" title="Planned this week — type to set"><button class="sgBtn sgPlus" title="Open up to the next quarter hour (+15 min if it’s on one)">+</button>'
@@ -3215,10 +3206,15 @@ if (IS_BROWSER) (function () {
           }
         }
       }
-      if (!layer.querySelector("#liveBlock")) {   // v287: no running block today → a glow around the current hour
-        const h0 = now.getHours() * SPH, nh = document.createElement("div"); nh.className = "nowHour";
-        nh.style.cssText = "top:" + (h0 * SLOT_PX + 1) + "px;height:" + (SPH * SLOT_PX - 2) + "px;left:" + colCss(todayCol, 0, 1, 1).left + ";width:" + colCss(todayCol, 0, 1, 1).width + ";";
-        layer.appendChild(nh);
+      { // v288: the halo — around the running block (at least an hour tall), or around the current hour when no block runs today
+        const lb = layer.querySelector("#liveBlock"), sd = lb && new Date(state.timer.startMs);
+        let a = now.getHours() * SPH, b = a + SPH;
+        if (lb) { a = (sd.getHours() * 60 + sd.getMinutes() + sd.getSeconds() / 60) / SLOT_MIN; b = Math.max((now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60) / SLOT_MIN, a + SPH); }
+        b = Math.min(TOTAL_SLOTS, b); if (b - a < SPH) a = Math.max(0, b - SPH);
+        const W = colCss(todayCol).width, L = colCss(todayCol).left, hp = (b - a) * SLOT_PX, gh = hp + 16;   // v289: 8 px above / below, 12 px either side, rounded corners
+        const ng = document.createElement("div"); ng.className = "nowGlow";
+        ng.style.cssText = "top:" + Math.round(a * SLOT_PX - 8) + "px;height:" + Math.round(gh) + "px;left:calc(" + L + " - 12px);width:calc(" + W + " + 24px);border-radius:" + Math.round(Math.min(26, gh * 0.35)) + "px;";
+        layer.appendChild(ng);
       }
     }
     for (let ci = 0; ci < NC; ci++) {
@@ -6009,7 +6005,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v287";
+  const BUILD = "v289";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -6624,12 +6620,12 @@ if (IS_BROWSER) (function () {
      table and the sticky note, which fills the rest of its height; the streak tracker and the deadlines sit in a dark panel (#pairPanel)
      over the top half of two day columns — current week Mon / Tue → over Fri + Sat; Wed – Sun → over Mon + Tue; any other week → over
      Fri + Sat. The panel's button (#pairFlip) swaps the pair, for that week until midnight (ui.pairFlip = { d, w }). All six columns have
-     equal widths again (COLW null). The panel's bottom edge can be dragged (ui.pairFrac, 25–90 % of the grid's height, default 50 %).
+     equal widths again (COLW null). The panel's height: see pairAutoH (v288; v287 had 50 % / ui.pairFrac).
      #gridPad, as high as the panel, sits above 0:00 inside the grid's scroll box, so every hour of the covered days can be scrolled into
      the free part below the panel. "classic" (no 6-column week view, the pair < 240 px, grid < 300 px tall, phone views): everything in
      the side bar — table · streaks · deadlines · note. */
   let layoutMode = "classic", noteGridOn = false, pairColsNow = [4, 5];
-  function pairFlipOn() { const f = ui.pairFlip; return !!(f && f.d === ymd(new Date()) && f.w === state.currentWeek); }
+  function pairFlipOn() { return false; }   // v288 (owner): the flip button is taken out for now — the panel always sits where the weekday rule puts it
   function fitNoteTop() { const top = $("noteTop"); if (top) top.classList.remove("ntWrap"); }   // (v281's one-row note top is gone with the note over the grid)
   function pairPlan() {
     const g = $("grid"), gs = $("gridScroll");
@@ -6639,6 +6635,14 @@ if (IS_BROWSER) (function () {
     let cols = cellForDate(state.anchorMonday, now).weekIdx !== state.currentWeek || wd === 1 || wd === 2 ? [4, 5] : [0, 1];
     if (pairFlipOn()) cols = cols[0] === 4 ? [0, 1] : [4, 5];
     return { ok: true, cols };
+  }
+  /* v288: the panel's own height — the streak tracker plus the deadlines, up to five rows (more scroll inside); 25–90 % of the grid's height.
+     Dragging the bottom edge fixes a height (ui.pairFix, a share of the grid's height); a double-click on that edge goes back to this. */
+  function pairAutoH(H) {
+    const pp = $("pairPanel"), pin = $("pairInner"); if (!pp || !pin) return Math.round(H * 0.5);
+    const rows = pin.querySelectorAll("#deadlinePanel .dlTable tr"), last = rows.length ? rows[Math.min(rows.length, 5) - 1] : $("deadlinePanel");
+    const cs = getComputedStyle(pp), need = Math.ceil(last.getBoundingClientRect().bottom - pin.getBoundingClientRect().top + pin.scrollTop + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 3);
+    return Math.max(Math.round(H * 0.25), Math.min(Math.round(H * 0.9), need));
   }
   function gridPadH() { const p = $("gridPad"); return p ? p.offsetHeight : 0; }
   /* v280: the side bar is never narrower than the Stretch Goal table needs (its natural width, at most 420 px) — on a small screen the
@@ -6674,9 +6678,10 @@ if (IS_BROWSER) (function () {
     const fb = $("pairFlip"); if (fb) { const toL = plan.cols[0] === 4; fb.textContent = toL ? "\u25C0 Mon + Tue" : "Fri + Sat \u25B6"; fb.title = "Move this panel over " + (toL ? "Mon + Tue" : "Fri + Sat") + " (back to the usual place at midnight)"; }
     const wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect(), span = gr.width - LABEL_W;
     const f0 = colFrac(plan.cols[0]), f1 = colFrac(plan.cols[1]);
-    const frac = Math.min(0.9, Math.max(0.25, +ui.pairFrac || 0.5)), top = Math.round(sr.top - wr.top + 2), h = Math.max(140, Math.round(gs.clientHeight * frac - 4));
-    pp.style.left = Math.round(gr.left - wr.left + LABEL_W + f0.s * span + 2) + "px"; pp.style.width = Math.round((f1.s + f1.w - f0.s) * span - 4) + "px";
-    pp.style.top = top + "px"; pp.style.height = h + "px";
+    const top = Math.round(sr.top - wr.top + 2);
+    pp.style.left = Math.round(gr.left - wr.left + LABEL_W + f0.s * span + 2) + "px"; pp.style.width = Math.round((f1.s + f1.w - f0.s) * span - 4) + "px"; pp.style.top = top + "px";
+    const h = ui.pairFix ? Math.max(140, Math.round(gs.clientHeight * Math.min(0.9, Math.max(0.25, +ui.pairFix)) - 4)) : pairAutoH(gs.clientHeight);
+    pp.style.height = h + "px";
     setPad(h + 6);
     fitSideBar(); fitTopRight();
   }
@@ -6736,13 +6741,15 @@ if (IS_BROWSER) (function () {
   }
   function setupNoteGrid() {
     if (MV) return;
+    { const t = $("noteTools2"), np = $("notePanel"); if (t && np) np.appendChild(t); }   // v288 (owner): the tool buttons go under the note — "let's see whether I miss them up there"
     const fb = $("pairFlip");
     if (fb) fb.addEventListener("click", () => { ui.pairFlip = pairFlipOn() ? null : { d: ymd(new Date()), w: state.currentWeek }; saveUI(); layoutChrome(); });
     const pg = $("pairGrip");
+    if (pg) pg.addEventListener("dblclick", () => { delete ui.pairFix; delete ui.pairFrac; saveUI(); layoutChrome(); });   // v288: back to "fits the streaks + 5 deadlines"
     if (pg) pg.addEventListener("pointerdown", (e) => {
       if (layoutMode !== "pairGrid") return;
       e.preventDefault(); try { pg.setPointerCapture(e.pointerId); } catch (er) {}
-      const move = (ev) => { const sr = $("gridScroll").getBoundingClientRect(); ui.pairFrac = Math.min(0.9, Math.max(0.25, (ev.clientY - sr.top) / sr.height)); layoutChrome(); };
+      const move = (ev) => { const sr = $("gridScroll").getBoundingClientRect(); ui.pairFix = Math.min(0.9, Math.max(0.25, (ev.clientY - sr.top) / sr.height)); delete ui.pairFrac; layoutChrome(); };
       const up = () => { pg.removeEventListener("pointermove", move); pg.removeEventListener("pointerup", up); pg.removeEventListener("pointercancel", up); saveUI(); };
       pg.addEventListener("pointermove", move); pg.addEventListener("pointerup", up); pg.addEventListener("pointercancel", up);
     });
@@ -6853,7 +6860,7 @@ if (IS_BROWSER) (function () {
     const host = $("deadlineBody"); if (!host) return;
     const list = (state.deadlines || []).slice().sort((a, b) => (a.date || "").localeCompare(b.date || ""));
     { const pnl = $("deadlinePanel"); if (pnl) pnl.classList.toggle("dlNone", !list.length); }   // v273: the empty text sits on the + line
-    if (!list.length) { host.innerHTML = '<div class="dlEmpty">No deadlines. Click + to add one.</div>'; return; }
+    if (!list.length) { host.innerHTML = ""; return; }   // v288 (owner): no "No deadlines" text — just the +
     const today = ymd(new Date());
     let h = '<table class="dlTable"><tbody>';
     for (const d of list) {
