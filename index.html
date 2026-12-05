@@ -250,13 +250,27 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 :is(#noteBody, .nsPrev) ul ul ul li::after, :is(#noteBody, .nsPrev) ol ul ul li::after { background: linear-gradient(currentColor, currentColor) center / 4.5px 4.5px no-repeat; }   /* level 3+: square */
 :is(#noteBody, .nsPrev) ol { counter-reset: nli; }
 :is(#noteBody, .nsPrev) ol > li { counter-increment: nli; }
-:is(#noteBody, .nsPrev) ol > li:not(.chk)::after { content: counter(nli) "."; background: none; text-align: right; padding-right: 4px; width: calc(var(--mk) + 12px); left: -12px; }
+:is(#noteBody, .nsPrev) ol > li:not(.chk):not(.nHr)::after { content: counter(nli) "."; background: none; text-align: right; padding-right: 4px; width: calc(var(--mk) + 12px); left: -12px; }
 /* collapsible bullets: a bullet with sub-bullets shows ▾ (open) / ▸ (folded) as its marker; click it to fold */
-:is(#noteBody, .nsPrev) ul > li.hasKids:not(.chk)::after { content: "\25BE"; background: none; color: currentColor; cursor: pointer; }   /* v239: ▾ / ▸ in the bullet colour (currentColor = the line's own colour, incl. priority colours) */
-:is(#noteBody, .nsPrev) ul > li.hasKids.collapsed:not(.chk)::after { content: "\25B8"; color: currentColor; font-weight: 700; }
+:is(#noteBody, .nsPrev) ul > li.hasKids:not(.chk):not(.nHr)::after { content: "\25BE"; background: none; color: currentColor; cursor: pointer; }   /* v239: ▾ / ▸ in the bullet colour (currentColor = the line's own colour, incl. priority colours) */
+:is(#noteBody, .nsPrev) ul > li.hasKids.collapsed:not(.chk):not(.nHr)::after { content: "\25B8"; color: currentColor; font-weight: 700; }
 :is(#noteBody, .nsPrev) li.collapsed > ul, :is(#noteBody, .nsPrev) li.collapsed > ol, :is(#noteBody, .nsPrev) li.collapsed + ul, :is(#noteBody, .nsPrev) li.collapsed + ol { display: none; }
 /* tick boxes (v227): a <li class="chk"> shows an empty box as its marker; ticking moves the item to the dump note's "Ticked" section */
 :is(#noteBody, .nsPrev) li.chk::after { content: ""; left: calc(var(--mk) - var(--bxg) - var(--bx)); top: 0.3em; top: calc((1lh - var(--bx)) / 2); width: var(--bx); height: var(--bx); border: 1.5px solid #6b6230; border-radius: 3px; background: rgba(255,255,255,0.55); padding: 0; cursor: pointer; }
+/* v302: divider — "***", "---", "___", "===" (v303: also "ddd") + Enter. In a list it is a text-less <li class="nHr" contenteditable="false">,
+   drawn from where the bullet sits to the right edge, in the line's colour (a priority colour recolours it); the grip still drags it. On a plain
+   line it is an <hr> with the same look. v303: three kinds — no extra class = bold double line ("===", "ddd"; also the v302 ones),
+   .hrL = one plain line ("---", "___"; v303 bold, v304 thin), .hrS = a row of small stars, close together (v304) ("***", drawn with a star mask so it takes the line's colour). */
+:is(#noteBody, .nsPrev) li.nHr { height: 1.45em; height: 1lh; }
+:is(#noteBody, .nsPrev) ol > li.nHr { counter-increment: none; }
+:is(#noteBody, .nsPrev) li.nHr::after { content: ""; left: 1px; right: 2px; width: auto; top: calc(50% - 3px); height: 6px; border-top: 2px solid; border-bottom: 2px solid; background: none; opacity: 0.78; border-radius: 0; cursor: default; }
+:is(#noteBody, .nsPrev) hr { box-sizing: border-box; height: 6px; margin: 7px 2px 7px 0; border: 0; border-top: 2px solid; border-bottom: 2px solid; color: inherit; opacity: 0.78; overflow: visible; }
+:is(#noteBody, .nsPrev) li.nHr.hrL::after, :is(#noteBody, .nsPrev) hr.hrL { height: 1px; top: calc(50% - 0.5px); border: 0; background: currentColor; }   /* v304: a plain (not bold) line */
+:is(#noteBody, .nsPrev) hr.hrL { margin: 9.5px 2px 9.5px 0; }
+:is(#noteBody, .nsPrev) li.nHr.hrS::after, :is(#noteBody, .nsPrev) hr.hrS { height: 9px; top: calc(50% - 4.5px); border: 0; background: currentColor; opacity: 0.7;
+  -webkit-mask-image: var(--hrStar); mask-image: var(--hrStar); -webkit-mask-size: 12px 9px; mask-size: 12px 9px; -webkit-mask-repeat: space no-repeat; mask-repeat: space no-repeat; -webkit-mask-position: center; mask-position: center; }
+:is(#noteBody, .nsPrev) hr.hrS { margin: 5px 2px 5px 0; }
+:is(#noteBody, .nsPrev) { --hrStar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M6.00 0.40 L7.03 3.18 L9.99 3.30 L7.66 5.14 L8.47 8.00 L6.00 6.35 L3.53 8.00 L4.34 5.14 L2.01 3.30 L4.97 3.18Z'/%3E%3C/svg%3E"); }
 /* line styles (v228): priority colour pr1..pr5, sBold = "today", sHl = "discuss with others", sIt = italic — classes on the <li>, so they save and sync with the note.
    Nested lines inside a styled line (Firefox's li>ul structure) are reset so a style never leaks to sub-items. */
 :is(#noteBody, .nsPrev) li.pr1 { color: #7b1fa2; } :is(#noteBody, .nsPrev) li.pr2 { color: #1a3a8f; } :is(#noteBody, .nsPrev) li.pr3 { color: #1f74c9; } :is(#noteBody, .nsPrev) li.pr4 { color: #1b6630; } :is(#noteBody, .nsPrev) li.pr5 { color: #2e8b38; }
@@ -271,8 +285,8 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 :is(#noteBody, .nsPrev) li::before { content: ""; position: absolute; left: calc(-1 * (var(--gw) + var(--fd))); top: 0; width: calc(var(--gw) + var(--fd)); height: 1.45em; height: 1lh;
   padding-left: var(--gw); box-sizing: border-box; text-align: center; font-size: var(--mkfs); font-weight: 400; font-style: normal; color: #8a7c2e; user-select: none; -webkit-user-select: none;
   background-repeat: no-repeat; background-position: var(--gpos); background-size: var(--gsz); }
-:is(#noteBody, .nsPrev) li.chk.hasKids::before, :is(#noteBody, .nsPrev) ol > li.hasKids::before { content: "\25BE"; color: currentColor; cursor: pointer; }   /* ▾ for lines whose marker is a box / number */
-:is(#noteBody, .nsPrev) li.chk.hasKids.collapsed::before, :is(#noteBody, .nsPrev) ol > li.hasKids.collapsed::before { content: "\25B8"; color: currentColor; font-weight: 700; }
+:is(#noteBody, .nsPrev) li.chk.hasKids::before, :is(#noteBody, .nsPrev) li.nHr.hasKids::before, :is(#noteBody, .nsPrev) ol > li.hasKids::before { content: "\25BE"; color: currentColor; cursor: pointer; }   /* ▾ for lines whose marker is a box / number */
+:is(#noteBody, .nsPrev) li.chk.hasKids.collapsed::before, :is(#noteBody, .nsPrev) li.nHr.hasKids.collapsed::before, :is(#noteBody, .nsPrev) ol > li.hasKids.collapsed::before { content: "\25B8"; color: currentColor; font-weight: 700; }
 @media (hover: hover) { :is(#noteBody, .nsPrev) li:hover::before { background-image: var(--grip); } }
 :is(#noteBody, .nsPrev) li::before { cursor: default; }   /* v254: arrow (not the text I-beam) over the ⠿ grip; ▾/▸ in the fold column keep their pointer (more specific rules) */
 :is(#noteBody, .nsPrev).onGrip, :is(#noteBody, .nsPrev).onGrip li, :is(#noteBody, .nsPrev).onGrip li::before, :is(#noteBody, .nsPrev).onGrip li::after { cursor: default !important; }   /* exact grip area (gripHit), also where ▾ shares the ::before */
@@ -409,9 +423,9 @@ body.mv-note :is(#noteBody, .nsPrev) li { margin: 5px 0; }   /* more air between
   html body.mv-note #noteDock :is(#noteBody, .nsPrev) { font-size: 14px; padding: 10px 14px; min-height: calc(100vh - 150px); }
   html body.mv-note :is(#noteBody, .nsPrev) { --mk: 21px; --fd: 13px; --gw: 12px; --gsz: 8px 12px; --gpos: left 2px center; --mkfs: 14px; --bx: 0.86em; --bxg: 5px; }
   html body.mv-note :is(#noteBody, .nsPrev) li { margin: 2px 0; }
-  html body.mv-note :is(#noteBody, .nsPrev) ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, currentColor 0 2.4px, transparent 2.8px); }
-  html body.mv-note :is(#noteBody, .nsPrev) ul ul > li:not(.chk):not(.hasKids)::after, html body.mv-note :is(#noteBody, .nsPrev) ol ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, transparent 0 1.6px, currentColor 1.9px 2.8px, transparent 3.2px); }
-  html body.mv-note :is(#noteBody, .nsPrev) ul ul ul > li:not(.chk):not(.hasKids)::after { background: linear-gradient(currentColor, currentColor) center / 5px 5px no-repeat; }
+  html body.mv-note :is(#noteBody, .nsPrev) ul > li:not(.chk):not(.hasKids):not(.nHr)::after { background: radial-gradient(circle at 50% 50%, currentColor 0 2.4px, transparent 2.8px); }
+  html body.mv-note :is(#noteBody, .nsPrev) ul ul > li:not(.chk):not(.hasKids):not(.nHr)::after, html body.mv-note :is(#noteBody, .nsPrev) ol ul > li:not(.chk):not(.hasKids):not(.nHr)::after { background: radial-gradient(circle at 50% 50%, transparent 0 1.6px, currentColor 1.9px 2.8px, transparent 3.2px); }
+  html body.mv-note :is(#noteBody, .nsPrev) ul ul ul > li:not(.chk):not(.hasKids):not(.nHr)::after { background: linear-gradient(currentColor, currentColor) center / 5px 5px no-repeat; }
   html body.mv-note #noteTools2 button { width: 28px; height: 25px; font-size: 12px; }
   html body.mv-note .nTab { font-size: 12.5px; padding: 3px 10px; } html body.mv-note .nTab.on { padding-top: 5px; }
   html body.mv-note .mvTitle { font-size: 16px; }
@@ -419,9 +433,13 @@ body.mv-note :is(#noteBody, .nsPrev) li { margin: 5px 0; }   /* more air between
   html body.mv-note .sPop .sPr { width: 26px; height: 26px; } html body.mv-note .sPop .sTg { padding: 3px 9px; font-size: 13px; }
 }
 body.mv-note :is(#noteBody, .nsPrev) li::after { background-size: auto; }
-body.mv-note :is(#noteBody, .nsPrev) ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, currentColor 0 3px, transparent 3.4px); }
-body.mv-note :is(#noteBody, .nsPrev) ul ul > li:not(.chk):not(.hasKids)::after, body.mv-note :is(#noteBody, .nsPrev) ol ul > li:not(.chk):not(.hasKids)::after { background: radial-gradient(circle at 50% 50%, transparent 0 2px, currentColor 2.3px 3.3px, transparent 3.7px); }
-body.mv-note :is(#noteBody, .nsPrev) ul ul ul > li:not(.chk):not(.hasKids)::after { background: linear-gradient(currentColor, currentColor) center / 6px 6px no-repeat; }
+body.mv-note :is(#noteBody, .nsPrev) li.nHr:not(.hrL):not(.hrS)::after { height: 7px; top: calc(50% - 3.5px); border-top-width: 2.5px; border-bottom-width: 2.5px; }   /* v302: divider a bit stronger with the phone's larger text */
+body.mv-note :is(#noteBody, .nsPrev) hr:not(.hrL):not(.hrS) { height: 7px; border-top-width: 2.5px; border-bottom-width: 2.5px; }
+body.mv-note :is(#noteBody, .nsPrev) li.nHr.hrL::after, body.mv-note :is(#noteBody, .nsPrev) hr.hrL { height: 1.5px; top: calc(50% - 0.75px); }
+body.mv-note :is(#noteBody, .nsPrev) li.nHr.hrS::after, body.mv-note :is(#noteBody, .nsPrev) hr.hrS { height: 11px; top: calc(50% - 5.5px); -webkit-mask-size: 14.7px 11px; mask-size: 14.7px 11px; }
+body.mv-note :is(#noteBody, .nsPrev) ul > li:not(.chk):not(.hasKids):not(.nHr)::after { background: radial-gradient(circle at 50% 50%, currentColor 0 3px, transparent 3.4px); }
+body.mv-note :is(#noteBody, .nsPrev) ul ul > li:not(.chk):not(.hasKids):not(.nHr)::after, body.mv-note :is(#noteBody, .nsPrev) ol ul > li:not(.chk):not(.hasKids):not(.nHr)::after { background: radial-gradient(circle at 50% 50%, transparent 0 2px, currentColor 2.3px 3.3px, transparent 3.7px); }
+body.mv-note :is(#noteBody, .nsPrev) ul ul ul > li:not(.chk):not(.hasKids):not(.nHr)::after { background: linear-gradient(currentColor, currentColor) center / 6px 6px no-repeat; }
 body.mv-note .sPop { width: min(310px, 92vw); }
 body.mv-note .sPop .sPr { width: 34px; height: 34px; font-size: 12px; }
 body.mv-note .sPop .sTg { padding: 7px 12px; font-size: 15px; }
@@ -1400,7 +1418,7 @@ create policy "planner anon access" on plans
   </details>
 
   <h3>Tips</h3>
-  <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right end of the note's toolbar) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic, Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → highlight → italics → plain, or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: priority colours 1–5 (Alt+1…5, Alt+0 = none), bold (Alt+B), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
+  <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right end of the note's toolbar) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → highlight → italics → plain, or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: priority colours 1–5 (Alt+1…5, Alt+0 = none), bold (Alt+B), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
 
   <h3>Data</h3>
   <div class="btnRow">
@@ -1498,7 +1516,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v301 */
+/* build v304 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -4224,11 +4242,16 @@ if (IS_BROWSER) (function () {
   const NOTE_JUNK_CSS = /^(--|background-(image|repeat|position|size|attachment|origin|clip)|padding|margin|text-indent$|list-style|position$|box-sizing$|-webkit-tap-highlight-color$|top$|left$|right$|bottom$)/;
   /* v268: margin / text-indent added — a line carrying an inline margin (pasted, or from the browser's own indent) sat one step too far right,
      and Chrome copies it to every new line made from it with Enter (owner's "England" block). Plapp never sets margins in notes itself. */
+  /* v302: background colours don't come along either. Copying a few words makes Chrome bake in the background they sat on — the note's own
+     colour (yellow words in the pink note) or a web page's white. Plapp never colours backgrounds inline itself; the only one kept is the
+     highlight (the look of a highlighted line, on words copied out of one). A line (li) / list never keeps one (its highlight is a class). */
+  const NOTE_HL_BG = ["rgba(255, 255, 255, 0.62)", "rgba(255, 238, 0, 0.62)"];
+  const noteBgJunk = (el, st) => /^(LI|UL|OL)$/.test(el.tagName) || NOTE_HL_BG.indexOf(st.getPropertyValue("background-color").trim()) < 0;
   function cleanNoteStyles(root) {
     let changed = false;
     root.querySelectorAll("[style]").forEach((el) => {
       const st = el.style, kill = [];
-      for (let i = 0; i < st.length; i++) if (NOTE_JUNK_CSS.test(st[i])) kill.push(st[i]);
+      for (let i = 0; i < st.length; i++) if (NOTE_JUNK_CSS.test(st[i]) || (st[i] === "background-color" && noteBgJunk(el, st))) kill.push(st[i]);
       kill.forEach((k) => st.removeProperty(k));
       if (kill.length) changed = true;
       if (!st.length) el.removeAttribute("style");
@@ -4503,6 +4526,7 @@ if (IS_BROWSER) (function () {
     let lines = linesInSelection();
     if (!lines.length) { document.execCommand("insertUnorderedList"); lines = linesInSelection(); }   // plain text → make it a list first
     if (!lines.length) return;
+    lines = lines.filter((li) => !li.classList.contains("nHr"));   // v302: a divider stays a divider
     const allChk = lines.every((li) => li.classList.contains("chk"));
     lines.forEach((li) => li.classList.toggle("chk", !allChk));
   }
@@ -4700,6 +4724,7 @@ if (IS_BROWSER) (function () {
      Such a line is dropped; one that still has sub-items gets its empty line back (a <br>), so its ▾/▸ no longer sits on the line below.
      The line holding the caret is left alone. Only collapsible white space counts as empty (a line with just &nbsp; is visible). */
   function liOwnEmpty(li) {
+    if (li.classList.contains("nHr")) return false;   // v302: a divider has no text, but it is a line
     for (const c of li.childNodes) {
       if (c.nodeType === 3) { if (/[^ \t\n\r\f]/.test(c.data)) return false; }
       else if (c.nodeType === 1 && !isList(c)) { if (c.tagName === "BR" || c.tagName === "IMG" || /[^ \t\n\r\f]/.test(c.textContent) || c.querySelector("br,img")) return false; }
@@ -4749,10 +4774,69 @@ if (IS_BROWSER) (function () {
   const PRIO_CLS = ["pr1", "pr2", "pr3", "pr4", "pr5"], STYLE_CLS = PRIO_CLS.concat(["sBold", "sHl", "sIt"]);
   const PRIO_COL = ["#7b1fa2", "#1a3a8f", "#1f74c9", "#1b6630", "#2e8b38"];
   const STYLE_TG = { bold: "sBold", hl: "sHl", it: "sIt" };
+  /* v302: the lines a line style is for — linesInSelection(), but not a last line the selection only reaches the very start of (a triple-click
+     selects up to the start of the next line), no dividers, and no hidden sub-items of a folded line the selection runs across. */
+  function styleLines() {
+    const lines = linesInSelection(), sel = window.getSelection();
+    if (lines.length > 1 && sel && sel.rangeCount && !sel.isCollapsed) {
+      const r = sel.getRangeAt(0), last = lines[lines.length - 1], pre = document.createRange();
+      pre.selectNodeContents(last);
+      if (pre.comparePoint(r.endContainer, r.endOffset) === 0) { pre.setEnd(r.endContainer, r.endOffset); if (!/\S/.test(pre.toString())) lines.pop(); }
+    }
+    return lines.filter((li) => !li.classList.contains("nHr") && li.getClientRects().length);   // (hidden sub-items of a folded line in between are not touched)
+  }
+  function selCoversLine(li, r) {   // does the range cover all of the line's own text (its sub-items aside)?
+    const own = document.createRange(); own.selectNodeContents(li);
+    const kids = noteKidList(li); if (kids && kids.parentElement === li) own.setEndBefore(kids);
+    const pre = own.cloneRange(), post = own.cloneRange();
+    if (own.comparePoint(r.startContainer, r.startOffset) === 0) pre.setEnd(r.startContainer, r.startOffset); else pre.collapse(true);
+    if (own.comparePoint(r.endContainer, r.endOffset) === 0) post.setStart(r.endContainer, r.endOffset); else post.collapse(false);
+    return !/\S/.test(pre.toString()) && !/\S/.test(post.toString());
+  }
+  /* v302: a line whose whole text the browser made bold / italic (Ctrl+B / Ctrl+I before v302 wrapped it in <b> / <i>; Chrome also keeps such a
+     look as an inline style) counts as a bold / italic line: the inline formatting is taken off and the line gets the class, so a grip tap,
+     Alt+B / Alt+I and Ctrl+B / Ctrl+I all see what you see. Only when ALL of the line's own text has that look — one bold word stays as it is. */
+  const INLINE_STY = { sBold: { tag: /^(B|STRONG)$/, prop: "font-weight", on: (v) => v === "bold" || v === "bolder" || +v >= 600 }, sIt: { tag: /^(I|EM)$/, prop: "font-style", on: (v) => v === "italic" || v === "oblique" } };
+  function liftInlineStyle(li, cls) {
+    const D = INLINE_STY[cls]; if (!D) return false;
+    const kids = noteKidList(li), mine = (n) => !(kids && kids.contains(n));
+    const w = document.createTreeWalker(li, NodeFilter.SHOW_TEXT); let t, any = false;
+    while ((t = w.nextNode())) {
+      if (!mine(t) || !/\S/.test(t.data)) continue;
+      let on = false;
+      for (let el = t.parentElement; el && el !== li; el = el.parentElement) {   // the nearest element that sets the look decides
+        const v = el.style && el.style.getPropertyValue(D.prop);
+        if (v) { on = D.on(v.trim()); break; }
+        if (D.tag.test(el.tagName)) { on = true; break; }
+      }
+      if (!on) return false;
+      any = true;
+    }
+    if (!any) return false;
+    const sel = window.getSelection(), r0 = sel && sel.rangeCount ? sel.getRangeAt(0) : null, keep = r0 ? [r0.startContainer, r0.startOffset, r0.endContainer, r0.endOffset] : null;
+    Array.from(li.querySelectorAll("*")).forEach((el) => {
+      if (!mine(el) || isList(el)) return;
+      if (el.style && el.style.getPropertyValue(D.prop)) { el.style.removeProperty(D.prop); if (!el.style.length) el.removeAttribute("style"); }
+      if (D.tag.test(el.tagName)) el.replaceWith(...el.childNodes);
+    });
+    li.classList.add(cls);
+    if (keep && keep[0].isConnected && keep[2].isConnected) { try { const r = document.createRange(); r.setStart(keep[0], keep[1]); r.setEnd(keep[2], keep[3]); sel.removeAllRanges(); sel.addRange(r); } catch (e) {} }
+    return true;
+  }
+  /* v302: Ctrl+B / Ctrl+I = what a tap on the grip and Alt+B / Alt+I do: bold / italics for the whole line (the cursor's line, or every line of
+     a selection) — so it looks and behaves the same whichever way it was made: Enter starts the next line plain, a grip tap moves bold on to
+     highlight, Ctrl+B again takes it off. Only a selection of part of one line (some words) is made bold / italic on its own, as before; and on
+     a plain (non-list) line, which has no grip, they stay the browser's own. */
+  function noteKeyStyle(kind) {
+    const lines = styleLines(), sel = window.getSelection();
+    const part = lines.length === 1 && sel && sel.rangeCount && !sel.isCollapsed && !selCoversLine(lines[0], sel.getRangeAt(0));
+    if (!lines.length || part) { noteCmd(kind === "bold" ? "bold" : "italic"); return; }
+    styleNoteLines(kind);
+  }
   function styleNoteLines(kind, val) {
     if (!noteCaretNode()) { toast("Tap the line you want to mark first"); return; }
-    let lines = linesInSelection();
-    if (!lines.length) { document.execCommand("insertUnorderedList"); lines = linesInSelection(); }   // plain text → make it a bullet first (like ☐)
+    let lines = styleLines();
+    if (!lines.length) { if (linesInSelection().length) return; document.execCommand("insertUnorderedList"); lines = styleLines(); }   // plain text → make it a bullet first (like ☐)
     if (!lines.length) return;
     snap();
     if (kind === "prio") {
@@ -4760,6 +4844,7 @@ if (IS_BROWSER) (function () {
       lines.forEach((li) => { PRIO_CLS.forEach((x) => li.classList.remove(x)); if (c && !all) li.classList.add(c); });
     } else {
       const c = STYLE_TG[kind]; if (!c) return;
+      lines.forEach((li) => liftInlineStyle(li, c));   // v302: a line bolded by the browser counts as bold
       const all = lines.every((li) => li.classList.contains(c));
       lines.forEach((li) => li.classList.toggle(c, !all));
     }
@@ -4768,8 +4853,10 @@ if (IS_BROWSER) (function () {
   // v234: a tap on a line's ⠿ grip cycles bold → highlight → italics → plain (only that line; priority colour untouched).
   // A combination set via Aa / Alt-keys moves on from its "highest" member: anything bold → highlight, else highlight → italics, else italics → plain.
   function cycleLineStyle(li) {
-    const c = li.classList, next = c.contains("sBold") ? "sHl" : c.contains("sHl") ? "sIt" : c.contains("sIt") ? null : "sBold";
+    if (li.classList.contains("nHr")) return;   // v302: a divider has no text to style
     snap();
+    liftInlineStyle(li, "sBold"); liftInlineStyle(li, "sIt");   // v302: bold / italics made with Ctrl+B / Ctrl+I before v302 count too
+    const c = li.classList, next = c.contains("sBold") ? "sHl" : c.contains("sHl") ? "sIt" : c.contains("sIt") ? null : "sBold";
     c.remove("sBold", "sHl", "sIt"); if (next) c.add(next);
     if (!li.getAttribute("class")) li.removeAttribute("class");
     decorateNoteLists(); saveNoteHtml(); commit(); paintStylePop();
@@ -4874,6 +4961,60 @@ if (IS_BROWSER) (function () {
     noteMdLast = entry ? { li, entry, html: body.innerHTML } : null;
     return true;
   }
+  /* v302: divider. A line holding nothing but three or more of the same * - _ = (– —) — v303: or d — spaces between allowed ("***", "---", "* * *"),
+     becomes a divider when Enter is pressed on it (as in Word / Markdown), and Enter goes on to a new, empty line below it (kind: noteHrKind).
+     A list line becomes <li class="nHr" contenteditable="false"> — no text, so the cursor can't land in it; its grip drags it like any line,
+     and Backspace at the start of the line below (or selecting across it and deleting) removes it. A plain line becomes an <hr> (Chrome's
+     own horizontal rule). Ctrl+Z gives the typed characters back. Called from beforeinput (insertParagraph); true = done, cancel the Enter. */
+  // v303: which divider — "***" stars, "---" / "___" (or dashes) one bold line, "===" / "ddd" (a phone keyboard may make it "Ddd") a double line.
+  // Spaces between the characters are allowed ("* * *"). Returns the class for the kind ("" = double), or null if the text isn't a divider.
+  function noteHrKind(t) {
+    const c = (t || "").replace(/[ \u00a0]/g, "");
+    return /^\*{3,}$/.test(c) ? "hrS" : /^(_{3,}|[-\u2013\u2014]{3,})$/.test(c) ? "hrL" : /^(={3,}|[dD]{3,})$/.test(c) ? "" : null;
+  }
+  function noteHrEnter() {
+    const body = $("noteBody"), sel = window.getSelection(); if (!sel || !sel.rangeCount || !sel.isCollapsed) return false;
+    const n = noteCaretNode(); if (!n) return false;
+    let li = (n.nodeType === 1 ? n : n.parentElement).closest("li"); if (li && !body.contains(li)) li = null;
+    if (li) {
+      const kind = noteHrKind(ownText(li));
+      if (li.classList.contains("collapsed") || kind == null) return false;
+      const kids = noteKidList(li), inner = !!kids && kids.parentElement === li, chk = li.classList.contains("chk");
+      Array.from(li.childNodes).forEach((c) => { if (c !== kids) c.remove(); });
+      ["chk"].concat(STYLE_CLS).forEach((c) => li.classList.remove(c));
+      li.classList.add("nHr"); if (kind) li.classList.add(kind); li.setAttribute("contenteditable", "false");
+      const nl = document.createElement("li"); if (chk) nl.className = "chk"; nl.appendChild(document.createElement("br"));
+      if (kids) kids.insertBefore(nl, kids.firstChild);   // its sub-items are open (a folded line isn't converted): the new line is the first of them
+      else li.parentNode.insertBefore(nl, li.nextSibling);
+      placeCaret(nl, false);
+      return true;
+    }
+    // a plain line: Chrome knows where its paragraph starts and ends
+    const caret = sel.getRangeAt(0).cloneRange(); let pre, post;
+    try {
+      sel.modify("extend", "backward", "paragraphboundary"); pre = sel.getRangeAt(0).cloneRange();
+      sel.removeAllRanges(); sel.addRange(caret.cloneRange()); sel.modify("extend", "forward", "paragraphboundary"); post = sel.getRangeAt(0).cloneRange();
+    } catch (e) { pre = null; }
+    sel.removeAllRanges(); sel.addRange(caret.cloneRange());
+    const kind = pre && post ? noteHrKind(pre.toString() + post.toString()) : null;
+    if (!pre || !post || !body.contains(pre.startContainer) || !body.contains(post.endContainer) || kind == null) return false;
+    // select the line's characters — from its start, and past the cursor only character by character (the paragraph range can reach over
+    // the line break into the next line)
+    const all = document.createRange(); all.setStart(pre.startContainer, pre.startOffset); all.setEnd(caret.startContainer, caret.startOffset);
+    sel.removeAllRanges(); sel.addRange(all);
+    for (let k = post.toString().length; k > 0; k--) sel.modify("extend", "forward", "character");
+    document.execCommand("insertHorizontalRule");
+    // the cursor goes to a new, empty line right below the rule (Chrome puts it straight before whatever follows, and drops a line break there)
+    const hr = (() => { const s2 = window.getSelection(), c = s2.rangeCount ? s2.getRangeAt(0).startContainer : null, o = s2.rangeCount ? s2.getRangeAt(0).startOffset : 0;
+      const prev = c && c.nodeType === 1 ? c.childNodes[o - 1] : null; return prev && prev.tagName === "HR" ? prev : null; })();
+    if (hr) {
+      if (kind) hr.className = kind;
+      let br = hr.nextSibling;
+      if (!br || br.nodeName !== "BR") { br = document.createElement("br"); hr.parentNode.insertBefore(br, hr.nextSibling); }
+      const r = document.createRange(); r.setStartBefore(br); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+    }
+    return true;
+  }
   // Chrome "preserves" a line's look when lines merge (Backspace/Delete) or split by wrapping text in <span style="color:…; font-weight:700…">.
   // Those spans would make a line style stick (Alt+B could no longer remove it), so unwrap any span whose inline style is only our line-style
   // values (or the plain defaults): the merged text simply takes its line's style, as in Google Docs / Keep. Pasted styles with other values stay.
@@ -4896,8 +5037,8 @@ if (IS_BROWSER) (function () {
     const pop = document.createElement("div"); pop.className = "nPop sPop";
     pop.innerHTML = '<div class="sRow"><button class="sPr sPr0" data-p="0" title="No priority colour (Alt+0)">&#8856;</button>' +
       PRIO_COL.map((c, i) => '<button class="sPr" data-p="' + (i + 1) + '" style="background:' + c + '" title="Priority ' + (i + 1) + (i === 0 ? " (highest)" : i === 4 ? " (lowest)" : "") + " — Alt+" + (i + 1) + '">' + (i + 1) + "</button>").join("") + "</div>" +
-      '<div class="sRow"><button class="sTg" data-s="bold" title="Bold — Alt+B"><b>B</b></button><button class="sTg" data-s="hl" title="Highlight — Alt+H"><span class="hlSw">ab</span></button><button class="sTg" data-s="it" title="Italics — Alt+I"><i>I</i></button></div>' +
-      '<div class="sHint">For the line(s) at the cursor. Same button again = off. Keys: Alt+1…5 / Alt+0, Alt+B, Alt+H, Alt+I. Move a line: drag its &#10303; grip, or Alt+Shift+&#8593;/&#8595;. Tap the grip: bold &rarr; highlight &rarr; italics &rarr; plain.</div>';
+      '<div class="sRow"><button class="sTg" data-s="bold" title="Bold — Alt+B or Ctrl+B"><b>B</b></button><button class="sTg" data-s="hl" title="Highlight — Alt+H"><span class="hlSw">ab</span></button><button class="sTg" data-s="it" title="Italics — Alt+I or Ctrl+I"><i>I</i></button></div>' +
+      '<div class="sHint">For the line(s) at the cursor. Same button again = off. Keys: Alt+1…5 / Alt+0, Alt+B (or Ctrl+B), Alt+H, Alt+I (or Ctrl+I). Move a line: drag its &#10303; grip, or Alt+Shift+&#8593;/&#8595;. Tap the grip: bold &rarr; highlight &rarr; italics &rarr; plain.</div>';
     $("notePanel").appendChild(pop);
     pop.querySelectorAll("button").forEach((b) => {
       b.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the caret in the note (and the phone keyboard as it is)
@@ -4986,7 +5127,7 @@ if (IS_BROWSER) (function () {
     if (keep) { try { const r = document.createRange(); r.setStart(keep[0], keep[1]); r.setEnd(keep[2], keep[3]); sel.removeAllRanges(); sel.addRange(r); } catch (e) {} }
     return true;
   }
-  const foldInFoldCol = (li) => li.classList.contains("hasKids") && (li.classList.contains("chk") || !!(li.parentElement && li.parentElement.tagName === "OL"));   // ▾ sits in the fold column (its marker is a box / number)
+  const foldInFoldCol = (li) => li.classList.contains("hasKids") && (li.classList.contains("chk") || li.classList.contains("nHr") || !!(li.parentElement && li.parentElement.tagName === "OL"));   // ▾ sits in the fold column (its marker is a box / number)
   function gripHit(li, x, y) {   // the ⠿ grip sits left of the fold column, first line only; where the fold column is empty it counts as grip too (bigger target)
     const r = li.getBoundingClientRect(), c = noteCols(li);
     return x >= r.left - c.fd - c.gw - 2 && x < r.left - (foldInFoldCol(li) ? c.fd : 0) + 1 && y >= r.top && y < r.top + c.lh + 3;
@@ -5248,7 +5389,12 @@ if (IS_BROWSER) (function () {
     const r = sel.getRangeAt(0).cloneRange(); if (r.collapsed || !body.contains(r.commonAncestorContainer)) return null;
     extendOverFolded(r);
     const hit = Array.from(body.querySelectorAll("li.collapsed")).some((li) => { const k = noteKidList(li); return k && noteFoldCovered(r, li, k); });
-    return hit ? r : null;
+    if (!hit) return null;
+    // v303: a selection of just a folded line's text (Shift+End, double-click, a phone's long-press) lies inside that line: take the line itself,
+    // so the copy is a whole line — it pastes as its own line, folded, instead of joining the line it is pasted into
+    { const ca = r.commonAncestorContainer, el = ca.nodeType === 1 ? ca : ca.parentElement, li = el && el.closest("li"), k = li && body.contains(li) && li.classList.contains("collapsed") ? noteKidList(li) : null;
+      if (k && noteFoldCovered(r, li, k)) { r.setStartBefore(li); r.setEndAfter(k.parentElement === li ? li : k); } }
+    return r;
   }
   function noteClipData(r) {   // { html, text } of a range, hidden lines of whole folded lines included, folds as data-fold
     const stay = [];   // hidden lists of folded lines that are only partly selected: not part of the copy (they stay where they are)
@@ -5258,6 +5404,7 @@ if (IS_BROWSER) (function () {
     let ctx = r.commonAncestorContainer; ctx = ctx.nodeType === 1 ? ctx : ctx.parentElement;
     const list = ctx.closest("ul,ol"), wrap = list && $("noteBody").contains(list) && Array.from(frag.childNodes).some((n) => n.nodeName === "LI") ? document.createElement(list.tagName) : null;   // list items need their list around them
     (wrap ? (box.appendChild(wrap), wrap) : box).appendChild(frag);
+    { const c = wrap || box, last = c.lastElementChild; if (last && last.tagName === "LI" && !last.textContent.trim() && !last.querySelector("li,img")) last.remove(); }   // a selection reaching the start of the next line (triple-click) → no empty extra line (v303: before the plain text is made, so it has no empty last line either)
     const lines = [];
     const walk = (node, depth) => {
       for (const n of Array.from(node.childNodes)) {
@@ -5268,7 +5415,6 @@ if (IS_BROWSER) (function () {
       }
     };
     walk(box, 0);
-    { const c = wrap || box, last = c.lastElementChild; if (last && last.tagName === "LI" && !last.textContent.trim() && !last.querySelector("li,img")) last.remove(); }   // a selection reaching the start of the next line (triple-click) → no empty extra line
     cleanNoteStyles(box);
     return { html: box.innerHTML, text: lines.length ? lines.join("\n") : r.toString() };
   }
@@ -5282,14 +5428,39 @@ if (IS_BROWSER) (function () {
     $("noteBody").querySelectorAll("li[data-fold]").forEach((li) => { li.removeAttribute("data-fold"); if (noteKidList(li)) { li.classList.add("collapsed"); any = true; } });
     if (any) { decorateNoteLists(); saveNoteHtml(); }
   }
+  /* v303: Ctrl+C / Ctrl+X with nothing selected — just the cursor in a list line — copy / cut that whole line with everything under it, folded
+     or open (as in code editors), so a folded list is copied or moved in one go; it pastes as lines of their own, folded as before. A cut takes
+     the line out and puts the cursor at the start of the next line. On a plain (non-list) line nothing happens, as before. */
+  function noteLineUnit() {
+    const sel = getSelection(); if (!sel || !sel.rangeCount || !sel.isCollapsed) return null;
+    const n = noteCaretNode(); if (!n) return null;
+    const li = (n.nodeType === 1 ? n : n.parentElement).closest("li"); if (!li || !$("noteBody").contains(li) || li.classList.contains("nHr")) return null;
+    const u = unitOf(li), r = document.createRange(); r.setStartBefore(li); r.setEndAfter(u.sib || li);
+    return { r, li, sib: u.sib };
+  }
+  function noteCutLineUnit(L) {
+    const body = $("noteBody"), line = (x) => x && x.tagName === "LI" && !x.classList.contains("nHr");
+    let next = (L.sib || L.li).nextElementSibling; while (next && !line(next)) next = next.nextElementSibling;
+    let prev = L.li.previousElementSibling; while (prev && !line(prev)) prev = prev.previousElementSibling;
+    const list = L.li.parentElement, owner = isList(list) ? noteListOwner(list) : null;
+    L.li.remove(); if (L.sib) L.sib.remove();
+    if (isList(list) && !list.querySelector("li")) list.remove();
+    if (next && body.contains(next)) placeCaret(next, false);
+    else if (prev && body.contains(prev)) caretToLineEnd(prev);
+    else if (owner && body.contains(owner)) caretToLineEnd(owner);
+    else { body.focus(); placeCaret(body, true); }
+    decorateNoteLists(); saveNoteHtml();
+  }
   $("noteBody").addEventListener("copy", (e) => {
-    const r = noteClipRange(); if (!r || !e.clipboardData) return;
+    const L = noteLineUnit(), r = L ? L.r : noteClipRange(); if (!r || !e.clipboardData) return;
     const d = noteClipData(r); e.preventDefault(); e.clipboardData.setData("text/html", d.html); e.clipboardData.setData("text/plain", d.text);
+    if (L) toast("Copied the line" + (noteKidList(L.li) ? " with everything under it" : ""));
   });
   $("noteBody").addEventListener("cut", (e) => {
-    const r = noteClipRange(); if (!r || !e.clipboardData) return;
+    const L = noteLineUnit(), r = L ? L.r : noteClipRange(); if (!r || !e.clipboardData) return;
     const d = noteClipData(r); e.preventDefault(); e.clipboardData.setData("text/html", d.html); e.clipboardData.setData("text/plain", d.text);
-    noteSnap("cut", true); nhDirty.add(curNote().id); nhCapture(true, "Before a cut"); noteClipDelete(r);
+    noteSnap("cut", true); nhDirty.add(curNote().id); nhCapture(true, "Before a cut");
+    if (L) noteCutLineUnit(L); else noteClipDelete(r);
   });
   // Dragging selected text within the note is done by Plapp too: Chrome's own move deleted the source and then sometimes inserted nothing
   // (whole lines dropped at the end of a later line → the text was gone), and it can't carry hidden lines. Drops from elsewhere stay native.
@@ -5342,6 +5513,23 @@ if (IS_BROWSER) (function () {
     if (!r || !$("noteBody").contains(r.startContainer) || /^(history|format)/.test(t) || (/^insert(Text|CompositionText)$/.test(t) && r.collapsed)) return;   // typing at the cursor (also a phone keyboard's word) touches nothing else
     noteFoldGuardArm(r, /^delete/.test(t));
   }, true);
+  // v302: the cursor never rests between two lines of a list — a click on a divider puts it there, and typing would then write outside any
+  // line. It goes to the start of the line below instead (past further dividers), or else to the end of the line above.
+  document.addEventListener("selectionchange", () => {
+    const body = $("noteBody"), sel = window.getSelection(); if (!body || !sel || !sel.rangeCount || !sel.isCollapsed) return;
+    const r = sel.getRangeAt(0), c = r.startContainer;
+    if (c.nodeType !== 1 || !/^(UL|OL)$/.test(c.tagName) || !body.contains(c)) return;
+    const kids = Array.from(c.childNodes), line = (n) => n && n.nodeType === 1 && n.tagName === "LI" && !n.classList.contains("nHr");
+    let i = r.startOffset; while (i < kids.length && !line(kids[i]) && !(kids[i].nodeType === 1 && /^(UL|OL)$/.test(kids[i].tagName))) i++;
+    if (line(kids[i])) { placeCaret(kids[i], false); return; }
+    let j = r.startOffset - 1; while (j >= 0 && !line(kids[j])) j--;
+    if (j >= 0) caretToLineEnd(kids[j]);
+  });
+  // v302: "***" / "---" / "___" + Enter → divider line (noteHrEnter)
+  $("noteBody").addEventListener("beforeinput", (e) => {
+    if (e.inputType !== "insertParagraph" || !noteHrEnter()) return;
+    e.preventDefault(); decorateNoteLists(); saveNoteHtml();
+  });
   // Backspace at the start of a line whose line above is empty (or Delete at the end of an empty line): just drop the empty line,
   // so the remaining line keeps its own style (the browser would merge it into the empty, unstyled line).
   $("noteBody").addEventListener("beforeinput", (e) => {
@@ -5354,7 +5542,7 @@ if (IS_BROWSER) (function () {
     const r = document.createRange(); r.selectNodeContents(li);
     if (e.inputType === "deleteContentBackward") {
       r.setEnd(sel.anchorNode, sel.anchorOffset); if (r.toString() !== "") return;   // caret not at the start of the line
-      const prev = li.previousElementSibling; if (!prev || prev.tagName !== "LI" || !empty(prev) || prev.classList.contains("chk") !== li.classList.contains("chk")) return;
+      const prev = li.previousElementSibling; if (!prev || prev.tagName !== "LI" || !empty(prev) || (!prev.classList.contains("nHr") && prev.classList.contains("chk") !== li.classList.contains("chk"))) return;
       e.preventDefault(); prev.remove();
     } else {
       if (!empty(li) || (kids && kids.parentElement === li)) return;
@@ -5401,8 +5589,8 @@ if (IS_BROWSER) (function () {
       if (e.shiftKey && (e.key === "9" || e.key === "(" || e.code === "Digit9")) { e.preventDefault(); noteCmd("check"); return; }
       if (e.shiftKey) return;
       const k = e.key.toLowerCase();
-      if (k === "b") { e.preventDefault(); noteCmd("bold"); }
-      else if (k === "i") { e.preventDefault(); noteCmd("italic"); }
+      if (k === "b") { e.preventDefault(); noteKeyStyle("bold"); }   // v302: the whole line, like the grip (see noteKeyStyle)
+      else if (k === "i") { e.preventDefault(); noteKeyStyle("it"); }
       else if (k === "h") { e.preventDefault(); noteCmd("pink"); }
     }
   });
@@ -6042,7 +6230,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v301";
+  const BUILD = "v304";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
