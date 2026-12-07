@@ -1114,6 +1114,8 @@ body:not(.mv) #notePanel > #noteTools2 { justify-content: flex-end; align-self: 
 #topBar #syncBtn { display: inline-flex; align-items: center; justify-content: center; }
 #topBar #syncDot { width: 11px; height: 11px; }
 #topBar #rbUndo, #topBar #rbRedo { font-size: 15px; }
+#topBar #ftBtn { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+#topBar #ftBtn.on { background: #d3eeea; }
 body.mv #topBar { display: none !important; }
 /* side bar: table — teal divider — streaks — teal divider — deadlines */
 .rbDiv { flex-shrink: 0; height: 4px; margin: 0 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(15,156,141,0.15), #0f9c8d 18%, #0f9c8d 82%, rgba(15,156,141,0.15)); }
@@ -1188,12 +1190,14 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 .poolTimerPill.inkDark .ptSince { color: rgba(26,26,26,0.72); }
 .poolTimerPill.inkDark .ptSince .ptStartIn { color: rgba(26,26,26,0.9); }
 .poolTimerPill.inkDark .ptSince .ptStartIn:focus { color: #1f2328; }
+#noteDock > #noteTools2 { justify-content: flex-end; padding: 8px 0 2px; }   /* v306: after the last note */
 /* ── v287 (owner request 3 Dec 2026): dark side bar (Stretch table + note); streak tracker + deadlines in a dark panel over half of two days ── */
 @media (min-width: 761px) {
   body:not(.mv) #rightBar, body:not(.mv) #pairPanel { --bg: #3e434a; --panel: #484e56; --panel2: #535a63; --ink: #eef0f3; --ink2: #c9ced5; --ink3: #a0a7b0;
     --line: rgba(255,255,255,0.15); --line2: rgba(255,255,255,0.08); background: var(--bg); color: var(--ink); }
   body:not(.mv) #rightBar :is(#noteDock, #tickedWrap) { --bg: #ffffff; --panel: #f5f6f8; --panel2: #eceef1; --ink: #1f2328; --ink2: #5b626b; --ink3: #8b919a;
     --line: rgba(0,0,0,0.09); --line2: rgba(0,0,0,0.05); color: var(--ink); }   /* the note itself stays a light sheet */
+  body:not(.mv) #rightBar #noteDock > #noteTools2 { --panel: #484e56; --panel2: #535a63; --ink: #eef0f3; --ink2: #c9ced5; --line: rgba(255,255,255,0.15); }   /* v306: the buttons sit on the dark ground, not on a note */
   body.pairGrid #rbDiv3 { display: none; }
   body.pairGrid #notePanel { flex: 1 1 auto; min-height: 240px; display: flex; flex-direction: column; }
   body.pairGrid #noteDock { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
@@ -1235,6 +1239,7 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
       <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
       <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
       <div id="tbTimer"></div>
+      <button class="iconBtn" id="ftBtn" title="Floating countdown: a small window that stays on top of all other windows" style="display:none"><svg viewBox="-10 -10 20 20" width="19" height="19" aria-hidden="true"><circle r="8.6" fill="#fff" stroke="#3a3f46" stroke-width="1.6"/><path d="M0 0V-7A7 7 0 1 1 -7 0Z" fill="#0f9c8d"/></svg></button>
       <form id="cmdForm" autocomplete="off">
         <input id="cmdInput" placeholder="&#9638; Scheduler" autocomplete="off">
         <div id="cmdHelp">
@@ -1432,7 +1437,7 @@ create policy "planner anon access" on plans
   </details>
 
   <h3>Tips</h3>
-  <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right end of the note's toolbar) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. To make other words a link: select them and paste the address over them, or press <b>Ctrl+K</b> (phone: the &#128279; button). To change or remove a link: Alt+click it, or Ctrl+K / &#128279; with the cursor in it. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → highlight → italics → plain, or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: priority colours 1–5 (Alt+1…5, Alt+0 = none), bold (Alt+B), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
+  <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right end of the note's toolbar) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. To make other words a link: select them and paste the address over them, or press <b>Ctrl+K</b> (phone: the &#128279; button). To change or remove a link: Alt+click it, or Ctrl+K / &#128279; with the cursor in it. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → highlight → italics → plain, or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: priority colours 1–5 (Alt+1…5, Alt+0 = none), bold (Alt+B), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). Floating countdown: the disc button next to the timer opens a small window that stays on top of all other windows (click / drag its rim = minutes, click the disc = pause). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
 
   <h3>Data</h3>
   <div class="btnRow">
@@ -1530,7 +1535,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v305 */
+/* build v306 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -5183,12 +5188,17 @@ if (IS_BROWSER) (function () {
       PRIO_COL.map((c, i) => '<button class="sPr" data-p="' + (i + 1) + '" style="background:' + c + '" title="Priority ' + (i + 1) + (i === 0 ? " (highest)" : i === 4 ? " (lowest)" : "") + " — Alt+" + (i + 1) + '">' + (i + 1) + "</button>").join("") + "</div>" +
       '<div class="sRow"><button class="sTg" data-s="bold" title="Bold — Alt+B or Ctrl+B"><b>B</b></button><button class="sTg" data-s="hl" title="Highlight — Alt+H"><span class="hlSw">ab</span></button><button class="sTg" data-s="it" title="Italics — Alt+I or Ctrl+I"><i>I</i></button></div>' +
       '<div class="sHint">For the line(s) at the cursor. Same button again = off. Keys: Alt+1…5 / Alt+0, Alt+B (or Ctrl+B), Alt+H, Alt+I (or Ctrl+I). Move a line: drag its &#10303; grip, or Alt+Shift+&#8593;/&#8595;. Tap the grip: bold &rarr; highlight &rarr; italics &rarr; plain.</div>';
-    $("notePanel").appendChild(pop);
+    (MV ? $("notePanel") : document.body).appendChild(pop);
     pop.querySelectorAll("button").forEach((b) => {
       b.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the caret in the note (and the phone keyboard as it is)
       b.addEventListener("click", () => { if (b.dataset.p != null) styleNoteLines("prio", +b.dataset.p); else styleNoteLines(b.dataset.s); });
     });
-    const tb = $("noteTools2"); pop.style.top = (tb.offsetTop + tb.offsetHeight + 4) + "px";
+    const tb = $("noteTools2");
+    if (MV) pop.style.top = (tb.offsetTop + tb.offsetHeight + 4) + "px";
+    else {   // v306: right above its button (below it if there's no room) — since v288, with the buttons at the bottom, it opened off the screen
+      const q = tb.querySelector('[data-nc="style"]').getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+      Object.assign(pop.style, { position: "fixed", zIndex: 95, right: "auto", left: Math.max(8, Math.min(window.innerWidth - pw - 8, q.right - pw)) + "px", top: Math.max(8, q.top - ph - 6 >= 8 ? q.top - ph - 6 : Math.min(window.innerHeight - ph - 8, q.bottom + 6)) + "px" });
+    }
     paintStylePop();
   }
   function paintStylePop() {   // show the state of the line at the cursor
@@ -6388,7 +6398,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v305";
+  const BUILD = "v306";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7084,10 +7094,17 @@ if (IS_BROWSER) (function () {
     renderNoteStack();
   }
   let nsSig = "", nsActive = null, nsKeepScroll = false;
+  // v306 (owner): with the notes one below the other, the tool buttons come after the last note and scroll with the notes (v288: always visible
+  // at the bottom of the side bar). A single note (☰ off, narrow window) keeps them right under it.
+  function placeNoteTools(stacked) {
+    const t = $("noteTools2"), dock = $("noteDock"), np = $("notePanel"); if (MV || !t || !dock || !np) return;
+    if (stacked ? dock.lastElementChild !== t : t.parentElement !== np) (stacked ? dock : np).appendChild(t);
+  }
   function renderNoteStack() {
     const dock = $("noteDock"), body = $("noteBody"); if (!dock || !body) return;
     const on = layoutMode === "pairGrid" && ui.noteStack !== false && !MV;
     document.body.classList.toggle("noteStack", on);
+    placeNoteTools(on);
     const sb = $("noteTools2") && $("noteTools2").querySelector('[data-nc="stack"]');
     if (sb) { sb.classList.toggle("on", on); sb.style.display = layoutMode !== "classic" ? "" : "none"; sb.title = on ? "Show only the selected note" : "All notes one below the other (scroll down to reach the next one)"; }
     if (!on) { dock.querySelectorAll(".nsHd, .nsPrev").forEach((e) => e.remove()); nsSig = ""; return; }
@@ -7104,6 +7121,7 @@ if (IS_BROWSER) (function () {
       else if (i === ai) dock.insertBefore(hdOf(n, i), body);
       else { dock.appendChild(hdOf(n, i)); dock.appendChild(pvOf(n)); }
     });
+    placeNoteTools(on);
     if (nsActive !== cn.id) {   // a different note was selected (tab): bring its heading to the top — unless it was clicked in the list
       const first = nsActive === null; nsActive = cn.id;
       if (!first && !nsKeepScroll) { const hd = dock.querySelector('.nsHd[data-nid="' + cn.id + '"]'); if (hd) dock.scrollTop = Math.max(0, dock.scrollTop + hd.getBoundingClientRect().top - dock.getBoundingClientRect().top - 2); }
@@ -7122,6 +7140,98 @@ if (IS_BROWSER) (function () {
     if (r && body.contains(r.startContainer)) { r.collapse(true); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
     else { placeCaret(body, !pt ? false : true); if (!pt) { const hd = dock.querySelector('.nsHd[data-nid="' + id + '"]'); if (hd) dock.scrollTop = Math.max(0, dock.scrollTop + hd.getBoundingClientRect().top - dock.getBoundingClientRect().top - 2); } }
   }
+  /* ── v306 (owner request 7 Dec 2026): floating countdown ──
+     The disc button in the top bar opens a small window that stays above all other windows (Chrome's Document Picture-in-Picture; the button
+     isn't shown where the browser lacks it, e.g. on phones). A disc on a 60-minute dial shrinks as time passes. Click / drag on the rim = set
+     the minutes, number buttons = start with that many, click the disc = pause / go on; mouse wheel or ↑ ↓ = ± 1 min; space = pause. At the
+     end: three soft notes (🔔 switches them off) and the window pulses, counting how far over it is; a click resets it.
+     It is a plain countdown — nothing is recorded; it has nothing to do with Plapp's time tracking.
+     Closing the window doesn't stop it: opened again in time (also after a reload), it shows what is left; but a closed one doesn't ring.
+     The window ticks with its own timers (it is always visible, so Chrome doesn't slow them down as in a background tab).
+     ui.ftMin = minutes last set, ui.ftEnd = when the running one ends, ui.ftMute (all per device). The disc turns orange for the last fifth (at most the last 5 minutes). */
+  const FT_R = 74, FT_MAX = 60;
+  const ftMin = () => Math.max(1, Math.min(FT_MAX, Math.round(+ui.ftMin) || 25));
+  const ft = { win: null, end: +ui.ftEnd > Date.now() ? +ui.ftEnd : 0, left: 0, rang: false, audio: null, drag: null };   // end: running until (0 = not running); left: ms left while it isn't
+  ft.left = ftMin() * 60000;
+  const ftLeft = () => (ft.end ? ft.end - Date.now() : ft.left);
+  function ftKeep() { if ((ui.ftEnd || 0) !== ft.end) { ui.ftEnd = ft.end; } saveUI(); }
+  function ftRun(ms) { ft.end = Date.now() + ms; ft.rang = false; ftKeep(); ftDraw(); }
+  function ftSet(min) { ui.ftMin = Math.max(1, Math.min(FT_MAX, min)); ftRun(ui.ftMin * 60000); }
+  function ftToggle() {   // over → back to the start; running → pause; else go (on)
+    const l = ftLeft();
+    if (ft.end && l > 0) { ft.left = l; ft.end = 0; } else if (ft.end) { ft.left = ftMin() * 60000; ft.end = 0; } else { ftRun(ft.left); return; }
+    ftKeep(); ftDraw();
+  }
+  function ftNudge(d) {
+    const l = Math.max(0, ftLeft()), n = Math.min(FT_MAX * 60000, l + d * 60000); if (n <= 0) return;
+    if (ft.end) ftRun(n); else { ft.left = n; ftDraw(); }
+  }
+  function ftChime() {
+    if (ui.ftMute || !ft.audio) return;
+    const C = ft.audio, play = () => [0, 2.4].forEach((t0) => [659.3, 784, 987.8].forEach((f, i) => {
+      const o = C.createOscillator(), g = C.createGain(), t = C.currentTime + 0.05 + t0 + i * 0.32;
+      o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.28, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      o.connect(g); g.connect(C.destination); o.start(t); o.stop(t + 1.2);
+    }));
+    try { const r = C.resume(); if (r && r.then) r.then(() => { play(); setTimeout(() => C.suspend(), 8000); }, () => {}); } catch (e) {}
+  }
+  function ftDraw() {
+    const w = ft.win; if (!w || w.closed) return;
+    const D = w.document, l = ftLeft(), over = !!ft.end && l <= 0, ms = Math.max(0, l), fr = Math.min(1, ms / (FT_MAX * 60000)), a = fr * 2 * Math.PI;
+    if (over && !ft.rang) { ft.rang = true; ftChime(); }
+    const x = (FT_R * Math.sin(a)).toFixed(2), y = (-FT_R * Math.cos(a)).toFixed(2);
+    D.getElementById("wedge").setAttribute("d", fr >= 0.9999 ? "M0 " + -FT_R + "A" + FT_R + " " + FT_R + " 0 1 1 -0.01 " + -FT_R + "Z" : fr <= 0 ? "" : "M0 0V" + -FT_R + "A" + FT_R + " " + FT_R + " 0 " + (fr > 0.5 ? 1 : 0) + " 1 " + x + " " + y + "Z");
+    const sec = Math.ceil(ms / 1000), big = over ? "+" + (l > -60000 ? Math.floor(-l / 1000) : Math.floor(-l / 60000)) : sec <= 59 ? String(sec) : String(Math.ceil(sec / 60)), unit = (over ? l > -60000 : sec <= 59) ? "s" : "min";
+    const put = (id, t) => { const el = D.getElementById(id); if (el.textContent !== t) el.textContent = t; };
+    put("num", big); put("unit", unit); put("st", over ? "time's up" : ft.end ? "❚❚" : "▶");
+    D.body.className = (over ? "over" : ft.end || ft.drag ? "run" : "still") + (!over && ms <= Math.min(5, ftMin() / 5) * 60000 ? " soon" : "");
+    D.getElementById("snd").textContent = ui.ftMute ? "🔕" : "🔔";
+    D.title = over ? "Time's up" : big + " " + unit;
+  }
+  function ftBuild(w) {
+    const D = w.document, st = D.createElement("style");
+    st.textContent = "*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#fff;color:#1f2328;font:600 12px system-ui,'Segoe UI',sans-serif;user-select:none;overflow:hidden}" +
+      "svg{flex:1 1 0;min-height:0;width:100%;display:block;padding:4px;touch-action:none}#rim{fill:transparent;cursor:grab}#face{fill:#eef1f4}#wedge{fill:#0f9c8d;pointer-events:none}.soon #wedge{fill:#e8892b}.still #wedge{opacity:.45}" +
+      ".tk{stroke:#7a828c;stroke-width:1}.tk.q{stroke:#3a3f46;stroke-width:1.8}.nb{font-size:11px;font-weight:700;fill:#3a3f46;text-anchor:middle;dominant-baseline:central;pointer-events:none}.tk{pointer-events:none}" +
+      "#mid{cursor:pointer}#hub{fill:#fff;pointer-events:none}#num{font-size:25px;font-weight:800;text-anchor:middle}#unit,#st{font-size:8.5px;text-anchor:middle;fill:#6a727c}#num,#unit,#st{pointer-events:none}" +
+      "#row{display:flex;gap:3px;padding:0 5px 5px;flex:none}#row button{flex:1 1 0;min-width:0;height:24px;padding:0;border:1px solid #cfd5db;border-radius:6px;background:#f5f6f8;color:#1f2328;font:inherit;cursor:pointer}#row button:hover{background:#d3eeea}" +
+      "@media (max-height:150px){#row{display:none}}" +
+      "@keyframes pls{50%{background:#ffd9cf}}.over{animation:pls 1.4s ease-in-out infinite}.over #face{fill:#f4b5a5}.over #num,.over #st{fill:#b3261e}";
+    D.head.appendChild(st);
+    let dial = "";
+    for (let m = 0; m < 60; m++) { const t = m * Math.PI / 30, s = Math.sin(t), c = -Math.cos(t), q = m % 5 === 0; dial += '<line class="tk' + (q ? " q" : "") + '" x1="' + (s * 76.5).toFixed(2) + '" y1="' + (c * 76.5).toFixed(2) + '" x2="' + (s * (q ? 81.5 : 79.5)).toFixed(2) + '" y2="' + (c * (q ? 81.5 : 79.5)).toFixed(2) + '"/>'; if (q) dial += '<text class="nb" x="' + (s * 90).toFixed(2) + '" y="' + (c * 90).toFixed(2) + '">' + (m || 60) + "</text>"; }
+    D.body.innerHTML = '<svg viewBox="-100 -100 200 200"><circle id="rim" r="99"/><circle id="face" r="' + FT_R + '" pointer-events="none"/><path id="wedge"/>' + dial + '<circle id="mid" r="58" fill="transparent"/><circle id="hub" r="30"/><text id="num" y="4"></text><text id="unit" y="14"></text><text id="st" y="-18"></text></svg>' +
+      '<div id="row">' + [5, 10, 15, 25, 45, 60].map((m) => '<button data-m="' + m + '" title="Start ' + m + ' minutes">' + m + "</button>").join("") + '<button id="snd" title="Sound at the end: on / off"></button></div>';
+    const svg = D.querySelector("svg");
+    D.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => { ftSet(+b.dataset.m); b.blur(); }));
+    D.getElementById("snd").addEventListener("click", (e) => { ui.ftMute = !ui.ftMute; saveUI(); ftDraw(); e.currentTarget.blur(); });
+    D.getElementById("mid").addEventListener("click", ftToggle);
+    // the rim: minutes = the angle (clockwise from the top), dragging can't slip past 60 / 0; it starts on release
+    const at = (e) => {
+      const q = svg.getBoundingClientRect(), t = Math.atan2(e.clientX - q.left - q.width / 2, -(e.clientY - q.top - q.height / 2)), p = ft.drag.m;
+      let m = Math.round((t < 0 ? t + 2 * Math.PI : t) / (2 * Math.PI) * FT_MAX);
+      if (p == null) m = m || FT_MAX; else if (m - p > 30) m = 1; else if (p - m > 30) m = FT_MAX;
+      ft.drag.m = Math.max(1, m); ft.end = 0; ft.left = ft.drag.m * 60000; ftDraw();
+    };
+    D.getElementById("rim").addEventListener("pointerdown", (e) => { if (e.button > 0) return; ft.drag = { m: null, was: [ft.end, ft.left] }; try { e.target.setPointerCapture(e.pointerId); } catch (er) {} at(e); });
+    D.getElementById("rim").addEventListener("pointermove", (e) => { if (ft.drag) at(e); });
+    D.getElementById("rim").addEventListener("pointerup", () => { const d = ft.drag; ft.drag = null; if (d) ftSet(d.m); });
+    D.getElementById("rim").addEventListener("pointercancel", () => { const d = ft.drag; ft.drag = null; if (d) { ft.end = d.was[0]; ft.left = d.was[1]; ftDraw(); } });
+    svg.addEventListener("wheel", (e) => { e.preventDefault(); if (!ft.drag && e.deltaY) ftNudge(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+    D.addEventListener("keydown", (e) => { const k = e.key; if (k === " ") ftToggle(); else if (k === "ArrowUp") ftNudge(1); else if (k === "ArrowDown") ftNudge(-1); else return; e.preventDefault(); });
+    w.setInterval(ftDraw, 250);
+    ftDraw();
+  }
+  async function ftOpen() {
+    if (ft.win && !ft.win.closed) { ft.win.close(); return; }
+    let w;
+    try { if (!ft.audio && window.AudioContext) { ft.audio = new AudioContext(); ft.audio.suspend(); } } catch (e) {}   // made in the click, so that it may sound later; asleep until then
+    try { w = await window.documentPictureInPicture.requestWindow({ width: 240, height: 275, disallowReturnToOpener: true }); } catch (e) { toast("The floating window couldn't be opened (" + e.message + ")"); return; }
+    if (ft.end && ft.end <= Date.now()) { ft.end = 0; ft.left = ftMin() * 60000; }   // it ran out while the window was closed
+    ft.win = w; ft.drag = null; ftBuild(w); $("ftBtn").classList.add("on");
+    w.addEventListener("pagehide", () => { if (ft.win === w) ft.win = null; $("ftBtn").classList.remove("on"); });
+  }
+  if (!MV && $("ftBtn") && window.documentPictureInPicture && window.documentPictureInPicture.requestWindow) { $("ftBtn").style.display = ""; $("ftBtn").addEventListener("click", ftOpen); }
   function setupNoteGrid() {
     if (MV) return;
     { const t = $("noteTools2"), np = $("notePanel"); if (t && np) np.appendChild(t); }   // v288 (owner): the tool buttons go under the note — "let's see whether I miss them up there"
