@@ -87,20 +87,38 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 /* ── task-box pool: floats over the grid, toggled by the ▸ button ── */
 #pool { position: absolute; top: 4px; left: 44px; width: 272px; max-height: calc(100% - 60px); box-sizing: border-box; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); padding: 8px 11px 12px; display: none; flex-direction: column; gap: 6px; overflow-y: auto; z-index: 30; }
 #pool.open { display: flex; }
-/* check-off field (v307 / v308, owner): pink, as broad as the grid, above the day names — it pushes the grid down (v308; an overlay before).
-   One row per entry: large tick box · name (pink on a white bar, v309: all bars as wide as the longest name needs) · time (white on the pink). (Extra bold by a hairline stroke: the page loads Inter only up to 700.) */
-#checkPop { flex: 0 0 auto; max-height: 45%; margin-bottom: 6px; box-sizing: border-box; background: #e60d84; border-radius: 8px; padding: 10px 14px; display: none; grid-template-columns: max-content fit-content(60%) 1fr; column-gap: 12px; row-gap: 9px; overflow-y: auto; }
+/* check-off field (v307–v310, owner): as broad as the grid, above the day names, pushes the grid down. v310: up to three coloured sections, in this
+   order — Zug reminders (the ZUG square's yellow), other reminders (sun yellow), missed blocks (pink). All share one set of columns (subgrid), so the
+   white name bars are equally wide and the times line up across the sections. (Extra bold by a hairline stroke: the page loads Inter only up to 700.) */
+#checkPop { flex: 0 0 auto; max-height: 45%; margin-bottom: 6px; box-sizing: border-box; display: none; grid-template-columns: max-content fit-content(max(120px, min(50%, 100% - 640px))) max-content minmax(max-content, 1fr);   /* (narrow: names give way down to 120 px, the snooze buttons stay on one line; narrower still: the field scrolls sideways, v312) */ column-gap: 11px; row-gap: 5px; overflow-y: auto; }
 #checkPop.show { display: grid; }
-.checkRow { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font: 700 18px/1.25 'Inter', sans-serif; }
-.checkTick { width: 32px; height: 32px; padding: 0; margin-right: 2px; border: 4px solid #fff; border-radius: 7px; background: transparent; color: transparent; font: 700 20px/1 'Inter', sans-serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.checkSec { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 7px; padding: 8px 13px; border-radius: 8px; background: var(--sBg); }
+.checkSec.pink { --sBg: #e60d84; --sFg: #fff; --sInk: #e60d84; }
+.checkSec.zug { --sBg: #ffe600; --sFg: #1d1d1f; --sInk: #1d1d1f; }
+.checkSec.rem { --sBg: #ffb300; --sFg: #1d1d1f; --sInk: #1d1d1f; }
+.checkRow { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font: 700 15px/1.25 'Inter', sans-serif; }
+.checkTick { width: 28px; height: 28px; padding: 0; margin-right: 1px; border: 3px solid var(--sFg); border-radius: 6px; background: transparent; color: transparent; font: 700 17px/1 'Inter', sans-serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .checkTick::before { content: "\2713"; -webkit-text-stroke: 1px currentColor; }
-.checkTick:hover { background: rgba(255,255,255,0.28); color: #fff; }
-.checkTick:active { background: #fff; color: #e60d84; }
-.checkTick:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.checkRow .checkName, .checkRow .checkTime { box-sizing: border-box; padding: 4px 0; white-space: nowrap; -webkit-text-stroke: 0.6px currentColor; }
-.checkRow .checkName { min-width: 0; padding: 4px 11px; background: #fff; color: #e60d84; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; }
+.checkTick:hover { background: rgba(255,255,255,0.3); color: var(--sFg); }
+.checkTick:active { background: var(--sFg); color: var(--sBg); }
+.checkTick:focus-visible { outline: 2px solid var(--sFg); outline-offset: 2px; }
+.checkRow .checkName, .checkRow .checkTime { box-sizing: border-box; padding: 3px 0; white-space: nowrap; -webkit-text-stroke: 0.5px currentColor; }
+.checkRow .checkName { min-width: 0; padding: 3px 10px; background: #fff; color: var(--sInk); border-radius: 5px; overflow: hidden; text-overflow: ellipsis; }
 .checkRow.canDrag .checkName { cursor: grab; }
-.checkRow .checkTime { color: #fff; font-variant-numeric: tabular-nums; }
+.checkRow .checkTime { color: var(--sFg); font-variant-numeric: tabular-nums; }
+/* v311: Zug / reminder rows — the time can be typed over (moves the Zug / the reminder), and snooze buttons +5 … Tom 4am */
+.checkRow .ctIn { width: 5.2ch; box-sizing: content-box; margin: -2px 0; padding: 1px 4px; font: inherit; color: inherit; -webkit-text-stroke: inherit; font-variant-numeric: tabular-nums; background: transparent; border: 1.5px dashed transparent; border-radius: 5px; cursor: text; }
+.checkRow .ctIn:hover { border-color: rgba(0,0,0,0.35); }
+.checkRow .ctIn:focus { outline: none; background: #fff; color: #1d1d1f; border: 1.5px solid #1d1d1f; -webkit-text-stroke: 0; }
+.checkSnz { display: flex; gap: 3px; }
+.checkSnz button:nth-child(8) { margin-left: 6px; }   /* (the clock times: a small gap before them) */
+.checkRow .checkName.hasMiss { display: flex; align-items: baseline; gap: 8px; }
+.checkRow .checkName { min-width: 120px; }   /* (the names' column never narrower than this: the field scrolls sideways instead) */
+.checkName .ckNm { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }   /* (short of room: the note gives way first) */
+.checkName .ckMiss { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #9b0e1a; font-size: 13px; -webkit-text-stroke: 0.3px currentColor; }
+.checkSnz button { font: 600 12px/1 'Inter', sans-serif; color: #1d1d1f; background: rgba(255,255,255,0.45); border: 1.5px solid rgba(29,29,31,0.55); border-radius: 11px; padding: 4px 6px; cursor: pointer; white-space: nowrap; }
+.checkSnz button:hover { background: #fff; border-color: #1d1d1f; }
+
 #pool > * { flex-shrink: 0; }   /* keep every section at its natural height so the pool scrolls instead of squishing boxes */
 .poolSummary { font-size: 11px; color: var(--ink2); font-family: 'Inter', sans-serif; padding: 2px 3px 0; margin-bottom: 0; flex-shrink: 0; line-height: 1.55; }
 .poolSummary .sumSec:last-child { margin-bottom: 0; }
@@ -1088,22 +1106,34 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .block.editing { outline: 2px solid #0f9c8d; outline-offset: 1px; z-index: 6; }
 .blkEd { position: fixed; z-index: 120; height: 21px; box-sizing: border-box; margin: 0; padding: 1px 5px; border: 1.5px solid #0f9c8d; border-radius: 5px; background: #fff; color: #1f2328; font: 700 11.5px 'Inter', sans-serif; box-shadow: 0 3px 12px rgba(0,0,0,0.25); outline: none; }
 .blkEd.time { font-weight: 600; font-variant-numeric: tabular-nums; }
-#zugPan { position: fixed; z-index: 119; box-sizing: border-box; width: 262px; padding: 10px 12px; background: #fff; color: #1f2328; border: 1.5px solid #e6cf00; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.28); font: 500 13px/1.3 'Inter', sans-serif; display: flex; flex-direction: column; gap: 6px; }
-#zugPan .zpHd { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-#zugPan .zpHd span { flex: 1; font-weight: 500; color: #6b727b; font-variant-numeric: tabular-nums; }
-#zugPan button { font: inherit; color: inherit; border: none; background: transparent; padding: 0; cursor: pointer; border-radius: 5px; }
-#zugPan .zpX, #zugPan .zpDel { width: 24px; height: 26px; font-size: 17px; line-height: 1; color: #8b919a; }
-#zugPan .zpX:hover, #zugPan .zpDel:hover { color: #c53030; background: #f3f4f6; }
-#zugPan .zpRow { display: flex; align-items: center; gap: 6px; }
-#zugPan input { font: inherit; font-variant-numeric: tabular-nums; box-sizing: border-box; height: 27px; border: 1px solid #cfd4da; border-radius: 5px; background: #fff; color: inherit; text-align: center; padding: 0 3px; }
-#zugPan input:focus, #zugPan select:focus { outline: 2px solid #0f9c8d; outline-offset: -1px; }
-#zugPan .zpMin { width: 40px; } #zugPan .zpAt { width: 52px; }
-#zugPan .zpBA { flex: 1; text-align: left; height: 26px; white-space: nowrap; } #zugPan .zpBA:hover { text-decoration: underline; }
-#zugPan .zpSnd { width: 27px; height: 26px; font-size: 14px; opacity: 0.45; } #zugPan .zpSnd.on { opacity: 1; background: #fff6a8; } #zugPan .zpSnd:hover { background: #f3f4f6; opacity: 1; }
-#zugPan .zpNone { color: #6b727b; padding: 3px 0; }
-#zugPan .zpAdd { align-self: flex-start; padding: 4px 8px; margin-left: -8px; font-weight: 600; color: #0b7d71; } #zugPan .zpAdd:hover { background: #e8f5f3; }
-#zugPan .zpFor { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; padding-top: 8px; border-top: 1px solid #e6e8eb; color: #6b727b; }
+/* v308 / v310: the reminder boxes — #zugPan next to a clicked Zug, #remPan under the bell in the top bar. A reminder row: time (bold) · (n minutes before) · sound · × */
+#zugPan, #remPan { position: fixed; z-index: 119; box-sizing: border-box; width: 284px; padding: 10px 12px; background: #fff; color: #1f2328; border: 1.5px solid #e6cf00; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.28); font: 500 13px/1.3 'Inter', sans-serif; display: flex; flex-direction: column; gap: 6px; }
+#remPan { width: 330px; border-color: #ffb300; overflow-y: auto; }
+.zpHd { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.zpHd span { flex: 1; font-weight: 500; color: #6b727b; font-variant-numeric: tabular-nums; }
+#zugPan button, #remPan button { font: inherit; color: inherit; border: none; background: transparent; padding: 0; cursor: pointer; border-radius: 5px; }
+.zpX, .zpDel { width: 24px; height: 26px; font-size: 17px !important; line-height: 1; color: #8b919a !important; flex: 0 0 auto; }
+.zpX:hover, .zpDel:hover { color: #c53030 !important; background: #f3f4f6 !important; }
+.zpRow { display: flex; align-items: center; gap: 6px; }
+#zugPan input, #remPan input { font: inherit; font-variant-numeric: tabular-nums; box-sizing: border-box; height: 27px; border: 1px solid #cfd4da; border-radius: 5px; background: #fff; color: inherit; text-align: center; padding: 0 3px; }
+#zugPan input:focus, #zugPan select:focus, #remPan input:focus { outline: 2px solid #0f9c8d; outline-offset: -1px; }
+.zpAt { width: 54px; font-weight: 700 !important; color: #111 !important; }
+.zpRel { flex: 1; min-width: 0; color: #8b919a; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zpSnd { width: 27px; height: 26px; font-size: 14px !important; opacity: 0.45; flex: 0 0 auto; } .zpSnd.on { opacity: 1; background: #fff6a8 !important; } .zpSnd:hover { background: #f3f4f6 !important; opacity: 1; }
+.zpNone { color: #6b727b; padding: 3px 0; }
+.zpAdd { align-self: flex-start; padding: 4px 8px !important; margin-left: -8px; font-weight: 600 !important; color: #0b7d71 !important; } .zpAdd:hover { background: #e8f5f3 !important; }
+.zpFor { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; padding-top: 8px; border-top: 1px solid #e6e8eb; color: #6b727b; }
 #zugPan select { flex: 1; min-width: 0; font: inherit; height: 28px; border: 1px solid #cfd4da; border-radius: 5px; background: #fff; color: #1f2328; }
+.rpCard { display: flex; flex-direction: column; gap: 5px; padding: 9px 0 6px; border-top: 1px solid #e6e8eb; }
+.rpTop, .rpWhen { display: flex; align-items: center; gap: 6px; }
+#remPan .rpText { flex: 1; min-width: 0; text-align: left; font-weight: 700; padding: 0 7px; height: 29px; }
+#remPan .rpWd { width: 30px; color: #6b727b; }
+.rpRep { display: flex; align-items: center; gap: 8px; } #remPan .rpRepSel { font: inherit; height: 27px; border: 1px solid #cfd4da; border-radius: 5px; background: #fff; color: #1f2328; max-width: 178px; }
+.rpNext { color: #8b919a; font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rpDays { display: flex; gap: 4px; } #remPan .rpDay { width: 30px; height: 24px; border: 1px solid #cfd4da !important; border-radius: 5px; font-size: 12px; color: #6b727b; } #remPan .rpDay.on { background: #1f2328; color: #fff; border-color: #1f2328 !important; } #remPan .rpDate { width: 126px; } #remPan .rpTime { width: 54px; font-weight: 700; }
+#remPan .rpCard.past .rpText, #remPan .rpCard.past .rpTime { color: #8b919a; }
+#remPan .rpBin { width: 24px; height: 26px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; color: #8b919a; } #remPan .rpBin:hover { color: #c53030; background: #f3f4f6; }
+.rpNew { margin-top: 2px; }
 #actionBar { display: none !important; }
 /* the running timer's start time, typed right in the pill */
 .poolTimerPill .ptFrom { flex-shrink: 0; font-weight: 600; opacity: 0.8; }
@@ -1129,7 +1159,7 @@ body:not(.mv) #notePanel > #noteTools2 { justify-content: flex-end; align-self: 
 #topBar #syncBtn { display: inline-flex; align-items: center; justify-content: center; }
 #topBar #syncDot { width: 11px; height: 11px; }
 #topBar #rbUndo, #topBar #rbRedo { font-size: 15px; }
-#topBar #ftBtn { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+#topBar #ftBtn, #topBar #remBtn { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 #topBar #ftBtn.on { background: #d3eeea; }
 body.mv #topBar { display: none !important; }
 /* side bar: table — teal divider — streaks — teal divider — deadlines */
@@ -1255,6 +1285,7 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
       <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
       <div id="tbTimer"></div>
       <button class="iconBtn" id="ftBtn" title="Floating countdown: a small window that stays on top of all other windows" style="display:none"><svg viewBox="-10 -10 20 20" width="19" height="19" aria-hidden="true"><circle r="8.6" fill="#fff" stroke="#3a3f46" stroke-width="1.6"/><path d="M0 0V-7A7 7 0 1 1 -7 0Z" fill="#0f9c8d"/></svg></button>
+      <button class="iconBtn" id="remBtn" title="Reminders: add one — at its time a sun-yellow square shows, like the ZUG square"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M10 2.4c-2.9 0-4.9 2.2-4.9 5.1v3.3l-1.8 2.7v1.1h13.4v-1.1l-1.8-2.7V7.5c0-2.9-2-5.1-4.9-5.1z" fill="#ffb300" stroke="#3a3f46" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 16.4a2 2 0 0 0 4 0" fill="none" stroke="#3a3f46" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       <form id="cmdForm" autocomplete="off">
         <input id="cmdInput" placeholder="&#9638; Scheduler" autocomplete="off">
         <div id="cmdHelp">
@@ -1452,8 +1483,8 @@ create policy "planner anon access" on plans
   </details>
 
   <div id="zugSet">
-    <h3>Zug square</h3>
-    <p class="muted">A yellow ZUG square shows for 2 seconds before a Zug — five minutes before and at its start, unless you click the Zug in the grid and change that (how many, when, sound, for one Zug or all). It also shows on top of other windows: for that, Plapp must be open in some tab, and Chrome must allow it pop-ups (the square) and notifications (when another program than Chrome is in front).</p>
+    <h3>Reminder squares</h3>
+    <p class="muted">At each reminder time a square shows for 2 seconds: yellow ZUG for a Zug (click the Zug in the grid to change its reminders; unless changed 5 minutes before and at the start, with sound), sun yellow with the text for a reminder added with the bell next to the timer. From its first reminder time it is also listed above the grid until you tick it off (a Zug goes by itself once it is over); there you can type another time over it (a Zug block stays where it is), or snooze it with +5 … +4h or until 17:45 (later: 19:00, 21:00), 4:00, 6:15 or 8:00. Reminders can repeat (every day, Mon–Fri, every week, …). The square also shows on top of other windows: for that, Plapp must be open in some tab, and Chrome must allow it pop-ups (the square) and notifications (when another program than Chrome is in front).</p>
     <label style="display:flex;align-items:center;gap:7px;margin:0 0 8px;"><input type="checkbox" id="zugQuiet" style="width:auto;margin:0;"> In other windows: a small notification instead of the square (doesn't interrupt your typing)</label>
     <div class="btnRow"><button class="btnGhost" id="zugTest">Test (with sound)</button></div>
     <div id="zugStatus" class="muted"></div>
@@ -1558,7 +1589,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v309 */
+/* build v312 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -1738,6 +1769,21 @@ function mergeAdjacent(blocks) {
 function pad2(n) { return String(n).padStart(2, "0"); }
 function ymd(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
 function parseYMD(s) { const p = String(s).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+/* v311: repeating reminders. rep = "" (once) | "day" | "wd" (Mon–Fri) | "week" | "2week" | "month" | "year" | "d:1,3,5" (those weekdays, 0 = Sun);
+   from = the first day ("YYYY-MM-DD"). A month / year date that a month doesn't have (31st, 29 Feb) falls on its last day. */
+function remOccurs(rep, from, day) {
+  if (day < from) return false;
+  if (!rep) return day === from;
+  const a = parseYMD(from), d = parseYMD(day), wd = d.getDay();
+  if (rep === "day") return true;
+  if (rep === "wd") return wd >= 1 && wd <= 5;
+  if (rep === "week" || rep === "2week") { if (wd !== a.getDay()) return false; return rep === "week" || Math.round((d - a) / 86400000 / 7) % 2 === 0; }
+  const last = (y, m) => new Date(y, m + 1, 0).getDate();
+  if (rep === "month") return d.getDate() === Math.min(a.getDate(), last(d.getFullYear(), d.getMonth()));
+  if (rep === "year") return d.getMonth() === a.getMonth() && d.getDate() === Math.min(a.getDate(), last(d.getFullYear(), d.getMonth()));
+  if (rep.indexOf("d:") === 0) return rep.slice(2).split(",").indexOf(String(wd)) >= 0;
+  return false;
+}
 function addDays(d, n) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
 function mondayOf(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = x.getDay(); x.setDate(x.getDate() + (wd === 0 ? -6 : 1 - wd)); return x; }
 function weekDayIdx(d) { const wd = d.getDay(); return wd === 0 ? 5 : wd - 1; } // Mon0..Sat5, Sun->Sat
@@ -2199,7 +2245,7 @@ function syncMergeById(b, l, r, path, ctx) {
 }
 
 if (!IS_BROWSER && typeof module !== "undefined") {
-  module.exports = { syncMerge3, syncMergeText, syncDeepEq, parseTimeRange, parseStartTime, parseDays, parseCommand, layoutDay, mergeAdjacent, usedByCat, fmtH, fmtHM, slotLabel, textOn, pickColor, groupColorFor, GROUPS, GROUP_ORDER, parseCSV, csvToRows, migrate, defaultNote, ymd, parseYMD, mondayOf, weekDayIdx, cellForDate, dateOfCell, sessionToSlots, actualSlots, msAt, buildReport, weekUsage, groupContribs, TOTAL_SLOTS, DAYS };
+  module.exports = { syncMerge3, syncMergeText, syncDeepEq, parseTimeRange, parseStartTime, parseDays, parseCommand, layoutDay, mergeAdjacent, usedByCat, fmtH, fmtHM, slotLabel, textOn, pickColor, groupColorFor, GROUPS, GROUP_ORDER, parseCSV, csvToRows, migrate, defaultNote, ymd, parseYMD, mondayOf, weekDayIdx, cellForDate, dateOfCell, sessionToSlots, actualSlots, msAt, buildReport, weekUsage, groupContribs, TOTAL_SLOTS, DAYS, remOccurs };
 }
 
 /* ═══════════════ Browser app ═══════════════ */
@@ -2997,21 +3043,42 @@ if (IS_BROWSER) (function () {
 
     // v251: the task-box panel (left bar, ☰ in the top bar) was removed — tasks are added with the Masterplan’s “+”, planned / starred / dragged
     // from the Stretch Goal table, scheduled with the scheduler. #pool stays in the page (empty, never shown) because a few fallbacks still name it.
-    // SECTION: Check-off list — the pink field above the grid (only what is still to be confirmed). v307: only the tick box checks an entry off.
+    // SECTION: Check-off list — the field above the grid. v310: Zug reminders · other reminders · missed blocks (pink), each section in its colour.
+    // Only the tick box checks an entry off (v307).
     { const cp = $("checkPop");
       if (cp) {
-        if (checkBlocks.length) {
-          cp.innerHTML = ""; cp.classList.add("show");
+        cp.innerHTML = "";
+        const rr = reminderRows(Date.now()); remRowSig = remSig(rr, Date.now());
+        const sec = (cls) => { const d = document.createElement("div"); d.className = "checkSec " + cls; cp.appendChild(d); return d; };
+        const mkRow = (host, itName, time, onTick, x) => {
+          const row = document.createElement("div"); row.className = "checkRow";
+          const nm = document.createElement("span"); nm.className = "checkName"; nm.textContent = itName; nm.title = itName;
+          if (x && x.missed) { nm.textContent = ""; nm.classList.add("hasMiss"); const a = document.createElement("span"); a.className = "ckNm"; a.textContent = itName; const b = document.createElement("span"); b.className = "ckMiss"; b.textContent = x.missed; nm.appendChild(a); nm.appendChild(b); nm.title = itName + " — " + x.missed; }
+          const tm = document.createElement("span"); tm.className = "checkTime";
+          const tk = document.createElement("button"); tk.type = "button"; tk.className = "checkTick"; tk.title = "Tick off"; tk.setAttribute("aria-label", "Tick off " + itName + " " + time);
+          tk.addEventListener("click", () => { if (Date.now() - chkTickAt < 350) return; chkTickAt = Date.now(); snap(); onTick(); commit(); });   // (a double click must not also tick the entry that moved up)
+          row.appendChild(tk); row.appendChild(nm); row.appendChild(tm);
+          if (!x) tm.textContent = time;
+          else {   // v311: Zug / reminder: type a new time; snooze
+            if (x.dayTxt) tm.appendChild(document.createTextNode(x.dayTxt + " "));
+            const inp = document.createElement("input"); inp.className = "ctIn"; inp.defaultValue = x.hm; inp.title = x.kind === "zug" ? "Type another time for this Zug (its reminders follow; the block stays)" : "Type another time" + (x.rep ? " (only this time; the series: with the bell)" : "");
+            inp.addEventListener("focus", () => inp.select());
+            inp.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); inp.blur(); } else if (e.key === "Escape") { inp.value = inp.defaultValue; inp.blur(); } });
+            inp.addEventListener("change", () => { if (inp.value === inp.defaultValue) return; const m = parseClockIn(inp.value); if (m == null) { toast("Type a time, e.g. 14:52"); inp.value = inp.defaultValue; return; } remRowTime(x, m); });
+            tm.appendChild(inp);
+            const sz = document.createElement("span"); sz.className = "checkSnz";
+            for (const [lab, v] of snoozeList(Date.now())) { const b = document.createElement("button"); b.type = "button"; b.textContent = lab; b.title = v > 0 ? "Remind me again in " + (v < 60 ? v + " minutes" : v / 60 + (v === 60 ? " hour" : " hours")) : "Remind me again " + (new Date(-v).toDateString() === new Date().toDateString() ? "today" : "tomorrow") + " at " + lab; b.addEventListener("click", () => remSnooze(x, v)); sz.appendChild(b); }
+            row.appendChild(sz);
+          }
+          host.appendChild(row); return { row, tk };
+        };
+        for (const kind of ["zug", "rem"]) { const xs = rr.filter((x) => x.kind === kind); if (!xs.length) continue; const S = sec(kind);
+          for (const x of xs) mkRow(S, x.name, x.time, kind === "zug" ? () => { const w = state.weeks[x.wi], bb = w && w.blocks.find((q) => q.id === x.id); if (bb) { bb.zugAck = true; delete bb.zugSnz; } } : () => { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) { if (!r.done || r.done < x.d) r.done = x.d; delete r.snz; } }, x); }
+        if (checkBlocks.length) { const S = sec("pink");
           for (const it of checkBlocks) {
-            const row = document.createElement("div"); row.className = "checkRow";
             const itName = it.name || (it.c ? it.c.name : "");
-            const nm = document.createElement("span"); nm.className = "checkName"; nm.textContent = itName;
             const hm = (sl) => slotLabel(sl).replace(/^0/, "");   // h:mm (no leading-zero hour)
-            const tm = document.createElement("span"); tm.className = "checkTime"; tm.textContent = hm(it.b.startSlot) + "–" + hm(it.b.startSlot + it.b.lenSlots);
-            nm.title = itName;
-            const bid = it.b.id, tk = document.createElement("button"); tk.type = "button"; tk.className = "checkTick"; tk.title = "Tick off"; tk.setAttribute("aria-label", "Tick off " + itName + " " + tm.textContent);
-            row.appendChild(tk); row.appendChild(nm); row.appendChild(tm);
-            tk.addEventListener("click", () => { if (Date.now() - chkTickAt < 350) return; chkTickAt = Date.now(); snap(); const bb = curBlocks().find((x) => x.id === bid); if (bb) bb.chkAck = true; commit(); });   // (a double click must not also tick the entry that moved up)
+            const bid = it.b.id, { row, tk } = mkRow(S, itName, hm(it.b.startSlot) + "–" + hm(it.b.startSlot + it.b.lenSlots), () => { const bb = curBlocks().find((x) => x.id === bid); if (bb) bb.chkAck = true; });
             if (!COARSE && it.c) {   // desktop: task-backed rows can be dragged onto the grid to re-schedule
               const dcat = it.c; row.classList.add("canDrag");
               row.addEventListener("pointerdown", (e) => {
@@ -3022,10 +3089,9 @@ if (IS_BROWSER) (function () {
                 document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
               });
             }
-            cp.appendChild(row);
           }
-          positionCheckPop();
-        } else { cp.innerHTML = ""; cp.classList.remove("show"); positionCheckPop(); }
+        }
+        cp.classList.toggle("show", !!cp.firstChild); positionCheckPop();
       }
     }
     // Only show tasks planned and/or gridded for THIS week
@@ -3345,7 +3411,7 @@ if (IS_BROWSER) (function () {
         const handleH = Math.max(4, Math.min(COARSE ? 14 : 9, Math.floor(hPx / 3)));
         inner += '<div class="resizeHandle top" style="height:' + handleH + 'px;"></div><div class="resizeHandle bot" style="height:' + handleH + 'px;"></div>';
         el.innerHTML = inner;
-        el.title = nm + "  " + tLabel + " (" + (isAct ? fmtHM((b.endMs - b.startMs) / 3600000) : fmtHM(vl / SPH)) + ")" + (!isAct && isZugBlock(b) ? "\nReminders: " + (zugRems(b).map((r) => zugClock(b.startSlot * SLOT_MIN - r.m) + (r.s ? " \u{1F514}" : "")).join(", ") || "none") : "");
+        el.title = nm + "  " + tLabel + " (" + (isAct ? fmtHM((b.endMs - b.startMs) / 3600000) : fmtHM(vl / SPH)) + ")" + (!isAct && isZugBlock(b) ? "\nReminders: " + (zugRems(b).map((r) => zugClock(zugStart(b) - r.m) + (r.s ? " \u{1F514}" : "")).join(", ") || "none") : "");
         el.querySelector(".blockX").addEventListener("pointerdown", (e) => { e.stopPropagation(); const doDel = () => { snap(); removeBlock(b.id); if (selectedId === b.id) selectedId = null; commit(); }; if (isPastBlock(b)) confirmBox("Do you really want to delete this past block?", (ok) => { if (ok) doDel(); }); else doDel(); });
         el.querySelector(".resizeHandle.top").addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); startBlockDrag(e, b, "resizeTop"); });
         el.querySelector(".resizeHandle.bot").addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); startBlockDrag(e, b, "resize"); });
@@ -6424,7 +6490,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v309";
+  const BUILD = "v312";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7258,87 +7324,199 @@ if (IS_BROWSER) (function () {
     w.addEventListener("pagehide", () => { if (ft.win === w) ft.win = null; $("ftBtn").classList.remove("on"); });
   }
   if (!MV && $("ftBtn") && window.documentPictureInPicture && window.documentPictureInPicture.requestWindow) { $("ftBtn").style.display = ""; $("ftBtn").addEventListener("click", ftOpen); }
-  /* ── v307 (owner request 8 Dec 2026): the yellow ZUG square ──
-     At a Zug block's reminder times (v308: set per block, see zugRems; unless changed: five minutes before it starts and when it starts) a bright
-     yellow square "ZUG" shows for 2 seconds, with or without a chime:
+  /* ── v307–v310 (owner): reminder squares — Zug blocks and (v310) reminders of their own ──
+     At each reminder time a square shows for 2 seconds, with or without a chime: bright yellow "ZUG" for a Zug block (its reminders: b.rem, set in
+     #zugPan by clicking the Zug; unless changed 5 min before and at the start, both with sound), sun yellow with the text for a reminder added with
+     the bell in the top bar (state.reminders, #remPan). It shows
      • in every Plapp window that is visible (in the top layer, so also over dialogs; clicks go through it),
      • if Plapp isn't what he is working in (computer only): as a pop-up window of its own in the middle of the screen — needs "pop-ups allowed" for the
-       site — and, if that was blocked or Windows didn't let it come to the front (= it has no focus: another program is in front), as a notification with a
-       yellow ZUG picture. A web page can't open an always-on-top window without a click, hence this mixture. ⚙ → Zug square: set up / test.
+       site — and, if that was blocked or Windows didn't let it come to the front (= it has no focus: another program is in front), as a notification with
+       the same picture. A web page can't open an always-on-top window without a click, hence this mixture. ⚙ → Reminder squares: set up / test.
+     From its first reminder time it is also listed in the field above the grid (until ticked off; a Zug also goes by itself once it is over).
+     Ticking it off only takes it off the list; the squares still come at their times.
      Time comes from a worker, because Chrome slows the timers of a background tab to one a minute. Several Plapp windows: a lock + localStorage
-     ("weekplan-zug" = the last one shown) make sure there is one pop-up only, and none again after a reload. */
+     ("weekplan-zug" = what was shown lately) make sure there is one pop-up only, and none again after a reload. */
   function isZugBlock(b) {   // its task, or its own name (one-off / event), is "Zug" — whatever emoji or number goes with it
     const c = b.catId && state.categories.find((x) => x.id === b.catId), z = (n) => String(n || "").replace(/[^\p{L}]/gu, "").toLowerCase() === "zug";
     return c ? z(c.name) : z(b.name);
   }
-  const ZUG_STD = "5 0", ZUG_LATE = 75000, ZUG_MS = 2000, zugSeen = new Set();
+  const ZUG_LATE = 75000, ZUG_MS = 2000, ZUG_BG = "#ffe600", SUN_BG = "#ffb300", zugSeen = new Set();
+  var remRowSig = null;   // what the field showed last time (var: renderPool may run before this line)
+  const ALERT_FONT = "'Arial Black',Inter,Arial,sans-serif";
   const ZUG_SVG = '<svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block" role="img" aria-label="Zug"><rect width="100" height="100" fill="#ffe600"/><text x="50" y="51" text-anchor="middle" dominant-baseline="central" textLength="86" lengthAdjust="spacingAndGlyphs" style="font:900 46px \'Arial Black\',Inter,Arial,sans-serif;fill:#fff;stroke:#1a1a1a;stroke-width:2.2px;stroke-linejoin:round;paint-order:stroke">ZUG</text></svg>';
-  /* v308: a block's reminders are one string (so a sync merge takes it as a whole): minutes before the start, "!" = with sound, e.g. "10 5! 0!";
-     a minus = minutes after the start; "" = none. b.rem (this block) → state.zugRem (the standard for all Zugs) → ZUG_STD. */
-  const zugParse = (x) => { const seen = {}; return String(x).split(/\s+/).map((k) => /^(-?\d+)(!?)$/.exec(k)).filter(Boolean).map((q) => ({ m: +q[1], s: !!q[2] })).filter((r) => !seen[r.m] && (seen[r.m] = 1)).sort((a, b) => b.m - a.m); };
-  const zugStr = (a) => a.map((r) => r.m + (r.s ? "!" : "")).join(" ");
-  const zugRemStr = (b) => b.rem != null ? b.rem : state.zugRem != null ? state.zugRem : ZUG_STD;
-  const zugRems = (b) => zugParse(zugRemStr(b));
-  function zugList(now) {   // today's and tomorrow's reminders: at (ms) → { t: the block's start, s: sound }
-    const out = new Map();
-    for (let o = 0; o < 2; o++) {
-      const d = addDays(new Date(now), o); if (d.getDay() === 0) continue;   // (no Sunday column)
-      const cell = cellForDate(state.anchorMonday, d), wk = state.weeks[cell.weekIdx]; if (!wk) continue;
-      for (const b of wk.blocks) if (b.kind !== "actual" && b.day === DAYS[cell.dayIdx] && isZugBlock(b)) {
-        const t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, b.startSlot * SLOT_MIN).getTime();
-        for (const r of zugRems(b)) { const at = t - r.m * 60000, x = out.get(at); if (x) x.s = x.s || r.s; else out.set(at, { t, s: r.s }); }
-      }
+  /* Reminder times are one string (so a sync merge takes it as a whole): minutes before, "!" = with sound, e.g. "10 5! 0!"; a minus = minutes after;
+     "" = none. A Zug block: b.rem, else "5! 0!" (v310; the "all Zugs" standard of v308 is gone). A reminder: r.rem. */
+  function zugParse(x) { const seen = {}; return String(x == null ? "" : x).split(/\s+/).map((k) => /^(-?\d+)(!?)$/.exec(k)).filter(Boolean).map((q) => ({ m: +q[1], s: !!q[2] })).filter((r) => !seen[r.m] && (seen[r.m] = 1)).sort((a, b) => b.m - a.m); }
+  function zugStr(a) { return a.map((r) => r.m + (r.s ? "!" : "")).join(" "); }
+  function zugRemStr(b) { return b.rem != null ? b.rem : "5! 0!"; }
+  function zugRems(b) { return zugParse(zugRemStr(b)); }
+  function zugClock(m) { m = ((m % 1440) + 1440) % 1440; return Math.floor(m / 60) + ":" + pad2(m % 60); }
+  function zugName(b) { const c = b.catId && state.categories.find((x) => x.id === b.catId); return c ? c.name + (b.label ? " (" + b.label + ")" : "") : (b.name || "Zug"); }
+  /* v312 (owner): a time typed in the field is the Zug's own time — the block stays where it is: b.zugOff = minutes from the block's start
+     (moves along when the block is dragged). Its reminders count from it. */
+  function zugStart(b) { return Math.max(0, Math.min(1439, b.startSlot * SLOT_MIN + (b.zugOff || 0))); }
+  /* v311: reminders can repeat (r.rep, see remOccurs; r.date = the first day). Per reminder, for the occurrence of day d: r.done = the last day
+     ticked off (that and all before are done), r.snz = { d, until } snoozed, r.mv = { d, min } moved to another time (typed in the field). */
+  function remMinOn(r, d) { return r.mv && r.mv.d === d ? r.mv.min : (r.min || 0); }
+  function remTimeOn(r, d) { const q = parseYMD(d); return new Date(q.getFullYear(), q.getMonth(), q.getDate(), 0, remMinOn(r, d)).getTime(); }
+  function remTime(r) { return remTimeOn(r, r.date); }
+  function remLabel(r) { return (r.text || "").trim() || "Reminder"; }
+  function remSound(L) { return L.some((q) => q.s); }
+  function remLatest(r, now) {   // the newest occurrence whose first reminder has come: { d, t } or null
+    const L = zugParse(r.rem), lead = L.length ? Math.max(0, L[0].m) : 0;
+    for (let i = -1; i <= (r.rep ? 400 : 0); i++) {
+      const d = r.rep ? ymd(addDays(new Date(now), -i)) : r.date; if (r.rep && d < r.date) break;
+      if (!remOccurs(r.rep || "", r.date, d)) continue;
+      const t = remTimeOn(r, d); if (now >= t - lead * 60000) return { d, t };
+      if (!r.rep) return null;
+    }
+    return null;
+  }
+  function remMissed(r, d, now) {   // v312: occurrences before day d not ticked off → "missed yesterday" / "missed Mon 7 Dec" / "missed 3×"
+    const miss = []; for (let i = 1; i <= 400 && miss.length < 30; i++) { const q = ymd(addDays(parseYMD(d), -i)); if (q < r.date || (r.done && q <= r.done)) break; if (remOccurs(r.rep, r.date, q)) miss.push(q); }
+    if (!miss.length) return "";
+    if (miss.length > 1) return "missed " + (miss.length >= 30 ? "30+" : miss.length) + "×";
+    const y = ymd(addDays(new Date(now), -1)), q = parseYMD(miss[0]);
+    return "missed " + (miss[0] === y ? "yesterday" : WD3[q.getDay()] + " " + q.getDate() + "." + (q.getMonth() + 1) + ".");
+  }
+  function remNext(r, now) {   // the next occurrence still to come (for the box): day string or null
+    for (let i = 0; i <= (r.rep ? 400 : 0); i++) { const d = r.rep ? ymd(addDays(new Date(now), i)) : r.date; if (remOccurs(r.rep || "", r.date, d) && remTimeOn(r, d) >= now) return d; }
+    return null;
+  }
+  function zugToday(now, o) {   // the real day (today + o): its week's blocks and weekday, or null (Sunday: no column)
+    const d = addDays(new Date(now), o || 0); if (d.getDay() === 0) return null;
+    const cell = cellForDate(state.anchorMonday, d), wk = state.weeks[cell.weekIdx]; return wk ? { d, wk, wi: cell.weekIdx, day: DAYS[cell.dayIdx] } : null;
+  }
+  const WD3 = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function reminderRows(now) {   // what the field lists: Zugs (from their first reminder until they are over, or back from a snooze), then reminders (from their first reminder until ticked off)
+    const out = [], T = zugToday(now, 0), dn = new Date(now);
+    if (T) for (const b of T.wk.blocks) if (b.kind !== "actual" && !b.zugAck && b.day === T.day && isZugBlock(b)) {
+      const L = zugRems(b), sm = zugStart(b), t = new Date(T.d.getFullYear(), T.d.getMonth(), T.d.getDate(), 0, sm).getTime();
+      let on;
+      if (b.zugSnz) on = now >= b.zugSnz && new Date(b.zugSnz).toDateString() === dn.toDateString();
+      else { if (!L.length) continue; const first = t - L[0].m * 60000, end = Math.max(t + b.lenSlots * SLOT_MIN * 60000, t - L[L.length - 1].m * 60000 + 60000); on = now >= first && now < end; }
+      if (on) out.push({ kind: "zug", key: "z" + b.id + "@" + sm, t, name: zugName(b), time: zugClock(sm), hm: zugClock(sm), wi: T.wi, id: b.id, s: remSound(L) });
+    }
+    for (const r of state.reminders || []) {
+      const o = remLatest(r, now); if (!o || (r.done && o.d <= r.done)) continue;
+      if (r.snz && r.snz.d === o.d && now < r.snz.until) continue;
+      const d = new Date(o.t), same = d.toDateString() === dn.toDateString(), far = Math.abs(o.t - now) > 6 * 86400000;
+      const dayTxt = same ? "" : far ? d.getDate() + "." + (d.getMonth() + 1) + "." : WD3[d.getDay()], hm = zugClock(remMinOn(r, o.d));
+      out.push({ kind: "rem", key: "r" + r.id + "@" + o.d + "@" + hm, t: o.t, name: remLabel(r), missed: r.rep ? remMissed(r, o.d, now) : "", time: (dayTxt ? dayTxt + " " : "") + hm, dayTxt, hm, id: r.id, d: o.d, rep: !!r.rep, s: remSound(zugParse(r.rem)) });
+    }
+    return out.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "zug" ? -1 : 1) || a.t - b.t);
+  }
+  /* v312 (owner): snooze buttons. Minutes from now (rounded up to the full minute), or a clock time: the evening one is 17:45 — once that is past
+     19:00, then 21:00, after 21:00 none; 4:00, 6:15 and 8:00 = the next such time (today if still to come, else tomorrow). */
+  function snoozeList(now) {
+    const n = new Date(now), at = (h, m, o) => new Date(n.getFullYear(), n.getMonth(), n.getDate() + (o || 0), h, m).getTime(), out = [["+5", 5], ["+10", 10], ["+15", 15], ["+30", 30], ["+60", 60], ["+2h", 120], ["+4h", 240]];
+    const ev = [[17, 45], [19, 0], [21, 0]].find((q) => at(q[0], q[1]) > now); if (ev) out.push([ev[0] + ":" + pad2(ev[1]), -at(ev[0], ev[1])]);
+    for (const [h, m] of [[4, 0], [6, 15], [8, 0]]) { const t = at(h, m) > now ? at(h, m) : at(h, m, 1); out.push([h + ":" + pad2(m), -t]); }
+    return out;   // [label, minutes] or [label, −time]
+  }
+  function remSig(rr, now) { return rr.map((x) => x.key).join("|") + (rr.length ? "#" + snoozeList(now).map((q) => q[0] + q[1]).join(",") : ""); }   // (rows and, while there are any, the snooze times: 17:45 → 19:00 …, 8:00 today → tomorrow)
+  function remSnooze(x, mins) {   // the row goes away and comes back (square, its sound) at that time; reminders due before then stay quiet
+    const now = new Date(), until = mins > 0 ? Math.ceil((now.getTime() + mins * 60000) / 60000) * 60000 : -mins;   // (negative: a point in time)
+    snap();
+    if (x.kind === "zug") { const w = state.weeks[x.wi], b = w && w.blocks.find((q) => q.id === x.id); if (b) b.zugSnz = until; }
+    else { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) r.snz = { d: x.d, until }; }
+    commit(); const u = new Date(until); toast("Back " + (u.toDateString() === now.toDateString() ? "at " : "tomorrow at ") + u.getHours() + ":" + pad2(u.getMinutes()) + " — Ctrl+Z undoes it");
+  }
+  function remRowTime(x, m) {   // a time typed in the field: the Zug / reminder gets that time (a repeating reminder: only this time); the Zug block stays where it is (v312)
+    snap();
+    if (x.kind === "zug") { const w = state.weeks[x.wi], b = w && w.blocks.find((q) => q.id === x.id); if (b) { const o = m - b.startSlot * SLOT_MIN; if (o) b.zugOff = o; else delete b.zugOff; delete b.zugSnz; } }
+    else { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) { if (r.rep) r.mv = { d: x.d, min: m }; else { r.min = m; delete r.mv; } if (r.snz && r.snz.d === x.d) delete r.snz; } }
+    commit();
+  }
+  function alertList(now) {   // the squares to come: Zug blocks today and tomorrow (several at one time = one), all reminders (yesterday … tomorrow), snoozes
+    const out = [], z = new Map();
+    for (let o = 0; o < 2; o++) { const T = zugToday(now, o); if (!T) continue;
+      for (const b of T.wk.blocks) if (b.kind !== "actual" && b.day === T.day && isZugBlock(b)) {
+        const t = new Date(T.d.getFullYear(), T.d.getMonth(), T.d.getDate(), 0, zugStart(b)).getTime(), L = zugRems(b);
+        for (const r of L) { const at = t - r.m * 60000; if (b.zugSnz && at < b.zugSnz) continue; const x = z.get(at); if (x) x.s = x.s || r.s; else z.set(at, { key: "z" + at, at, t, s: r.s, label: "ZUG", bg: ZUG_BG }); }
+        if (b.zugSnz) out.push({ key: "zs" + b.id + "@" + b.zugSnz, at: b.zugSnz, t, s: remSound(L), label: "ZUG", bg: ZUG_BG });
+      } }
+    z.forEach((x) => out.push(x));
+    for (const r of state.reminders || []) {
+      const L = zugParse(r.rem), until = r.snz ? r.snz.until : 0;
+      for (let o = -1; o <= 1; o++) { const d = ymd(addDays(new Date(now), o)); if (!remOccurs(r.rep || "", r.date, d)) continue; const t = remTimeOn(r, d);
+        for (const q of L) { const at = t - q.m * 60000; if (at < until) continue; out.push({ key: "r" + r.id + "@" + at, at, t, s: q.s, label: remLabel(r), bg: SUN_BG }); } }
+      if (r.snz && !(r.done && r.snz.d <= r.done)) out.push({ key: "rs" + r.id + "@" + r.snz.until, at: r.snz.until, t: remTimeOn(r, r.snz.d), s: remSound(L), label: remLabel(r), bg: SUN_BG });
     }
     return out;
   }
   function zugCheck() {
     const now = Date.now();
-    zugList(now).forEach((x, at) => { if (now < at || now >= at + ZUG_LATE || zugSeen.has(at)) return; zugSeen.add(at); zugAlert(at, x.t, x.s); });
+    alertList(now).filter((x) => now >= x.at && now < x.at + ZUG_LATE && !zugSeen.has(x.key)).sort((a, b) => a.at - b.at || (a.bg === ZUG_BG ? -1 : 1))
+      .forEach((x, i) => { zugSeen.add(x.key); if (!i) alertFire(x); else (zugWorkerWait || ((ms, f) => setTimeout(f, ms)))(i * 2300, () => alertFire(x)); });   // two at once: one after the other
+    const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#checkPop");
+    if (!MV && remRowSig !== null && !drag && !noteAct && !typing && remSig(reminderRows(now), now) !== remRowSig) renderPool();   // the field: something came or went
   }
-  const zugLast = () => { try { return JSON.parse(localStorage.getItem("weekplan-zug")) || {}; } catch (e) { return {}; } };
-  const zugMark = (at) => { try { localStorage.setItem("weekplan-zug", JSON.stringify({ at: at, t: Date.now() })); } catch (e) {} };
-  function zugAlert(at, t, snd) {
-    const last = zugLast(); if (last.at === at && Math.abs(Date.now() - last.t) > 6000) return;   // shown already (before a reload)
-    if (document.visibilityState === "visible") zugBox();
-    if (document.hasFocus()) { zugMark(at); if (snd) zugChime(t); return; }   // he is in Plapp and sees it
+  const zugLast = () => { try { const o = JSON.parse(localStorage.getItem("weekplan-zug")) || {}; return o.k || {}; } catch (e) { return {}; } };
+  const zugMark = (key) => { try { const k = zugLast(), now = Date.now(); for (const x in k) if (now - k[x] > 3 * 3600000) delete k[x]; k[key] = now; localStorage.setItem("weekplan-zug", JSON.stringify({ k })); } catch (e) {} };
+  function alertFire(x) {
+    const done = zugLast()[x.key]; if (done && Math.abs(Date.now() - done) > 6000) return;   // shown already (before a reload)
+    if (document.visibilityState === "visible") alertBox(x);
+    if (document.hasFocus()) { zugMark(x.key); if (x.s) zugChime(x); return; }   // he is in Plapp and sees it
     if (MV || COARSE) return;
-    const out = () => { const l = zugLast(); if (l.at === at) return; zugMark(at); if (snd) zugChime(t); zugOutside(t); };
+    const out = () => { if (zugLast()[x.key]) return; zugMark(x.key); if (x.s) zugChime(x); alertOutside(x); };
     const wait = new Promise((ok) => { const w = zugWorkerWait; w ? w(250, ok) : setTimeout(ok, 250); });   // a Plapp window he is in marks it first
     wait.then(() => { if (navigator.locks && navigator.locks.request) navigator.locks.request("plapp-zug", () => { out(); return new Promise((ok) => setTimeout(ok, 300)); }).catch(out); else out(); });
   }
-  function zugBox() {
+  function alertFit(label, W, H, maxSize, ctx) {   // the largest font (up to maxSize) at which the words fit in W × H; long words are squeezed at the smallest size
+    const g = ctx || alertFit.g || (alertFit.g = document.createElement("canvas").getContext("2d")), words = String(label).trim().split(/\s+/).filter(Boolean);
+    let best = null;
+    for (let size = maxSize; size >= 6; size -= 1) {
+      g.font = "900 " + size + "px " + ALERT_FONT; const lines = []; let cur = "", ok = true;
+      for (const w of words) { const t = cur ? cur + " " + w : w; if (g.measureText(t).width <= W) { cur = t; continue; } if (!cur || g.measureText(w).width > W) { ok = false; break; } lines.push(cur); cur = w; }
+      if (cur) lines.push(cur);
+      best = { size, lines };
+      if (ok && lines.length * size * 1.08 <= H) return best;
+    }
+    g.font = "900 6px " + ALERT_FONT; return { size: 6, lines: words.length ? [words.join(" ")] : [""], squeeze: true };
+  }
+  function alertSvg(x) {
+    if (x.label === "ZUG" && x.bg === ZUG_BG) return ZUG_SVG;
+    const f = alertFit(x.label, 88, 88, 40), lh = f.size * 1.08, n = f.lines.length, e = (t) => t.replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+    return '<svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block" role="img" aria-label="' + e(x.label) + '"><rect width="100" height="100" fill="' + x.bg + '"/>' + f.lines.map((t, i) => '<text x="50" y="' + (50 - (n - 1) * lh / 2 + i * lh + f.size * 0.04).toFixed(2) + '" text-anchor="middle" dominant-baseline="central"' + (f.squeeze ? ' textLength="88" lengthAdjust="spacingAndGlyphs"' : "") + ' style="font:900 ' + f.size + "px " + ALERT_FONT.replace(/'/g, "&#39;") + ";fill:#fff;stroke:#1a1a1a;stroke-width:" + (f.size * 0.048).toFixed(2) + 'px;stroke-linejoin:round;paint-order:stroke">' + e(t) + "</text>").join("") + "</svg>";
+  }
+  function alertBox(x) {
     const old = $("zugBox"); if (old) old.remove();
-    const el = document.createElement("div"); el.id = "zugBox"; el.innerHTML = ZUG_SVG;
-    el.style.cssText = "position:fixed;margin:0;padding:0;border:0;overflow:hidden;pointer-events:none;background:#ffe600;z-index:2147483647;width:min(70vmin,680px);height:min(70vmin,680px);left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);box-shadow:0 12px 60px rgba(0,0,0,0.45)";
+    const el = document.createElement("div"); el.id = "zugBox"; el.innerHTML = alertSvg(x);
+    el.style.cssText = "position:fixed;margin:0;padding:0;border:0;overflow:hidden;pointer-events:none;background:" + x.bg + ";z-index:2147483647;width:min(70vmin,680px);height:min(70vmin,680px);left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);box-shadow:0 12px 60px rgba(0,0,0,0.45)";
     if (el.showPopover) el.popover = "manual";   // top layer: also above an open dialog
     document.body.appendChild(el); if (el.popover) try { el.showPopover(); } catch (e) {}
     setTimeout(() => el.remove(), ZUG_MS);
   }
   let zugAC = null;
-  function zugChime(t) {   // two high-low pairs, about 2 s. Chrome plays it once Plapp has been clicked since it was loaded; if not yet: a notification with Windows' own sound
+  function zugChime(x) {   // two high-low pairs, about 2 s. Chrome plays it once Plapp has been clicked since it was loaded; if not yet: a notification with Windows' own sound
     try {
       const C = zugAC || (zugAC = new AudioContext());
-      const play = () => { [0, 0.95].forEach((t0) => [987.8, 784].forEach((f, i) => [1, 2].forEach((h) => { const o = C.createOscillator(), g = C.createGain(), q = C.currentTime + 0.05 + t0 + i * 0.38; o.type = "sine"; o.frequency.value = f * h; g.gain.setValueAtTime(0.0001, q); g.gain.exponentialRampToValueAtTime(h === 1 ? 0.45 : 0.12, q + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, q + 0.8); o.connect(g); g.connect(C.destination); o.start(q); o.stop(q + 0.85); }))); setTimeout(() => { C.suspend(); }, 4000); };
+      const play = () => { [0, 0.95].forEach((t0) => [987.8, 784].forEach((f, i) => [1, 2].forEach((h) => { const o = C.createOscillator(), g = C.createGain(), q = C.currentTime + 0.05 + t0 + i * 0.38; o.type = "sine"; o.frequency.value = f * h; g.gain.setValueAtTime(0.0001, q); g.gain.exponentialRampToValueAtTime(h === 1 ? 0.45 : 0.12, q + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, q + 0.8); o.connect(g); g.connect(C.destination); o.start(q); o.stop(q + 0.85); }))); clearTimeout(C._off); C._off = setTimeout(() => { C.suspend(); }, 4000); };   // (a second chime soon after: not cut off by the first one's timer)
       let done = false; C.resume().then(() => { if (!done) { done = true; play(); } }, () => {});
-      setTimeout(() => { if (!done) { done = true; if (t) zugNotify(t, true); } }, 700);
-    } catch (e) { if (t) zugNotify(t, true); }
+      setTimeout(() => { if (!done) { done = true; if (x) alertNotify(x, true); } }, 700);
+    } catch (e) { if (x) alertNotify(x, true); }
   }
-  function zugOutside(t) {
-    if (ui.zugQuiet && window.Notification && Notification.permission === "granted") { zugNotify(t); return; }   // ⚙: leave the keyboard alone
-    const s = Math.round(Math.min(640, Math.min(screen.availWidth, screen.availHeight) * 0.6)), x = Math.round((screen.availLeft || 0) + (screen.availWidth - s) / 2), y = Math.round((screen.availTop || 0) + (screen.availHeight - s) / 2);
-    let w = null; try { w = window.open("", "plappZug", "popup,width=" + s + ",height=" + s + ",left=" + x + ",top=" + y); } catch (e) {}
+  function alertOutside(x) {
+    if (ui.zugQuiet && window.Notification && Notification.permission === "granted") { alertNotify(x); return; }   // ⚙: leave the keyboard alone
+    const s = Math.round(Math.min(640, Math.min(screen.availWidth, screen.availHeight) * 0.6)), px = Math.round((screen.availLeft || 0) + (screen.availWidth - s) / 2), py = Math.round((screen.availTop || 0) + (screen.availHeight - s) / 2);
+    let w = null; try { w = window.open("", "plappZug", "popup,width=" + s + ",height=" + s + ",left=" + px + ",top=" + py); } catch (e) {}
     ui.zugPop = w ? "ok" : "blocked"; saveUI(); if ($("settingsDialog").open) zugStatus();
-    if (!w) { zugNotify(t); return; }
-    const D = w.document; D.title = "ZUG"; D.body.style.cssText = "margin:0;background:#ffe600;overflow:hidden;cursor:pointer"; D.body.innerHTML = '<div style="position:fixed;inset:0">' + ZUG_SVG + "</div>";
+    if (!w) { alertNotify(x); return; }
+    const D = w.document; D.title = x.label; D.body.style.cssText = "margin:0;background:" + x.bg + ";overflow:hidden;cursor:pointer"; D.body.innerHTML = '<div style="position:fixed;inset:0">' + alertSvg(x) + "</div>";
     D.body.addEventListener("click", () => w.close());
     w.setTimeout(() => w.close(), ZUG_MS); setTimeout(() => { if (!w.closed) w.close(); }, ZUG_MS + 1500);
-    w.setTimeout(() => { if (!w.closed && !D.hasFocus()) zugNotify(t); }, 450);   // not in front → another program is
+    w.setTimeout(() => { if (!w.closed && !D.hasFocus()) alertNotify(x); }, 450);   // not in front → another program is
   }
-  function zugNotify(t, snd) {
+  function alertNotify(x, snd) {
     if (!window.Notification || Notification.permission !== "granted") return;
     try {
-      const pic = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"), f = Math.min(h * 0.62, w * 0.36); g.fillStyle = "#ffe600"; g.fillRect(0, 0, w, h); g.font = "900 " + f + "px 'Arial Black', Inter, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = f * 0.07; g.strokeStyle = "#1a1a1a"; g.strokeText("ZUG", w / 2, h / 2, w * 0.9); g.fillStyle = "#fff"; g.fillText("ZUG", w / 2, h / 2, w * 0.9); return c.toDataURL("image/png"); };
-      const d = new Date(t), n = new Notification("ZUG " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"), { icon: pic(192, 192), image: pic(728, 364), tag: "plapp-zug", renotify: true, silent: !snd });
+      const pic = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.fillStyle = x.bg; g.fillRect(0, 0, w, h);
+        const f = alertFit(x.label, w * 0.86, h * 0.8, x.label === "ZUG" ? Math.round(Math.min(h * 0.62, w * 0.36)) : Math.round(h * 0.42), g), lh = f.size * 1.08;
+        g.font = "900 " + f.size + "px " + ALERT_FONT; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = f.size * 0.07; g.strokeStyle = "#1a1a1a";
+        f.lines.forEach((t, i) => { const y = h / 2 - (f.lines.length - 1) * lh / 2 + i * lh; g.strokeText(t, w / 2, y, w * 0.9); g.fillStyle = "#fff"; g.fillText(t, w / 2, y, w * 0.9); });
+        return c.toDataURL("image/png"); };
+      const d = new Date(x.t), n = new Notification(x.label + " " + d.getHours() + ":" + pad2(d.getMinutes()), { icon: pic(192, 192), image: pic(728, 364), tag: "plapp-zug", renotify: true, silent: !snd });
       n.onclick = () => { window.focus(); n.close(); };
       setTimeout(() => n.close(), 5000);   // a notification slides in slowly: a little longer than the square; then gone, also from Windows' list
     } catch (e) {}
@@ -7349,15 +7527,42 @@ if (IS_BROWSER) (function () {
     el.textContent = "Pop-up: " + (ui.zugPop === "ok" ? "works" : ui.zugPop === "blocked" ? "blocked by Chrome — click the small pop-up icon at the right end of the address bar, choose “Always allow”, then test again" : "not tested yet") +
       " · Notification: " + (np === "granted" ? "allowed" : np === "denied" ? "blocked (icon left of the address → Notifications → Allow)" : np === "none" ? "not available" : "not allowed yet");
   }
-  /* v308 (owner): a click on a Zug block also opens #zugPan next to it: its reminders (minutes before or clock time, sound, + / ×) and which Zugs
-     they are for — this one, the same weekday and time in all weeks (repeating Zugs are separate blocks, one per week), the same time on any
-     day, or all (= the new standard, also for Zugs added later). Every change is saved at once, one undo step each. */
-  let zugPan = null;   // { id, el, scope, sig }
-  const ZUG_SCOPES = ["one", "week", "time", "all"];
+  /* The reminder rows, shared by #zugPan and #remPan: the time (bold, typed e.g. 14:52 or 1452) · (n minutes before / after) · sound · ×; + Reminder
+     (with sound). base = the minute of the day the reminders are counted from. */
+  function remRel(m, zero) { if (!m) return zero; const a = Math.abs(m); return a + (a === 1 ? " minute " : " minutes ") + (m > 0 ? "before" : "after"); }
+  function remRowsHtml(list, base, zero, pfx) {
+    let h = "";
+    list.forEach((r, i) => { h += '<div class="zpRow" data-i="' + i + '"><input class="zpAt" data-k="' + pfx + "t" + i + '" value="' + zugClock(base - r.m) + '" title="Type a time, e.g. 14:52"><span class="zpRel">(' + remRel(r.m, zero) + ')</span><button type="button" class="zpSnd' + (r.s ? " on" : "") + '" data-a="snd" data-k="' + pfx + "s" + i + '" title="' + (r.s ? "With sound — click: without" : "Without sound — click: with") + '">' + (r.s ? "&#128276;" : "&#128277;") + '</button><button type="button" class="zpDel" data-a="del" title="Remove this reminder time">&times;</button></div>'; });
+    if (!list.length) h += '<div class="zpNone">No reminder time</div>';
+    return h + '<button type="button" class="zpAdd" data-a="add" data-k="' + pfx + 'add">+ Reminder</button>';
+  }
+  function parseClockIn(v) { const q = /^(\d{1,2})(?:[:.h]?(\d{2}))?$/.exec(String(v).trim()); return q && +q[1] < 24 && +(q[2] || 0) < 60 ? +q[1] * 60 + +(q[2] || 0) : null; }
+  function remRowsWire(root, list, base, set, later, close) {   // set(fn): fn(list) changes the list (or returns a new one)
+    root.querySelectorAll(".zpRow").forEach((row) => {
+      const i = +row.dataset.i, inp = row.querySelector(".zpAt");
+      inp.addEventListener("focus", () => inp.select());
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } else if (e.key === "Escape") { e.stopPropagation(); inp.value = inp.defaultValue; close(); } });
+      inp.addEventListener("change", () => {
+        const c = parseClockIn(inp.value); let m = c == null ? null : base - c; if (m != null && m < -720) m += 1440; if (m != null && m > 720) m -= 1440;
+        if (m == null) toast("Type a time, e.g. 14:52"); else set((a) => { if (a[i]) a[i].m = m; });
+        later();
+      });
+      row.querySelectorAll("[data-a]").forEach((bt) => bt.addEventListener("click", () => {
+        if (bt.dataset.a === "snd" && !list[i].s) zugChime(null);   // let him hear it
+        set((x) => { if (bt.dataset.a === "del") x.splice(i, 1); else x[i].s = !x[i].s; }); later();
+      }));
+    });
+    const add = root.querySelector('.zpAdd[data-a="add"]'); if (add) add.addEventListener("click", () => { set((x) => { const M = x.length ? Math.max.apply(null, x.map((r) => r.m)) : -5; x.push({ m: Math.min(720, M + 5), s: true }); }); later(); });
+  }
+  const remEditing = (el) => { const a = document.activeElement; return !!(a && el.contains(a) && a.tagName === "INPUT" && a.value !== a.defaultValue); };   // a time / text being typed
+  /* v308 (owner): a click on a Zug block also opens #zugPan next to it: its reminders and which Zugs they are for — this one, the same weekday and
+     time in this and the coming weeks (repeating Zugs are separate blocks, one per week), or the same time on any day (v310: "all Zugs" is gone).
+     Every change is saved at once, one undo step each. */
+  let zugPan = null;   // { id, el, scope, sig, busy }
   function zugKin(b, scope) {   // the planned Zug blocks a change is for; past weeks are left alone (except the clicked block itself)
     if (scope === "one") return [b];
     const now = cellForDate(state.anchorMonday, new Date()).weekIdx, out = [];
-    state.weeks.forEach((w, wi) => { for (const x of w.blocks) if (x.id === b.id && wi === state.currentWeek || (scope === "all" || wi >= now) && x.kind !== "actual" && isZugBlock(x) && (scope === "all" || x.startSlot === b.startSlot && (scope === "time" || x.day === b.day))) out.push(x); });
+    state.weeks.forEach((w, wi) => { for (const x of w.blocks) if (x.id === b.id && wi === state.currentWeek || wi >= now && x.kind !== "actual" && isZugBlock(x) && zugStart(x) === zugStart(b) && (scope === "time" || x.day === b.day)) out.push(x); });
     return out;
   }
   function zugPanOpen(id) {
@@ -7371,11 +7576,12 @@ if (IS_BROWSER) (function () {
     zugPan = { id, el, scope, sig: "" };
     zugPanDraw(); zugPanPlace();
   }
-  function zugPanClose() { const p = zugPan; if (!p) return; const a = document.activeElement; if (a && p.el.contains(a)) a.blur(); zugPan = null; p.el.remove(); }   // (blur first: saves a number being typed)
+  function zugPanClose() { const p = zugPan; if (!p) return; const a = document.activeElement; if (a && p.el.contains(a)) a.blur(); zugPan = null; p.el.remove(); }   // (blur first: saves a time being typed)
   function zugPanPlace() {
+    remPanSync();
     const p = zugPan; if (!p) return;
     const b = findBlock(p.id), be = blkEl(p.id); if (!b || !be || !isZugBlock(b)) { zugPanClose(); return; }
-    if (p.sig !== b.day + b.startSlot + "|" + zugRemStr(b) && !p.busy && !(p.el.contains(document.activeElement) && document.activeElement.tagName === "INPUT" && document.activeElement.value !== document.activeElement.defaultValue)) zugPanDraw();   // (not while a number is being typed)
+    if (p.sig !== b.day + zugStart(b) + "|" + zugRemStr(b) && !p.busy && !remEditing(p.el)) zugPanDraw();
     const r = be.getBoundingClientRect(), gs = $("gridScroll").getBoundingClientRect(), w = p.el.offsetWidth, h = p.el.offsetHeight;
     const edW = blkEd && blkEd.id === p.id ? blkEd.inp.getBoundingClientRect().right + 8 : 0, right = Math.max(r.right + 8, edW);
     const x = right + w <= window.innerWidth - 6 ? right : Math.max(6, r.left - w - 8);
@@ -7386,49 +7592,97 @@ if (IS_BROWSER) (function () {
     const p = zugPan, b = p && findBlock(p.id); if (!b) return;
     const a = zugRems(b), next = zugStr(zugParse(zugStr(fn(a) || a)));
     const kin = zugKin(b, p.scope); if (next === zugRemStr(b) && p.scope === "one") return;
-    snap();
-    if (p.scope === "all") { state.zugRem = next; kin.forEach((x) => { delete x.rem; }); } else kin.forEach((x) => { x.rem = next; });
-    commit();
+    p.busy = true; snap(); kin.forEach((x) => { x.rem = next; }); commit(); p.busy = false;   // busy: no redraw before Tab has moved the focus on
   }
-  const zugClock = (m) => { m = ((m % 1440) + 1440) % 1440; return Math.floor(m / 60) + ":" + pad2(m % 60); };
   function zugPanDraw() {
     const p = zugPan, b = p && findBlock(p.id); if (!b) return;
-    const st = b.startSlot * SLOT_MIN, list = zugRems(b), keep = p.el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
-    p.sig = b.day + b.startSlot + "|" + zugRemStr(b);
-    const n = {}; ZUG_SCOPES.forEach((sc) => { n[sc] = zugKin(b, sc).length; });
+    const st = zugStart(b), list = zugRems(b), keep = p.el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+    p.sig = b.day + zugStart(b) + "|" + zugRemStr(b);
+    const nW = zugKin(b, "week").length, nT = zugKin(b, "time").length;
     const opt = (v, t) => '<option value="' + v + '"' + (p.scope === v ? " selected" : "") + ">" + t + "</option>";
-    let h = '<div class="zpHd">Reminders<span>' + b.day + " " + zugClock(st) + '</span><button type="button" class="zpX" data-a="close" title="Close">&times;</button></div>';
-    list.forEach((r, i) => { h += '<div class="zpRow" data-i="' + i + '"><input class="zpMin" data-k="m' + i + '" inputmode="numeric" value="' + Math.abs(r.m) + '" title="Minutes"><button type="button" class="zpBA" data-a="ba" data-k="b' + i + '" title="Before / after the start">min ' + (r.m < 0 ? "after" : "before") + '</button><input class="zpAt" data-k="t' + i + '" value="' + zugClock(st - r.m) + '" title="The time — change this or the minutes"><button type="button" class="zpSnd' + (r.s ? " on" : "") + '" data-a="snd" data-k="s' + i + '" title="' + (r.s ? "With sound — click: without" : "Without sound — click: with") + '">' + (r.s ? "&#128276;" : "&#128277;") + '</button><button type="button" class="zpDel" data-a="del" title="Remove">&times;</button></div>'; });
-    if (!list.length) h += '<div class="zpNone">No reminder</div>';
-    h += '<button type="button" class="zpAdd" data-a="add" data-k="add">+ Reminder</button>';
-    h += '<label class="zpFor">For <select data-k="scope">' + opt("one", "only this Zug") + (n.week > 1 ? opt("week", "every " + b.day + " " + zugClock(st) + " (" + n.week + ")") : "") + (n.time > n.week ? opt("time", "every day " + zugClock(st) + " (" + n.time + ")") : "") + opt("all", "all Zugs, new ones too") + "</select></label>";
+    let h = '<div class="zpHd">Reminders<span>' + b.day + " " + zugClock(st) + '</span><button type="button" class="zpX" data-a="close" title="Close">&times;</button></div>' + remRowsHtml(list, st, "at the start", "");
+    if (nW > 1 || nT > 1) h += '<label class="zpFor">For <select data-k="scope">' + opt("one", "only this Zug") + (nW > 1 ? opt("week", "every " + b.day + " " + zugClock(st) + " (" + nW + ")") : "") + (nT > nW ? opt("time", "every day " + zugClock(st) + " (" + nT + ")") : "") + "</select></label>";
     p.el.innerHTML = h;
     if (keep) { const f = p.el.querySelector('[data-k="' + keep + '"]'); if (f) { f.focus(); if (f.select && f.tagName === "INPUT") f.select(); } }
     const later = () => setTimeout(() => { if (zugPan === p) { zugPanDraw(); zugPanPlace(); } }, 0);   // (after the focus has moved on)
-    p.el.querySelectorAll("input").forEach((inp) => {
-      const i = +inp.closest(".zpRow").dataset.i;
-      inp.addEventListener("focus", () => inp.select());
-      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } else if (/^Arrow(Up|Down)$/.test(e.key) && inp.className === "zpMin") { e.preventDefault(); inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + (e.key === "ArrowUp" ? 1 : -1)); } else if (e.key === "Escape") { e.stopPropagation(); inp.value = inp.defaultValue; zugPanClose(); } });
-      inp.addEventListener("change", () => {
-        const v = inp.value.trim(), r = list[i]; let m = null;
-        if (inp.className === "zpMin") { if (/^\d{1,4}$/.test(v) && +v <= 720) m = (r.m < 0 ? -1 : 1) * +v; }
-        else { const q = /^(\d{1,2})(?:[:.h]?(\d{2}))?$/.exec(v); if (q && +q[1] < 24 && +(q[2] || 0) < 60) { m = st - (+q[1] * 60 + +(q[2] || 0)); if (m < -720) m += 1440; if (Math.abs(m) > 720) m = null; } }
-        if (m == null) toast("Type minutes (0–720) or a time like 14:52");
-        else { p.busy = true; zugPanSet((a) => { if (a[i]) a[i].m = m; }); p.busy = false; }   // busy: no redraw before Tab has moved the focus on
-        later();
-      });
-    });
-    p.el.querySelectorAll("[data-a]").forEach((bt) => bt.addEventListener("click", () => {
-      const row = bt.closest(".zpRow"), i = row ? +row.dataset.i : -1, a = bt.dataset.a;
-      if (a === "close") { zugPanClose(); return; }
-      if (a === "snd" && !list[i].s) zugChime(0);   // let him hear it
-      zugPanSet((x) => { if (a === "del") x.splice(i, 1); else if (a === "snd") x[i].s = !x[i].s; else if (a === "ba") x[i].m = -x[i].m; else if (a === "add") { const M = x.length ? Math.max.apply(null, x.map((r) => r.m)) : 0; x.push({ m: Math.min(720, M + 5), s: x.some((r) => r.s) }); } return x; });
-      later();
-    }));
-    const sel = p.el.querySelector("select"); if (sel) sel.addEventListener("change", () => { p.scope = sel.value; if (p.scope !== "one") { const c = zugKin(b, p.scope).length; zugPanSet((x) => x); toast("These reminders now apply to " + (p.scope === "all" ? "all Zugs" : c + " Zugs") + " — Ctrl+Z / ↶ undoes it."); } later(); });
+    remRowsWire(p.el, list, st, zugPanSet, later, zugPanClose);
+    p.el.querySelector('[data-a="close"]').addEventListener("click", zugPanClose);
+    const sel = p.el.querySelector("select"); if (sel) sel.addEventListener("change", () => { p.scope = sel.value; if (p.scope !== "one") { const c = zugKin(b, p.scope).length; zugPanSet((x) => x); toast("These reminders now apply to " + c + " Zugs — Ctrl+Z / ↶ undoes it."); } later(); });
   }
-  document.addEventListener("pointerdown", (e) => { const p = zugPan; if (!p || p.el.contains(e.target) || blkEd && e.target === blkEd.inp) return; const be = e.target.closest && e.target.closest(".block"); if (be && be.dataset.id === String(p.id)) return; zugPanClose(); }, true);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && zugPan && !zugPan.el.contains(e.target)) zugPanClose(); }, true);
+  /* v310 (owner): reminders of their own — the bell next to the timer opens #remPan: what, day, time and the reminder times (as for a Zug; unless
+     changed 5 min before and on time, with sound). In state.reminders = [{ id, text, date "YYYY-MM-DD", min (minute of the day), rem, ack? }],
+     synced. Listed: all except those ticked off whose times are over. One undo step per change. */
+  let remPan = null;   // { el, sig, busy }
+  const remSortT = (r, now) => { if (!r.rep) return remTime(r); const d = remNext(r, now); return d ? remTimeOn(r, d) : Infinity; };
+  const remShown = (now) => (state.reminders || []).filter((r) => { if (r.rep) return true; const L = zugParse(r.rem), t = remTime(r), last = Math.max(t, L.length ? t - L[L.length - 1].m * 60000 : t); return !(r.done && r.done >= r.date && now > last + ZUG_LATE); }).sort((a, b) => remSortT(a, now) - remSortT(b, now));
+  function remPanOpen() {
+    remPanClose(); zugPanClose();
+    const el = document.createElement("div"); el.id = "remPan"; document.body.appendChild(el); $("remBtn").classList.add("on");
+    el.addEventListener("keydown", (e) => { if (/^Arrow/.test(e.key)) e.stopPropagation(); if (e.key === "Escape") { e.stopPropagation(); remPanClose(); } });
+    remPan = { el, sig: "" }; remPanDraw(); remPanPlace();
+    if (!remShown(Date.now()).length) remNew();
+  }
+  function remPanClose() {
+    const p = remPan; if (!p) return; const a = document.activeElement; if (a && p.el.contains(a)) a.blur();
+    remPan = null; p.el.remove(); $("remBtn").classList.remove("on");
+    const R = state.reminders || []; if (R.some((r) => !(r.text || "").trim())) { state.reminders = R.filter((r) => (r.text || "").trim()); commit(); }   // started but nothing typed: gone again
+  }
+  function remPanPlace() {
+    const p = remPan; if (!p) return; const b = $("remBtn").getBoundingClientRect(), w = p.el.offsetWidth;
+    p.el.style.left = Math.round(Math.max(6, Math.min(b.left, window.innerWidth - w - 6))) + "px"; p.el.style.top = Math.round(b.bottom + 6) + "px"; p.el.style.maxHeight = Math.round(window.innerHeight - b.bottom - 16) + "px";
+  }
+  function remPanSync() { const p = remPan; if (p && !p.busy && JSON.stringify(state.reminders || []) !== p.sig && !remEditing(p.el)) { remPanDraw(); remPanPlace(); } }   // undo, sync, a tick in the field
+  function remSet(id, fn) { const r = (state.reminders || []).find((x) => x.id === id); if (!r) return; const before = JSON.stringify(r), c = JSON.parse(before); fn(c); if (JSON.stringify(c) === before) return; const p = remPan; if (p) p.busy = true; snap(); Object.assign(r, c); commit(); if (p) p.busy = false; }
+  function remNew() {
+    const now = new Date(), m = Math.ceil((now.getHours() * 60 + now.getMinutes() + 5) / 15) * 15, d = m >= 1440 ? addDays(now, 1) : now;
+    const r = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: "", date: ymd(d), min: m % 1440, rem: "5! 0!", rep: "" };
+    snap(); (state.reminders = state.reminders || []).push(r); commit();
+    if (remPan) { remPanDraw(); const f = remPan.el.querySelector('[data-k="x' + r.id + '"]'); if (f) { f.focus(); f.scrollIntoView({ block: "nearest" }); } }
+  }
+  function remPanDraw() {
+    const p = remPan; if (!p) return; const now = Date.now(), list = remShown(now), keep = p.el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+    p.sig = JSON.stringify(state.reminders || []);
+    const e = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+    let h = '<div class="zpHd">Reminders<span></span><button type="button" class="zpX" data-a="close" title="Close">&times;</button></div>';
+    for (const r of list) {
+      const L = zugParse(r.rem), a0 = parseYMD(r.date), wd = r.rep ? "from" : WD3[a0.getDay()], rp = r.rep || "", isD = rp.indexOf("d:") === 0;
+      const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], nx = r.rep ? remNext(r, now) : null, nd = nx && parseYMD(nx), snz = r.snz && r.snz.until > now && !(r.done && r.snz.d <= r.done) ? new Date(r.snz.until) : null;
+      const ro = (v, t) => '<option value="' + v + '"' + ((isD ? "days" : rp) === v ? " selected" : "") + ">" + t + "</option>";
+      const repH = '<div class="rpRep"><select class="rpRepSel" data-k="p' + e(r.id) + '" title="Repeat">' + ro("", "Once") + ro("day", "Every day") + ro("wd", "Mon–Fri") + ro("week", "Every week (" + WD3[a0.getDay()] + ")") + ro("2week", "Every 2 weeks (" + WD3[a0.getDay()] + ")") + ro("month", "Every month (the " + a0.getDate() + ".)") + ro("year", "Every year (" + a0.getDate() + " " + MO[a0.getMonth()] + ")") + ro("days", "On certain days …") + "</select>" +
+        '<span class="rpNext">' + (r.rep ? (nd ? "next " + WD3[nd.getDay()] + " " + nd.getDate() + " " + MO[nd.getMonth()] : "") : "") + (snz ? (r.rep ? " · " : "") + "snoozed until " + (snz.toDateString() === new Date(now).toDateString() ? "" : WD3[snz.getDay()] + " ") + snz.getHours() + ":" + pad2(snz.getMinutes()) : "") + "</span></div>" +
+        (isD ? '<div class="rpDays">' + [1, 2, 3, 4, 5, 6, 0].map((n) => '<button type="button" class="rpDay' + (rp.slice(2).split(",").indexOf(String(n)) >= 0 ? " on" : "") + '" data-wd="' + n + '">' + WD3[n].slice(0, 2) + "</button>").join("") + "</div>" : "");
+      h += '<div class="rpCard' + (!r.rep && remTime(r) < now ? " past" : "") + '" data-id="' + e(r.id) + '"><div class="rpTop"><input class="rpText" data-k="x' + e(r.id) + '" value="' + e(r.text) + '" placeholder="What?"><button type="button" class="rpBin" data-r="del" title="Delete this reminder"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.6 6.5v5M9.4 6.5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
+        '<div class="rpWhen"><span class="rpWd">' + wd + '</span><input type="date" class="rpDate" data-k="d' + e(r.id) + '" value="' + e(r.date) + '"><input class="rpTime" data-k="h' + e(r.id) + '" value="' + zugClock(r.min || 0) + '" title="Type a time, e.g. 14:00"></div>' + repH +
+        remRowsHtml(L, r.min || 0, "at the time", r.id + ":") + "</div>";
+    }
+    if (!list.length) h += '<div class="zpNone">No reminders.</div>';
+    p.el.innerHTML = h + '<button type="button" class="zpAdd rpNew" data-a="new" data-k="new">+ New reminder</button>';
+    if (keep) { const f = p.el.querySelector('[data-k="' + keep + '"]'); if (f) { f.focus(); if (f.select && f.tagName === "INPUT" && f.type !== "date") f.select(); } }
+    const later = () => setTimeout(() => { if (remPan === p) { remPanDraw(); remPanPlace(); } }, 0);
+    p.el.querySelector('[data-a="close"]').addEventListener("click", remPanClose);
+    p.el.querySelector('[data-a="new"]').addEventListener("click", () => remNew());
+    p.el.querySelectorAll(".rpCard").forEach((card) => {
+      const id = card.dataset.id, r = list.find((x) => x.id === id); if (!r) return;
+      const tx = card.querySelector(".rpText"), dt = card.querySelector(".rpDate"), tm = card.querySelector(".rpTime");
+      tx.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); tx.blur(); } });
+      tx.addEventListener("change", () => { remSet(id, (c) => { c.text = tx.value.trim(); }); later(); });
+      dt.addEventListener("change", () => { if (/^\d{4}-\d\d-\d\d$/.test(dt.value)) remSet(id, (c) => { c.date = dt.value; delete c.mv; if (!c.rep) { delete c.done; delete c.snz; } }); later(); });
+      tm.addEventListener("focus", () => tm.select());
+      tm.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); tm.blur(); } });
+      tm.addEventListener("change", () => { const c = parseClockIn(tm.value); if (c == null) toast("Type a time, e.g. 14:00"); else remSet(id, (q) => { q.min = c; delete q.mv; if (!q.rep) { delete q.done; delete q.snz; } }); later(); });
+      const rs = card.querySelector(".rpRepSel"); rs.addEventListener("change", () => { const v = rs.value; remSet(id, (c) => { c.rep = v === "days" ? "d:" + parseYMD(c.date).getDay() : v; if (c.rep && !c.done) { const y = ymd(addDays(new Date(), -1)); if (c.date <= y) c.done = y; } }); later(); });   // (a new series doesn't bring up the days before today)
+      card.querySelectorAll(".rpDay").forEach((bt) => bt.addEventListener("click", () => { remSet(id, (c) => { const a = (c.rep || "").slice(2).split(",").filter((q) => q !== ""), n = bt.dataset.wd, i = a.indexOf(n); if (i >= 0) { if (a.length > 1) a.splice(i, 1); } else a.push(n); c.rep = "d:" + a.sort().join(","); }); later(); }));
+      card.querySelector('[data-r="del"]').addEventListener("click", () => { const p2 = remPan; if (p2) p2.busy = true; snap(); state.reminders = (state.reminders || []).filter((x) => x.id !== id); commit(); if (p2) p2.busy = false; later(); });
+      remRowsWire(card, zugParse(r.rem), r.min || 0, (fn) => remSet(id, (c) => { const a = zugParse(c.rem), out = fn(a) || a; c.rem = zugStr(zugParse(zugStr(out))); }), later, remPanClose);
+    });
+  }
+  if (!MV) $("remBtn").addEventListener("click", () => { if (remPan) remPanClose(); else remPanOpen(); }); else $("remBtn").style.display = "none";
+  window.addEventListener("resize", () => remPanPlace());
+  document.addEventListener("pointerdown", (e) => {
+    const p = zugPan; if (p && !p.el.contains(e.target) && !(blkEd && e.target === blkEd.inp)) { const be = e.target.closest && e.target.closest(".block"); if (!(be && be.dataset.id === String(p.id))) zugPanClose(); }
+    const q = remPan; if (q && !q.el.contains(e.target) && !$("remBtn").contains(e.target)) remPanClose();
+  }, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (zugPan && !zugPan.el.contains(e.target)) zugPanClose(); if (remPan && !remPan.el.contains(e.target)) remPanClose(); } }, true);
   let zugWorkerWait = null;
   { let tick = null;
     try {   // a worker's clock isn't slowed down in a background tab; it ticks every 5 s, on the full 5 s
@@ -7445,7 +7699,7 @@ if (IS_BROWSER) (function () {
       const b = $("zugTest"); if (b.disabled) return; b.disabled = true;
       try { if (window.Notification && Notification.permission === "default") await Notification.requestPermission(); } catch (e) {}
       zugStatus();
-      const end = Date.now() + 8000, again = () => { const r = Math.ceil((end - Date.now()) / 1000); if (r > 0) { b.textContent = "Now switch to another window … " + r; (zugWorkerWait || ((ms, f) => setTimeout(f, ms)))(500, again); return; } b.textContent = "Test (with sound)"; b.disabled = false; zugAlert("test" + end, Date.now(), true); };   // 8 s: longer than Chrome's "he has just clicked" — as in real life
+      const end = Date.now() + 8000, again = () => { const r = Math.ceil((end - Date.now()) / 1000); if (r > 0) { b.textContent = "Now switch to another window … " + r; (zugWorkerWait || ((ms, f) => setTimeout(f, ms)))(500, again); return; } b.textContent = "Test (with sound)"; b.disabled = false; alertFire({ key: "test" + end, t: Date.now(), s: true, label: "ZUG", bg: ZUG_BG }); };   // 8 s: longer than Chrome's "he has just clicked" — as in real life
       again();
     });
   }
