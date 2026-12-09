@@ -41,7 +41,7 @@ input:focus { outline: 1px solid rgba(43,108,176,0.5); }
 header { display: flex; align-items: center; gap: 10px; padding: 12px 16px 9px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 /* compact week switcher, tucked into the 40px gutter to the left of the day headers (absolute → doesn't push the grid down) */
-.weekNav { position: absolute; top: 0; left: 1px; width: 40px; height: 24px; display: flex; align-items: center; justify-content: center; gap: 0; z-index: 40; background: var(--bg); }   /* z-index keeps the week arrows clickable above the pool / check-off overlays */
+.weekNav { position: relative; align-self: flex-start; flex: 0 0 auto; margin: 0 0 -24px -1px; width: 40px; height: 24px; display: flex; align-items: center; justify-content: center; gap: 0; z-index: 40; background: var(--bg); }   /* z-index keeps the week arrows clickable above the pool / check-off overlays */
 .weekNav button { background: transparent; border: none; color: var(--ink2); width: 14px; height: 22px; padding: 0; font-size: 13px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .weekNav button:hover { color: var(--ink); }
 #weekLabel { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; line-height: 1; color: var(--ink2); min-width: 13px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0;  position: relative; top: -1px; }   /* v280: bold, digits centred on the arrows (they sit low in their line box) */
@@ -87,12 +87,20 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 /* ── task-box pool: floats over the grid, toggled by the ▸ button ── */
 #pool { position: absolute; top: 4px; left: 44px; width: 272px; max-height: calc(100% - 60px); box-sizing: border-box; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); padding: 8px 11px 12px; display: none; flex-direction: column; gap: 6px; overflow-y: auto; z-index: 30; }
 #pool.open { display: flex; }
-/* check-off popup: floats over the grid top-left (clears the week-nav) so most of the grid stays visible */
-#checkPop { position: absolute; top: 4px; left: 44px; width: 230px; max-height: calc(100% - 60px); box-sizing: border-box; background: var(--bg); border: 5px solid #e60d84; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); padding: 8px 9px; display: none; flex-direction: column; gap: 3px; overflow-y: auto; z-index: 28; }
-#checkPop.show { display: flex; }
-#checkPop .checkRow { padding: 6px 4px; font-size: 13px; }   /* more whitespace between items so you don't misclick */
-#checkPop .checkRow .checkName { font-size: 13px; }
-#checkPop .checkRow .checkTime { font-size: 11px; }
+/* check-off field (v307 / v308, owner): pink, as broad as the grid, above the day names — it pushes the grid down (v308; an overlay before).
+   One row per entry: large tick box · name (pink on a white bar, v309: all bars as wide as the longest name needs) · time (white on the pink). (Extra bold by a hairline stroke: the page loads Inter only up to 700.) */
+#checkPop { flex: 0 0 auto; max-height: 45%; margin-bottom: 6px; box-sizing: border-box; background: #e60d84; border-radius: 8px; padding: 10px 14px; display: none; grid-template-columns: max-content fit-content(60%) 1fr; column-gap: 12px; row-gap: 9px; overflow-y: auto; }
+#checkPop.show { display: grid; }
+.checkRow { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font: 700 18px/1.25 'Inter', sans-serif; }
+.checkTick { width: 32px; height: 32px; padding: 0; margin-right: 2px; border: 4px solid #fff; border-radius: 7px; background: transparent; color: transparent; font: 700 20px/1 'Inter', sans-serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.checkTick::before { content: "\2713"; -webkit-text-stroke: 1px currentColor; }
+.checkTick:hover { background: rgba(255,255,255,0.28); color: #fff; }
+.checkTick:active { background: #fff; color: #e60d84; }
+.checkTick:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.checkRow .checkName, .checkRow .checkTime { box-sizing: border-box; padding: 4px 0; white-space: nowrap; -webkit-text-stroke: 0.6px currentColor; }
+.checkRow .checkName { min-width: 0; padding: 4px 11px; background: #fff; color: #e60d84; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; }
+.checkRow.canDrag .checkName { cursor: grab; }
+.checkRow .checkTime { color: #fff; font-variant-numeric: tabular-nums; }
 #pool > * { flex-shrink: 0; }   /* keep every section at its natural height so the pool scrolls instead of squishing boxes */
 .poolSummary { font-size: 11px; color: var(--ink2); font-family: 'Inter', sans-serif; padding: 2px 3px 0; margin-bottom: 0; flex-shrink: 0; line-height: 1.55; }
 .poolSummary .sumSec:last-child { margin-bottom: 0; }
@@ -720,14 +728,6 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .goalSet2 { margin: 6px 0 12px; font-size: 13px; color: var(--ink); }
 .gOver { color: #2f9e44; font-weight: 600; }
 .gUnder { color: #e03131; font-weight: 600; }
-.checkSection { padding: 0; margin: 0; display: contents; }
-.checkList { display: contents; }
-.checkBox { margin: 9px 0 0; padding: 5px 7px; display: flex; flex-direction: column; gap: 2px; background: #eceef1; border-radius: 6px; }   /* pink tasks-to-check list on a light grey panel */
-.checkRow { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 400; color: #e60d84; cursor: pointer; padding: 1px 2px; border-radius: 4px; }   /* intense pink */
-.checkRow:hover { background: rgba(230,13,132,0.1); }
-.checkRow input { flex-shrink: 0; margin: 0; width: 14px; height: 14px; accent-color: #e60d84; }
-.checkRow .checkTime { font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }   /* time → non-bold, right-aligned */
-.checkRow .checkName { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; cursor: grab; }
 /* Stretch Goal table */
 .sgWrap { margin: 10px 0 0; }
 .sgTitle { font-weight: 800; font-size: 12px; color: #111; cursor: pointer; display: flex; align-items: center; gap: 5px; user-select: none; }
@@ -838,7 +838,6 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
   #body { flex-direction: column; height: auto; overflow: visible; }
   #topBar { flex-wrap: wrap; padding: 6px 8px; }
   #pool { top: 60px; left: 8px; width: calc(100% - 16px); max-width: 320px; }
-  #checkPop { top: 60px; left: 8px; width: calc(100% - 16px); max-width: 320px; }
   #gridWrap { width: 100%; padding: 0 8px 0; height: auto; }
   #gridScroll { flex: none; max-height: calc(100vh - 300px); }
   #gridInner { min-width: 540px; }
@@ -1089,6 +1088,22 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .block.editing { outline: 2px solid #0f9c8d; outline-offset: 1px; z-index: 6; }
 .blkEd { position: fixed; z-index: 120; height: 21px; box-sizing: border-box; margin: 0; padding: 1px 5px; border: 1.5px solid #0f9c8d; border-radius: 5px; background: #fff; color: #1f2328; font: 700 11.5px 'Inter', sans-serif; box-shadow: 0 3px 12px rgba(0,0,0,0.25); outline: none; }
 .blkEd.time { font-weight: 600; font-variant-numeric: tabular-nums; }
+#zugPan { position: fixed; z-index: 119; box-sizing: border-box; width: 262px; padding: 10px 12px; background: #fff; color: #1f2328; border: 1.5px solid #e6cf00; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.28); font: 500 13px/1.3 'Inter', sans-serif; display: flex; flex-direction: column; gap: 6px; }
+#zugPan .zpHd { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+#zugPan .zpHd span { flex: 1; font-weight: 500; color: #6b727b; font-variant-numeric: tabular-nums; }
+#zugPan button { font: inherit; color: inherit; border: none; background: transparent; padding: 0; cursor: pointer; border-radius: 5px; }
+#zugPan .zpX, #zugPan .zpDel { width: 24px; height: 26px; font-size: 17px; line-height: 1; color: #8b919a; }
+#zugPan .zpX:hover, #zugPan .zpDel:hover { color: #c53030; background: #f3f4f6; }
+#zugPan .zpRow { display: flex; align-items: center; gap: 6px; }
+#zugPan input { font: inherit; font-variant-numeric: tabular-nums; box-sizing: border-box; height: 27px; border: 1px solid #cfd4da; border-radius: 5px; background: #fff; color: inherit; text-align: center; padding: 0 3px; }
+#zugPan input:focus, #zugPan select:focus { outline: 2px solid #0f9c8d; outline-offset: -1px; }
+#zugPan .zpMin { width: 40px; } #zugPan .zpAt { width: 52px; }
+#zugPan .zpBA { flex: 1; text-align: left; height: 26px; white-space: nowrap; } #zugPan .zpBA:hover { text-decoration: underline; }
+#zugPan .zpSnd { width: 27px; height: 26px; font-size: 14px; opacity: 0.45; } #zugPan .zpSnd.on { opacity: 1; background: #fff6a8; } #zugPan .zpSnd:hover { background: #f3f4f6; opacity: 1; }
+#zugPan .zpNone { color: #6b727b; padding: 3px 0; }
+#zugPan .zpAdd { align-self: flex-start; padding: 4px 8px; margin-left: -8px; font-weight: 600; color: #0b7d71; } #zugPan .zpAdd:hover { background: #e8f5f3; }
+#zugPan .zpFor { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; padding-top: 8px; border-top: 1px solid #e6e8eb; color: #6b727b; }
+#zugPan select { flex: 1; min-width: 0; font: inherit; height: 28px; border: 1px solid #cfd4da; border-radius: 5px; background: #fff; color: #1f2328; }
 #actionBar { display: none !important; }
 /* the running timer's start time, typed right in the pill */
 .poolTimerPill .ptFrom { flex-shrink: 0; font-weight: 600; opacity: 0.8; }
@@ -1269,6 +1284,7 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
 </div>
 <div id="body">
   <div id="gridWrap">
+    <div id="checkPop"></div>
     <div class="weekNav">
       <button id="weekPrev" title="Previous week">&#9664;</button>
       <span id="weekLabel">1</span>
@@ -1277,7 +1293,6 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
     <div id="dayHeaderRow"></div>
     <div id="gridScroll"><div id="gridPad"></div><div id="gridInner"><div id="grid"></div></div></div>
     <aside id="pool"></aside>
-    <div id="checkPop"></div>
     <div id="pairPanel"><div id="pairInner"></div><div id="pairGrip" title="Drag to make this panel taller or shorter"></div></div>
   </div>
   <aside id="rightBar">
@@ -1436,6 +1451,14 @@ create policy "planner anon access" on plans
   for all using (true) with check (true);</pre>
   </details>
 
+  <div id="zugSet">
+    <h3>Zug square</h3>
+    <p class="muted">A yellow ZUG square shows for 2 seconds before a Zug — five minutes before and at its start, unless you click the Zug in the grid and change that (how many, when, sound, for one Zug or all). It also shows on top of other windows: for that, Plapp must be open in some tab, and Chrome must allow it pop-ups (the square) and notifications (when another program than Chrome is in front).</p>
+    <label style="display:flex;align-items:center;gap:7px;margin:0 0 8px;"><input type="checkbox" id="zugQuiet" style="width:auto;margin:0;"> In other windows: a small notification instead of the square (doesn't interrupt your typing)</label>
+    <div class="btnRow"><button class="btnGhost" id="zugTest">Test (with sound)</button></div>
+    <div id="zugStatus" class="muted"></div>
+  </div>
+
   <h3>Tips</h3>
   <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right end of the note's toolbar) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. To make other words a link: select them and paste the address over them, or press <b>Ctrl+K</b> (phone: the &#128279; button). To change or remove a link: Alt+click it, or Ctrl+K / &#128279; with the cursor in it. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → highlight → italics → plain, or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: priority colours 1–5 (Alt+1…5, Alt+0 = none), bold (Alt+B), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). Floating countdown: the disc button next to the timer opens a small window that stays on top of all other windows (click / drag its rim = minutes, click the disc = pause). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
 
@@ -1535,7 +1558,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v306 */
+/* build v309 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -2831,13 +2854,12 @@ if (IS_BROWSER) (function () {
     html += '<div id="blocksLayer"></div>';
     grid.innerHTML = html;
   }
-  function positionCheckPop() {   // sit the check-off popup directly under the timer, same width
-    const cp = $("checkPop"), t = $("tbTimer"), gw = $("gridWrap");
-    if (!cp || !t || !gw || !cp.classList.contains("show")) return;
-    const gr = gw.getBoundingClientRect(), tr = t.getBoundingClientRect();
-    if (tr.width < 2) return;   // timer not laid out yet (fall back to the CSS position)
-    cp.style.left = (tr.left - gr.left) + "px";
-    cp.style.width = tr.width + "px";
+  let chkTickAt = 0;
+  let checkPopPx = 0;
+  function checkPopH() { const cp = $("checkPop"); return cp && cp.classList.contains("show") ? cp.offsetHeight + 6 : 0; }
+  function positionCheckPop() {   // v308: the field is above the grid now; when its height changes, the panel over the grid (streaks, deadlines) moves along
+    const h = checkPopH(); if (h === checkPopPx) return; checkPopPx = h;
+    if (typeof layoutMode !== "undefined") requestAnimationFrame(layoutChrome);
   }
 
   /* ── pool ── */
@@ -2931,6 +2953,7 @@ if (IS_BROWSER) (function () {
       const di = DAYS.indexOf(b.day); if (di < 0 || di > todayIdx) continue;
       const bEnd = b.startSlot + b.lenSlots;
       if (!(di < todayIdx || bEnd <= nowSlotS)) continue;            // block hasn't ended yet
+      if (isZugBlock(b)) continue;                                   // v307 (owner): a Zug is never asked about (like Switch) — it has its yellow square instead
       // always-check once past: one-offs, events, assigned events, and annotated task blocks — shown by their own name
       if (b.oneoff) { checkBlocks.push({ b, name: b.name }); continue; }
       if (b.event) { if (!evTracked(b, curBlocks()) && !evTimed(b, chkDates[di])) checkBlocks.push({ b, name: b.name }); continue; }   // v283–v285: tracked enough as its task → nothing to ask
@@ -2974,7 +2997,7 @@ if (IS_BROWSER) (function () {
 
     // v251: the task-box panel (left bar, ☰ in the top bar) was removed — tasks are added with the Masterplan’s “+”, planned / starred / dragged
     // from the Stretch Goal table, scheduled with the scheduler. #pool stays in the page (empty, never shown) because a few fallbacks still name it.
-    // SECTION: Check-off list — floats in a top-left popup over the grid (only the tasks still to be confirmed). Clicking a row checks it off; no tickbox.
+    // SECTION: Check-off list — the pink field above the grid (only what is still to be confirmed). v307: only the tick box checks an entry off.
     { const cp = $("checkPop");
       if (cp) {
         if (checkBlocks.length) {
@@ -2985,23 +3008,24 @@ if (IS_BROWSER) (function () {
             const nm = document.createElement("span"); nm.className = "checkName"; nm.textContent = itName;
             const hm = (sl) => slotLabel(sl).replace(/^0/, "");   // h:mm (no leading-zero hour)
             const tm = document.createElement("span"); tm.className = "checkTime"; tm.textContent = hm(it.b.startSlot) + "–" + hm(it.b.startSlot + it.b.lenSlots);
-            row.title = itName + "  " + tm.textContent;
-            row.appendChild(nm); row.appendChild(tm);
-            const bid = it.b.id;
-            row.addEventListener("click", () => { if (row._dragged) { row._dragged = false; return; } snap(); const bb = curBlocks().find((x) => x.id === bid); if (bb) bb.chkAck = true; commit(); });   // click the row = check it off
+            nm.title = itName;
+            const bid = it.b.id, tk = document.createElement("button"); tk.type = "button"; tk.className = "checkTick"; tk.title = "Tick off"; tk.setAttribute("aria-label", "Tick off " + itName + " " + tm.textContent);
+            row.appendChild(tk); row.appendChild(nm); row.appendChild(tm);
+            tk.addEventListener("click", () => { if (Date.now() - chkTickAt < 350) return; chkTickAt = Date.now(); snap(); const bb = curBlocks().find((x) => x.id === bid); if (bb) bb.chkAck = true; commit(); });   // (a double click must not also tick the entry that moved up)
             if (!COARSE && it.c) {   // desktop: task-backed rows can be dragged onto the grid to re-schedule
-              const dcat = it.c;
+              const dcat = it.c; row.classList.add("canDrag");
               row.addEventListener("pointerdown", (e) => {
+                if (e.target === tk) return;
                 const sx = e.clientX, sy = e.clientY; let started = false;
-                const mv = (ev) => { if (!started && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 6) { started = true; row._dragged = true; startNewDrag(ev, dcat); } };
+                const mv = (ev) => { if (!started && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 6) { started = true; startNewDrag(ev, dcat); } };
                 const up = () => { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); };
                 document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
               });
             }
             cp.appendChild(row);
           }
-          positionCheckPop();   // align the popup under the timer, matching its width
-        } else { cp.innerHTML = ""; cp.classList.remove("show"); }
+          positionCheckPop();
+        } else { cp.innerHTML = ""; cp.classList.remove("show"); positionCheckPop(); }
       }
     }
     // Only show tasks planned and/or gridded for THIS week
@@ -3321,7 +3345,7 @@ if (IS_BROWSER) (function () {
         const handleH = Math.max(4, Math.min(COARSE ? 14 : 9, Math.floor(hPx / 3)));
         inner += '<div class="resizeHandle top" style="height:' + handleH + 'px;"></div><div class="resizeHandle bot" style="height:' + handleH + 'px;"></div>';
         el.innerHTML = inner;
-        el.title = nm + "  " + tLabel + " (" + (isAct ? fmtHM((b.endMs - b.startMs) / 3600000) : fmtHM(vl / SPH)) + ")";
+        el.title = nm + "  " + tLabel + " (" + (isAct ? fmtHM((b.endMs - b.startMs) / 3600000) : fmtHM(vl / SPH)) + ")" + (!isAct && isZugBlock(b) ? "\nReminders: " + (zugRems(b).map((r) => zugClock(b.startSlot * SLOT_MIN - r.m) + (r.s ? " \u{1F514}" : "")).join(", ") || "none") : "");
         el.querySelector(".blockX").addEventListener("pointerdown", (e) => { e.stopPropagation(); const doDel = () => { snap(); removeBlock(b.id); if (selectedId === b.id) selectedId = null; commit(); }; if (isPastBlock(b)) confirmBox("Do you really want to delete this past block?", (ok) => { if (ok) doDel(); }); else doDel(); });
         el.querySelector(".resizeHandle.top").addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); startBlockDrag(e, b, "resizeTop"); });
         el.querySelector(".resizeHandle.bot").addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); startBlockDrag(e, b, "resize"); });
@@ -3385,6 +3409,7 @@ if (IS_BROWSER) (function () {
   function openBlockEditor(id, kind) {
     if (blkEd) finishBlockEditor(true, true);
     const b = findBlock(id); if (!b || !blkEl(id)) return;
+    setTimeout(() => zugPanOpen(id), 0);   // v308: a Zug's reminders next to it (other blocks: closes it)
     if (kind === "name" && b.split) { selectedId = id; openEdit(); return; }
     const inp = document.createElement("input"); inp.type = "text"; inp.className = "blkEd " + kind; inp.spellcheck = false; inp.setAttribute("autocomplete", "off");
     const orig = blockEdValue(b, kind); inp.value = orig;
@@ -3408,6 +3433,7 @@ if (IS_BROWSER) (function () {
     });
   }
   function placeBlockEditor() {
+    zugPanPlace();
     if (!blkEd) return;
     const ed = blkEd, el = blkEl(ed.id);
     if (!el) { blkEd = null; ed.inp.remove(); return; }   // the block is gone (deleted, other week)
@@ -4177,7 +4203,7 @@ if (IS_BROWSER) (function () {
   // Week-view zoom: cell height is derived from how many hours should fit the viewport. −/+ steps through the levels.
   const ZOOM = [{ h: 9, start: 9 }, { h: 12, start: 8 }, { h: 15, start: 6 }, { h: 18, start: 4 }, { h: 21, start: 3 }, { h: 24, start: 0 }];   // +max: 9am–6pm … −max: 0–24 (5 steps between)
   function zoomLevel() { return Math.max(0, Math.min(ZOOM.length - 1, ui.gridZoom || 0)); }
-  function weekSlotPx() { const sc = $("gridScroll"); const visH = (sc && sc.clientHeight) || 520; const z = ZOOM[zoomLevel()]; return Math.max(3, visH / (z.h * SPH)); }   // no floor → the full-day level fills the viewport exactly (no whitespace under midnight)
+  function weekSlotPx() { const sc = $("gridScroll"); const visH = (sc && sc.clientHeight + checkPopH()) || 520; const z = ZOOM[zoomLevel()]; return Math.max(3, visH / (z.h * SPH)); }   // no floor → the full-day level fills the viewport exactly (no whitespace under midnight)
   function applyGridZoom(scrollToStart) {
     if (viewDay >= 0) return;   // day view keeps its own fixed zoom
     SLOT_PX = weekSlotPx(); buildGrid(); renderAll();
@@ -6398,7 +6424,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v306";
+  const BUILD = "v309";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7023,7 +7049,7 @@ if (IS_BROWSER) (function () {
   function pairPlan() {
     const g = $("grid"), gs = $("gridScroll");
     const six = viewDay < 0 && colList().length === 6, colW = g && g.clientWidth ? (g.clientWidth - LABEL_W) / 6 : 0;
-    if (MV || !six || 2 * colW < 240 || !gs || gs.clientHeight < 300) return { ok: false, cols: [4, 5] };
+    if (MV || !six || 2 * colW < 240 || !gs || gs.clientHeight + checkPopH() < 300) return { ok: false, cols: [4, 5] };
     const now = new Date(), wd = now.getDay();
     let cols = cellForDate(state.anchorMonday, now).weekIdx !== state.currentWeek || wd === 1 || wd === 2 ? [4, 5] : [0, 1];
     if (pairFlipOn()) cols = cols[0] === 4 ? [0, 1] : [4, 5];
@@ -7232,6 +7258,197 @@ if (IS_BROWSER) (function () {
     w.addEventListener("pagehide", () => { if (ft.win === w) ft.win = null; $("ftBtn").classList.remove("on"); });
   }
   if (!MV && $("ftBtn") && window.documentPictureInPicture && window.documentPictureInPicture.requestWindow) { $("ftBtn").style.display = ""; $("ftBtn").addEventListener("click", ftOpen); }
+  /* ── v307 (owner request 8 Dec 2026): the yellow ZUG square ──
+     At a Zug block's reminder times (v308: set per block, see zugRems; unless changed: five minutes before it starts and when it starts) a bright
+     yellow square "ZUG" shows for 2 seconds, with or without a chime:
+     • in every Plapp window that is visible (in the top layer, so also over dialogs; clicks go through it),
+     • if Plapp isn't what he is working in (computer only): as a pop-up window of its own in the middle of the screen — needs "pop-ups allowed" for the
+       site — and, if that was blocked or Windows didn't let it come to the front (= it has no focus: another program is in front), as a notification with a
+       yellow ZUG picture. A web page can't open an always-on-top window without a click, hence this mixture. ⚙ → Zug square: set up / test.
+     Time comes from a worker, because Chrome slows the timers of a background tab to one a minute. Several Plapp windows: a lock + localStorage
+     ("weekplan-zug" = the last one shown) make sure there is one pop-up only, and none again after a reload. */
+  function isZugBlock(b) {   // its task, or its own name (one-off / event), is "Zug" — whatever emoji or number goes with it
+    const c = b.catId && state.categories.find((x) => x.id === b.catId), z = (n) => String(n || "").replace(/[^\p{L}]/gu, "").toLowerCase() === "zug";
+    return c ? z(c.name) : z(b.name);
+  }
+  const ZUG_STD = "5 0", ZUG_LATE = 75000, ZUG_MS = 2000, zugSeen = new Set();
+  const ZUG_SVG = '<svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block" role="img" aria-label="Zug"><rect width="100" height="100" fill="#ffe600"/><text x="50" y="51" text-anchor="middle" dominant-baseline="central" textLength="86" lengthAdjust="spacingAndGlyphs" style="font:900 46px \'Arial Black\',Inter,Arial,sans-serif;fill:#fff;stroke:#1a1a1a;stroke-width:2.2px;stroke-linejoin:round;paint-order:stroke">ZUG</text></svg>';
+  /* v308: a block's reminders are one string (so a sync merge takes it as a whole): minutes before the start, "!" = with sound, e.g. "10 5! 0!";
+     a minus = minutes after the start; "" = none. b.rem (this block) → state.zugRem (the standard for all Zugs) → ZUG_STD. */
+  const zugParse = (x) => { const seen = {}; return String(x).split(/\s+/).map((k) => /^(-?\d+)(!?)$/.exec(k)).filter(Boolean).map((q) => ({ m: +q[1], s: !!q[2] })).filter((r) => !seen[r.m] && (seen[r.m] = 1)).sort((a, b) => b.m - a.m); };
+  const zugStr = (a) => a.map((r) => r.m + (r.s ? "!" : "")).join(" ");
+  const zugRemStr = (b) => b.rem != null ? b.rem : state.zugRem != null ? state.zugRem : ZUG_STD;
+  const zugRems = (b) => zugParse(zugRemStr(b));
+  function zugList(now) {   // today's and tomorrow's reminders: at (ms) → { t: the block's start, s: sound }
+    const out = new Map();
+    for (let o = 0; o < 2; o++) {
+      const d = addDays(new Date(now), o); if (d.getDay() === 0) continue;   // (no Sunday column)
+      const cell = cellForDate(state.anchorMonday, d), wk = state.weeks[cell.weekIdx]; if (!wk) continue;
+      for (const b of wk.blocks) if (b.kind !== "actual" && b.day === DAYS[cell.dayIdx] && isZugBlock(b)) {
+        const t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, b.startSlot * SLOT_MIN).getTime();
+        for (const r of zugRems(b)) { const at = t - r.m * 60000, x = out.get(at); if (x) x.s = x.s || r.s; else out.set(at, { t, s: r.s }); }
+      }
+    }
+    return out;
+  }
+  function zugCheck() {
+    const now = Date.now();
+    zugList(now).forEach((x, at) => { if (now < at || now >= at + ZUG_LATE || zugSeen.has(at)) return; zugSeen.add(at); zugAlert(at, x.t, x.s); });
+  }
+  const zugLast = () => { try { return JSON.parse(localStorage.getItem("weekplan-zug")) || {}; } catch (e) { return {}; } };
+  const zugMark = (at) => { try { localStorage.setItem("weekplan-zug", JSON.stringify({ at: at, t: Date.now() })); } catch (e) {} };
+  function zugAlert(at, t, snd) {
+    const last = zugLast(); if (last.at === at && Math.abs(Date.now() - last.t) > 6000) return;   // shown already (before a reload)
+    if (document.visibilityState === "visible") zugBox();
+    if (document.hasFocus()) { zugMark(at); if (snd) zugChime(t); return; }   // he is in Plapp and sees it
+    if (MV || COARSE) return;
+    const out = () => { const l = zugLast(); if (l.at === at) return; zugMark(at); if (snd) zugChime(t); zugOutside(t); };
+    const wait = new Promise((ok) => { const w = zugWorkerWait; w ? w(250, ok) : setTimeout(ok, 250); });   // a Plapp window he is in marks it first
+    wait.then(() => { if (navigator.locks && navigator.locks.request) navigator.locks.request("plapp-zug", () => { out(); return new Promise((ok) => setTimeout(ok, 300)); }).catch(out); else out(); });
+  }
+  function zugBox() {
+    const old = $("zugBox"); if (old) old.remove();
+    const el = document.createElement("div"); el.id = "zugBox"; el.innerHTML = ZUG_SVG;
+    el.style.cssText = "position:fixed;margin:0;padding:0;border:0;overflow:hidden;pointer-events:none;background:#ffe600;z-index:2147483647;width:min(70vmin,680px);height:min(70vmin,680px);left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);box-shadow:0 12px 60px rgba(0,0,0,0.45)";
+    if (el.showPopover) el.popover = "manual";   // top layer: also above an open dialog
+    document.body.appendChild(el); if (el.popover) try { el.showPopover(); } catch (e) {}
+    setTimeout(() => el.remove(), ZUG_MS);
+  }
+  let zugAC = null;
+  function zugChime(t) {   // two high-low pairs, about 2 s. Chrome plays it once Plapp has been clicked since it was loaded; if not yet: a notification with Windows' own sound
+    try {
+      const C = zugAC || (zugAC = new AudioContext());
+      const play = () => { [0, 0.95].forEach((t0) => [987.8, 784].forEach((f, i) => [1, 2].forEach((h) => { const o = C.createOscillator(), g = C.createGain(), q = C.currentTime + 0.05 + t0 + i * 0.38; o.type = "sine"; o.frequency.value = f * h; g.gain.setValueAtTime(0.0001, q); g.gain.exponentialRampToValueAtTime(h === 1 ? 0.45 : 0.12, q + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, q + 0.8); o.connect(g); g.connect(C.destination); o.start(q); o.stop(q + 0.85); }))); setTimeout(() => { C.suspend(); }, 4000); };
+      let done = false; C.resume().then(() => { if (!done) { done = true; play(); } }, () => {});
+      setTimeout(() => { if (!done) { done = true; if (t) zugNotify(t, true); } }, 700);
+    } catch (e) { if (t) zugNotify(t, true); }
+  }
+  function zugOutside(t) {
+    if (ui.zugQuiet && window.Notification && Notification.permission === "granted") { zugNotify(t); return; }   // ⚙: leave the keyboard alone
+    const s = Math.round(Math.min(640, Math.min(screen.availWidth, screen.availHeight) * 0.6)), x = Math.round((screen.availLeft || 0) + (screen.availWidth - s) / 2), y = Math.round((screen.availTop || 0) + (screen.availHeight - s) / 2);
+    let w = null; try { w = window.open("", "plappZug", "popup,width=" + s + ",height=" + s + ",left=" + x + ",top=" + y); } catch (e) {}
+    ui.zugPop = w ? "ok" : "blocked"; saveUI(); if ($("settingsDialog").open) zugStatus();
+    if (!w) { zugNotify(t); return; }
+    const D = w.document; D.title = "ZUG"; D.body.style.cssText = "margin:0;background:#ffe600;overflow:hidden;cursor:pointer"; D.body.innerHTML = '<div style="position:fixed;inset:0">' + ZUG_SVG + "</div>";
+    D.body.addEventListener("click", () => w.close());
+    w.setTimeout(() => w.close(), ZUG_MS); setTimeout(() => { if (!w.closed) w.close(); }, ZUG_MS + 1500);
+    w.setTimeout(() => { if (!w.closed && !D.hasFocus()) zugNotify(t); }, 450);   // not in front → another program is
+  }
+  function zugNotify(t, snd) {
+    if (!window.Notification || Notification.permission !== "granted") return;
+    try {
+      const pic = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"), f = Math.min(h * 0.62, w * 0.36); g.fillStyle = "#ffe600"; g.fillRect(0, 0, w, h); g.font = "900 " + f + "px 'Arial Black', Inter, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = f * 0.07; g.strokeStyle = "#1a1a1a"; g.strokeText("ZUG", w / 2, h / 2, w * 0.9); g.fillStyle = "#fff"; g.fillText("ZUG", w / 2, h / 2, w * 0.9); return c.toDataURL("image/png"); };
+      const d = new Date(t), n = new Notification("ZUG " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"), { icon: pic(192, 192), image: pic(728, 364), tag: "plapp-zug", renotify: true, silent: !snd });
+      n.onclick = () => { window.focus(); n.close(); };
+      setTimeout(() => n.close(), 5000);   // a notification slides in slowly: a little longer than the square; then gone, also from Windows' list
+    } catch (e) {}
+  }
+  function zugStatus() {
+    const el = $("zugStatus"); if (!el) return;
+    const np = window.Notification ? Notification.permission : "none";
+    el.textContent = "Pop-up: " + (ui.zugPop === "ok" ? "works" : ui.zugPop === "blocked" ? "blocked by Chrome — click the small pop-up icon at the right end of the address bar, choose “Always allow”, then test again" : "not tested yet") +
+      " · Notification: " + (np === "granted" ? "allowed" : np === "denied" ? "blocked (icon left of the address → Notifications → Allow)" : np === "none" ? "not available" : "not allowed yet");
+  }
+  /* v308 (owner): a click on a Zug block also opens #zugPan next to it: its reminders (minutes before or clock time, sound, + / ×) and which Zugs
+     they are for — this one, the same weekday and time in all weeks (repeating Zugs are separate blocks, one per week), the same time on any
+     day, or all (= the new standard, also for Zugs added later). Every change is saved at once, one undo step each. */
+  let zugPan = null;   // { id, el, scope, sig }
+  const ZUG_SCOPES = ["one", "week", "time", "all"];
+  function zugKin(b, scope) {   // the planned Zug blocks a change is for; past weeks are left alone (except the clicked block itself)
+    if (scope === "one") return [b];
+    const now = cellForDate(state.anchorMonday, new Date()).weekIdx, out = [];
+    state.weeks.forEach((w, wi) => { for (const x of w.blocks) if (x.id === b.id && wi === state.currentWeek || (scope === "all" || wi >= now) && x.kind !== "actual" && isZugBlock(x) && (scope === "all" || x.startSlot === b.startSlot && (scope === "time" || x.day === b.day))) out.push(x); });
+    return out;
+  }
+  function zugPanOpen(id) {
+    const b = findBlock(id); if (!b || b.kind === "actual" || !isZugBlock(b)) { zugPanClose(); return; }
+    if (zugPan && zugPan.id === id) { zugPanPlace(); return; }
+    zugPanClose();
+    const el = document.createElement("div"); el.id = "zugPan"; document.body.appendChild(el);
+    el.addEventListener("keydown", (e) => { if (/^Arrow/.test(e.key)) e.stopPropagation(); if (e.key === "Escape") { e.stopPropagation(); zugPanClose(); } });   // (arrows would change the week)
+    // if it was set together with its kin before, a change is for all of them again
+    let scope = "one"; if (b.rem != null) for (const sc of ["week", "time"]) { const k = zugKin(b, sc); if (k.length > 1 && k.every((x) => x.rem === b.rem)) scope = sc; }
+    zugPan = { id, el, scope, sig: "" };
+    zugPanDraw(); zugPanPlace();
+  }
+  function zugPanClose() { const p = zugPan; if (!p) return; const a = document.activeElement; if (a && p.el.contains(a)) a.blur(); zugPan = null; p.el.remove(); }   // (blur first: saves a number being typed)
+  function zugPanPlace() {
+    const p = zugPan; if (!p) return;
+    const b = findBlock(p.id), be = blkEl(p.id); if (!b || !be || !isZugBlock(b)) { zugPanClose(); return; }
+    if (p.sig !== b.day + b.startSlot + "|" + zugRemStr(b) && !p.busy && !(p.el.contains(document.activeElement) && document.activeElement.tagName === "INPUT" && document.activeElement.value !== document.activeElement.defaultValue)) zugPanDraw();   // (not while a number is being typed)
+    const r = be.getBoundingClientRect(), gs = $("gridScroll").getBoundingClientRect(), w = p.el.offsetWidth, h = p.el.offsetHeight;
+    const edW = blkEd && blkEd.id === p.id ? blkEd.inp.getBoundingClientRect().right + 8 : 0, right = Math.max(r.right + 8, edW);
+    const x = right + w <= window.innerWidth - 6 ? right : Math.max(6, r.left - w - 8);
+    p.el.style.left = Math.round(x) + "px"; p.el.style.top = Math.round(Math.max(6, Math.min(r.top - 8, window.innerHeight - h - 6))) + "px";
+    p.el.style.visibility = r.bottom < gs.top || r.top > gs.bottom ? "hidden" : "";
+  }
+  function zugPanSet(fn) {   // change the reminders: fn(list) → new list (or nothing = as it is)
+    const p = zugPan, b = p && findBlock(p.id); if (!b) return;
+    const a = zugRems(b), next = zugStr(zugParse(zugStr(fn(a) || a)));
+    const kin = zugKin(b, p.scope); if (next === zugRemStr(b) && p.scope === "one") return;
+    snap();
+    if (p.scope === "all") { state.zugRem = next; kin.forEach((x) => { delete x.rem; }); } else kin.forEach((x) => { x.rem = next; });
+    commit();
+  }
+  const zugClock = (m) => { m = ((m % 1440) + 1440) % 1440; return Math.floor(m / 60) + ":" + pad2(m % 60); };
+  function zugPanDraw() {
+    const p = zugPan, b = p && findBlock(p.id); if (!b) return;
+    const st = b.startSlot * SLOT_MIN, list = zugRems(b), keep = p.el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+    p.sig = b.day + b.startSlot + "|" + zugRemStr(b);
+    const n = {}; ZUG_SCOPES.forEach((sc) => { n[sc] = zugKin(b, sc).length; });
+    const opt = (v, t) => '<option value="' + v + '"' + (p.scope === v ? " selected" : "") + ">" + t + "</option>";
+    let h = '<div class="zpHd">Reminders<span>' + b.day + " " + zugClock(st) + '</span><button type="button" class="zpX" data-a="close" title="Close">&times;</button></div>';
+    list.forEach((r, i) => { h += '<div class="zpRow" data-i="' + i + '"><input class="zpMin" data-k="m' + i + '" inputmode="numeric" value="' + Math.abs(r.m) + '" title="Minutes"><button type="button" class="zpBA" data-a="ba" data-k="b' + i + '" title="Before / after the start">min ' + (r.m < 0 ? "after" : "before") + '</button><input class="zpAt" data-k="t' + i + '" value="' + zugClock(st - r.m) + '" title="The time — change this or the minutes"><button type="button" class="zpSnd' + (r.s ? " on" : "") + '" data-a="snd" data-k="s' + i + '" title="' + (r.s ? "With sound — click: without" : "Without sound — click: with") + '">' + (r.s ? "&#128276;" : "&#128277;") + '</button><button type="button" class="zpDel" data-a="del" title="Remove">&times;</button></div>'; });
+    if (!list.length) h += '<div class="zpNone">No reminder</div>';
+    h += '<button type="button" class="zpAdd" data-a="add" data-k="add">+ Reminder</button>';
+    h += '<label class="zpFor">For <select data-k="scope">' + opt("one", "only this Zug") + (n.week > 1 ? opt("week", "every " + b.day + " " + zugClock(st) + " (" + n.week + ")") : "") + (n.time > n.week ? opt("time", "every day " + zugClock(st) + " (" + n.time + ")") : "") + opt("all", "all Zugs, new ones too") + "</select></label>";
+    p.el.innerHTML = h;
+    if (keep) { const f = p.el.querySelector('[data-k="' + keep + '"]'); if (f) { f.focus(); if (f.select && f.tagName === "INPUT") f.select(); } }
+    const later = () => setTimeout(() => { if (zugPan === p) { zugPanDraw(); zugPanPlace(); } }, 0);   // (after the focus has moved on)
+    p.el.querySelectorAll("input").forEach((inp) => {
+      const i = +inp.closest(".zpRow").dataset.i;
+      inp.addEventListener("focus", () => inp.select());
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } else if (/^Arrow(Up|Down)$/.test(e.key) && inp.className === "zpMin") { e.preventDefault(); inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + (e.key === "ArrowUp" ? 1 : -1)); } else if (e.key === "Escape") { e.stopPropagation(); inp.value = inp.defaultValue; zugPanClose(); } });
+      inp.addEventListener("change", () => {
+        const v = inp.value.trim(), r = list[i]; let m = null;
+        if (inp.className === "zpMin") { if (/^\d{1,4}$/.test(v) && +v <= 720) m = (r.m < 0 ? -1 : 1) * +v; }
+        else { const q = /^(\d{1,2})(?:[:.h]?(\d{2}))?$/.exec(v); if (q && +q[1] < 24 && +(q[2] || 0) < 60) { m = st - (+q[1] * 60 + +(q[2] || 0)); if (m < -720) m += 1440; if (Math.abs(m) > 720) m = null; } }
+        if (m == null) toast("Type minutes (0–720) or a time like 14:52");
+        else { p.busy = true; zugPanSet((a) => { if (a[i]) a[i].m = m; }); p.busy = false; }   // busy: no redraw before Tab has moved the focus on
+        later();
+      });
+    });
+    p.el.querySelectorAll("[data-a]").forEach((bt) => bt.addEventListener("click", () => {
+      const row = bt.closest(".zpRow"), i = row ? +row.dataset.i : -1, a = bt.dataset.a;
+      if (a === "close") { zugPanClose(); return; }
+      if (a === "snd" && !list[i].s) zugChime(0);   // let him hear it
+      zugPanSet((x) => { if (a === "del") x.splice(i, 1); else if (a === "snd") x[i].s = !x[i].s; else if (a === "ba") x[i].m = -x[i].m; else if (a === "add") { const M = x.length ? Math.max.apply(null, x.map((r) => r.m)) : 0; x.push({ m: Math.min(720, M + 5), s: x.some((r) => r.s) }); } return x; });
+      later();
+    }));
+    const sel = p.el.querySelector("select"); if (sel) sel.addEventListener("change", () => { p.scope = sel.value; if (p.scope !== "one") { const c = zugKin(b, p.scope).length; zugPanSet((x) => x); toast("These reminders now apply to " + (p.scope === "all" ? "all Zugs" : c + " Zugs") + " — Ctrl+Z / ↶ undoes it."); } later(); });
+  }
+  document.addEventListener("pointerdown", (e) => { const p = zugPan; if (!p || p.el.contains(e.target) || blkEd && e.target === blkEd.inp) return; const be = e.target.closest && e.target.closest(".block"); if (be && be.dataset.id === String(p.id)) return; zugPanClose(); }, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && zugPan && !zugPan.el.contains(e.target)) zugPanClose(); }, true);
+  let zugWorkerWait = null;
+  { let tick = null;
+    try {   // a worker's clock isn't slowed down in a background tab; it ticks every 5 s, on the full 5 s
+      const wk = new Worker(URL.createObjectURL(new Blob(["function t(){postMessage(0);setTimeout(t,5005-Date.now()%5000)}t();onmessage=e=>setTimeout(()=>postMessage(e.data.id),e.data.ms)"], { type: "text/javascript" })));
+      const cb = {}; let n = 0; zugWorkerWait = (ms, f) => { cb[++n] = f; wk.postMessage({ id: n, ms: ms }); };
+      wk.onmessage = (e) => { if (!e.data) { zugCheck(); return; } const f = cb[e.data]; delete cb[e.data]; if (f) f(); };
+      wk.onerror = () => { zugWorkerWait = null; if (!tick) tick = setInterval(zugCheck, 5000); };
+    } catch (e) { tick = setInterval(zugCheck, 5000); } }
+  if (MV || COARSE) $("zugSet").style.display = "none";   // (pop-ups and notifications: computer only)
+  else {
+    $("settingsBtn").addEventListener("click", () => { $("zugQuiet").checked = !!ui.zugQuiet; zugStatus(); });
+    $("zugQuiet").addEventListener("change", () => { ui.zugQuiet = $("zugQuiet").checked; saveUI(); });
+    $("zugTest").addEventListener("click", async () => {
+      const b = $("zugTest"); if (b.disabled) return; b.disabled = true;
+      try { if (window.Notification && Notification.permission === "default") await Notification.requestPermission(); } catch (e) {}
+      zugStatus();
+      const end = Date.now() + 8000, again = () => { const r = Math.ceil((end - Date.now()) / 1000); if (r > 0) { b.textContent = "Now switch to another window … " + r; (zugWorkerWait || ((ms, f) => setTimeout(f, ms)))(500, again); return; } b.textContent = "Test (with sound)"; b.disabled = false; zugAlert("test" + end, Date.now(), true); };   // 8 s: longer than Chrome's "he has just clicked" — as in real life
+      again();
+    });
+  }
   function setupNoteGrid() {
     if (MV) return;
     { const t = $("noteTools2"), np = $("notePanel"); if (t && np) np.appendChild(t); }   // v288 (owner): the tool buttons go under the note — "let's see whether I miss them up there"
