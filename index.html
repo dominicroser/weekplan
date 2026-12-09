@@ -1301,7 +1301,7 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
           <div class="chEx"><code>Fred, Event : mon 10-11am</code> — a plain <b>event “Fred”</b> (+ switch); <code>Fred, E : mon 10</code> is the same, 1 h long</div>
           <div class="chEx"><code>chairs : mon 10-11am</code> — a one-off <b>“Off”</b> task “chairs”</div>
           <div class="chEx"><code>move Admin-Call : Thu 12:15-13:00 to Fri 7-8am</code> — <b>move</b> a block (add <code>weeks 39-51</code> to scope). Omit the target day to keep the same day.</div>
-          <div class="chEx"><code>rem pack gym stuff 830</code> — a <b>reminder</b> at 8:30 (today, or tomorrow if that's past); also <code>rem call bank fri 14</code>, <code>rem pills daily 8, 20</code>, <code>rem report every mon 9</code>, <code>rem tax 12.12. 9</code> — see 🔔</div>
+          <div class="chEx"><code>rem pack gym stuff 830</code> — a <b>reminder</b> at 8:30 (today, or tomorrow if that's past); in a while: <code>rem gym 2min</code> · <code>2h</code> · <code>3h15</code>; also <code>rem call bank fri 14</code>, <code>rem pills daily 8, 20</code>, <code>rem report every mon 9</code>, <code>rem tax 12.12. 9</code> — see 🔔</div>
           <div class="chH2">Time: <code>10-11am · 10:30-11 · 1030-1130</code>, or only the start: <code>9 · 900 · 715 · 22:30 · 7pm</code> → 1 h (a Zug 15 min). A bare time is 24-hour: 9 = 9:00, 630 = 6:30, 1830 = 18:30, 7 = 7:00 (evening: 19 or 7pm). <code>E</code> = Event. Days: <code>mon · mon-fri · every day</code>. Weeks: <code>this week · whole masterplan · weeks 38-51</code>. Prefix <code>delete</code> to remove. No space needed before the colon.</div>
         </div>
       </form>
@@ -1595,7 +1595,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v313 */
+/* build v314 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -1799,7 +1799,7 @@ function addDays(d, n) { const x = new Date(d.getFullYear(), d.getMonth(), d.get
 function parseRemCommand(input, now) {
   const m0 = /^\s*rem\s+([\s\S]*)$/i.exec(input || ""); if (!m0) return null;
   let toks = m0[1].trim().split(/\s+/).filter(Boolean);
-  const tm = (s) => { const q = /^(\d{1,4})(?:[:.h](\d{2}))?(am|pm)?$/i.exec(s); if (!q) return null; let H, M; const dg = q[1];
+  const tm = (s) => { const q = /^(\d{1,4})(?:[:.](\d{2}))?(am|pm)?$/i.exec(s); if (!q) return null; let H, M; const dg = q[1];
     if (q[2] != null) { if (dg.length > 2) return null; H = +dg; M = +q[2]; } else if (dg.length <= 2) { H = +dg; M = 0; } else if (dg.length === 3) { H = +dg[0]; M = +dg.slice(1); } else { H = +dg.slice(0, 2); M = +dg.slice(2); }
     const ap = q[3] && q[3].toLowerCase(); if (M > 59 || (ap ? H < 1 || H > 12 : H > 23)) return null; if (ap === "pm" && H < 12) H += 12; if (ap === "am" && H === 12) H = 0; return H * 60 + M; };
   for (let i = toks.length - 1; i > 0; i--) if (/^(am|pm)(,?)$/i.test(toks[i]) && /^\d{1,4}(?:[:.h]\d{2})?$/.test(toks[i - 1])) toks.splice(i - 1, 2, toks[i - 1] + toks[i]);   // "8 pm" → "8pm"
@@ -1826,6 +1826,21 @@ function parseRemCommand(input, now) {
         if (ch && low(0) === "on") toks.pop();
       } } };
   dayRep();
+  { /* v314 (owner): in a while — "2min" · "2m" · "2 min" · "2h" · "2hours" · "1.5h" · "3h15" (= 3 h 15 min), "in" before it is fine */
+    const U = (u) => /^(m|mn|min|mins|minute|minutes|minuten)$/i.test(u) ? 1 : /^(h|hr|hrs|hour|hours|std|stunde|stunden)$/i.test(u) ? 60 : 0;
+    const L = toks[toks.length - 1] || "", L2 = toks[toks.length - 2] || ""; let rel = null, q;
+    if ((q = /^(\d+)h(\d{1,2})(?:m|min)?$/i.exec(L))) { rel = +q[1] * 60 + +q[2]; toks.pop(); }
+    else if ((q = /^(\d+(?:[.,]\d+)?)([a-z]+)$/i.exec(L)) && U(q[2])) { rel = parseFloat(q[1].replace(",", ".")) * U(q[2]); toks.pop(); }
+    else if (U(L) && /^\d+(?:[.,]\d+)?$/.test(L2)) { rel = parseFloat(L2.replace(",", ".")) * U(L); toks.splice(-2); }
+    if (rel != null) {
+      if (toks.length && /^(in)$/i.test(toks[toks.length - 1])) toks.pop();
+      dayRep();
+      if (day) return { error: "“In a while” and a day don't go together — e.g. rem gym 2h or rem gym tom 14" };
+      const text = toks.join(" ").replace(/[,:;\s]+$/, "").trim(); if (!text) return { error: "What should I remind you of? e.g. rem gym 2h" };
+      const t = new Date(Math.max(Math.round((now.getTime() + rel * 60000) / 60000), Math.floor(now.getTime() / 60000) + 1) * 60000);
+      return { text, date: ymd(t), times: [t.getHours() * 60 + t.getMinutes()], rep: rep || "", rel: Math.round(rel) };
+    }
+  }
   const times = []; { const v = toks.length ? tm(toks[toks.length - 1]) : null; if (v != null) { times.push(v); toks.pop(); } }
   if (!times.length) return { error: "Add a time at the end, e.g. rem pack gym stuff 830" };
   while (toks.length) { const L = toks[toks.length - 1];
@@ -3945,10 +3960,10 @@ if (IS_BROWSER) (function () {
       if (rc) {
         if (rc.error) { toast(rc.error); return; }
         const nd = new Date(), r = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: rc.text, date: rc.date, times: rc.times, snd: true, rep: rc.rep };
-        const nm = nd.getHours() * 60 + nd.getMinutes(); if (rc.date === ymd(nd) && rc.times.some((m) => m <= nm)) r.done = rc.date + "@" + String(nm).padStart(4, "0");   // (a time already past today: not due at once)
+        const nm = nd.getHours() * 60 + nd.getMinutes(); if (!rc.rel && rc.date === ymd(nd) && rc.times.some((m) => m <= nm)) r.done = rc.date + "@" + String(nm).padStart(4, "0");   // (a time already past today: not due at once)
         snap(); (state.reminders = state.reminders || []).push(r); commit(); $("cmdInput").value = ""; $("cmdInput").blur();
         const q = parseYMD(rc.date), dd = Math.round((q - addDays(nd, 0)) / 86400000), RN = { day: "every day", wd: "Mon–Fri", week: "every week", "2week": "every 2 weeks", month: "every month", year: "every year" };
-        toast("Reminder “" + rc.text + "”: " + (rc.rep ? (RN[rc.rep] || "on " + rc.rep.slice(2).split(",").map((n) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][n]).join(", ")) + (dd ? " from " : ", first ") : "") + (dd === 0 ? "today" : dd === 1 ? "tomorrow" : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][q.getDay()] + " " + q.getDate() + "." + (q.getMonth() + 1) + ".") + " " + rc.times.map((m) => Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0")).join(", ") + " — Ctrl+Z undoes it");
+        toast("Reminder “" + rc.text + "”: " + (rc.rep ? (RN[rc.rep] || "on " + rc.rep.slice(2).split(",").map((n) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][n]).join(", ")) + (dd ? " from " : ", first ") : "") + (dd === 0 ? "today" : dd === 1 ? "tomorrow" : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][q.getDay()] + " " + q.getDate() + "." + (q.getMonth() + 1) + ".") + " " + rc.times.map((m) => Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0")).join(", ") + (rc.rel ? " (in " + (rc.rel < 60 ? rc.rel + " min" : Math.floor(rc.rel / 60) + " h" + (rc.rel % 60 ? " " + rc.rel % 60 + " min" : "")) + ")" : "") + " — Ctrl+Z undoes it");
         return;
       }
     }
@@ -6559,7 +6574,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v313";
+  const BUILD = "v314";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7744,7 +7759,7 @@ if (IS_BROWSER) (function () {
         (isD ? '<div class="rpDays">' + [1, 2, 3, 4, 5, 6, 0].map((n) => '<button type="button" class="rpDay' + (rp.slice(2).split(",").indexOf(String(n)) >= 0 ? " on" : "") + '" data-wd="' + n + '">' + WD3[n].slice(0, 2) + "</button>").join("") + "</div>" : "") + "</div>";
     }
     if (!list.length) h += '<div class="zpNone">No reminders.</div>';
-    p.el.innerHTML = h + '<button type="button" class="zpAdd rpNew" data-a="new" data-k="new">+ New reminder</button><div class="rpHint">Tip: type <b>rem pack gym stuff 830</b> into the scheduler.</div>';
+    p.el.innerHTML = h + '<button type="button" class="zpAdd rpNew" data-a="new" data-k="new">+ New reminder</button><div class="rpHint">Tip: type <b>rem pack gym stuff 830</b> or <b>rem gym 2h</b> into the scheduler.</div>';
     if (keep) { const f = p.el.querySelector('[data-k="' + keep + '"]'); if (f) { f.focus(); if (f.select && f.tagName === "INPUT" && f.type !== "date") f.select(); } }
     const later = () => setTimeout(() => { if (remPan === p) { remPanDraw(); remPanPlace(); } }, 0);
     p.el.querySelector('[data-a="close"]').addEventListener("click", remPanClose);
