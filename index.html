@@ -297,10 +297,10 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
   -webkit-mask-image: var(--hrStar); mask-image: var(--hrStar); -webkit-mask-size: 12px 9px; mask-size: 12px 9px; -webkit-mask-repeat: space no-repeat; mask-repeat: space no-repeat; -webkit-mask-position: center; mask-position: center; }
 :is(#noteBody, .nsPrev) hr.hrS { margin: 5px 2px 5px 0; }
 :is(#noteBody, .nsPrev) { --hrStar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M6.00 0.40 L7.03 3.18 L9.99 3.30 L7.66 5.14 L8.47 8.00 L6.00 6.35 L3.53 8.00 L4.34 5.14 L2.01 3.30 L4.97 3.18Z'/%3E%3C/svg%3E"); }
-/* line styles (v228): priority colour pr1..pr5, sBold = "today", sHl = "discuss with others", sIt = italic — classes on the <li>, so they save and sync with the note.
+/* line styles (v228): sBold = "today", sHl = "discuss with others", sIt = italic, sRed = dark red (v315); the priority colours pr1..pr5 were removed in v317 (never used) — classes on the <li>, so they save and sync with the note.
    Nested lines inside a styled line (Firefox's li>ul structure) are reset so a style never leaks to sub-items. */
-:is(#noteBody, .nsPrev) li.pr1 { color: #7b1fa2; } :is(#noteBody, .nsPrev) li.pr2 { color: #1a3a8f; } :is(#noteBody, .nsPrev) li.pr3 { color: #1f74c9; } :is(#noteBody, .nsPrev) li.pr4 { color: #1b6630; } :is(#noteBody, .nsPrev) li.pr5 { color: #2e8b38; }
-:is(#noteBody, .nsPrev) li:is(.pr1,.pr2,.pr3,.pr4,.pr5) li:not(.pr1,.pr2,.pr3,.pr4,.pr5) { color: #3a3320; }
+/* v315: sRed = dark red text (grip cycle, see cycleLineStyle) */
+:is(#noteBody, .nsPrev) li.sRed { color: #a01b1b; } :is(#noteBody, .nsPrev) li.sRed li:not(.sRed) { color: #3a3320; }
 :is(#noteBody, .nsPrev) li.sBold { font-weight: 700; } :is(#noteBody, .nsPrev) li.sBold li:not(.sBold) { font-weight: 400; }
 :is(#noteBody, .nsPrev) li.sIt { font-style: italic; } :is(#noteBody, .nsPrev) li.sIt li:not(.sIt) { font-style: normal; }
 :is(#noteBody, .nsPrev) li.sHl { background-color: var(--hl); background-clip: content-box; border-radius: 4px; }
@@ -324,13 +324,11 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 body.noteDragging, body.noteDragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
 .sPop { left: auto; right: 0; width: 236px; }
 .sPop .sRow { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
-.sPop .sPr { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; color: #fff; font-size: 10px; font-weight: 800; font-family: inherit; }
-.sPop .sPr.on { border-color: #222; box-shadow: 0 0 0 2px #fff inset; }
-.sPop .sPr0 { background: #fff; color: #888; border-color: var(--line); font-size: 13px; }
 .sPop .sTg { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 12px; font-family: inherit; color: var(--ink); }
 .sPop .sTg.on { background: #2b2b2b; color: #fff; border-color: #2b2b2b; }
 .sPop .sTg .hlSw { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); padding: 0 4px; border-radius: 3px; color: var(--ink); }
 .sPop .sTg.on .hlSw { color: #222; }
+.sPop .sTg .redSw { color: #a01b1b; font-weight: 700; } .sPop .sTg.on .redSw { color: #ff8a8a; }
 .sPop .sTg { min-width: 38px; }
 .sPop .sHint { font-size: 10.5px; color: var(--ink3); line-height: 1.4; }
 #noteTools2 button[data-nc=style] { font-weight: 800; font-size: 10.5px; }
@@ -470,7 +468,7 @@ body.mv-note :is(#noteBody, .nsPrev) li { margin: 5px 0; }   /* more air between
   html body.mv-note .nTab { font-size: 12.5px; padding: 3px 10px; } html body.mv-note .nTab.on { padding-top: 5px; }
   html body.mv-note .mvTitle { font-size: 16px; }
   html body.mv-note #mvRefresh, html body.mv-note .mvHBtn { width: 30px; height: 28px; font-size: 14px; }
-  html body.mv-note .sPop .sPr { width: 26px; height: 26px; } html body.mv-note .sPop .sTg { padding: 3px 9px; font-size: 13px; }
+  html body.mv-note .sPop .sTg { padding: 3px 9px; font-size: 13px; }
 }
 body.mv-note :is(#noteBody, .nsPrev) li::after { background-size: auto; }
 body.mv-note :is(#noteBody, .nsPrev) li.nHr:not(.hrL):not(.hrS)::after { height: 7px; top: calc(50% - 3.5px); border-top-width: 2.5px; border-bottom-width: 2.5px; }   /* v302: divider a bit stronger with the phone's larger text */
@@ -481,7 +479,6 @@ body.mv-note :is(#noteBody, .nsPrev) ul > li:not(.chk):not(.hasKids):not(.nHr)::
 body.mv-note :is(#noteBody, .nsPrev) ul ul > li:not(.chk):not(.hasKids):not(.nHr)::after, body.mv-note :is(#noteBody, .nsPrev) ol ul > li:not(.chk):not(.hasKids):not(.nHr)::after { background: radial-gradient(circle at 50% 50%, transparent 0 2px, currentColor 2.3px 3.3px, transparent 3.7px); }
 body.mv-note :is(#noteBody, .nsPrev) ul ul ul > li:not(.chk):not(.hasKids):not(.nHr)::after { background: linear-gradient(currentColor, currentColor) center / 6px 6px no-repeat; }
 body.mv-note .sPop { width: min(310px, 92vw); }
-body.mv-note .sPop .sPr { width: 34px; height: 34px; font-size: 12px; }
 body.mv-note .sPop .sTg { padding: 7px 12px; font-size: 15px; }
 body.mv-note .sPop .sHint { display: none; }
 body.mv-note .nTab { font-size: 14px; padding: 5px 12px; max-width: 150px; }
@@ -1232,14 +1229,20 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 #topBar #tbRight .iconBtn, #topBar #tbRight #rbZoom .zBtn { flex: 1 1 0; width: auto; min-width: 28px; }
 #topBar #tbRight .tbStat { flex: 1 1 0; min-width: max-content; justify-content: center; padding: 0 6px; }
 #topBar #tbRight #viewBtn { flex: 0 0 auto; }
-/* running timer pill (v286: elapsed · name · start-time chip, no word "since"): the start time sits in a shaded chip, not bold, a touch darker */
-.poolTimerPill .ptSince { flex-shrink: 0; display: inline-flex; align-items: center; height: 20px; padding: 0 1px; border-radius: 5px; background: rgba(0,0,0,0.16); font-weight: 500; color: rgba(255,255,255,0.82); }
-.poolTimerPill .ptSince .ptStartIn { width: 40px; padding: 0 3px; background: transparent; border-color: transparent; font-weight: 400; color: rgba(255,255,255,0.7); text-align: left; }
-.poolTimerPill .ptSince .ptStartIn:hover { background: rgba(0,0,0,0.12); border-color: transparent; }
-.poolTimerPill .ptSince .ptStartIn:focus { background: #fff; color: #1f2328; border-color: #0f9c8d; }
-.poolTimerPill.inkDark .ptSince { color: rgba(26,26,26,0.72); }
-.poolTimerPill.inkDark .ptSince .ptStartIn { color: rgba(26,26,26,0.9); }
-.poolTimerPill.inkDark .ptSince .ptStartIn:focus { color: #1f2328; }
+/* running timer pill — v317 (owner): the eye goes to the duration, away from the start time.
+   start time (small, dim, no chip; hover = editable) · ✕ (faint) · name … duration in a white chip, in the pill's colour (near-black on pale pills) · ⏹ */
+#tbTimer { container-type: inline-size; }
+#tbTimer .poolTimerPill { gap: 4px; padding: 2px 4px 2px 7px; }
+.poolTimerPill .ptSince { flex-shrink: 0; display: inline-flex; align-items: center; height: 20px; padding: 0; background: transparent; }
+.poolTimerPill .ptSince .ptStartIn { width: 38px; padding: 0 2px; background: transparent; border-color: transparent; font-size: 10.5px; font-weight: 400; color: inherit; opacity: 0.66; text-align: left; }
+.poolTimerPill .ptSince .ptStartIn:hover { background: rgba(0,0,0,0.14); border-color: transparent; opacity: 1; }
+.poolTimerPill .ptSince .ptStartIn:focus { background: #fff; color: #1f2328; border-color: #0f9c8d; opacity: 1; width: 42px; }
+.poolTimerPill .ptDel { flex-shrink: 0; background: transparent; opacity: 0.55; width: 15px; font-size: 10px; margin-right: 2px; }
+.poolTimerPill .ptDel:hover { opacity: 1; background: rgba(0,0,0,0.25); }
+.poolTimerPill .ptName { font-size: 11.5px; font-weight: 600; }
+.poolTimerPill .runElapsed { flex-shrink: 0; background: #fff; border-radius: 6px; height: 24px; display: inline-flex; align-items: center; padding: 0 7px; font-size: 15px; font-weight: 800; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); }
+.poolTimerPill .ptStop { flex-shrink: 0; width: 22px; height: 22px; font-size: 12px; }
+@container (max-width: 185px) { .poolTimerPill .ptSince, .poolTimerPill .ptDel { display: none; } }   /* a narrow window: duration and name first */
 #noteDock > #noteTools2 { justify-content: flex-end; padding: 8px 0 2px; }   /* v306: after the last note */
 /* ── v287 (owner request 3 Dec 2026): dark side bar (Stretch table + note); streak tracker + deadlines in a dark panel over half of two days ── */
 @media (min-width: 761px) {
@@ -1352,7 +1355,7 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
       </div>
       <div class="rbDiv rbDivEnd" id="rbDiv3"></div>
       <div class="rbPanel" id="notePanel">
-        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Priority colour, bold, highlight, italics">Aa</button><button data-nc="link" title="Link (Ctrl+K): select words first — or put the cursor in a link to change it. Pasting an address over selected words also links them.">&#128279;</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
+        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Bold, dark red, highlight, italics">Aa</button><button data-nc="link" title="Link (Ctrl+K): select words first — or put the cursor in a link to change it. Pasting an address over selected words also links them.">&#128279;</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
         <div id="noteDock"></div>
         <div id="tickedWrap"></div>
       </div>
@@ -1497,7 +1500,7 @@ create policy "planner anon access" on plans
   </div>
 
   <h3>Tips</h3>
-  <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right end of the note's toolbar) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. To make other words a link: select them and paste the address over them, or press <b>Ctrl+K</b> (phone: the &#128279; button). To change or remove a link: Alt+click it, or Ctrl+K / &#128279; with the cursor in it. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → highlight → italics → plain, or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: priority colours 1–5 (Alt+1…5, Alt+0 = none), bold (Alt+B), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). Floating countdown: the disc button next to the timer opens a small window that stays on top of all other windows (click / drag its rim = minutes, click the disc = pause). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
+  <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right end of the note's toolbar) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. To make other words a link: select them and paste the address over them, or press <b>Ctrl+K</b> (phone: the &#128279; button). To change or remove a link: Alt+click it, or Ctrl+K / &#128279; with the cursor in it. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → bold + dark red → dark red → bold + highlight → highlight → dark red + highlight → bold + dark red + highlight → plain, or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: bold (Alt+B), dark red (Alt+R), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). Floating countdown: the disc button next to the timer opens a small window that stays on top of all other windows (click / drag its rim = minutes, click the disc = pause). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
 
   <h3>Data</h3>
   <div class="btnRow">
@@ -1595,7 +1598,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v314 */
+/* build v317 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -1666,6 +1669,14 @@ function lightOnDark(hex) {   // v287: a colour lifted towards white (the darker
   const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, L = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   const t = L >= 0.62 ? 0 : Math.min(0.62, (0.62 - L) * 1.25), f = (x) => Math.round(x + (255 - x) * t).toString(16).padStart(2, "0");
   return "#" + f(r) + f(g) + f(b);
+}
+/* v317: text colour for the timer's white duration chip — the pill's own colour (an "rgb(r, g, b)" string) if it reads on white
+   (contrast ≥ 3, i.e. bold large text), else near-black (pale pills: yellow, light grey …). */
+function inkOnWhite(rgb) {
+  const m = /(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)/.exec(rgb || ""); if (!m) return "#1a1a1a";
+  const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const L = 0.2126 * lin(+m[1]) + 0.7152 * lin(+m[2]) + 0.0722 * lin(+m[3]);
+  return 1.05 / (L + 0.05) >= 3 ? rgb : "#1a1a1a";
 }
 function textOn(hex) {
   const c = (hex || "#888888").replace("#", "");
@@ -2685,6 +2696,7 @@ if (IS_BROWSER) (function () {
       if (typeof e === "string") {   // whole-plan snapshot
         to.push(JSON.stringify(state)); if (to.length > UNDO_MAX) to.shift();
         state = migrate(JSON.parse(e)); selectedId = null; noteBurst = null; commit(); renderNote(true);
+        if (state.timer) startTimerLoop(); else stopTimerLoop();   // v317: an undone discard (or stop) ticks on
         if (hadFocus) { body.focus(); setNoteCaretOffset(off); }
       } else {                       // one note's HTML
         const n = (state.notes || []).find((x) => x.id === e.note); if (!n) continue;   // that note was deleted since → skip this step
@@ -2841,7 +2853,8 @@ if (IS_BROWSER) (function () {
   function showTaskMenu() { fillTaskMenu($("startTimerInput"), $("taskMenu")); }
   function discardTimer() {
     if (!state.timer) return;
-    state.timer = null; stopTimerLoop(); saveLocal(); schedulePush(); renderAll(); toast("Timer discarded — nothing logged");
+    snap();   // v317: Ctrl+Z brings it back (the ✕ now sits next to the start time)
+    state.timer = null; stopTimerLoop(); saveLocal(); schedulePush(); renderAll(); toast("Timer discarded — nothing logged (Ctrl+Z brings it back)");
   }
   function startTimerLoop() { if (timerTick) clearInterval(timerTick); timerTick = setInterval(updateTimerDisplay, 1000); }
   function stopTimerLoop() { if (timerTick) clearInterval(timerTick); timerTick = null; }
@@ -3323,15 +3336,17 @@ if (IS_BROWSER) (function () {
       const tc = state.categories.find((x) => x.id === state.timer.catId);
       const pill = document.createElement("div"); pill.className = "poolTimerPill";
       { const tcol = tc ? tc.color : "#888"; pill.style.background = tcol; pill.style.color = textOn(tcol); pill.style.borderColor = "#000"; if (textOn(tcol) !== "#ffffff") pill.classList.add("inkDark"); }   // running pill keeps the running task's colour
-      pill.innerHTML = '<span class="runElapsed"></span><span class="ptName"></span><span class="ptSince"><input class="ptStartIn" spellcheck="false" autocomplete="off" title="Started at — type another time (9:40, 940, 9.40) and press Enter; Esc cancels"></span>' +
-        '<button class="ptBtn ptStop" title="Stop timer (log it)">⏹</button>' +
-        '<button class="ptBtn ptDel" title="Discard the current timing (do not log it)">✕</button>';
+      // v317 (owner): the eye goes to the duration, not the start time — start time (small, dim, no chip) · ✕ · name … duration (white chip) · ⏹
+      pill.innerHTML = '<span class="ptSince"><input class="ptStartIn" spellcheck="false" autocomplete="off" title="Started at — type another time (9:40, 940, 9.40) and press Enter; Esc cancels"></span>' +
+        '<button class="ptBtn ptDel" title="Discard the current timing (do not log it) — Ctrl+Z brings it back">✕</button><span class="ptName"></span>' +
+        '<span class="runElapsed" title="Running for (h:mm)"></span><button class="ptBtn ptStop" title="Stop timer (log it)">⏹</button>';
       pill.querySelector(".ptName").textContent = tc ? tc.name : "?";
       pill.querySelector(".runElapsed").textContent = fmtClock(Date.now() - state.timer.startMs);
       pill.querySelector(".ptStop").addEventListener("click", () => toggleTimer(state.timer.catId));
       wireTimerStart(pill.querySelector(".ptStartIn"));
       pill.querySelector(".ptDel").addEventListener("click", discardTimer);
       pillSec.appendChild(pill);
+      { const el = pill.querySelector(".runElapsed"), bg = getComputedStyle(pill).backgroundColor; el.style.color = inkOnWhite(bg); }   // the pill's colour, or near-black where that's too pale on white
     }
     if (!state.timer) {   // idle timer pill (hidden while a timer is running — just stop it and start a new one)
       const stWrap = document.createElement("div"); stWrap.className = "poolStartWrap";
@@ -4451,6 +4466,9 @@ if (IS_BROWSER) (function () {
       if (kill.length) changed = true;
       if (!st.length) el.removeAttribute("style");
     });
+    root.querySelectorAll("li.pr1, li.pr2, li.pr3, li.pr4, li.pr5").forEach((li) => {   // v317: the priority colours are gone — drop a leftover class
+      li.classList.remove("pr1", "pr2", "pr3", "pr4", "pr5"); if (!li.getAttribute("class")) li.removeAttribute("class"); changed = true;
+    });
     return changed;
   }
   function saveNoteHtml() { cleanNoteStyles($("noteBody")); if (fixGhostLines($("noteBody"))) decorateNoteLists(); const cn = curNote(); cn.html = $("noteBody").innerHTML; nhDirty.add(cn.id); saveNoteSoon(); }
@@ -4965,11 +4983,10 @@ if (IS_BROWSER) (function () {
     for (const li of noteLiChain(n)) if (noteKidList(li)) { setNoteFold(li, fold); return; }
   }
   /* ── line styles (v228) ──
-     Classes on the <li>: pr1..pr5 = priority colour (purple, dark blue, blue, dark green, green), sBold = bold, sHl = highlight,
-     sIt = italics (meanings are the owner's to choose — no labels in the UI). They are part of the note HTML → saved, synced, kept through tick/untick. */
-  const PRIO_CLS = ["pr1", "pr2", "pr3", "pr4", "pr5"], STYLE_CLS = PRIO_CLS.concat(["sBold", "sHl", "sIt"]);
-  const PRIO_COL = ["#7b1fa2", "#1a3a8f", "#1f74c9", "#1b6630", "#2e8b38"];
-  const STYLE_TG = { bold: "sBold", hl: "sHl", it: "sIt" };
+     Classes on the <li>: sBold = bold, sHl = highlight, sIt = italics, sRed = dark red text (v315); v317: the priority colours pr1..pr5
+     (purple … green) are gone — never used; cleanNoteStyles drops a leftover pr class (meanings are the owner's to choose — no labels in the UI). They are part of the note HTML → saved, synced, kept through tick/untick. */
+  const STYLE_CLS = ["sBold", "sHl", "sIt", "sRed"];
+  const STYLE_TG = { bold: "sBold", hl: "sHl", it: "sIt", red: "sRed" };
   /* v302: the lines a line style is for — linesInSelection(), but not a last line the selection only reaches the very start of (a triple-click
      selects up to the start of the next line), no dividers, and no hidden sub-items of a folded line the selection runs across. */
   function styleLines() {
@@ -5029,31 +5046,33 @@ if (IS_BROWSER) (function () {
     if (!lines.length || part) { noteCmd(kind === "bold" ? "bold" : "italic"); return; }
     styleNoteLines(kind);
   }
-  function styleNoteLines(kind, val) {
+  function styleNoteLines(kind) {
     if (!noteCaretNode()) { toast("Tap the line you want to mark first"); return; }
     let lines = styleLines();
     if (!lines.length) { if (linesInSelection().length) return; document.execCommand("insertUnorderedList"); lines = styleLines(); }   // plain text → make it a bullet first (like ☐)
     if (!lines.length) return;
     snap();
-    if (kind === "prio") {
-      const c = val ? "pr" + val : null, all = c && lines.every((li) => li.classList.contains(c));   // same colour again = remove it
-      lines.forEach((li) => { PRIO_CLS.forEach((x) => li.classList.remove(x)); if (c && !all) li.classList.add(c); });
-    } else {
-      const c = STYLE_TG[kind]; if (!c) return;
+    { const c = STYLE_TG[kind]; if (!c) return;
       lines.forEach((li) => liftInlineStyle(li, c));   // v302: a line bolded by the browser counts as bold
       const all = lines.every((li) => li.classList.contains(c));
-      lines.forEach((li) => li.classList.toggle(c, !all));
-    }
+      lines.forEach((li) => li.classList.toggle(c, !all)); }
     decorateNoteLists(); saveNoteHtml(); commit(); paintStylePop();
   }
-  // v234: a tap on a line's ⠿ grip cycles bold → highlight → italics → plain (only that line; priority colour untouched).
-  // A combination set via Aa / Alt-keys moves on from its "highest" member: anything bold → highlight, else highlight → italics, else italics → plain.
+  /* v315 (owner): a tap on a line's ⠿ grip cycles plain → bold → bold + dark red → dark red → bold + highlight → highlight
+     → (v316) dark red + highlight → bold + dark red + highlight → plain (only that line). All 8 mixes of bold / red / highlight are in it. Italics are not: a tap drops it (Aa / Alt+I / Ctrl+I still set it). */
+  const CYCLE = [[], ["sBold"], ["sBold", "sRed"], ["sRed"], ["sBold", "sHl"], ["sHl"], ["sRed", "sHl"], ["sBold", "sRed", "sHl"]];
+  function nextLineStyle(cls) {   // pure: the classes now (an array) → the classes after one tap
+    const has = (c) => cls.indexOf(c) >= 0, B = has("sBold"), R = has("sRed"), H = has("sHl");
+    const key = (st) => (st.indexOf("sBold") >= 0) + "" + (st.indexOf("sRed") >= 0) + (st.indexOf("sHl") >= 0);
+    const i = CYCLE.findIndex((st) => key(st) === "" + B + R + H);
+    return CYCLE[(i + 1) % CYCLE.length].slice();
+  }
   function cycleLineStyle(li) {
     if (li.classList.contains("nHr")) return;   // v302: a divider has no text to style
     snap();
     liftInlineStyle(li, "sBold"); liftInlineStyle(li, "sIt");   // v302: bold / italics made with Ctrl+B / Ctrl+I before v302 count too
-    const c = li.classList, next = c.contains("sBold") ? "sHl" : c.contains("sHl") ? "sIt" : c.contains("sIt") ? null : "sBold";
-    c.remove("sBold", "sHl", "sIt"); if (next) c.add(next);
+    const c = li.classList, next = nextLineStyle(Array.from(c));
+    c.remove("sBold", "sHl", "sIt", "sRed"); next.forEach((x) => c.add(x));
     if (!li.getAttribute("class")) li.removeAttribute("class");
     decorateNoteLists(); saveNoteHtml(); commit(); paintStylePop();
   }
@@ -5343,7 +5362,7 @@ if (IS_BROWSER) (function () {
   // Chrome "preserves" a line's look when lines merge (Backspace/Delete) or split by wrapping text in <span style="color:…; font-weight:700…">.
   // Those spans would make a line style stick (Alt+B could no longer remove it), so unwrap any span whose inline style is only our line-style
   // values (or the plain defaults): the merged text simply takes its line's style, as in Google Docs / Keep. Pasted styles with other values stay.
-  const LINE_STYLE_VAL = { "color": ["rgb(58, 51, 32)", "rgb(123, 31, 162)", "rgb(26, 58, 143)", "rgb(31, 116, 201)", "rgb(27, 102, 48)", "rgb(46, 139, 56)"],
+  const LINE_STYLE_VAL = { "color": ["rgb(58, 51, 32)", "rgb(160, 27, 27)"],
     "font-weight": ["400", "700", "normal", "bold"], "font-style": ["normal", "italic"], "background-color": ["rgba(255, 255, 255, 0.62)", "rgba(255, 238, 0, 0.62)", "transparent", "rgba(0, 0, 0, 0)"] };
   function unwrapLineStyleSpans() {
     const sel = window.getSelection(), r0 = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
@@ -5360,14 +5379,12 @@ if (IS_BROWSER) (function () {
     const open = document.querySelector(".sPop");
     closeNotePop(); if (open) return;
     const pop = document.createElement("div"); pop.className = "nPop sPop";
-    pop.innerHTML = '<div class="sRow"><button class="sPr sPr0" data-p="0" title="No priority colour (Alt+0)">&#8856;</button>' +
-      PRIO_COL.map((c, i) => '<button class="sPr" data-p="' + (i + 1) + '" style="background:' + c + '" title="Priority ' + (i + 1) + (i === 0 ? " (highest)" : i === 4 ? " (lowest)" : "") + " — Alt+" + (i + 1) + '">' + (i + 1) + "</button>").join("") + "</div>" +
-      '<div class="sRow"><button class="sTg" data-s="bold" title="Bold — Alt+B or Ctrl+B"><b>B</b></button><button class="sTg" data-s="hl" title="Highlight — Alt+H"><span class="hlSw">ab</span></button><button class="sTg" data-s="it" title="Italics — Alt+I or Ctrl+I"><i>I</i></button></div>' +
-      '<div class="sHint">For the line(s) at the cursor. Same button again = off. Keys: Alt+1…5 / Alt+0, Alt+B (or Ctrl+B), Alt+H, Alt+I (or Ctrl+I). Move a line: drag its &#10303; grip, or Alt+Shift+&#8593;/&#8595;. Tap the grip: bold &rarr; highlight &rarr; italics &rarr; plain.</div>';
+    pop.innerHTML = '<div class="sRow"><button class="sTg" data-s="bold" title="Bold — Alt+B or Ctrl+B"><b>B</b></button><button class="sTg" data-s="red" title="Dark red — Alt+R"><span class="redSw">A</span></button><button class="sTg" data-s="hl" title="Highlight — Alt+H"><span class="hlSw">ab</span></button><button class="sTg" data-s="it" title="Italics — Alt+I or Ctrl+I"><i>I</i></button></div>' +
+      '<div class="sHint">For the line(s) at the cursor. Same button again = off. Keys: Alt+B (or Ctrl+B), Alt+R, Alt+H, Alt+I (or Ctrl+I). Move a line: drag its &#10303; grip, or Alt+Shift+&#8593;/&#8595;. Tap the grip: bold &rarr; bold + red &rarr; red &rarr; bold + highlight &rarr; highlight &rarr; red + highlight &rarr; bold + red + highlight &rarr; plain.</div>';
     (MV ? $("notePanel") : document.body).appendChild(pop);
     pop.querySelectorAll("button").forEach((b) => {
       b.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the caret in the note (and the phone keyboard as it is)
-      b.addEventListener("click", () => { if (b.dataset.p != null) styleNoteLines("prio", +b.dataset.p); else styleNoteLines(b.dataset.s); });
+      b.addEventListener("click", () => styleNoteLines(b.dataset.s));
     });
     const tb = $("noteTools2");
     if (MV) pop.style.top = (tb.offsetTop + tb.offsetHeight + 4) + "px";
@@ -5380,7 +5397,6 @@ if (IS_BROWSER) (function () {
   function paintStylePop() {   // show the state of the line at the cursor
     const pop = document.querySelector(".sPop"); if (!pop) return;
     const li = noteCaretNode() ? linesInSelection()[0] : null;
-    pop.querySelectorAll(".sPr").forEach((b) => { const v = +b.dataset.p; b.classList.toggle("on", !!li && (v ? li.classList.contains("pr" + v) : !PRIO_CLS.some((c) => li.classList.contains(c)))); });
     pop.querySelectorAll(".sTg").forEach((b) => b.classList.toggle("on", !!li && li.classList.contains(STYLE_TG[b.dataset.s])));
   }
   document.addEventListener("selectionchange", () => { if (document.querySelector(".sPop")) paintStylePop(); });
@@ -5921,9 +5937,7 @@ if (IS_BROWSER) (function () {
     }
     if (e.shiftKey && (e.altKey || e.ctrlKey || e.metaKey) && (e.key === "ArrowUp" || e.key === "ArrowDown")) { e.preventDefault(); moveNoteLine(e.key === "ArrowUp" ? -1 : 1); return; }
     if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {   // e.code, so it also works where Alt+letter types a special character (Mac, Swiss layout)
-      const m = /^(?:Digit|Numpad)([0-5])$/.exec(e.code || "");
-      if (m) { e.preventDefault(); styleNoteLines("prio", +m[1]); return; }
-      const sk = { KeyB: "bold", KeyH: "hl", KeyI: "it" }[e.code];
+      const sk = { KeyB: "bold", KeyH: "hl", KeyI: "it", KeyR: "red" }[e.code];
       if (sk) { e.preventDefault(); styleNoteLines(sk); return; }
     }
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) { e.preventDefault(); foldAtCaret(e.key === "ArrowUp"); return; }
@@ -6574,7 +6588,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v314";
+  const BUILD = "v317";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
