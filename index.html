@@ -1128,6 +1128,11 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .rpTop, .rpWhen { display: flex; align-items: center; gap: 6px; }
 #remPan .rpText { flex: 1; min-width: 0; text-align: left; font-weight: 700; padding: 0 7px; height: 29px; }
 #remPan .rpWd { width: 30px; color: #6b727b; }
+#remPan { width: 372px; } #remPan .rpWhen .rpDate { width: 114px; } .rpWhen { flex-wrap: wrap; row-gap: 5px; } .rpT { display: inline-flex; align-items: center; }
+#remPan .rpTx { width: 16px; height: 22px; margin-left: 1px; color: #8b919a; font-size: 15px; line-height: 1; } #remPan .rpTx:hover { color: #c53030; }
+#remPan .rpPlus { width: 27px; height: 27px; border: 1px solid #cfd4da; border-radius: 5px; font-size: 17px; font-weight: 600; color: #0b7d71; } #remPan .rpPlus:hover { background: #e8f5f3; }
+.rpRep .rpNext { flex: 1; } #remPan .rpSnd { flex: 0 0 auto; }
+.rpHint { color: #8b919a; font-size: 11.5px; margin-top: -2px; } .rpHint b { font-weight: 600; color: #6b727b; }
 .rpRep { display: flex; align-items: center; gap: 8px; } #remPan .rpRepSel { font: inherit; height: 27px; border: 1px solid #cfd4da; border-radius: 5px; background: #fff; color: #1f2328; max-width: 178px; }
 .rpNext { color: #8b919a; font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rpDays { display: flex; gap: 4px; } #remPan .rpDay { width: 30px; height: 24px; border: 1px solid #cfd4da !important; border-radius: 5px; font-size: 12px; color: #6b727b; } #remPan .rpDay.on { background: #1f2328; color: #fff; border-color: #1f2328 !important; } #remPan .rpDate { width: 126px; } #remPan .rpTime { width: 54px; font-weight: 700; }
@@ -1296,6 +1301,7 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
           <div class="chEx"><code>Fred, Event : mon 10-11am</code> — a plain <b>event “Fred”</b> (+ switch); <code>Fred, E : mon 10</code> is the same, 1 h long</div>
           <div class="chEx"><code>chairs : mon 10-11am</code> — a one-off <b>“Off”</b> task “chairs”</div>
           <div class="chEx"><code>move Admin-Call : Thu 12:15-13:00 to Fri 7-8am</code> — <b>move</b> a block (add <code>weeks 39-51</code> to scope). Omit the target day to keep the same day.</div>
+          <div class="chEx"><code>rem pack gym stuff 830</code> — a <b>reminder</b> at 8:30 (today, or tomorrow if that's past); also <code>rem call bank fri 14</code>, <code>rem pills daily 8, 20</code>, <code>rem report every mon 9</code>, <code>rem tax 12.12. 9</code> — see 🔔</div>
           <div class="chH2">Time: <code>10-11am · 10:30-11 · 1030-1130</code>, or only the start: <code>9 · 900 · 715 · 22:30 · 7pm</code> → 1 h (a Zug 15 min). A bare time is 24-hour: 9 = 9:00, 630 = 6:30, 1830 = 18:30, 7 = 7:00 (evening: 19 or 7pm). <code>E</code> = Event. Days: <code>mon · mon-fri · every day</code>. Weeks: <code>this week · whole masterplan · weeks 38-51</code>. Prefix <code>delete</code> to remove. No space needed before the colon.</div>
         </div>
       </form>
@@ -1484,7 +1490,7 @@ create policy "planner anon access" on plans
 
   <div id="zugSet">
     <h3>Reminder squares</h3>
-    <p class="muted">At each reminder time a square shows for 2 seconds: yellow ZUG for a Zug (click the Zug in the grid to change its reminders; unless changed 5 minutes before and at the start, with sound), sun yellow with the text for a reminder added with the bell next to the timer. From its first reminder time it is also listed above the grid until you tick it off (a Zug goes by itself once it is over); there you can type another time over it (a Zug block stays where it is), or snooze it with +5 … +4h or until 17:45 (later: 19:00, 21:00), 4:00, 6:15 or 8:00. Reminders can repeat (every day, Mon–Fri, every week, …). The square also shows on top of other windows: for that, Plapp must be open in some tab, and Chrome must allow it pop-ups (the square) and notifications (when another program than Chrome is in front).</p>
+    <p class="muted">At each reminder time a square shows for 2 seconds: yellow ZUG for a Zug (click the Zug in the grid to change its reminders; unless changed 5 minutes before and at the start, with sound), sun yellow with the text for a reminder (added with the bell next to the timer, or by typing e.g. <b>rem pack gym stuff 830</b> into the scheduler) — at its own time(s). From its first reminder time it is also listed above the grid until you tick it off (a Zug goes by itself once it is over); there you can type another time over it (a Zug block stays where it is), or snooze it with +5 … +4h or until 17:45 (later: 19:00, 21:00), 4:00, 6:15 or 8:00. Reminders can repeat (every day, Mon–Fri, every week, …). The square also shows on top of other windows: for that, Plapp must be open in some tab, and Chrome must allow it pop-ups (the square) and notifications (when another program than Chrome is in front).</p>
     <label style="display:flex;align-items:center;gap:7px;margin:0 0 8px;"><input type="checkbox" id="zugQuiet" style="width:auto;margin:0;"> In other windows: a small notification instead of the square (doesn't interrupt your typing)</label>
     <div class="btnRow"><button class="btnGhost" id="zugTest">Test (with sound)</button></div>
     <div id="zugStatus" class="muted"></div>
@@ -1589,7 +1595,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v312 */
+/* build v313 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -1785,6 +1791,58 @@ function remOccurs(rep, from, day) {
   return false;
 }
 function addDays(d, n) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+/* v313 (owner): "rem <what> [<day>] [<repeat>] <time>[, <time> …]" in the scheduler → a reminder. → { text, date "YYYY-MM-DD", times [minute of day],
+   rep } or { error }, or null (not a "rem" line). Time as in the scheduler (bare = 24-hour): 830 · 8:30 · 8.30 · 8 · 20:15 · 8pm; several: "8, 20"
+   or "8 and 20". Day: today · tom / tomorrow / morgen · mon … sun · 12.12. · 12.12.2026 · 2026-12-12. Repeat: daily · every day · weekdays · mon-fri ·
+   weekly · every week · every 2 weeks · biweekly · monthly · every month · yearly · every year · every mon[, wed …]. Day and repeat may stand
+   before or after the time. No day: today if a time is still to come, else tomorrow (a weekday: today only if a time is still to come). */
+function parseRemCommand(input, now) {
+  const m0 = /^\s*rem\s+([\s\S]*)$/i.exec(input || ""); if (!m0) return null;
+  let toks = m0[1].trim().split(/\s+/).filter(Boolean);
+  const tm = (s) => { const q = /^(\d{1,4})(?:[:.h](\d{2}))?(am|pm)?$/i.exec(s); if (!q) return null; let H, M; const dg = q[1];
+    if (q[2] != null) { if (dg.length > 2) return null; H = +dg; M = +q[2]; } else if (dg.length <= 2) { H = +dg; M = 0; } else if (dg.length === 3) { H = +dg[0]; M = +dg.slice(1); } else { H = +dg.slice(0, 2); M = +dg.slice(2); }
+    const ap = q[3] && q[3].toLowerCase(); if (M > 59 || (ap ? H < 1 || H > 12 : H > 23)) return null; if (ap === "pm" && H < 12) H += 12; if (ap === "am" && H === 12) H = 0; return H * 60 + M; };
+  for (let i = toks.length - 1; i > 0; i--) if (/^(am|pm)(,?)$/i.test(toks[i]) && /^\d{1,4}(?:[:.h]\d{2})?$/.test(toks[i - 1])) toks.splice(i - 1, 2, toks[i - 1] + toks[i]);   // "8 pm" → "8pm"
+  toks = [].concat.apply([], toks.map((t) => /^[\d:.h]+(?:am|pm)?(?:,[\d:.h]+(?:am|pm)?)+,?$/i.test(t) ? t.split(",").filter(Boolean).map((x, i, A) => (i < A.length - 1 ? x + "," : x)) : [t]));   // "8,20" → "8," "20"
+  const WD = { sun: 0, sunday: 0, mon: 1, monday: 1, tue: 2, tues: 2, tuesday: 2, wed: 3, weds: 3, wednesday: 3, thu: 4, thur: 4, thurs: 4, thursday: 4, fri: 5, friday: 5, sat: 6, saturday: 6 };
+  let day = null, rep = null;
+  const low = (i) => (toks[toks.length - 1 - i] || "").toLowerCase().replace(/,$/, "");
+  const dayRep = () => { let ch = true; while (ch && toks.length) { ch = false; const L = low(0), L2 = low(1), L3 = low(2);
+      if (rep == null) {
+        const R = { daily: "day", weekdays: "wd", "mon-fri": "wd", weekly: "week", biweekly: "2week", fortnightly: "2week", monthly: "month", yearly: "year", annually: "year" };
+        if (R[L]) { rep = R[L]; toks.pop(); ch = true; continue; }
+        const E = { day: "day", week: "week", month: "month", year: "year", weekday: "wd" };
+        if (L2 === "every" && E[L]) { rep = E[L]; toks.splice(-2); ch = true; continue; }
+        if (L3 === "every" && L2 === "2" && /^weeks?$/.test(L)) { rep = "2week"; toks.splice(-3); ch = true; continue; }
+        if (WD[L] != null) { let j = 0; const set = []; while (j < toks.length && (WD[low(j)] != null || /^(and|&)$/.test(low(j)))) { if (WD[low(j)] != null) set.push(WD[low(j)]); j++; }
+          if (low(j) === "every") { rep = "d:" + Array.from(new Set(set)).sort().join(","); toks.splice(-(j + 1)); ch = true; continue; } }
+      }
+      if (day == null) {
+        if (/^(today|heute)$/.test(L)) { day = { o: 0 }; toks.pop(); ch = true; }
+        else if (/^(tom|tmr|tmrw|tomorrow|morgen)$/.test(L)) { day = { o: 1 }; toks.pop(); ch = true; }
+        else if (WD[L] != null) { day = { wd: WD[L] }; toks.pop(); ch = true; }
+        else { const q = /^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?$/.exec(L) || /^(\d{4})-(\d{2})-(\d{2})$/.exec(L);
+          if (q) { day = /-/.test(L) ? { y: +q[1], m: +q[2], d: +q[3] } : { y: q[3] ? (q[3].length === 2 ? 2000 + +q[3] : +q[3]) : null, m: +q[2], d: +q[1] }; toks.pop(); ch = true; } }
+        if (ch && low(0) === "on") toks.pop();
+      } } };
+  dayRep();
+  const times = []; { const v = toks.length ? tm(toks[toks.length - 1]) : null; if (v != null) { times.push(v); toks.pop(); } }
+  if (!times.length) return { error: "Add a time at the end, e.g. rem pack gym stuff 830" };
+  while (toks.length) { const L = toks[toks.length - 1];
+    if (/^(and|und|&|\+)$/i.test(L) && toks.length > 1 && tm(toks[toks.length - 2].replace(/,$/, "")) != null) { toks.pop(); times.push(tm(toks.pop().replace(/,$/, ""))); continue; }
+    if (/,$/.test(L) && tm(L.slice(0, -1)) != null) { times.push(tm(toks.pop().slice(0, -1))); continue; }
+    break; }
+  if (toks.length && /^(at|um|@)$/i.test(toks[toks.length - 1])) toks.pop();
+  dayRep();
+  const text = toks.join(" ").replace(/[,:;\s]+$/, "").trim(); if (!text) return { error: "What should I remind you of? e.g. rem pack gym stuff 830" };
+  const T = Array.from(new Set(times)).sort((a, b) => a - b), today = addDays(now, 0), nowMin = now.getHours() * 60 + now.getMinutes(), ahead = T.some((m) => m > nowMin);
+  let d;
+  if (day && day.d != null) { d = new Date(day.y || today.getFullYear(), day.m - 1, day.d); if (d.getMonth() !== day.m - 1) return { error: "No such date: " + day.d + "." + day.m + "." }; if (!day.y && d < today) d = new Date(d.getFullYear() + 1, day.m - 1, day.d); }
+  else if (day && day.o != null) d = addDays(today, day.o);
+  else { const ok = (x) => day && day.wd != null ? x.getDay() === day.wd : rep && rep.indexOf("d:") === 0 ? rep.slice(2).split(",").indexOf(String(x.getDay())) >= 0 : true;
+    d = null; for (let k = 0; k < 8 && !d; k++) { const x = addDays(today, k); if (ok(x) && (k > 0 || ahead)) d = x; } }
+  return { text, date: ymd(d), times: T, rep: rep || "" };
+}
 function mondayOf(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = x.getDay(); x.setDate(x.getDate() + (wd === 0 ? -6 : 1 - wd)); return x; }
 function weekDayIdx(d) { const wd = d.getDay(); return wd === 0 ? 5 : wd - 1; } // Mon0..Sat5, Sun->Sat
 function cellForDate(anchor, d) { const a = mondayOf(parseYMD(anchor)); const m = mondayOf(d); return { weekIdx: Math.round((m - a) / (7 * 86400000)), dayIdx: weekDayIdx(d) }; }
@@ -2245,7 +2303,7 @@ function syncMergeById(b, l, r, path, ctx) {
 }
 
 if (!IS_BROWSER && typeof module !== "undefined") {
-  module.exports = { syncMerge3, syncMergeText, syncDeepEq, parseTimeRange, parseStartTime, parseDays, parseCommand, layoutDay, mergeAdjacent, usedByCat, fmtH, fmtHM, slotLabel, textOn, pickColor, groupColorFor, GROUPS, GROUP_ORDER, parseCSV, csvToRows, migrate, defaultNote, ymd, parseYMD, mondayOf, weekDayIdx, cellForDate, dateOfCell, sessionToSlots, actualSlots, msAt, buildReport, weekUsage, groupContribs, TOTAL_SLOTS, DAYS, remOccurs };
+  module.exports = { syncMerge3, syncMergeText, syncDeepEq, parseTimeRange, parseStartTime, parseDays, parseCommand, layoutDay, mergeAdjacent, usedByCat, fmtH, fmtHM, slotLabel, textOn, pickColor, groupColorFor, GROUPS, GROUP_ORDER, parseCSV, csvToRows, migrate, defaultNote, ymd, parseYMD, mondayOf, weekDayIdx, cellForDate, dateOfCell, sessionToSlots, actualSlots, msAt, buildReport, weekUsage, groupContribs, TOTAL_SLOTS, DAYS, remOccurs, parseRemCommand };
 }
 
 /* ═══════════════ Browser app ═══════════════ */
@@ -3073,7 +3131,7 @@ if (IS_BROWSER) (function () {
           host.appendChild(row); return { row, tk };
         };
         for (const kind of ["zug", "rem"]) { const xs = rr.filter((x) => x.kind === kind); if (!xs.length) continue; const S = sec(kind);
-          for (const x of xs) mkRow(S, x.name, x.time, kind === "zug" ? () => { const w = state.weeks[x.wi], bb = w && w.blocks.find((q) => q.id === x.id); if (bb) { bb.zugAck = true; delete bb.zugSnz; } } : () => { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) { if (!r.done || r.done < x.d) r.done = x.d; delete r.snz; } }, x); }
+          for (const x of xs) mkRow(S, x.name, x.time, kind === "zug" ? () => { const w = state.weeks[x.wi], bb = w && w.blocks.find((q) => q.id === x.id); if (bb) { bb.zugAck = true; delete bb.zugSnz; } } : () => { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) { remUp(r); const k = occKey(x.d, x.m); if (remDone(r) < k) r.done = k; delete r.snz; } }, x); }
         if (checkBlocks.length) { const S = sec("pink");
           for (const it of checkBlocks) {
             const itName = it.name || (it.c ? it.c.name : "");
@@ -3883,6 +3941,17 @@ if (IS_BROWSER) (function () {
     e.preventDefault();
     const text = $("cmdInput").value.trim(); if (!text) return;
     if (text.toLowerCase() === "party") { $("cmdInput").value = ""; $("cmdInput").blur(); partyTime(); return; }
+    { const rc = parseRemCommand(text, new Date());   // v313: "rem pack gym stuff 830" → a reminder
+      if (rc) {
+        if (rc.error) { toast(rc.error); return; }
+        const nd = new Date(), r = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: rc.text, date: rc.date, times: rc.times, snd: true, rep: rc.rep };
+        const nm = nd.getHours() * 60 + nd.getMinutes(); if (rc.date === ymd(nd) && rc.times.some((m) => m <= nm)) r.done = rc.date + "@" + String(nm).padStart(4, "0");   // (a time already past today: not due at once)
+        snap(); (state.reminders = state.reminders || []).push(r); commit(); $("cmdInput").value = ""; $("cmdInput").blur();
+        const q = parseYMD(rc.date), dd = Math.round((q - addDays(nd, 0)) / 86400000), RN = { day: "every day", wd: "Mon–Fri", week: "every week", "2week": "every 2 weeks", month: "every month", year: "every year" };
+        toast("Reminder “" + rc.text + "”: " + (rc.rep ? (RN[rc.rep] || "on " + rc.rep.slice(2).split(",").map((n) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][n]).join(", ")) + (dd ? " from " : ", first ") : "") + (dd === 0 ? "today" : dd === 1 ? "tomorrow" : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][q.getDay()] + " " + q.getDate() + "." + (q.getMonth() + 1) + ".") + " " + rc.times.map((m) => Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0")).join(", ") + " — Ctrl+Z undoes it");
+        return;
+      }
+    }
     { const mv = text.match(/^\s*move\s+/i);   // move <name> : <from-when> to <to-when>  (keeps events as events, brings the Switch)
       if (mv) {
         const body = text.slice(mv[0].length);
@@ -6490,7 +6559,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v312";
+  const BUILD = "v313";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7355,32 +7424,48 @@ if (IS_BROWSER) (function () {
   /* v312 (owner): a time typed in the field is the Zug's own time — the block stays where it is: b.zugOff = minutes from the block's start
      (moves along when the block is dragged). Its reminders count from it. */
   function zugStart(b) { return Math.max(0, Math.min(1439, b.startSlot * SLOT_MIN + (b.zugOff || 0))); }
-  /* v311: reminders can repeat (r.rep, see remOccurs; r.date = the first day). Per reminder, for the occurrence of day d: r.done = the last day
-     ticked off (that and all before are done), r.snz = { d, until } snoozed, r.mv = { d, min } moved to another time (typed in the field). */
-  function remMinOn(r, d) { return r.mv && r.mv.d === d ? r.mv.min : (r.min || 0); }
-  function remTimeOn(r, d) { const q = parseYMD(d); return new Date(q.getFullYear(), q.getMonth(), q.getDate(), 0, remMinOn(r, d)).getTime(); }
-  function remTime(r) { return remTimeOn(r, r.date); }
+  /* v311–v313: reminders. v313 (owner): a reminder has only its own time(s) — the square comes then, no "5 minutes before" any more:
+     r.times = [minute of day, …] (several: + in the box), r.snd = with sound (default), r.rep / r.date (see remOccurs). An occurrence = day d +
+     time m, key "YYYY-MM-DD@mmmm". r.done = the last occurrence ticked off (it and all before are done), r.snz = { k, until } snoozed,
+     r.mv = { d, from, min } one occurrence moved (a time typed in the field for a repeating one). The v310–v312 forms (r.min + r.rem, done = a
+     day, snz.d, mv without from) are read as well and rewritten on the next change (remUp). */
+  const pad4 = (m) => String(m).padStart(4, "0"), occKey = (d, m) => d + "@" + pad4(m);
+  function remTimes(r) { const a = r.times && r.times.length ? r.times : [r.min || 0]; return a.slice().sort((x, y) => x - y).filter((m, i, A) => !i || m !== A[i - 1]); }
+  function remSnd(r) { if (r.snd != null) return r.snd; if (r.rem != null) { const L = zugParse(r.rem); return !L.length || L.some((q) => q.s); } return true; }
+  function remDone(r) { return r.done ? (r.done.indexOf("@") < 0 ? r.done + "@1440" : r.done) : ""; }
+  function remSnzK(r) { return r.snz ? (r.snz.k || occKey(r.snz.d, remTimes(r)[0])) : ""; }
+  function remUp(r) { const T = remTimes(r); if (r.snz && !r.snz.k) r.snz = { k: remSnzK(r), until: r.snz.until }; if (r.mv && r.mv.from == null) r.mv.from = T[0]; r.snd = remSnd(r); if (r.done) r.done = remDone(r); r.times = T; delete r.min; delete r.rem; return r; }
+  function remOcc(r, d) {   // the occurrences on day d: [{ m (planned), at (its time, moved or not), k }]
+    if (!remOccurs(r.rep || "", r.date, d)) return [];
+    const T = remTimes(r), from = r.mv && r.mv.d === d ? (r.mv.from != null ? r.mv.from : T[0]) : null;
+    return T.map((m) => ({ m, at: m === from ? r.mv.min : m, k: occKey(d, m) }));
+  }
+  function remTimeOn(r, d, at) { const q = parseYMD(d); return new Date(q.getFullYear(), q.getMonth(), q.getDate(), 0, at).getTime(); }
+  function remLast(r) { const T = remTimes(r); return remTimeOn(r, r.date, T[T.length - 1]); }
   function remLabel(r) { return (r.text || "").trim() || "Reminder"; }
-  function remSound(L) { return L.some((q) => q.s); }
-  function remLatest(r, now) {   // the newest occurrence whose first reminder has come: { d, t } or null
-    const L = zugParse(r.rem), lead = L.length ? Math.max(0, L[0].m) : 0;
-    for (let i = -1; i <= (r.rep ? 400 : 0); i++) {
+  function remSound(L) { return L.some((q) => q.s); }   // (Zug reminders)
+  function remLatest(r, now) {   // the newest occurrence that has come: { d, m, at, k, t } or null
+    for (let i = -1; i <= (r.rep ? 400 : -1); i++) {
       const d = r.rep ? ymd(addDays(new Date(now), -i)) : r.date; if (r.rep && d < r.date) break;
-      if (!remOccurs(r.rep || "", r.date, d)) continue;
-      const t = remTimeOn(r, d); if (now >= t - lead * 60000) return { d, t };
-      if (!r.rep) return null;
+      const os = remOcc(r, d).map((o) => Object.assign(o, { d, t: remTimeOn(r, d, o.at) })).filter((o) => o.t <= now).sort((a, b) => b.t - a.t);
+      if (os.length) return os[0];
     }
     return null;
   }
-  function remMissed(r, d, now) {   // v312: occurrences before day d not ticked off → "missed yesterday" / "missed Mon 7 Dec" / "missed 3×"
-    const miss = []; for (let i = 1; i <= 400 && miss.length < 30; i++) { const q = ymd(addDays(parseYMD(d), -i)); if (q < r.date || (r.done && q <= r.done)) break; if (remOccurs(r.rep, r.date, q)) miss.push(q); }
+  function remMissed(r, o, now) {   // earlier occurrences not ticked off → "missed yesterday" / "missed 8:00" / "missed Mon 7.12." / "missed 3×"
+    const done = remDone(r), miss = [];
+    for (let i = 0; i <= 400 && miss.length < 30; i++) {
+      const d = ymd(addDays(parseYMD(o.d), -i)); if (d < r.date) break; let stop = false;
+      for (const q of remOcc(r, d).filter((q) => d < o.d || q.k < o.k).sort((a, b) => b.m - a.m)) { if (done && q.k <= done) { stop = true; break; } miss.push({ d, at: q.at }); }
+      if (stop) break;
+    }
     if (!miss.length) return "";
     if (miss.length > 1) return "missed " + (miss.length >= 30 ? "30+" : miss.length) + "×";
-    const y = ymd(addDays(new Date(now), -1)), q = parseYMD(miss[0]);
-    return "missed " + (miss[0] === y ? "yesterday" : WD3[q.getDay()] + " " + q.getDate() + "." + (q.getMonth() + 1) + ".");
+    const q = miss[0], y = ymd(addDays(new Date(now), -1)), qd = parseYMD(q.d), multi = remTimes(r).length > 1;
+    return "missed " + (q.d === ymd(new Date(now)) ? zugClock(q.at) : (q.d === y ? "yesterday" : WD3[qd.getDay()] + " " + qd.getDate() + "." + (qd.getMonth() + 1) + ".") + (multi ? " " + zugClock(q.at) : ""));
   }
-  function remNext(r, now) {   // the next occurrence still to come (for the box): day string or null
-    for (let i = 0; i <= (r.rep ? 400 : 0); i++) { const d = r.rep ? ymd(addDays(new Date(now), i)) : r.date; if (remOccurs(r.rep || "", r.date, d) && remTimeOn(r, d) >= now) return d; }
+  function remNext(r, now) {   // the next occurrence still to come: { d, t } or null
+    for (let i = 0; i <= (r.rep ? 400 : 0); i++) { const d = r.rep ? ymd(addDays(new Date(now), i)) : r.date; const ts = remOcc(r, d).map((o) => remTimeOn(r, d, o.at)).filter((t) => t >= now).sort((a, b) => a - b); if (ts.length) return { d, t: ts[0] }; }
     return null;
   }
   function zugToday(now, o) {   // the real day (today + o): its week's blocks and weekday, or null (Sunday: no column)
@@ -7398,11 +7483,11 @@ if (IS_BROWSER) (function () {
       if (on) out.push({ kind: "zug", key: "z" + b.id + "@" + sm, t, name: zugName(b), time: zugClock(sm), hm: zugClock(sm), wi: T.wi, id: b.id, s: remSound(L) });
     }
     for (const r of state.reminders || []) {
-      const o = remLatest(r, now); if (!o || (r.done && o.d <= r.done)) continue;
-      if (r.snz && r.snz.d === o.d && now < r.snz.until) continue;
+      const o = remLatest(r, now), done = remDone(r); if (!o || (done && o.k <= done)) continue;
+      if (r.snz && remSnzK(r) === o.k && now < r.snz.until) continue;
       const d = new Date(o.t), same = d.toDateString() === dn.toDateString(), far = Math.abs(o.t - now) > 6 * 86400000;
-      const dayTxt = same ? "" : far ? d.getDate() + "." + (d.getMonth() + 1) + "." : WD3[d.getDay()], hm = zugClock(remMinOn(r, o.d));
-      out.push({ kind: "rem", key: "r" + r.id + "@" + o.d + "@" + hm, t: o.t, name: remLabel(r), missed: r.rep ? remMissed(r, o.d, now) : "", time: (dayTxt ? dayTxt + " " : "") + hm, dayTxt, hm, id: r.id, d: o.d, rep: !!r.rep, s: remSound(zugParse(r.rem)) });
+      const dayTxt = same ? "" : far ? d.getDate() + "." + (d.getMonth() + 1) + "." : WD3[d.getDay()], hm = zugClock(o.at);
+      out.push({ kind: "rem", key: "r" + r.id + "@" + o.k + "@" + hm, t: o.t, name: remLabel(r), missed: remMissed(r, o, now), time: (dayTxt ? dayTxt + " " : "") + hm, dayTxt, hm, id: r.id, d: o.d, m: o.m, rep: !!r.rep, s: remSnd(r) });
     }
     return out.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "zug" ? -1 : 1) || a.t - b.t);
   }
@@ -7419,13 +7504,13 @@ if (IS_BROWSER) (function () {
     const now = new Date(), until = mins > 0 ? Math.ceil((now.getTime() + mins * 60000) / 60000) * 60000 : -mins;   // (negative: a point in time)
     snap();
     if (x.kind === "zug") { const w = state.weeks[x.wi], b = w && w.blocks.find((q) => q.id === x.id); if (b) b.zugSnz = until; }
-    else { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) r.snz = { d: x.d, until }; }
+    else { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) { remUp(r); r.snz = { k: occKey(x.d, x.m), until }; } }
     commit(); const u = new Date(until); toast("Back " + (u.toDateString() === now.toDateString() ? "at " : "tomorrow at ") + u.getHours() + ":" + pad2(u.getMinutes()) + " — Ctrl+Z undoes it");
   }
   function remRowTime(x, m) {   // a time typed in the field: the Zug / reminder gets that time (a repeating reminder: only this time); the Zug block stays where it is (v312)
     snap();
     if (x.kind === "zug") { const w = state.weeks[x.wi], b = w && w.blocks.find((q) => q.id === x.id); if (b) { const o = m - b.startSlot * SLOT_MIN; if (o) b.zugOff = o; else delete b.zugOff; delete b.zugSnz; } }
-    else { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) { if (r.rep) r.mv = { d: x.d, min: m }; else { r.min = m; delete r.mv; } if (r.snz && r.snz.d === x.d) delete r.snz; } }
+    else { const r = (state.reminders || []).find((q) => q.id === x.id); if (r) { remUp(r); const k = occKey(x.d, x.m); if (r.snz && r.snz.k === k) delete r.snz; if (r.rep) r.mv = { d: x.d, from: x.m, min: m }; else { r.times = remTimes({ times: r.times.filter((q) => q !== x.m).concat([m]) }); delete r.mv; } } }
     commit();
   }
   function alertList(now) {   // the squares to come: Zug blocks today and tomorrow (several at one time = one), all reminders (yesterday … tomorrow), snoozes
@@ -7438,10 +7523,10 @@ if (IS_BROWSER) (function () {
       } }
     z.forEach((x) => out.push(x));
     for (const r of state.reminders || []) {
-      const L = zugParse(r.rem), until = r.snz ? r.snz.until : 0;
-      for (let o = -1; o <= 1; o++) { const d = ymd(addDays(new Date(now), o)); if (!remOccurs(r.rep || "", r.date, d)) continue; const t = remTimeOn(r, d);
-        for (const q of L) { const at = t - q.m * 60000; if (at < until) continue; out.push({ key: "r" + r.id + "@" + at, at, t, s: q.s, label: remLabel(r), bg: SUN_BG }); } }
-      if (r.snz && !(r.done && r.snz.d <= r.done)) out.push({ key: "rs" + r.id + "@" + r.snz.until, at: r.snz.until, t: remTimeOn(r, r.snz.d), s: remSound(L), label: remLabel(r), bg: SUN_BG });
+      const until = r.snz ? r.snz.until : 0, snd = remSnd(r);
+      for (let o = -1; o <= 1; o++) { const d = ymd(addDays(new Date(now), o)); for (const q of remOcc(r, d)) { const at = remTimeOn(r, d, q.at); if (at < until) continue; out.push({ key: "r" + r.id + "@" + at, at, t: at, s: snd, label: remLabel(r), bg: SUN_BG }); } }
+      const done = remDone(r), sk = remSnzK(r);
+      if (r.snz && !(done && sk <= done)) { const q = sk.split("@"); out.push({ key: "rs" + r.id + "@" + r.snz.until, at: r.snz.until, t: remTimeOn(r, q[0], +q[1]), s: snd, label: remLabel(r), bg: SUN_BG }); }
     }
     return out;
   }
@@ -7613,8 +7698,8 @@ if (IS_BROWSER) (function () {
      changed 5 min before and on time, with sound). In state.reminders = [{ id, text, date "YYYY-MM-DD", min (minute of the day), rem, ack? }],
      synced. Listed: all except those ticked off whose times are over. One undo step per change. */
   let remPan = null;   // { el, sig, busy }
-  const remSortT = (r, now) => { if (!r.rep) return remTime(r); const d = remNext(r, now); return d ? remTimeOn(r, d) : Infinity; };
-  const remShown = (now) => (state.reminders || []).filter((r) => { if (r.rep) return true; const L = zugParse(r.rem), t = remTime(r), last = Math.max(t, L.length ? t - L[L.length - 1].m * 60000 : t); return !(r.done && r.done >= r.date && now > last + ZUG_LATE); }).sort((a, b) => remSortT(a, now) - remSortT(b, now));
+  const remSortT = (r, now) => { if (!r.rep) return remTimeOn(r, r.date, remTimes(r)[0]); const n = remNext(r, now); return n ? n.t : Infinity; };
+  const remShown = (now) => (state.reminders || []).filter((r) => { if (r.rep) return true; const T = remTimes(r), done = remDone(r); return !(done && done >= occKey(r.date, T[T.length - 1]) && now > remLast(r) + ZUG_LATE); }).sort((a, b) => remSortT(a, now) - remSortT(b, now));
   function remPanOpen() {
     remPanClose(); zugPanClose();
     const el = document.createElement("div"); el.id = "remPan"; document.body.appendChild(el); $("remBtn").classList.add("on");
@@ -7632,48 +7717,56 @@ if (IS_BROWSER) (function () {
     p.el.style.left = Math.round(Math.max(6, Math.min(b.left, window.innerWidth - w - 6))) + "px"; p.el.style.top = Math.round(b.bottom + 6) + "px"; p.el.style.maxHeight = Math.round(window.innerHeight - b.bottom - 16) + "px";
   }
   function remPanSync() { const p = remPan; if (p && !p.busy && JSON.stringify(state.reminders || []) !== p.sig && !remEditing(p.el)) { remPanDraw(); remPanPlace(); } }   // undo, sync, a tick in the field
-  function remSet(id, fn) { const r = (state.reminders || []).find((x) => x.id === id); if (!r) return; const before = JSON.stringify(r), c = JSON.parse(before); fn(c); if (JSON.stringify(c) === before) return; const p = remPan; if (p) p.busy = true; snap(); Object.assign(r, c); commit(); if (p) p.busy = false; }
+  function remSet(id, fn) { const r = (state.reminders || []).find((x) => x.id === id); if (!r) return; const before = JSON.stringify(r), c = remUp(JSON.parse(before)); fn(c); if (JSON.stringify(c) === before) return; const p = remPan; if (p) p.busy = true; snap(); Object.assign(r, c); commit(); if (p) p.busy = false; }
   function remNew() {
     const now = new Date(), m = Math.ceil((now.getHours() * 60 + now.getMinutes() + 5) / 15) * 15, d = m >= 1440 ? addDays(now, 1) : now;
-    const r = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: "", date: ymd(d), min: m % 1440, rem: "5! 0!", rep: "" };
+    const r = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: "", date: ymd(d), times: [m % 1440], snd: true, rep: "" };
     snap(); (state.reminders = state.reminders || []).push(r); commit();
     if (remPan) { remPanDraw(); const f = remPan.el.querySelector('[data-k="x' + r.id + '"]'); if (f) { f.focus(); f.scrollIntoView({ block: "nearest" }); } }
   }
   function remPanDraw() {
-    const p = remPan; if (!p) return; const now = Date.now(), list = remShown(now), keep = p.el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+    const p = remPan; if (!p) return; const now = Date.now(), list = remShown(now), keep = p.focus || (p.el.contains(document.activeElement) ? document.activeElement.dataset.k : null); p.focus = null;   // (after +: the new time)
     p.sig = JSON.stringify(state.reminders || []);
     const e = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+    const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let h = '<div class="zpHd">Reminders<span></span><button type="button" class="zpX" data-a="close" title="Close">&times;</button></div>';
     for (const r of list) {
-      const L = zugParse(r.rem), a0 = parseYMD(r.date), wd = r.rep ? "from" : WD3[a0.getDay()], rp = r.rep || "", isD = rp.indexOf("d:") === 0;
-      const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], nx = r.rep ? remNext(r, now) : null, nd = nx && parseYMD(nx), snz = r.snz && r.snz.until > now && !(r.done && r.snz.d <= r.done) ? new Date(r.snz.until) : null;
+      const T = remTimes(r), a0 = parseYMD(r.date), wd = r.rep ? "from" : WD3[a0.getDay()], rp = r.rep || "", isD = rp.indexOf("d:") === 0, snd = remSnd(r);
+      const nx = r.rep ? remNext(r, now) : null, nd = nx && new Date(nx.t), sk = remSnzK(r), done = remDone(r), snz = r.snz && r.snz.until > now && !(done && sk <= done) ? new Date(r.snz.until) : null;
       const ro = (v, t) => '<option value="' + v + '"' + ((isD ? "days" : rp) === v ? " selected" : "") + ">" + t + "</option>";
-      const repH = '<div class="rpRep"><select class="rpRepSel" data-k="p' + e(r.id) + '" title="Repeat">' + ro("", "Once") + ro("day", "Every day") + ro("wd", "Mon–Fri") + ro("week", "Every week (" + WD3[a0.getDay()] + ")") + ro("2week", "Every 2 weeks (" + WD3[a0.getDay()] + ")") + ro("month", "Every month (the " + a0.getDate() + ".)") + ro("year", "Every year (" + a0.getDate() + " " + MO[a0.getMonth()] + ")") + ro("days", "On certain days …") + "</select>" +
-        '<span class="rpNext">' + (r.rep ? (nd ? "next " + WD3[nd.getDay()] + " " + nd.getDate() + " " + MO[nd.getMonth()] : "") : "") + (snz ? (r.rep ? " · " : "") + "snoozed until " + (snz.toDateString() === new Date(now).toDateString() ? "" : WD3[snz.getDay()] + " ") + snz.getHours() + ":" + pad2(snz.getMinutes()) : "") + "</span></div>" +
-        (isD ? '<div class="rpDays">' + [1, 2, 3, 4, 5, 6, 0].map((n) => '<button type="button" class="rpDay' + (rp.slice(2).split(",").indexOf(String(n)) >= 0 ? " on" : "") + '" data-wd="' + n + '">' + WD3[n].slice(0, 2) + "</button>").join("") + "</div>" : "");
-      h += '<div class="rpCard' + (!r.rep && remTime(r) < now ? " past" : "") + '" data-id="' + e(r.id) + '"><div class="rpTop"><input class="rpText" data-k="x' + e(r.id) + '" value="' + e(r.text) + '" placeholder="What?"><button type="button" class="rpBin" data-r="del" title="Delete this reminder"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.6 6.5v5M9.4 6.5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
-        '<div class="rpWhen"><span class="rpWd">' + wd + '</span><input type="date" class="rpDate" data-k="d' + e(r.id) + '" value="' + e(r.date) + '"><input class="rpTime" data-k="h' + e(r.id) + '" value="' + zugClock(r.min || 0) + '" title="Type a time, e.g. 14:00"></div>' + repH +
-        remRowsHtml(L, r.min || 0, "at the time", r.id + ":") + "</div>";
+      h += '<div class="rpCard' + (!r.rep && remLast(r) < now ? " past" : "") + '" data-id="' + e(r.id) + '"><div class="rpTop"><input class="rpText" data-k="x' + e(r.id) + '" value="' + e(r.text) + '" placeholder="What?"><button type="button" class="rpBin" data-r="del" title="Delete this reminder"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.6 6.5v5M9.4 6.5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
+        '<div class="rpWhen"><span class="rpWd">' + wd + '</span><input type="date" class="rpDate" data-k="d' + e(r.id) + '" value="' + e(r.date) + '">' +
+        T.map((m, i) => '<span class="rpT"><input class="rpTime" data-k="h' + e(r.id) + ":" + i + '" data-i="' + i + '" value="' + zugClock(m) + '" title="Type a time, e.g. 8:30 or 830">' + (T.length > 1 ? '<button type="button" class="rpTx" data-i="' + i + '" title="Remove this time">&times;</button>' : "") + "</span>").join("") +
+        '<button type="button" class="rpPlus" data-k="p' + e(r.id) + '" title="The same reminder at another time too">+</button></div>' +
+        '<div class="rpRep"><select class="rpRepSel" data-k="s' + e(r.id) + '" title="Repeat">' + ro("", "Once") + ro("day", "Every day") + ro("wd", "Mon–Fri") + ro("week", "Every week (" + WD3[a0.getDay()] + ")") + ro("2week", "Every 2 weeks (" + WD3[a0.getDay()] + ")") + ro("month", "Every month (the " + a0.getDate() + ".)") + ro("year", "Every year (" + a0.getDate() + " " + MO[a0.getMonth()] + ")") + ro("days", "On certain days …") + "</select>" +
+        '<span class="rpNext">' + (nd ? "next " + WD3[nd.getDay()] + " " + nd.getDate() + " " + MO[nd.getMonth()] + (T.length > 1 ? " " + zugClock(nd.getHours() * 60 + nd.getMinutes()) : "") : "") + (snz ? (nd ? " · " : "") + "snoozed until " + (snz.toDateString() === new Date(now).toDateString() ? "" : WD3[snz.getDay()] + " ") + snz.getHours() + ":" + pad2(snz.getMinutes()) : "") + "</span>" +
+        '<button type="button" class="zpSnd rpSnd' + (snd ? " on" : "") + '" data-k="b' + e(r.id) + '" title="' + (snd ? "With sound — click: without" : "Without sound — click: with") + '">' + (snd ? "&#128276;" : "&#128277;") + "</button></div>" +
+        (isD ? '<div class="rpDays">' + [1, 2, 3, 4, 5, 6, 0].map((n) => '<button type="button" class="rpDay' + (rp.slice(2).split(",").indexOf(String(n)) >= 0 ? " on" : "") + '" data-wd="' + n + '">' + WD3[n].slice(0, 2) + "</button>").join("") + "</div>" : "") + "</div>";
     }
     if (!list.length) h += '<div class="zpNone">No reminders.</div>';
-    p.el.innerHTML = h + '<button type="button" class="zpAdd rpNew" data-a="new" data-k="new">+ New reminder</button>';
+    p.el.innerHTML = h + '<button type="button" class="zpAdd rpNew" data-a="new" data-k="new">+ New reminder</button><div class="rpHint">Tip: type <b>rem pack gym stuff 830</b> into the scheduler.</div>';
     if (keep) { const f = p.el.querySelector('[data-k="' + keep + '"]'); if (f) { f.focus(); if (f.select && f.tagName === "INPUT" && f.type !== "date") f.select(); } }
     const later = () => setTimeout(() => { if (remPan === p) { remPanDraw(); remPanPlace(); } }, 0);
     p.el.querySelector('[data-a="close"]').addEventListener("click", remPanClose);
     p.el.querySelector('[data-a="new"]').addEventListener("click", () => remNew());
     p.el.querySelectorAll(".rpCard").forEach((card) => {
       const id = card.dataset.id, r = list.find((x) => x.id === id); if (!r) return;
-      const tx = card.querySelector(".rpText"), dt = card.querySelector(".rpDate"), tm = card.querySelector(".rpTime");
+      const tx = card.querySelector(".rpText"), dt = card.querySelector(".rpDate");
       tx.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); tx.blur(); } });
       tx.addEventListener("change", () => { remSet(id, (c) => { c.text = tx.value.trim(); }); later(); });
       dt.addEventListener("change", () => { if (/^\d{4}-\d\d-\d\d$/.test(dt.value)) remSet(id, (c) => { c.date = dt.value; delete c.mv; if (!c.rep) { delete c.done; delete c.snz; } }); later(); });
-      tm.addEventListener("focus", () => tm.select());
-      tm.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); tm.blur(); } });
-      tm.addEventListener("change", () => { const c = parseClockIn(tm.value); if (c == null) toast("Type a time, e.g. 14:00"); else remSet(id, (q) => { q.min = c; delete q.mv; if (!q.rep) { delete q.done; delete q.snz; } }); later(); });
-      const rs = card.querySelector(".rpRepSel"); rs.addEventListener("change", () => { const v = rs.value; remSet(id, (c) => { c.rep = v === "days" ? "d:" + parseYMD(c.date).getDay() : v; if (c.rep && !c.done) { const y = ymd(addDays(new Date(), -1)); if (c.date <= y) c.done = y; } }); later(); });   // (a new series doesn't bring up the days before today)
-      card.querySelectorAll(".rpDay").forEach((bt) => bt.addEventListener("click", () => { remSet(id, (c) => { const a = (c.rep || "").slice(2).split(",").filter((q) => q !== ""), n = bt.dataset.wd, i = a.indexOf(n); if (i >= 0) { if (a.length > 1) a.splice(i, 1); } else a.push(n); c.rep = "d:" + a.sort().join(","); }); later(); }));
+      card.querySelectorAll(".rpTime").forEach((tm) => {
+        const i = +tm.dataset.i;
+        tm.addEventListener("focus", () => tm.select());
+        tm.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); tm.blur(); } });
+        tm.addEventListener("change", () => { const c = parseClockIn(tm.value); if (c == null) { toast("Type a time, e.g. 8:30 or 830"); tm.value = tm.defaultValue; } else remSet(id, (q) => { const T = remTimes(q); T[i] = c; q.times = remTimes({ times: T }); delete q.mv; if (!q.rep) { delete q.done; delete q.snz; } }); later(); });
+      });
       card.querySelector('[data-r="del"]').addEventListener("click", () => { const p2 = remPan; if (p2) p2.busy = true; snap(); state.reminders = (state.reminders || []).filter((x) => x.id !== id); commit(); if (p2) p2.busy = false; later(); });
-      remRowsWire(card, zugParse(r.rem), r.min || 0, (fn) => remSet(id, (c) => { const a = zugParse(c.rem), out = fn(a) || a; c.rem = zugStr(zugParse(zugStr(out))); }), later, remPanClose);
+      card.querySelectorAll(".rpTx").forEach((bt) => bt.addEventListener("click", () => { const i = +bt.dataset.i; remSet(id, (q) => { const T = remTimes(q); if (T.length > 1) { T.splice(i, 1); q.times = T; } }); later(); }));
+      card.querySelector(".rpPlus").addEventListener("click", () => { let n = 0; remSet(id, (q) => { const T = remTimes(q); n = T[T.length - 1] + 60; if (n > 1439) n = Math.min(1439, T[T.length - 1] + 15); while (T.indexOf(n) >= 0 && n > 0) n--; q.times = remTimes({ times: T.concat([n]) }); p.focus = "h" + id + ":" + q.times.indexOf(n); }); later(); });
+      card.querySelector(".rpSnd").addEventListener("click", () => { const on = !remSnd(r); if (on) zugChime(null); remSet(id, (q) => { q.snd = on; }); later(); });
+      const rs = card.querySelector(".rpRepSel"); rs.addEventListener("change", () => { const v = rs.value; remSet(id, (c) => { c.rep = v === "days" ? "d:" + parseYMD(c.date).getDay() : v; if (c.rep && !c.done) { const y = ymd(addDays(new Date(), -1)); if (c.date <= y) c.done = y + "@1440"; } }); later(); });   // (a new series doesn't bring up the days before today)
+      card.querySelectorAll(".rpDay").forEach((bt) => bt.addEventListener("click", () => { remSet(id, (c) => { const a = (c.rep || "").slice(2).split(",").filter((q) => q !== ""), n = bt.dataset.wd, i = a.indexOf(n); if (i >= 0) { if (a.length > 1) a.splice(i, 1); } else a.push(n); c.rep = "d:" + a.sort().join(","); }); later(); }));
     });
   }
   if (!MV) $("remBtn").addEventListener("click", () => { if (remPan) remPanClose(); else remPanOpen(); }); else $("remBtn").style.display = "none";
