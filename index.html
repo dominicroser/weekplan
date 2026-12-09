@@ -1212,6 +1212,7 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 .nsDot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
 /* ── v283 (owner requests 2 Dec 2026) ── */
 .rbDiv { height: 4px; margin: 0 2px; border-radius: 4px; background: #0f9c8d; }   /* plain teal, rounded ends (was a gradient) */
+.rbDiv { background: transparent; }   /* v318 (owner): no green dividers in the side bar — kept as invisible spacers, so the spacing and the alignment with the grid stay as they were */
 @media (min-width: 761px) {
   body:not(.mv) #rbInner { padding-top: 0; }
   body:not(.mv) .rbDivTop { margin-top: 10px; margin-bottom: 4px; }   /* centred on the week arrows; the Stretch table then starts level with the grid */
@@ -1229,20 +1230,30 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 #topBar #tbRight .iconBtn, #topBar #tbRight #rbZoom .zBtn { flex: 1 1 0; width: auto; min-width: 28px; }
 #topBar #tbRight .tbStat { flex: 1 1 0; min-width: max-content; justify-content: center; padding: 0 6px; }
 #topBar #tbRight #viewBtn { flex: 0 0 auto; }
-/* running timer pill — v317 (owner): the eye goes to the duration, away from the start time.
-   start time (small, dim, no chip; hover = editable) · ✕ (faint) · name … duration in a white chip, in the pill's colour (near-black on pale pills) · ⏹ */
+/* running timer pill — v318 (owner; v317's white-chip look was dropped): [duration ⏹ name] sit together in one shaded patch on the left;
+   the start time (editable) and ✕ follow on the right with no patch, the start time a touch muted. */
 #tbTimer { container-type: inline-size; }
-#tbTimer .poolTimerPill { gap: 4px; padding: 2px 4px 2px 7px; }
-.poolTimerPill .ptSince { flex-shrink: 0; display: inline-flex; align-items: center; height: 20px; padding: 0; background: transparent; }
-.poolTimerPill .ptSince .ptStartIn { width: 38px; padding: 0 2px; background: transparent; border-color: transparent; font-size: 10.5px; font-weight: 400; color: inherit; opacity: 0.66; text-align: left; }
-.poolTimerPill .ptSince .ptStartIn:hover { background: rgba(0,0,0,0.14); border-color: transparent; opacity: 1; }
-.poolTimerPill .ptSince .ptStartIn:focus { background: #fff; color: #1f2328; border-color: #0f9c8d; opacity: 1; width: 42px; }
-.poolTimerPill .ptDel { flex-shrink: 0; background: transparent; opacity: 0.55; width: 15px; font-size: 10px; margin-right: 2px; }
-.poolTimerPill .ptDel:hover { opacity: 1; background: rgba(0,0,0,0.25); }
-.poolTimerPill .ptName { font-size: 11.5px; font-weight: 600; }
-.poolTimerPill .runElapsed { flex-shrink: 0; background: #fff; border-radius: 6px; height: 24px; display: inline-flex; align-items: center; padding: 0 7px; font-size: 15px; font-weight: 800; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); }
-.poolTimerPill .ptStop { flex-shrink: 0; width: 22px; height: 22px; font-size: 12px; }
-@container (max-width: 185px) { .poolTimerPill .ptSince, .poolTimerPill .ptDel { display: none; } }   /* a narrow window: duration and name first */
+.poolTimerPill .ptMain { flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 3px 0 7px; border-radius: 6px; background: rgba(0,0,0,0.16); }
+.poolTimerPill .ptMain .ptName { flex: 0 1 auto; padding-right: 4px; }
+.poolTimerPill .ptMain .runElapsed, .poolTimerPill .ptMain .ptStop { flex-shrink: 0; }
+/* v319 (owner): ⏹ without its own box inside the patch, and a larger square (drawn, not the ⏹ character — same size on every system) */
+.poolTimerPill .ptMain .ptStop { background: transparent; width: 18px; height: 20px; }
+.poolTimerPill .ptMain .ptStop:hover { background: rgba(0,0,0,0.22); }
+.poolTimerPill .ptSq { display: block; width: 8px; height: 8px; border-radius: 1.5px; background: currentColor; }
+/* v319 (owner): start time and ✕ on the right more muted, and equally so */
+.poolTimerPill { --ptMute: rgba(255,255,255,0.5); }
+.poolTimerPill.inkDark { --ptMute: rgba(26,26,26,0.5); }
+.poolTimerPill .ptSince { flex-shrink: 0; margin-left: auto; display: inline-flex; align-items: center; height: 20px; padding: 0 1px; border-radius: 5px; background: transparent; font-weight: 500; color: rgba(255,255,255,0.82); }
+.poolTimerPill .ptSince .ptStartIn { width: 40px; padding: 0 3px; background: transparent; border-color: transparent; font-weight: 400; color: var(--ptMute); text-align: left; }
+.poolTimerPill .ptSince .ptStartIn:hover { background: rgba(0,0,0,0.12); border-color: transparent; }
+.poolTimerPill .ptSince .ptStartIn:focus { background: #fff; color: #1f2328; border-color: #0f9c8d; }
+.poolTimerPill.inkDark .ptSince { color: rgba(26,26,26,0.72); }
+.poolTimerPill.inkDark .ptSince .ptStartIn { color: var(--ptMute); }
+.poolTimerPill.inkDark .ptSince .ptStartIn:focus { color: #1f2328; }
+.poolTimerPill .ptDel { flex-shrink: 0; background: transparent; color: var(--ptMute); }
+.poolTimerPill .ptDel:hover { background: rgba(0,0,0,0.3); color: inherit; }
+.poolTimerPill .ptSince .ptStartIn:hover { color: inherit; }
+@container (max-width: 185px) { .poolTimerPill .ptSince, .poolTimerPill .ptDel { display: none; } }   /* v317: a narrow window — duration, ⏹ and name first */
 #noteDock > #noteTools2 { justify-content: flex-end; padding: 8px 0 2px; }   /* v306: after the last note */
 /* ── v287 (owner request 3 Dec 2026): dark side bar (Stretch table + note); streak tracker + deadlines in a dark panel over half of two days ── */
 @media (min-width: 761px) {
@@ -1598,7 +1609,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v317 */
+/* build v319 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -1669,14 +1680,6 @@ function lightOnDark(hex) {   // v287: a colour lifted towards white (the darker
   const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, L = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   const t = L >= 0.62 ? 0 : Math.min(0.62, (0.62 - L) * 1.25), f = (x) => Math.round(x + (255 - x) * t).toString(16).padStart(2, "0");
   return "#" + f(r) + f(g) + f(b);
-}
-/* v317: text colour for the timer's white duration chip — the pill's own colour (an "rgb(r, g, b)" string) if it reads on white
-   (contrast ≥ 3, i.e. bold large text), else near-black (pale pills: yellow, light grey …). */
-function inkOnWhite(rgb) {
-  const m = /(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)/.exec(rgb || ""); if (!m) return "#1a1a1a";
-  const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-  const L = 0.2126 * lin(+m[1]) + 0.7152 * lin(+m[2]) + 0.0722 * lin(+m[3]);
-  return 1.05 / (L + 0.05) >= 3 ? rgb : "#1a1a1a";
 }
 function textOn(hex) {
   const c = (hex || "#888888").replace("#", "");
@@ -3336,17 +3339,16 @@ if (IS_BROWSER) (function () {
       const tc = state.categories.find((x) => x.id === state.timer.catId);
       const pill = document.createElement("div"); pill.className = "poolTimerPill";
       { const tcol = tc ? tc.color : "#888"; pill.style.background = tcol; pill.style.color = textOn(tcol); pill.style.borderColor = "#000"; if (textOn(tcol) !== "#ffffff") pill.classList.add("inkDark"); }   // running pill keeps the running task's colour
-      // v317 (owner): the eye goes to the duration, not the start time — start time (small, dim, no chip) · ✕ · name … duration (white chip) · ⏹
-      pill.innerHTML = '<span class="ptSince"><input class="ptStartIn" spellcheck="false" autocomplete="off" title="Started at — type another time (9:40, 940, 9.40) and press Enter; Esc cancels"></span>' +
-        '<button class="ptBtn ptDel" title="Discard the current timing (do not log it) — Ctrl+Z brings it back">✕</button><span class="ptName"></span>' +
-        '<span class="runElapsed" title="Running for (h:mm)"></span><button class="ptBtn ptStop" title="Stop timer (log it)">⏹</button>';
+      // v318 (owner): [duration ⏹ name] in a shaded patch … start time · ✕ (both without a patch, on the right)
+      pill.innerHTML = '<span class="ptMain"><span class="runElapsed" title="Running for (h:mm)"></span><button class="ptBtn ptStop" title="Stop timer (log it)" aria-label="Stop timer"><span class="ptSq"></span></button><span class="ptName"></span></span>' +
+        '<span class="ptSince"><input class="ptStartIn" spellcheck="false" autocomplete="off" title="Started at — type another time (9:40, 940, 9.40) and press Enter; Esc cancels"></span>' +
+        '<button class="ptBtn ptDel" title="Discard the current timing (do not log it) — Ctrl+Z brings it back">✕</button>';
       pill.querySelector(".ptName").textContent = tc ? tc.name : "?";
       pill.querySelector(".runElapsed").textContent = fmtClock(Date.now() - state.timer.startMs);
       pill.querySelector(".ptStop").addEventListener("click", () => toggleTimer(state.timer.catId));
       wireTimerStart(pill.querySelector(".ptStartIn"));
       pill.querySelector(".ptDel").addEventListener("click", discardTimer);
       pillSec.appendChild(pill);
-      { const el = pill.querySelector(".runElapsed"), bg = getComputedStyle(pill).backgroundColor; el.style.color = inkOnWhite(bg); }   // the pill's colour, or near-black where that's too pale on white
     }
     if (!state.timer) {   // idle timer pill (hidden while a timer is running — just stop it and start a new one)
       const stWrap = document.createElement("div"); stWrap.className = "poolStartWrap";
@@ -6588,7 +6590,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v317";
+  const BUILD = "v319";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
