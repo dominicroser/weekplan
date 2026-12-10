@@ -1296,6 +1296,29 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
 #pairGrip::after { content: ""; position: absolute; left: 50%; top: 3px; width: 34px; height: 3px; margin-left: -17px; border-radius: 2px; background: #9aa2ac; }
 #pairGrip:hover::after { background: #d0d5db; }
 #gridPad { height: 0; background: repeating-linear-gradient(135deg, #f6f7f9 0 7px, #eff1f4 7px 14px); border-radius: 8px 8px 0 0; }   /* room above 0:00, so the covered days' early hours can be scrolled below the panel */
+/* ── v320 (owner request 10 Dec 2026): side bar — a light rim round the Stretch table, the notes and their tabs; the table with rounded corners;
+   less room above and below the table. (v259 had dropped a grey outline on the then light side bar; on the dark one a light rim reads as a soft frame.) ── */
+@media (min-width: 761px) {
+  body:not(.mv) #rightBar { --rbRim: rgba(255,255,255,0.38); }
+  body:not(.mv) #sgPanel .sgWrap { width: max-content; min-width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--rbRim); }   /* rounded corners need the wrapper (a collapsed-border table ignores border-radius); max-content: it grows with the table in a too-narrow bar, so nothing is cut off */
+  body:not(.mv) #sgPanel .sgTable tr > :first-child { border-left: 0; }  body:not(.mv) #sgPanel .sgTable tr > :last-child { border-right: 0; }
+  body:not(.mv) #sgPanel .sgTable thead tr > * { border-top: 0; }  body:not(.mv) #sgPanel .sgTable tbody tr:last-child > * { border-bottom: 0; }   /* the rim is the frame — no second line just inside it */
+  body:not(.mv) #rightBar #noteDock :is(#noteBody, .nsPrev) { box-shadow: inset 0 0 0 1px var(--rbRim); }   /* inset: lines up with the tabs' border */
+  body:not(.mv) #rightBar .nTab { border-color: var(--rbRim); }
+  body:not(.mv) .rbDivTop { margin: 0; height: 2px; }   /* the table starts 14 px below the top bar (was 30, level with the grid's top line when no pink field shows) */
+  body.pairGrid:not(.mv) #rbDiv1 { display: none; }  body.pairGrid:not(.mv) #sgPanel { margin-bottom: 2px; }   /* the note tabs 14 px below the table (was 28) */
+}
+/* v320 (owner): stacked notes get a height of their own — drag the little bar at a note's bottom edge (it shows when the pointer is over the note);
+   the text scrolls inside a note set shorter than its text. Double-click the bar: the note fits its text again. Per device (ui.nsH). */
+body.noteStack #noteDock :is(#noteBody, .nsPrev) { min-height: 2.6em; resize: none; }   /* previews had 80 px (an old rule won on specificity), the selected note 2.6em → a short note jumped when clicked */
+body.noteStack:not(.noteBig) #noteDock :is(#noteBody, .nsPrev).nsSized { height: var(--nsH) !important; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.nsGrip { display: none; }
+body.noteStack:not(.noteBig) #noteDock .nsGrip { display: block; position: relative; height: 0; z-index: 3; touch-action: none; }
+body.noteStack:not(.noteBig) #noteDock .nsGrip::before { content: ""; position: absolute; left: 30%; right: 30%; top: -10px; height: 13px; cursor: ns-resize; }   /* the hit strip: the note's bottom edge, centre */
+body.noteStack:not(.noteBig) #noteDock .nsGrip::after { content: ""; position: absolute; left: 50%; top: -6px; width: 30px; height: 3px; margin-left: -15px; border-radius: 2px; background: rgba(0,0,0,0.3); opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+body.noteStack #noteDock :is(#noteBody, .nsPrev):hover + .nsGrip::after, body.noteStack #noteDock .nsGrip:hover::after, body.noteStack #noteDock .nsGrip.drag::after { opacity: 1; }
+body.noteStack #noteDock .nsGrip:hover::after, body.noteStack #noteDock .nsGrip.drag::after { background: rgba(0,0,0,0.5); }
+@media (hover: none) { body.noteStack:not(.noteBig) #noteDock .nsGrip::after { opacity: 0.7; } }   /* touch: always shown */
 </style>
 </head>
 <body class="notranslate">
@@ -1609,7 +1632,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v319 */
+/* build v320 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -4474,7 +4497,8 @@ if (IS_BROWSER) (function () {
     return changed;
   }
   function saveNoteHtml() { cleanNoteStyles($("noteBody")); if (fixGhostLines($("noteBody"))) decorateNoteLists(); const cn = curNote(); cn.html = $("noteBody").innerHTML; nhDirty.add(cn.id); saveNoteSoon(); }
-  function switchNote(id) { mvLeftmost = false; if (document.activeElement === $("noteBody")) saveNoteHtml(); ui.activeNote = id; saveUI(); closeNotePop(); renderNote(true); }
+  function switchNote(id) { mvLeftmost = false; { const b = $("noteBody"); if (b && b.classList.contains("nsSized")) nsScr[curNote().id] = b.scrollTop; }   // v320: remember where a shortened note was scrolled to
+    if (document.activeElement === $("noteBody")) saveNoteHtml(); ui.activeNote = id; saveUI(); closeNotePop(); renderNote(true); }
   function renderNoteTabs() {
     const host = $("noteTabs"); if (!host) return;
     const cn = curNote();
@@ -6590,7 +6614,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v319";
+  const BUILD = "v320";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7299,32 +7323,78 @@ if (IS_BROWSER) (function () {
     placeNoteTools(on);
     const sb = $("noteTools2") && $("noteTools2").querySelector('[data-nc="stack"]');
     if (sb) { sb.classList.toggle("on", on); sb.style.display = layoutMode !== "classic" ? "" : "none"; sb.title = on ? "Show only the selected note" : "All notes one below the other (scroll down to reach the next one)"; }
-    if (!on) { dock.querySelectorAll(".nsHd, .nsPrev").forEach((e) => e.remove()); nsSig = ""; return; }
+    if (!on) { dock.querySelectorAll(".nsHd, .nsPrev, .nsGrip").forEach((e) => e.remove()); body.classList.remove("nsSized"); body.style.removeProperty("--nsH"); nsSig = ""; return; }
     const cn = curNote(), notes = state.notes || [];
     const sig = cn.id + "\u0001" + notes.map((n) => n.id + "\u0002" + (n.name || "") + "\u0002" + (n.color || "") + "\u0002" + (n.id === cn.id ? "" : (n.html || ""))).join("\u0001");
-    if (sig === nsSig && dock.querySelector(".nsHd")) return;
+    if (sig === nsSig && dock.querySelector(".nsHd")) { nsApplyH(); return; }
     nsSig = sig;
-    dock.querySelectorAll(".nsHd, .nsPrev").forEach((e) => e.remove());
+    dock.querySelectorAll(".nsHd, .nsPrev, .nsGrip").forEach((e) => e.remove());
     const ai = notes.findIndex((n) => n.id === cn.id);
     const hdOf = (n, i) => { const d = document.createElement("div"); d.className = "nsHd" + (i === ai ? " on" : ""); d.dataset.nid = n.id; d.innerHTML = '<span class="nsDot" style="background:' + noteTabCol(n.color) + '"></span>' + esc(n.name || "Note"); return d; };
     const pvOf = (n) => { const d = document.createElement("div"); d.className = "nsPrev"; d.dataset.nid = n.id; d.style.background = noteBg(n.color); d.style.setProperty("--nbg", noteBg(n.color)); d.innerHTML = n.html || ""; return d; };
+    const grOf = (n) => { const d = document.createElement("div"); d.className = "nsGrip"; d.dataset.nid = n.id; d.title = "Drag: note taller / shorter · double-click: fit its text again"; return d; };   // v320
     notes.forEach((n, i) => {
-      if (i < ai) { dock.insertBefore(hdOf(n, i), body); dock.insertBefore(pvOf(n), body); }
-      else if (i === ai) dock.insertBefore(hdOf(n, i), body);
-      else { dock.appendChild(hdOf(n, i)); dock.appendChild(pvOf(n)); }
+      if (i < ai) { dock.insertBefore(hdOf(n, i), body); dock.insertBefore(pvOf(n), body); dock.insertBefore(grOf(n), body); }
+      else if (i === ai) { dock.insertBefore(hdOf(n, i), body); body.insertAdjacentElement("afterend", grOf(n)); }
+      else { dock.appendChild(hdOf(n, i)); dock.appendChild(pvOf(n)); dock.appendChild(grOf(n)); }
     });
     placeNoteTools(on);
+    nsApplyH();
+    dock.querySelectorAll(".nsPrev.nsSized").forEach((p) => { if (nsScr[p.dataset.nid]) p.scrollTop = nsScr[p.dataset.nid]; });   // v320: a shortened note keeps where its text was scrolled to
     if (nsActive !== cn.id) {   // a different note was selected (tab): bring its heading to the top — unless it was clicked in the list
       const first = nsActive === null; nsActive = cn.id;
+      body.scrollTop = body.classList.contains("nsSized") ? nsScr[cn.id] || 0 : 0;
       if (!first && !nsKeepScroll) { const hd = dock.querySelector('.nsHd[data-nid="' + cn.id + '"]'); if (hd) dock.scrollTop = Math.max(0, dock.scrollTop + hd.getBoundingClientRect().top - dock.getBoundingClientRect().top - 2); }
     }
     nsKeepScroll = false;
+  }
+  /* v320 (owner request 10 Dec 2026): a stacked note's height can be set by dragging the bar at its bottom edge (.nsGrip, right after the note).
+     ui.nsH = { noteId: px } (per device — it depends on the screen); a note without an entry is as tall as its text (at least 2.6em).
+     A note set shorter than its text scrolls inside; nsScr keeps each note's inner scroll position (so a click into a preview lands on the line clicked). */
+  const NS_MIN = 30, nsScr = {};
+  function nsApplyH() {
+    const dock = $("noteDock"), body = $("noteBody"); if (!dock || !body) return;
+    const H = ui.nsH || {};
+    const set = (el, id) => { const h = +H[id] || 0; el.classList.toggle("nsSized", h > 0); if (h > 0) el.style.setProperty("--nsH", h + "px"); else el.style.removeProperty("--nsH"); };
+    dock.querySelectorAll(".nsPrev").forEach((p) => set(p, p.dataset.nid));
+    set(body, curNote().id);
+  }
+  function nsBoxOf(g) { const p = g.previousElementSibling; return p && (p.id === "noteBody" || p.classList.contains("nsPrev")) ? p : null; }
+  function nsGripDown(e) {
+    const g = e.target.closest && e.target.closest(".nsGrip"); if (!g || e.button > 0) return;
+    const box = nsBoxOf(g); if (!box) return;
+    e.preventDefault(); e.stopPropagation(); try { g.setPointerCapture(e.pointerId); } catch (er) {}
+    const id = g.dataset.nid, y0 = e.clientY, h0 = box.offsetHeight; let h = h0, moved = false;
+    g.classList.add("drag");
+    const move = (ev) => {
+      if (!moved && Math.abs(ev.clientY - y0) < 3) return; moved = true;
+      h = Math.max(NS_MIN, Math.min(3000, Math.round(h0 + ev.clientY - y0)));
+      box.classList.add("nsSized"); box.style.setProperty("--nsH", h + "px");
+    };
+    const up = () => {
+      g.removeEventListener("pointermove", move); g.removeEventListener("pointerup", up); g.removeEventListener("pointercancel", up); g.classList.remove("drag");
+      if (!moved) return;
+      if (!ui.nsH || typeof ui.nsH !== "object") ui.nsH = {};
+      ui.nsH[id] = h; saveUI();
+    };
+    g.addEventListener("pointermove", move); g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
+  }
+  function nsGripDbl(e) {
+    const g = e.target.closest && e.target.closest(".nsGrip"); if (!g) return;
+    e.preventDefault();
+    if (ui.nsH && ui.nsH[g.dataset.nid] != null) { delete ui.nsH[g.dataset.nid]; saveUI(); }
+    delete nsScr[g.dataset.nid]; nsApplyH();
+  }
+  function nsScrolled(e) {   // capture phase on the dock: element scroll events don't bubble
+    const el = e.target; if (!el || !el.classList) return;
+    if (el.id === "noteBody") nsScr[curNote().id] = el.scrollTop; else if (el.classList.contains("nsPrev")) nsScr[el.dataset.nid] = el.scrollTop;
   }
   function noteStackClick(e) {
     const t = e.target.closest && e.target.closest(".nsPrev, .nsHd"), dock = $("noteDock");
     if (!t || !dock || !dock.contains(t) || e.button > 0) return;
     e.preventDefault();
     const id = t.dataset.nid, pt = t.classList.contains("nsPrev") ? { x: e.clientX, y: e.clientY } : null, st = dock.scrollTop, body = $("noteBody");
+    if (pt) nsScr[id] = t.scrollTop;   // v320: the note opens scrolled as its preview was (a shortened note)
     if (id !== curNote().id) { nsKeepScroll = !!pt; switchNote(id); if (pt) dock.scrollTop = st; }
     body.focus({ preventScroll: true });
     let r = null;
@@ -7841,7 +7911,7 @@ if (IS_BROWSER) (function () {
       const up = () => { pg.removeEventListener("pointermove", move); pg.removeEventListener("pointerup", up); pg.removeEventListener("pointercancel", up); saveUI(); };
       pg.addEventListener("pointermove", move); pg.addEventListener("pointerup", up); pg.addEventListener("pointercancel", up);
     });
-    const dock = $("noteDock"); if (dock) dock.addEventListener("pointerdown", noteStackClick);
+    const dock = $("noteDock"); if (dock) { dock.addEventListener("pointerdown", noteStackClick); dock.addEventListener("pointerdown", nsGripDown); dock.addEventListener("dblclick", nsGripDbl); dock.addEventListener("scroll", nsScrolled, true); }   // v320: note heights
     [["noteGridGrip", "noteGrid", "noteColFrac"]].forEach(([gid, md, key]) => {
       const grip = $(gid); if (!grip) return;
       grip.addEventListener("pointerdown", (e) => {
