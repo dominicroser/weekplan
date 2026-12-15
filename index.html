@@ -929,7 +929,7 @@ table.mpTable thead tr:first-child th { border-top: 1px solid var(--line); }
 .stGrid td.stSunTd { padding-left: 3px; }   /* the 7th column (Sunday / + / averages) sits a little apart from Mon–Sat */
 .stCell.stPlus { background: #f3f4f6; color: #8a8f99; font-size: 11px; font-weight: 700; border: 1px dashed #c9ccd3; }
 .stCell.stPlus:hover { background: #e8eaee; color: var(--ink); }
-.stCell.stEntry { background: #fff; border: 1px solid #a9aeb7; color: var(--ink); font-size: 8.5px; font-weight: 600; cursor: text; }   /* v266: Sunday cells you type into (Sport minutes, Ethanol value) — plain white box with a border */
+.stCell.stEntry { background: #fff; border: 1px solid #a9aeb7; color: var(--ink); font-size: 8.5px; font-weight: 600; cursor: text; }   /* v266: Sunday cells you type into (Sport minutes, Fryer value) — plain white box with a border */
 .stCell.stEntry:hover { border-color: #6b7280; }
 .stCell.stEntry.future { opacity: 1; }
 .stCell.stSunOff { background: repeating-linear-gradient(135deg, #f1f2f5 0 3px, #fff 3px 6px); cursor: default; }
@@ -1632,7 +1632,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v321 */
+/* build v322 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -6614,7 +6614,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v321";
+  const BUILD = "v322";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -6773,7 +6773,7 @@ if (IS_BROWSER) (function () {
        "fill"     → a white entry box (v266; was "+"): type the minutes you did; they fill each Mon–Sat day from today on up to the daily target (bankFill).
                     The day cells themselves are now plain values: typing in one replaces it (no spilling over any more).
        "day"      → the Sunday itself. A Click habit (Phone) is tapped like any day; a missed Sunday makes the next Monday missed too.
-                    A Number habit (Ethanol) takes Sunday's value, which counts in its averages (Sundays are never scored); v266: shown as a white entry box, no longer UT.
+                    A Number habit (Fryer) takes Sunday's value, which counts in its averages (Sundays are never scored); v266: shown as a white entry box, no longer UT.
        "avg:<id>" → the long-run average of habit <id> since the tracker start (state.trackerStart), in wine red, current week only.
      state.sunFrom = the first Sunday with its own column (the Sunday of the week v264 first started in). Before it, a per-calendar-day
      habit's Monday entry covered Sunday + Monday (v236), so those Mondays still count twice and earlier Sundays can't be entered. */
@@ -6784,10 +6784,10 @@ if (IS_BROWSER) (function () {
     const d = parseYMD(date); if (d.getDay() !== 1) return false;
     const sun = ymd(addDays(d, -1)); return !!(h.entries && h.entries[sun] === "miss" && !utkDay(h, sun));   // v269: a UT Sunday never makes Monday missed
   }
-  /* v269 (owner request 25 Nov 2026): habits you still fill in on UT days (🔥 "UT days: enter" = hb.utKeep — Ethanol, Sleep, Phone, Silence).
+  /* v269 (owner request 25 Nov 2026): habits you still fill in on UT days (🔥 "UT days: enter" = hb.utKeep — Fryer, Sleep, Phone, Silence).
      For them a UT day is a flag of its own (hb.ut[date] = 1) next to the normal value (number, or ach / miss shown as A / M), so the day
      keeps what you enter. Such a day always counts as achieved (also before anything is entered — the daily reminder asks for the value);
-     its number counts in the averages only if hb.utAvg (🔥 "Ø": on for Ethanol, off for Sleep). Other habits: UT replaces the entry as before.
+     its number counts in the averages only if hb.utAvg (🔥 "Ø": on for Fryer, off for Sleep). Other habits: UT replaces the entry as before.
      An old-style UT ("na") on such a habit becomes the flag as soon as you enter something. */
   function utKeep(h) { return !!(h && h.utKeep); }
   function utkDay(h, d) { return utKeep(h) && !!(h.ut && h.ut[d]); }
@@ -7941,7 +7941,7 @@ if (IS_BROWSER) (function () {
     }
     h += '<table class="stGrid"><thead><tr><th class="stNameH stScoreCell ' + (s.achieved ? "ok" : "bad") + '" title="missed cells / Joker (used / available)">' + s.miss + " / " + fmtJoker(s.joker) + '</th>';
     for (let i = 0; i < 6; i++) { const ds = s.dates[i], cut = dayStartMin(ds); h += '<th class="stDayH' + (cut ? " cut" : "") + '" data-ds="' + ds + '" title="' + esc(fmtDeadline(ds)) + " — the day starts at " + (cut ? fmtDayStart(cut) : "midnight") + ' (for the habits). Tap to change.">' + dayLbls[i] + (cut ? "<sup>" + fmtDayStart(cut) + "</sup>" : "") + "</th>"; }
-    // v264: the 7th column — Sunday (Phone, Ethanol), "+" (Sport) and, in the current week, the wine-red long-run averages
+    // v264: the 7th column — Sunday (Phone, Fryer), "+" (Sport) and, in the current week, the wine-red long-run averages
     const sun = ymd(addDays(parseYMD(s.dates[0]), 6)), sunOk = sunOpen(sun);
     h += '<th class="stSunH" title="' + esc(fmtDeadline(sun)) + ' — the 7th column: Sunday cells (never scored), white boxes to type into (Sport minutes, Sunday values), and (this week) the wine-red long-run averages. The 🔥 dialog says which row has what.">S</th>';
     if (ui.streakAvg) h += '<th class="stAvgH" title="Long-run average' + (state.trackerStart ? " since " + esc(fmtDeadline(state.trackerStart)) : "") + ' (tracker start in the 🔥 dialog)">Ø</th>';
@@ -8586,7 +8586,7 @@ if (IS_BROWSER) (function () {
       "🏃": "Average since the chosen date is ≥ 20.",
       "🍝": "Tap the cell.", "📱": "Tap the cell.",
       "🏠": "At least 60 that day.",
-      "🍺": "Average since the chosen date is ≤ 0.33."
+      "🍟": "Average since the chosen date is ≤ 0.33."
     };
     if (cur === 0) {   // fresh install → create the full set
       if (!state.habits || !state.habits.length) {
@@ -8600,7 +8600,7 @@ if (IS_BROWSER) (function () {
           mk("🍝", "binary", ""),
           mk("📱", "binary", ""),
           mk("🏠", "numeric", "value >= 60"),
-          mk("🍺", "numeric", "avgSince(\"" + since + "\") <= 0.33")
+          mk("🍟", "numeric", "avgSince(\"" + since + "\") <= 0.33")
         ];
       }
     } else {           // upgrade an existing seed: rename emojis, add the Mails guard, fill in plain-language notes (only for untouched habits)
@@ -8665,11 +8665,11 @@ if (IS_BROWSER) (function () {
     state.habitFix2026w37 = true; saveLocal(); if (typeof schedulePush === "function") schedulePush();
     if (changed.length) { console.log("[habit update] " + changed.join(" · ")); setTimeout(() => { try { toast("Habit update (from Mon): " + changed.join(" · ")); } catch (e) {} }, 900); }
   }
-  function applyEthanol7() {   // v236 one-time: the Ethanol habit's "average since" counts calendar days (Monday's entry = Sunday + Monday), from next Monday like any habit change
-    if (!state || state.ethanol7Fix) return;
+  function applyAvg7() {   // v236 one-time: the Fryer habit's "average since" counts calendar days (Monday's entry = Sunday + Monday), from next Monday like any habit change
+    if (!state || state.avg7Fix || state.sunColV) return;   // v322: flag renamed; every plan with sunColV already ran this step (it always runs before applySunCol)
     const habits = state.habits || [], hit = [];
     for (const h of habits) {
-      if (h.archived || (h.type || "binary") !== "numeric" || !/🍺|ethanol|alkohol|alcohol|beer|bier/i.test(h.name || "")) continue;
+      if (h.archived || (h.type || "binary") !== "numeric" || !/🍟|fryer/i.test(h.name || "")) continue;
       const r = h.rule || ""; if (!/avgSince\s*\(/.test(r) || AVG7_RE.test(r)) continue;
       const nr = r.replace(/avgSince\s*\(\s*("[^"]*"|'[^']*')\s*\)/g, "avgSince($1, 7)"); if (nr === r) continue;
       hit.push([h, nr]);
@@ -8680,21 +8680,21 @@ if (IS_BROWSER) (function () {
       hit.forEach(([h, nr]) => { h.rule = nr; if (h.desc && !/calendar day/i.test(h.desc)) h.desc = h.desc.replace(/\s*$/, "") + " Per calendar day: Monday's entry counts for Sunday + Monday."; });
       stampHabitChange();
     }
-    state.ethanol7Fix = true; saveLocal(); schedulePush();
+    state.avg7Fix = true; saveLocal(); schedulePush();
     if (hit.length) { console.log("[habit update] per-calendar-day average: " + hit.map((x) => x[0].name).join(", ")); setTimeout(() => { try { toast("Habit update (from next Monday): " + hit.map((x) => x[0].name).join(", ") + " now averages per calendar day (Mon = Sun + Mon)"); } catch (e) {} }, 1200); }
   }
   /* v264 one-time (owner request 19 Nov 2026): the 7th (Sunday) column starts with the Sunday of this week (state.sunFrom); each habit's
-     role there is seeded by name (only where none is set): Sport → +, Phone and Ethanol → Sunday, Sleep → its own Ø, Hour(s) → Ø Sport,
-     Food → Ø Ethanol (the averages sit in the row right above their habit); rows: Mails right below Sport, Ethanol right above Phone. */
-  /* v269 one-time (owner request 25 Nov 2026): "UT days: enter" on for Ethanol, Sleep, Phone and Silence (by name; Ø on for Ethanol only).
+     role there is seeded by name (only where none is set): Sport → +, Phone and Fryer → Sunday, Sleep → its own Ø, Hour(s) → Ø Sport,
+     Food → Ø Fryer (the averages sit in the row right above their habit); rows: Mails right below Sport, Fryer right above Phone. */
+  /* v269 one-time (owner request 25 Nov 2026): "UT days: enter" on for Fryer, Sleep, Phone and Silence (by name; Ø on for Fryer only).
      Their old-style UT marks from this Monday on become the UT flag (so the reminder asks for the value); earlier weeks stay as they were. */
-  /* v294 one-time (owner request 3 Dec 2026): the Ethanol habit is relabelled "Fryer" with 🍟 — a pure relabel: same habit (id, rule,
+  /* v294 one-time (owner request 3 Dec 2026): the Fryer habit gets its label "Fryer" with 🍟 — a pure relabel: same habit (id, rule,
      entries), and the new name shows in every week, past ones included (all stored versions), unlike a normal edit, which bites next Monday. */
   /* v295: named like the other habits — "🍟 Fryer" if they carry a word after their emoji, just "🍟" if they are emoji only
      (majority of the other active habits; a tie goes by the habit's own old name). Re-runs once over v294's "🍟 Fryer" (fryerV 1 → 2). */
   function applyFryer() {
     if (!state || state.fryerV >= 2) return;
-    const re = /🍺|ethanol|🍟|fryer/i, word = (n) => /\p{L}/u.test(String(n || ""));
+    const re = /🍟|fryer/i, word = (n) => /\p{L}/u.test(String(n || ""));
     const act = (state.habits || []).filter((x) => !x.archived);
     const h = act.find((x) => (x.type || "binary") === "numeric" && re.test(x.name || ""));
     if (h) {
@@ -8710,7 +8710,7 @@ if (IS_BROWSER) (function () {
   function applyUtKeep() {
     if (!state || state.utKeepV) return;
     const act = (state.habits || []).filter((h) => !h.archived), nm = (h) => h.name || "", mon = ymd(mondayOf(new Date())), hit = [];
-    const pick = [[/🍺|ethanol|alkohol|alcohol|beer|bier/i, true], [/sleep|schlaf|🛏/i, false], [/phone|📱|handy/i, false], [/silence|stille|schweig|ruhe|quiet|🤫|🔇|🙊/i, false]];
+    const pick = [[/🍟|fryer/i, true], [/sleep|schlaf|🛏/i, false], [/phone|📱|handy/i, false], [/silence|stille|schweig|ruhe|quiet|🤫|🔇|🙊/i, false]];
     for (const [re, avg] of pick) {
       const h = act.find((x) => re.test(nm(x)) && x.utKeep == null); if (!h) continue;
       h.utKeep = true; h.utAvg = avg; hit.push(nm(h));
@@ -8725,26 +8725,26 @@ if (IS_BROWSER) (function () {
     const isNum = (h) => (h.type || "binary") === "numeric";
     const sport = act.find((h) => /sport|🏃/i.test(nm(h)) && +h.fill > 0) || act.find((h) => /sport|🏃/i.test(nm(h)));
     const phone = act.find((h) => /phone|📱|handy/i.test(nm(h)) && !isNum(h));
-    const eth = act.find((h) => /🍺|ethanol|alkohol|alcohol|beer|bier/i.test(nm(h)) && isNum(h));
+    const fry = act.find((h) => /🍟|fryer/i.test(nm(h)) && isNum(h));
     const sleep = act.find((h) => /sleep|schlaf|🛏/i.test(nm(h)) && isNum(h));
     const hour = act.find((h) => builtinKind(h) === "hour"), mails = act.find((h) => builtinKind(h) === "mails");
     const food = act.find((h) => /food|🍝|essen/i.test(nm(h)));
     const set = (h, r) => { if (h && h.sun == null) h.sun = r; };
     if (sport && +sport.fill > 0) set(sport, "fill");
-    set(phone, "day"); set(eth, "day");
+    set(phone, "day"); set(fry, "day");
     if (sleep) set(sleep, "avg:" + sleep.id);
     if (hour && sport) set(hour, "avg:" + sport.id);
-    if (food && eth) set(food, "avg:" + eth.id);
+    if (food && fry) set(food, "avg:" + fry.id);
     const moved = [];
     const move = (h, ref, below) => { hs.splice(hs.indexOf(h), 1); const j = hs.indexOf(ref); hs.splice(below ? j + 1 : j, 0, h); moved.push(nm(h) + (below ? " below " : " above ") + nm(ref)); };
     if (mails && sport && mails !== sport && hs.indexOf(mails) !== hs.indexOf(sport) + 1) move(mails, sport, true);
-    if (eth && phone && hs.indexOf(eth) !== hs.indexOf(phone) - 1) move(eth, phone, false);
+    if (fry && phone && hs.indexOf(fry) !== hs.indexOf(phone) - 1) move(fry, phone, false);
     state.sunFrom = ymd(addDays(mondayOf(new Date()), 6));
     state.sunColV = 1; saveLocal(); schedulePush();
     const msg = "Habit table: 7th column (Sunday · + · averages) from " + fmtDeadline(state.sunFrom) + (moved.length ? " · " + moved.join(" · ") : "");
     console.log("[habit update] " + msg); setTimeout(() => { try { toast(msg); } catch (e) {} }, 1500);
   }
-  loadLocal(); seedHabits(); applyHabitFix(); applyEthanol7(); applySunCol(); applyUtKeep(); applyFryer(); seedColors(); mergeSplitBlocks(); buildGrid(); dockNote(); renderAll(); renderNote(true); (state.notes || []).forEach((n) => nhDirty.add(n.id)); applyRightBar(); setupNoteResize(); setupNoteGrid(); checkReminder(); setupFillHandle();
+  loadLocal(); seedHabits(); applyHabitFix(); applyAvg7(); applySunCol(); applyUtKeep(); applyFryer(); seedColors(); mergeSplitBlocks(); buildGrid(); dockNote(); renderAll(); renderNote(true); (state.notes || []).forEach((n) => nhDirty.add(n.id)); applyRightBar(); setupNoteResize(); setupNoteGrid(); checkReminder(); setupFillHandle();
   document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d && !mpFillGuard) d.close(); })); // click outside to close (mpFillGuard blocks the phantom click after a drag-fill)
   if (state.timer) startTimerLoop();
   if (!MV) { let tries = 0; const ask = () => { if (state.trackerStart || tries++ > 8) return; if (document.querySelector("dialog[open]") || document.visibilityState !== "visible" || document.activeElement === $("noteBody")) { setTimeout(ask, 5000); return; } askTrackerStart(); }; setTimeout(ask, 6000); }   // v264: no tracker start yet → ask (once per start, after the cloud had time to bring one)
