@@ -360,8 +360,9 @@ body.tabDragging, body.tabDragging * { cursor: grabbing !important; }
 #noteTools2 button { width: 22px; height: 20px; border: 1px solid var(--line); background: var(--panel); border-radius: 5px; cursor: pointer; font-size: 11px; line-height: 1; color: var(--ink2); padding: 0; }
 #noteTools2 button:hover { background: var(--panel2); }
 #noteDock :is(#noteBody, .nsPrev) { border-radius: 0 6px 6px 6px; }
-#noteTools2 button[data-nc=big] { font-size: 12px; }
-body.mv #noteTools2 button[data-nc=big] { display: none; }
+.nTab.bigTg { background: var(--panel); color: var(--ink2); opacity: 1; font-weight: 700; font-size: 12px; position: sticky; right: 0; z-index: 2; box-shadow: 3px -3px 0 var(--bg), -3px -3px 0 var(--bg); }   /* v323: ⤢ / ⤡ right of the + — when the tabs overflow, it stays at the strip's right edge (the + scrolls under it; the shadows in the ground colour hide the tab under its rounded corners) */
+#noteTabs { scroll-padding-inline-end: 30px; }   /* v323: a tab scrolled into view isn't left under the ⤢ */
+body.mv .nTab.bigTg { display: none; }
 /* v237: the large note over the grid (⤢) */
 body.noteBig #notePanel { position: fixed; z-index: 85; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 44px rgba(0,0,0,0.3); padding: 10px 14px 14px; box-sizing: border-box; display: flex; flex-direction: column; }
 body.noteBig #noteDock { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
@@ -1389,7 +1390,7 @@ body.noteStack #noteDock .nsGrip:hover::after, body.noteStack #noteDock .nsGrip.
       </div>
       <div class="rbDiv rbDivEnd" id="rbDiv3"></div>
       <div class="rbPanel" id="notePanel">
-        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold / highlight / italics / plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Bold, dark red, highlight, italics">Aa</button><button data-nc="link" title="Link (Ctrl+K): select words first — or put the cursor in a link to change it. Pasting an address over selected words also links them.">&#128279;</button><button data-nc="big" title="Open the note large, over the grid (Esc closes)">&#10530;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
+        <div id="noteTop"><div id="noteTabs"></div><div id="noteTools2"><button data-nc="bullet" title="Bullet list (Ctrl+Shift+8, or type - and a space at the start of a line)">&bull;</button><button data-nc="check" title="Tick box (Ctrl+Shift+9, or type o and a space at the start of a line)">&#9744;</button><button data-nc="outdent" title="Outdent (Shift+Tab)">&#8676;</button><button data-nc="indent" title="Indent (Tab)">&#8677;</button><button data-nc="up" title="Move line up (Alt+Shift+&#8593;) — or drag the &#10303; grip left of the line (tap it: bold, red, highlight … plain)">&#8593;</button><button data-nc="down" title="Move line down (Alt+Shift+&#8595;)">&#8595;</button><button data-nc="style" title="Bold, dark red, highlight, italics">Aa</button><button data-nc="link" title="Link (Ctrl+K): select words first — or put the cursor in a link to change it. Pasting an address over selected words also links them.">&#128279;</button><button data-nc="stack" title="All notes one below the other (scroll down to reach the next one)">&#9776;</button></div></div><div id="noteGridGrip" title="Drag: note taller / shorter"></div>
         <div id="noteDock"></div>
         <div id="tickedWrap"></div>
       </div>
@@ -1534,7 +1535,7 @@ create policy "planner anon access" on plans
   </div>
 
   <h3>Tips</h3>
-  <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right end of the note's toolbar) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. To make other words a link: select them and paste the address over them, or press <b>Ctrl+K</b> (phone: the &#128279; button). To change or remove a link: Alt+click it, or Ctrl+K / &#128279; with the cursor in it. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → bold + dark red → dark red → bold + highlight → highlight → dark red + highlight → bold + dark red + highlight → plain, or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: bold (Alt+B), dark red (Alt+R), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). Floating countdown: the disc button next to the timer opens a small window that stays on top of all other windows (click / drag its rim = minutes, click the disc = pause). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
+  <p class="muted">Type <b>&lt;what&gt; : &lt;when&gt;</b>. Before the colon, up to three comma-separated parts in any order: a masterplan task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth : mon 10-11am</i>, <i>Growth, Fred : mon 10-11am</i> (shown “Growth (Fred)”), <i>Growth, Fred, Event : mon 10-11am</i> (event on the task), <i>Fred, Event : mon 10-11am</i> (plain event), <i>chairs : mon 10-11am</i> (one-off). Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right of the + above the notes) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. To make other words a link: select them and paste the address over them, or press <b>Ctrl+K</b> (phone: the &#128279; button). To change or remove a link: Alt+click it, or Ctrl+K / &#128279; with the cursor in it. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → bold + dark red → bold + dark red + highlight → plain → bold → dark red → highlight → plain → bold + dark red → bold + highlight → dark red + highlight → plain (it knows where a line is for 10 seconds after its last tap; after that, plain is the start again), or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: bold (Alt+B), dark red (Alt+R), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). Floating countdown: the disc button next to the timer opens a small window that stays on top of all other windows (click / drag its rim = minutes, click the disc = pause). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
 
   <h3>Data</h3>
   <div class="btnRow">
@@ -1632,7 +1633,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v322 */
+/* build v323 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -4503,12 +4504,16 @@ if (IS_BROWSER) (function () {
     const host = $("noteTabs"); if (!host) return;
     const cn = curNote();
     host.innerHTML = state.notes.map((n) => '<div class="nTab' + (n.id === cn.id ? " on" : "") + '" data-nid="' + n.id + '" style="background:' + (n.id === cn.id ? noteBg(n.color) : noteTabCol(n.color)) + '" title="' + esc(n.name || "Note") + (n.id === cn.id ? " — click again to rename / recolour / delete" : "") + '">' + esc(n.name || "Note") + "</div>").join("") +
-      '<div class="nTab add" title="New note">+</div>';
+      '<div class="nTab add" title="New note">+</div>' +
+      (document.body.classList.contains("noteBig") ? '<div class="nTab bigTg" title="Back to the side bar (Esc)">&#10529;</div>' : '<div class="nTab bigTg" title="Open the note large, over the grid (Esc closes)">&#10530;</div>');   // v323: ⤢ / ⤡ right of the + (was in the tool row)
     host.querySelectorAll(".nTab[data-nid]").forEach((t) => {
       t.addEventListener("click", () => { if (tabJustDragged) return; if (t.dataset.nid === curNote().id) openNotePop(); else switchNote(t.dataset.nid); });
       t.addEventListener("pointerdown", (e) => startTabDrag(t, e));
       t.addEventListener("contextmenu", (e) => { if (tabDrag) e.preventDefault(); });
     });
+    { const bt = host.querySelector(".nTab.bigTg");
+      bt.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the caret in the note
+      bt.addEventListener("click", () => setNoteBig(!noteBig)); }
     host.querySelector(".nTab.add").addEventListener("click", () => {
       snap(); const used = new Set(state.notes.map((n) => n.color)); const color = Object.keys(NOTE_COLORS).find((c) => !used.has(c)) || "yellow";
       const n = { id: "n" + Date.now().toString(36), name: "Note " + (state.notes.length + 1), color, html: "" };
@@ -4604,7 +4609,6 @@ if (IS_BROWSER) (function () {
       if (c === "up" || c === "down") moveNoteLine(c === "up" ? -1 : 1);
       else if (c === "style") toggleStylePop();
       else if (c === "link") toggleLinkPop();
-      else if (c === "big") setNoteBig(!noteBig);
       else if (c === "stack") { ui.noteStack = ui.noteStack === false; saveUI(); renderNoteStack(); }
       else noteCmd(c);
     });
@@ -5084,21 +5088,33 @@ if (IS_BROWSER) (function () {
       lines.forEach((li) => li.classList.toggle(c, !all)); }
     decorateNoteLists(); saveNoteHtml(); commit(); paintStylePop();
   }
-  /* v315 (owner): a tap on a line's ⠿ grip cycles plain → bold → bold + dark red → dark red → bold + highlight → highlight
-     → (v316) dark red + highlight → bold + dark red + highlight → plain (only that line). All 8 mixes of bold / red / highlight are in it. Italics are not: a tap drops it (Aa / Alt+I / Ctrl+I still set it). */
-  const CYCLE = [[], ["sBold"], ["sBold", "sRed"], ["sRed"], ["sBold", "sHl"], ["sHl"], ["sRed", "sHl"], ["sBold", "sRed", "sHl"]];
-  function nextLineStyle(cls) {   // pure: the classes now (an array) → the classes after one tap
-    const has = (c) => cls.indexOf(c) >= 0, B = has("sBold"), R = has("sRed"), H = has("sHl");
-    const key = (st) => (st.indexOf("sBold") >= 0) + "" + (st.indexOf("sRed") >= 0) + (st.indexOf("sHl") >= 0);
-    const i = CYCLE.findIndex((st) => key(st) === "" + B + R + H);
-    return CYCLE[(i + 1) % CYCLE.length].slice();
+  /* v323 (owner, 16 Dec; v315/v316 had all 8 mixes in a row): a tap on a line's ⠿ grip cycles (only that line)
+       plain → bold → bold + dark red → bold + dark red + highlight → plain → bold → dark red → highlight → plain
+       → bold + dark red → bold + highlight → dark red + highlight → plain (= the start: next tap bold) …
+     All 8 mixes of bold / dark red / highlight are in it; plain three times, bold and bold + dark red twice — so a look alone doesn't say where
+     a line is. The window remembers, per tapped line (note + the line's position among the note's lines + its text), the step it last set and when
+     (`cycleAt`, not saved, not synced). Owner: that memory holds for 10 s (CYCLE_MEM_MS) after the line's last tap; after that, or if the line
+     was changed meanwhile (Aa, typing, undo, another device), a look counts as its first place in the cycle — plain = the start (next: bold),
+     bold → bold + dark red, bold + dark red → bold + dark red + highlight. Italics are not in it: a tap drops it (Aa / Alt+I / Ctrl+I still set it). */
+  const CYCLE = [[], ["sBold"], ["sBold", "sRed"], ["sBold", "sRed", "sHl"], [], ["sBold"], ["sRed"], ["sHl"], [], ["sBold", "sRed"], ["sBold", "sHl"], ["sRed", "sHl"]];
+  const CYCLE_MEM_MS = 10000;
+  const cycleLook = (st) => (st.indexOf("sBold") >= 0) + "" + (st.indexOf("sRed") >= 0) + (st.indexOf("sHl") >= 0);
+  function nextLineStyle(cls, at) {   // pure: the classes now (an array) + the step this line is at (or null = not known) → { cls, at } after one tap
+    const k = cycleLook(cls);
+    const i = at != null && CYCLE[at] && cycleLook(CYCLE[at]) === k ? at : CYCLE.findIndex((st) => cycleLook(st) === k);
+    const n = (i + 1) % CYCLE.length;
+    return { cls: CYCLE[n].slice(), at: n };
   }
+  const cycleAt = new Map();   // "noteId|line index" → { at, text, t } — the step a grip tap last left that line at, and when
   function cycleLineStyle(li) {
     if (li.classList.contains("nHr")) return;   // v302: a divider has no text to style
     snap();
     liftInlineStyle(li, "sBold"); liftInlineStyle(li, "sIt");   // v302: bold / italics made with Ctrl+B / Ctrl+I before v302 count too
-    const c = li.classList, next = nextLineStyle(Array.from(c));
-    c.remove("sBold", "sHl", "sIt", "sRed"); next.forEach((x) => c.add(x));
+    const body = $("noteBody"), key = (body.dataset.nid || "") + "|" + Array.prototype.indexOf.call(body.querySelectorAll("li"), li), text = ownText(li);
+    const m = cycleAt.get(key), now = Date.now(), c = li.classList, next = nextLineStyle(Array.from(c), m && m.text === text && now - m.t < CYCLE_MEM_MS ? m.at : null);
+    cycleAt.forEach((v, k) => { if (now - v.t >= CYCLE_MEM_MS) cycleAt.delete(k); });
+    cycleAt.set(key, { at: next.at, text, t: now });
+    c.remove("sBold", "sHl", "sIt", "sRed"); next.cls.forEach((x) => c.add(x));
     if (!li.getAttribute("class")) li.removeAttribute("class");
     decorateNoteLists(); saveNoteHtml(); commit(); paintStylePop();
   }
@@ -5406,7 +5422,7 @@ if (IS_BROWSER) (function () {
     closeNotePop(); if (open) return;
     const pop = document.createElement("div"); pop.className = "nPop sPop";
     pop.innerHTML = '<div class="sRow"><button class="sTg" data-s="bold" title="Bold — Alt+B or Ctrl+B"><b>B</b></button><button class="sTg" data-s="red" title="Dark red — Alt+R"><span class="redSw">A</span></button><button class="sTg" data-s="hl" title="Highlight — Alt+H"><span class="hlSw">ab</span></button><button class="sTg" data-s="it" title="Italics — Alt+I or Ctrl+I"><i>I</i></button></div>' +
-      '<div class="sHint">For the line(s) at the cursor. Same button again = off. Keys: Alt+B (or Ctrl+B), Alt+R, Alt+H, Alt+I (or Ctrl+I). Move a line: drag its &#10303; grip, or Alt+Shift+&#8593;/&#8595;. Tap the grip: bold &rarr; bold + red &rarr; red &rarr; bold + highlight &rarr; highlight &rarr; red + highlight &rarr; bold + red + highlight &rarr; plain.</div>';
+      '<div class="sHint">For the line(s) at the cursor. Same button again = off. Keys: Alt+B (or Ctrl+B), Alt+R, Alt+H, Alt+I (or Ctrl+I). Move a line: drag its &#10303; grip, or Alt+Shift+&#8593;/&#8595;. Tap the grip: bold &rarr; bold + red &rarr; bold + red + highlight &rarr; plain &rarr; bold &rarr; red &rarr; highlight &rarr; plain &rarr; bold + red &rarr; bold + highlight &rarr; red + highlight &rarr; plain.</div>';
     (MV ? $("notePanel") : document.body).appendChild(pop);
     pop.querySelectorAll("button").forEach((b) => {
       b.addEventListener("pointerdown", (e) => e.preventDefault());   // keep the caret in the note (and the phone keyboard as it is)
@@ -6614,7 +6630,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v322";
+  const BUILD = "v323";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7175,7 +7191,7 @@ if (IS_BROWSER) (function () {
   }
   function setNoteBig(on) {
     on = !!on; if (MV || on === noteBig) return; noteBig = on;
-    const p = $("notePanel"), body = $("noteBody"), btn = $("noteTools2").querySelector('[data-nc="big"]');
+    const p = $("notePanel"), body = $("noteBody"), btn = $("noteTabs").querySelector(".nTab.bigTg");
     closeNotePop();   // (also closes the Aa popover)
     document.body.classList.toggle("noteBig", on);
     if (btn) { btn.innerHTML = on ? "&#10529;" : "&#10530;"; btn.title = on ? "Back to the side bar (Esc)" : "Open the note large, over the grid (Esc closes)"; }
