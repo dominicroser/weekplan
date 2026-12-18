@@ -575,6 +575,20 @@ dialog input[type=text], dialog input[type=password] { width: 100%; background: 
 .muted { font-size: 11.5px; color: var(--ink2); font-family: 'Inter', sans-serif; line-height: 1.5; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 10px; font-size: 10.5px; overflow-x: auto; user-select: text; -webkit-user-select: text; white-space: pre-wrap; }
 #syncStatus { font-size: 11.5px; font-family: 'Inter', sans-serif; margin-top: 8px; min-height: 16px; }
+/* v324: plan code check + the plans found in the Supabase project */
+#sbPidCheck { font-size: 11.5px; font-family: 'Inter', sans-serif; margin-top: 5px; line-height: 1.45; color: var(--ink2); }
+#sbPidCheck:empty { display: none; }
+#sbPidCheck.ok { color: var(--good); } #sbPidCheck.warn { color: #b45309; font-weight: 600; } #sbPidCheck.err { color: #c0392b; }
+#sbPlans { margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 11.5px; }
+#sbPlans .sbpHead { color: var(--ink2); margin: 2px 0 4px; }
+#sbPlans .sbpRow { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; padding: 5px 6px 5px 9px; border: 1px solid var(--line); border-radius: 7px; margin-bottom: 4px; background: var(--panel); }
+#sbPlans .sbpRow.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+#sbPlans .sbpRow code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--ink); user-select: all; -webkit-user-select: all; }
+#sbPlans .sbpWhen { color: var(--ink2); }
+#sbPlans .sbpTag { font-size: 10.5px; font-weight: 600; color: var(--accent); }
+#sbPlans .sbpUse { margin-left: auto; padding: 3px 11px; font-size: 11.5px; }
+#sbPlans .sbpUse[disabled] { opacity: 0.45; cursor: default; }
+#sbPlans .sbpNew { background: none; border: none; padding: 3px 0; color: var(--accent); font-size: 11.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 #masterplanDialog { max-width: 960px; }
 .mpBar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .mpBar select { flex: 1; min-width: 180px; padding: 6px 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; font-size: 13px; }
@@ -1502,13 +1516,15 @@ body.noteStack #noteDock .nsGrip:hover::after, body.noteStack #noteDock .nsGrip.
   <h2>Settings <span id="buildInfo" style="font-size:11px;font-weight:400;color:var(--ink3);"></span></h2>
 
   <h3>Sync (Supabase)</h3>
-  <p class="muted">Enter the same three values on every device, or use the setup link. Changes made on two devices are merged; whenever a device replaces or merges its plan, its previous version is kept under Data → Earlier versions.</p>
+  <p class="muted">Enter the same three values on every device, or use the setup link. Once URL and key are in, the plans already in your Supabase project are listed under the plan code — pick yours. Changes made on two devices are merged; whenever a device replaces or merges its plan, its previous version is kept under Data → Earlier versions.</p>
   <label>Project URL</label>
   <input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
   <label>Publishable / anon key</label>
   <input type="text" id="sbKey" class="maskKey" autocomplete="off" spellcheck="false">
   <label>Plan code (same on all devices)</label>
-  <input type="text" id="sbPid" autocomplete="off">
+  <input type="text" id="sbPid" autocomplete="off" spellcheck="false" placeholder="pick your plan below, or paste the code from another device">
+  <div id="sbPidCheck"></div>
+  <div id="sbPlans"></div>
   <div class="btnRow">
     <button class="btn" id="sbSave">Save &amp; test</button>
     <button class="btnGhost" id="sbLink">Copy setup link</button>
@@ -1633,7 +1649,7 @@ create policy "planner anon access" on plans
 
 <script>
 "use strict";
-/* build v323 */
+/* build v324 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -2507,15 +2523,16 @@ if (IS_BROWSER) (function () {
   function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg || {})); } catch (e) {} }
 
   /* ── Supabase ── */
-  function sbHeaders() { return { apikey: cfg.key, Authorization: "Bearer " + cfg.key, "Content-Type": "application/json" }; }
+  function sbHeaders(c) { c = c || cfg; return { apikey: c.key, Authorization: "Bearer " + c.key, "Content-Type": "application/json" }; }
   function setDot(cls, title) { const d = $("syncDot"); d.className = cls || ""; d.title = title || "Sync status"; const b = $("syncBtn"); if (b) b.title = d.title; }
   const syncOn = () => !!(cfg && cfg.url && cfg.key && cfg.pid);
   const sameVer = (a, b) => !!a && !!b && Date.parse(a) === Date.parse(b);
-  async function fetchRow(cols) {
-    const r = await fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/plans?id=eq." + encodeURIComponent(cfg.pid) + "&select=" + cols, { headers: sbHeaders(), cache: "no-store" });
+  async function fetchRowAt(c, cols) {   // v324: also for settings that aren't saved yet (Save & test checks first)
+    const r = await fetch(c.url.replace(/\/$/, "") + "/rest/v1/plans?id=eq." + encodeURIComponent(c.pid) + "&select=" + cols, { headers: sbHeaders(c), cache: "no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const rows = await r.json(); return rows[0] || null;
   }
+  const fetchRow = (cols) => fetchRowAt(cfg, cols);
   async function pullRemote(apply) {
     if (!syncOn()) { setDot("", "Sync not configured — open ⚙"); return null; }
     let row; const gen = syncGen;
@@ -6032,11 +6049,63 @@ if (IS_BROWSER) (function () {
   const dlg = $("settingsDialog");
   $("settingsBtn").addEventListener("click", () => {
     $("sbUrl").value = (cfg && cfg.url) || ""; $("sbKey").value = (cfg && cfg.key) || "";
-    $("sbPid").value = (cfg && cfg.pid) || "wp-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12);
-    $("syncStatus").textContent = ""; dlg.showModal();
+    $("sbPid").value = (cfg && cfg.pid) || "";   // v324: no random code pre-filled any more (see sbLoadPlans)
+    $("syncStatus").textContent = ""; sbNewPid = ""; sbList = null; sbListErr = ""; sbRenderPlans(); dlg.showModal(); sbLoadPlans();
     try { const n = storageUse(), bi = $("buildInfo"); if (bi) { bi.textContent = "build " + BUILD + " · on this device: " + Math.round(n / 1000) + " of about 5,000 KB" + (storeFail ? " — FULL, not saving!" : n > 4e6 ? " — nearly full" : "") + (casOff ? " · safe save: off" : ""); bi.style.color = storeFail || n > 4e6 ? "#c0392b" : ""; } } catch (e) {}
   });
   $("syncBtn").addEventListener("click", () => $("settingsBtn").click());   // v280: the dot sits in a button
+  /* v324 — the plan code. Until v323 the field of an unconfigured device was pre-filled with a fresh random code, so pasting only URL + key
+     and pressing Save & test quietly started a second plan (happened Dec 2026: new laptop on its own plan, the phone on the old one).
+     Now: no pre-filled code; once URL + key are in, the plans already in that table are listed, newest first (the "-day-N" cloud copies and
+     "-archive-…" rows left out), to pick from; a line under the field says whether the typed code exists. A new plan only via
+     "+ Start a new plan" — Save & test with any other unknown code asks first. (Listing shows nothing new: URL + key can read every row anyway.) */
+  const SB_AUX = /-day-\d$|-archive-/;
+  let sbList = null, sbListErr = "", sbListSeq = 0, sbListTimer = null, sbNewPid = "";
+  const SB_WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], SB_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function sbWhen(t) {
+    const d = new Date(t); if (isNaN(d)) return "?";
+    const now = new Date(), day0 = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), diff = Math.round((day0(now) - day0(d)) / 86400000);
+    const hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    return (diff === 0 ? "today" : diff === 1 ? "yesterday" : SB_WD[d.getDay()] + " " + d.getDate() + " " + SB_MON[d.getMonth()] + (d.getFullYear() !== now.getFullYear() ? " " + d.getFullYear() : "")) + " " + hm;
+  }
+  async function sbLoadPlans() {
+    const u = $("sbUrl").value.trim(), k = $("sbKey").value.trim(), seq = ++sbListSeq;
+    if (!u || !k) { sbList = null; sbListErr = ""; sbRenderPlans(); return; }
+    sbList = null; sbListErr = "loading"; sbRenderPlans();
+    try {
+      const r = await fetch(u.replace(/\/$/, "") + "/rest/v1/plans?select=id,updated_at", { headers: sbHeaders({ key: k }), cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const rows = await r.json(); if (seq !== sbListSeq) return;
+      sbList = (Array.isArray(rows) ? rows : []).filter((x) => x && typeof x.id === "string" && !SB_AUX.test(x.id)).sort((a, b) => (Date.parse(b.updated_at) || 0) - (Date.parse(a.updated_at) || 0));
+      sbListErr = "";
+    } catch (e) { if (seq !== sbListSeq) return; sbList = null; sbListErr = (e && e.message) || "network error"; }
+    sbRenderPlans();
+  }
+  function sbRenderPlans() {
+    const host = $("sbPlans"), chk = $("sbPidCheck"); if (!host || !chk) return;
+    const pid = $("sbPid").value.trim(), mine = (cfg && cfg.pid) || "";
+    let h = "", line = "", cls = "";
+    if (sbListErr === "loading") line = "Looking for plans in this Supabase project…";
+    else if (sbListErr) { line = "❌ Couldn't read the plans (" + sbListErr + ") — " + (/^HTTP/.test(sbListErr) ? "check URL and key, and that the SQL was run." : "check the URL, or you may be offline."); cls = "err"; }
+    else if (sbList) {
+      const hit = pid ? sbList.find((x) => x.id === pid) : null;
+      if (pid && SB_AUX.test(pid)) { line = "⚠ That's the code of a backup copy, not of a plan — pick your plan below."; cls = "warn"; }
+      else if (hit) { line = "✓ Plan found — last saved " + sbWhen(hit.updated_at) + "." + (pid === mine ? " This device uses it." : " Save & test switches this device to it."); cls = "ok"; }
+      else if (pid && pid === mine && cfg && cfg.url === $("sbUrl").value.trim()) { line = "This device's plan — not in the cloud yet (its first save is on its way, or this device is offline)."; cls = "ok"; }
+      else if (pid && pid === sbNewPid) { line = "New plan code — Save & test will start a new plan in the cloud from what's on this device."; cls = "ok"; }
+      else if (pid) { line = "⚠ No plan with this code in this Supabase project. Save & test would start a separate new plan — pick yours below, or check the code."; cls = "warn"; }
+      else if (sbList.length) line = "Pick your plan below, or paste the code from another device.";
+      h = (sbList.length ? '<div class="sbpHead">Plans in this Supabase project:</div>' + sbList.map((x) => '<div class="sbpRow' + (x.id === pid ? " sel" : "") + '"><code>' + esc(x.id) + '</code><span class="sbpWhen">last saved ' + esc(sbWhen(x.updated_at)) + "</span>" + (x.id === mine ? '<span class="sbpTag">this device</span>' : "") + '<button type="button" class="btnGhost sbpUse" data-pid="' + esc(x.id) + '"' + (x.id === pid ? " disabled" : "") + ">Use</button></div>").join("")
+        : '<div class="sbpHead">No plans in this Supabase project yet.</div>') + '<button type="button" class="sbpNew">+ Start a new' + (sbList.length ? ", separate" : "") + " plan</button>";
+    }
+    chk.textContent = line; chk.className = cls; host.innerHTML = h;
+  }
+  $("sbPlans").addEventListener("click", (e) => {
+    const use = e.target.closest(".sbpUse"); if (use) { $("sbPid").value = use.dataset.pid; sbRenderPlans(); return; }
+    if (e.target.closest(".sbpNew")) { sbNewPid = "wp-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); $("sbPid").value = sbNewPid; sbRenderPlans(); }
+  });
+  $("sbPid").addEventListener("input", sbRenderPlans);
+  ["sbUrl", "sbKey"].forEach((id) => $(id).addEventListener("input", () => { clearTimeout(sbListTimer); sbListTimer = setTimeout(sbLoadPlans, 600); }));
   $("closeSettings").addEventListener("click", () => dlg.close());
 
   /* ── Budgets / tasks table ── */
@@ -6491,15 +6560,23 @@ if (IS_BROWSER) (function () {
   $("commentCancel").addEventListener("click", () => $("commentDialog").close());
   function editLink(id) { const c = state.categories.find((x) => x.id === id); if (!c) return; const v = prompt("Link for this task (leave blank to remove):", c.link || ""); if (v === null) return; const t = v.trim(); snap(); if (!t) delete c.link; else c.link = /^https?:\/\//i.test(t) ? t : ("https://" + t); commit(); renderBudgets(); }
   $("sbSave").addEventListener("click", async () => {
-    cfg = { url: $("sbUrl").value.trim(), key: $("sbKey").value.trim(), pid: $("sbPid").value.trim() };
-    saveCfg(); $("syncStatus").textContent = "Testing…";
+    const nc = { url: $("sbUrl").value.trim(), key: $("sbKey").value.trim(), pid: $("sbPid").value.trim() }, st = $("syncStatus");
+    if (!nc.pid) { st.textContent = "Pick your plan from the list, or paste the plan code from another device."; return; }
+    if (SB_AUX.test(nc.pid)) { st.textContent = "That's the code of a backup copy, not of a plan — nothing changed."; return; }
+    st.textContent = "Testing…";
+    // v324: look first, switch only after — a failed test or a cancelled “new plan?” question leaves this device exactly as it was
+    let row;
+    try { row = await fetchRowAt(nc, "data,updated_at"); }
+    catch (e) { st.textContent = "❌ Connection failed (" + e.message + ") — nothing changed. Check URL and key (and that the SQL was run), or try again when online."; return; }
+    if (!row && nc.pid !== sbNewPid && !confirm('There is no plan with the code "' + nc.pid + '" in this Supabase project.\n\nOK = start a new, separate plan in the cloud from what is on this device.\nCancel = change nothing (then pick your plan from the list, or paste the code from another device).')) { st.textContent = "Nothing changed."; sbRenderPlans(); return; }
+    cfg = nc; saveCfg(); syncGen++;   // (a pull of the old settings still on its way is dropped)
     // (re)connecting = this device joins whatever plan is in the cloud (its own current plan is backed up first, see Earlier versions)
     syncedAt = null; baseJson = null; dirty = false; loadedUpdatedAt = 0; provisionalBase = JSON.stringify(state); saveLocal();
-    let row;
-    try { row = await fetchRow("data,updated_at"); lastPull = Date.now(); setDot("ok", "Synced"); }
-    catch (e) { setDot("err", "Sync error: " + e.message); $("syncStatus").textContent = "❌ Connection failed — check URL/key and that the SQL was run."; return; }
+    lastPull = Date.now(); setDot("ok", "Synced");
     const how = applyRemote(row); renderNote(true);
-    $("syncStatus").textContent = how === "upload" ? "✅ Connected — saving your current plan to cloud." : how === "took" ? "✅ Connected — loaded existing plan from cloud." : "✅ Connected.";
+    st.textContent = how === "upload" ? "✅ Connected — started a new plan in the cloud with what's on this device." : how === "took" ? "✅ Connected — loaded the plan from the cloud." : "✅ Connected.";
+    sbNewPid = ""; sbLoadPlans();
+    if (how === "upload") setTimeout(() => { if (dlg.open) sbLoadPlans(); }, 2500);   // the new plan shows up in the list once its first save is through
   });
   $("sbLink").addEventListener("click", () => {
     if (!cfg || !cfg.url) { $("syncStatus").textContent = "Save the sync settings first."; return; }
@@ -6630,7 +6707,7 @@ if (IS_BROWSER) (function () {
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v323";
+  const BUILD = "v324";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
