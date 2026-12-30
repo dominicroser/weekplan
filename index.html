@@ -1339,18 +1339,130 @@ body.noteStack:not(.noteBig) #noteDock .nsGrip::after { content: ""; position: a
 body.noteStack #noteDock :is(#noteBody, .nsPrev):hover + .nsGrip::after, body.noteStack #noteDock .nsGrip:hover::after, body.noteStack #noteDock .nsGrip.drag::after { opacity: 1; }
 body.noteStack #noteDock .nsGrip:hover::after, body.noteStack #noteDock .nsGrip.drag::after { background: rgba(0,0,0,0.5); }
 @media (hover: none) { body.noteStack:not(.noteBig) #noteDock .nsGrip::after { opacity: 0.7; } }   /* touch: always shown */
+/* ════ v350 (owner chose it from the trial "New, light", 30 Dec 2026): the new look. It lies on top of the older rules above, all behind body.look. ════ */
+body { --nBg: #fff; --nSoft: #f5f6f8; --nHair: #e7e9ed; --nLine: #d5d9df; --nInk: #1b212b; --nInk2: #4f5866; --nInk3: #666f7d; --nAcc: #0a7266; --nAccSoft: #dff2ef; --nRed: #c2384a; --nRedSoft: #fdecee; --nGreen: #1c7c4c; --nNow: #d23c32; --nShadow: 0 1px 2px rgba(20,28,40,.06), 0 8px 24px rgba(20,28,40,.10); }
+/* ── 1. top bar ── */
+.nIc { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+
+body.look:not(.mv) #topBar { background: var(--nBg); }
+body.look #topBar :is(.iconBtn, .tbStat, #cmdInput), body.look #topBar #rbZoom .zBtn, body.look #tbTimer :is(.poolTimerPill, .poolStartIn) { border: 1px solid transparent !important; }
+body.look #topBar .iconBtn, body.look #topBar #rbZoom .zBtn { background: transparent; color: var(--nInk2); font-weight: 500; }
+body.look #topBar .iconBtn:hover, body.look #topBar #rbZoom .zBtn:hover { background: var(--nSoft); color: var(--nInk); }
+body.look #topBar :focus-visible { outline: 2px solid var(--nAcc); outline-offset: 1px; }
+body.look #topBar #medBtn { background: var(--nSoft); color: var(--nInk); font-weight: 600; } body.look #topBar #medBtn.late { background: var(--nRedSoft); color: var(--nRed); } body.look #topBar #medBtn.on { background: var(--nAccSoft); color: var(--nAcc); }
+body.look #topBar #cmdInput { background: var(--nSoft); color: var(--nInk); font-weight: 500; } body.look #cmdInput::placeholder { color: var(--nInk3); font-weight: 400; }
+body.look #topBar #cmdInput:focus { background: var(--nBg); border-color: var(--nAcc) !important; outline: 3px solid var(--nAccSoft); }
+body.look #tbTimer .poolStartIn { background: var(--nAccSoft); color: var(--nAcc); font-weight: 600; } body.look #tbTimer .poolStartIn::placeholder { color: var(--nAcc); opacity: 1; }
+body.look #tbTimer .poolStartIn:focus { background: var(--nBg); color: var(--nInk); border-color: var(--nAcc) !important; }
+body.look #tbTimer .poolTimerPill { font-weight: 600; font-size: 12px; } body.look .poolTimerPill .ptMain { background: transparent; padding-left: 2px; } body.look .poolTimerPill .ptSince .ptStartIn { width: 44px; } body.look .poolTimerPill { --ptMute: rgba(255,255,255,.75); } body.look .poolTimerPill.inkDark { --ptMute: rgba(26,26,26,.7); }
+body.look #tbRight { background: var(--nSoft); border-radius: 9px; gap: 0; } body.look #tbRight .iconBtn:hover { background: var(--nHair) !important; }
+body.look #topBar .tbStat { background: transparent; } body.look #topBar .tbStat b { font-weight: 600; } body.look #topBar #tbMails .tbL { color: var(--nInk3); font-weight: 500; font-size: 9px; }
+body.look .weekNav button { color: var(--nInk3); } body.look #weekLabel { font-weight: 600; }
+body.look .dayHeader { font-size: 11.5px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--nInk2); } body.look .dayHeader .dnum { font-size: 11.5px; font-weight: 400; margin-left: 4px; color: var(--nInk3); }
+body.look .dayHeader.today { color: var(--nInk); font-weight: 700; } body.look .dayHeader.today .dnum { display: inline-block; min-width: 21px; padding: 2px 5px; border-radius: 10px; background: var(--nNow); color: #fff; font-weight: 700; box-sizing: border-box; } 
+body.look:not(.mv) #gridScroll { border-color: var(--nHair); }
+body.look .timeLabel { font-size: 10px; font-variant-numeric: tabular-nums; } body.look .colSep { width: 1px; margin-left: 0; background: var(--nLine); }
+/* ── 2. task blocks: planned = pale with an edge in the task's colour, timed = full colour, past = the same but calmer ── */
+body.look #grid { --gridHour: var(--nHair); --gridLine: color-mix(in srgb, var(--nHair) 45%, transparent); }
+body.look .block { border-radius: 6px; padding: 3px 6px 2px 9px; box-shadow: none !important; border: 0; }
+body.look .block.plan { background: color-mix(in srgb, var(--c) 19%, var(--nBg)) !important; color: color-mix(in srgb, var(--c) 36%, var(--nInk)) !important; }
+body.look .block.actual { background: color-mix(in srgb, var(--c) 88%, var(--nBg)) !important; }
+body.look .block.actual.pastBlock { background: color-mix(in srgb, var(--c) 36%, var(--nBg)) !important; color: color-mix(in srgb, var(--c) 30%, var(--nInk)) !important; }
+body.look .block::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); pointer-events: none; }
+body.look .block.event { background: var(--nBg) !important; border: 1.5px solid color-mix(in srgb, var(--c) 65%, var(--nBg)); } body.look .block.event::before { display: none; }
+body.look .block.banded::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 6px; background: var(--band); pointer-events: none; }
+body.look .block.banded { padding-right: 12px; } body.look .block.banded .blockX { right: 6px; }
+body.look .blockLabel { font-size: 11.5px; font-weight: 600; line-height: 1.2; } body.look .blockTime { font-size: 10px; line-height: 1.25; opacity: .92; font-variant-numeric: tabular-nums; }
+body.look .blockX { color: inherit !important; opacity: .3; transition: opacity .12s; } body.look .block:hover .blockX { opacity: .8; } @media (hover: none) { body.look .blockX { opacity: .45; } }
+body.look .block.live { animation: none; } body.look .blockLabel { flex-shrink: 0; }
+body.look .block.tiny { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 6px; padding-top: 1px; padding-bottom: 0; } body.look .block.tiny .blockLabel { max-width: 70%; align-self: auto; } body.look .block.tiny .blockTime { align-self: auto; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; margin-right: 9px; }
+body.look .block.wink { font-size: 0; } body.look .block.wink :is(.blockLabel, .blockTime) { display: none; }
+body.look .block.zug { background: var(--c) !important; color: #1b212b !important; }
+/* ── 3. time gone by ── */
+body.look .pastDayCol { background: color-mix(in srgb, var(--nInk) 3.5%, transparent); } body.look .block.pastBlock::after { background: none; } body.look.look .block.banded.pastBlock::after { background: var(--band); opacity: .6; }
+/* ── 4. now ── */
+body.look :is(.nowGlowFill, .blkWash) { display: none; }
+body.look .block.chip :is(.blockLabel, .blockTime) { background: none; box-shadow: none; }
+body.look .nowLine { height: 2px; background: var(--nNow); opacity: 1; }
+body.look .nowGlow { z-index: 1; animation: none; box-shadow: none; background: radial-gradient(closest-side, rgba(255,190,40,.6), rgba(255,204,70,.26) 55%, transparent); transform: scale(1, .8); }
+/* ── 5. side bar and streak panel ── */
+body.look:not(.mv) #rightBar { --bg: var(--nSoft); --panel: var(--nBg); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --ink3: var(--nInk3); --line: var(--nLine); --line2: var(--nHair); --rbRim: transparent; background: var(--nSoft); }
+body.look:not(.mv) #pairPanel { --bg: var(--nBg); --panel: var(--nSoft); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --ink3: var(--nInk3); --line: var(--nLine); --line2: var(--nHair); background: var(--nBg); border: 1px solid var(--nHair); }
+body.look:not(.mv) #pairPanel { border-radius: 12px; box-shadow: var(--nShadow); }
+body.look:not(.mv) #sgPanel .sgWrap { border-radius: 10px; }
+body.look:not(.mv) #sgPanel .sgWrap { box-shadow: 0 0 0 1px var(--nHair); }
+body.look:not(.mv) #rightBar .nsHd { color: var(--nInk2); } body.look:not(.mv) #rightBar .nsHd.on { color: var(--nInk); }
+body.look:not(.mv) #rightBar #noteDock > #noteTools2 { --panel: var(--nBg); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --line: var(--nLine); }
+body.look:not(.mv) #pairPanel .stGrid .stNm { color: var(--nInk); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg { color: var(--nInk3); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg.gaps { color: var(--nGreen); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg .ahead { color: #c81e78; }
+body.look:not(.mv) #pairPanel .stGrid th.stScoreCell.ok { color: var(--nGreen); } body.look:not(.mv) #pairPanel .stGrid th.stScoreCell.bad { color: var(--nRed); }
+body.look:not(.mv) :is(#rightBar, #pairPanel) .stGrid :is(.stNm) { color: var(--nInk); }
+/* ── 6. hours table ── */
+body.look:not(.mv) #rightBar #sgPanel { --ink: var(--nInk); --ink2: var(--nInk2); --ink3: var(--nInk3); --line: var(--nLine); --panel2: var(--nHair); }
+body.look:not(.mv) #sgPanel .sgTable { background: var(--nBg); font-size: 11.5px; }
+body.look .sgTable th, body.look .sgTable td, body.look .sgTable :is(tr.sgSumW, tr.sgMutedFirst) td { border: 0; border-bottom: 1px solid var(--nHair); padding: 3.5px 4px; color: var(--nInk); }
+body.look .sgTable thead th { font-weight: 500; color: var(--nInk2); font-size: 10.5px; text-align: right; } body.look .sgTable thead th:is(.sgNameH) { text-align: left; } body.look .sgTable thead th:last-child { text-align: center; }
+body.look .sgTable td.sgName { color: var(--nInk) !important; font-weight: 600; max-width: 100px; } body.look .sgTable tr[data-cat] td.sgName::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+body.look .sgTable td.sgT { font-weight: 600; } body.look .sgTable td.sgD { color: var(--nInk2); }
+body.look .sgTable :is(.sgBtn, input.sgPlan) { color: var(--nInk); } body.look .sgTable .sgBtn { border-color: var(--nLine); border-radius: 4px; opacity: .45; transition: opacity .1s; } body.look .sgTable tr:hover .sgBtn, body.look .sgTable .sgBtn:focus-visible { opacity: 1; } body.look .sgTable .sgEqAll { opacity: .5; } @media (hover: none) { body.look .sgTable .sgBtn { opacity: .7; } }
+body.look .sgTable tr.sgOver td { background: var(--nRedSoft) !important; color: var(--nInk); } body.look .sgTable tr.sgOver td.sgOpen { color: var(--nRed); font-weight: 600; } body.look .sgTable tr.sgOver td.sgOpen::before { content: "\2212"; } body.look .sgTable tr.sgOver .sgStar:not(.set) { -webkit-text-stroke-color: var(--nInk3); }
+body.look:not(.mv) #sgPanel .sgTable tr.sgMuted td { background: transparent; color: var(--nInk3); } body.look .sgStar { font-size: 14px; -webkit-text-stroke-color: var(--nInk2); } body.look .sgStar:not(.set) { opacity: .45; }
+body.look:not(.mv) #sgPanel .sgTable tr.sgSum td { background: var(--nSoft); border-bottom-color: transparent; padding-top: 2px; padding-bottom: 2px; color: var(--nInk2); } body.look .sgTable tr.sgSum td.sgT { color: var(--nInk); }
+body.look .sgTable tr.sgSumW td.sgName { color: #2f5fb3 !important; } body.look .sgTable tr.sgSumF td.sgName { color: #1c7c4c !important; } body.look .sgTable tr.sgSumH td.sgName { color: #8c6a00 !important; } body.look .sgTable tr.sgSumT td.sgName { color: var(--nInk2) !important; font-weight: 500; }
+ 
+body.look:not(.mv) #sgPanel .sgTable tr.sgSumA td { color: var(--nInk); font-weight: 600; padding-bottom: 5px; }
+/* deadlines go with it */
+body.look.pairGrid #rbDiv2 { display: none; } body.look #deadlinePanel .rbHd { justify-content: space-between; margin: 0; } body.look #deadlinePanel .rbHd::before { content: "Deadlines"; font: 600 11.5px 'Inter', sans-serif; color: var(--ink2); } body.look #deadlinePanel { gap: 3px; } body.look #deadlinePanel.dlNone { flex-direction: column; align-items: stretch; } body.look .rbHd .rbAdd { border-color: transparent; background: transparent; color: var(--ink2); }
+body.look .dlTable { outline: 0; font-size: 11.5px; } body.look .dlTable tr:nth-child(n) td { background: transparent; border: 0; border-top: 1px solid var(--nDl, var(--nHair)); padding: 4px 3px; }
+body.look:not(.mv) :is(#rightBar, #pairPanel) .dlTable { --ink: inherit; color: inherit; } body.look .dlTable :is(input.dlName, .dlDateTxt) { color: inherit; font-size: 11.5px; } body.look .dlTable .dlDateTxt { font-weight: 600; } body.look .dlTable :is(.dlDays, .dlDel) { color: inherit; opacity: .65; } body.look .dlTable tr.past .dlDateTxt { color: var(--nRed); }
+/* ── 7. streaks: neighbouring achieved days grow together, so a run is one long bar ── */
+body { --sAch: #ffdf78; --sAchInk: #7a5a00; --sMiss: #f7b3a3; --sMissInk: #8c2a17; --sNa: #cfd4db; --sBlank: #eef0f3; }
+body.look .stGrid td { padding: 1px 0; } body.look .stGrid td.stName { font-size: 11px; } body.look .stGrid th { font-size: 10px; font-weight: 600; } body.look .stGrid td.stSunTd { padding-left: 5px; }
+body.look .stCell { height: 19px; border: 0; margin: 0 1.5px; border-radius: 6px; font-size: 9px; font-variant-numeric: tabular-nums; }
+body.look .stCell.ach { background: var(--sAch); color: var(--sAchInk); } body.look .stCell.miss { background: var(--sMiss); color: var(--sMissInk); } body.look .stCell.na { background: var(--sNa); } body.look .stCell.blank { background: var(--sBlank); }
+body.look .stGrid td:not(.stSunTd):has(> .stCell.ach) + td:not(.stSunTd) > .stCell.ach { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+body.look .stGrid td:not(.stSunTd):has(> .stCell.ach):has(+ td:not(.stSunTd) > .stCell.ach) > .stCell.ach { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+body.look .stCell.today { box-shadow: inset 0 0 0 1.5px var(--ink3); } body.look .stCell.stSunOff { background: transparent; } body.look .stCell.stEntry { background: transparent; border: 1px dashed #7fb98f; }
+body.look .stBtnRow { gap: 2px; margin-top: 7px; } body.look .stBtn { border-color: transparent; background: transparent; font-weight: 500; height: 24px; } body.look .stBtn:hover { background: var(--panel2); }
+body.look .awCell { border-radius: 5px; } body.look .awCell.ach { background: var(--sAch); color: var(--sAchInk); } body.look .awCell.miss { background: var(--sMiss); color: var(--sMissInk); } body.look .awCell.na { background: var(--sNa); }
+body.look.mv .mvCell.stCell { height: 44px; border-radius: 12px; font-size: 16px; margin: 0; } body.look.mv .mvHRow { padding: 7px 0; } body.look.mv .mvPlus { border-radius: 12px; height: 44px; background: transparent; }
+/* ── 8. sticky notes ── */
+body.look { --nPap: #2f2c25; } 
+body.look #noteDock :is(#noteBody, .nsPrev) { color: var(--nPap); border-radius: 10px; font-size: 13px; line-height: 1.5; padding-top: 7px; padding-bottom: 8px; box-shadow: none; } body.look.mv-note #noteDock :is(#noteBody, .nsPrev) { font-size: 17px; border: 0; }
+body.look:not(.mv) #rightBar #noteDock :is(#noteBody, .nsPrev) { box-shadow: 0 1px 2px rgba(20,28,40,.10); } body.look.noteStack #noteDock :is(#noteBody, .nsPrev) { border-radius: 10px; }
+body.look #noteTabs { gap: 5px; padding-bottom: 7px; } body.look .nTab { border: 0 !important; border-radius: 14px; padding: 4px 11px; opacity: 1; font-weight: 500; box-shadow: none; background-image: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.45)); color: #35322b; } body.look .nTab.on { padding-top: 4px; font-weight: 700; background-image: none; }
+body.look .nTab.on { background-color: var(--nTabOn, #fffdf6) !important; box-shadow: inset 0 0 0 1.5px rgba(30,30,20,.28); } body.look :is(.nTab.add, .nTab.bigTg) { background: transparent; background-image: none; color: var(--ink2); padding: 4px 8px; }
+ 
+body.look #noteBody, body.look .nsPrev { --dv: rgba(60,50,20,.055) !important; } body.look.noteR.noteR :is(#noteBody, .nsPrev) li.chk:not(.nHr)::before { border: 1.5px solid color-mix(in srgb, var(--nPap) 62%, transparent); border-radius: 3.5px; background: rgba(255,255,255,.6); }
+ 
+body.look #noteTools2 button { border-color: transparent; background: transparent; } body.look #noteTools2 button:hover { background: var(--panel2); } body.look.mv-note #noteTools2 { background: var(--nSoft); border-radius: 12px; padding: 3px; gap: 0; } body.look.mv-note #noteTools2 { align-self: stretch; } body.look.mv-note #noteTools2 button { flex: 1; }
+body.look.mv-note .nTab { padding: 7px 14px; border-radius: 18px; } body.look.mv-note .nTab.on { padding-top: 7px; } body.look.mv-note #noteDock :is(#noteBody, .nsPrev) { border-radius: 16px; min-height: 68vh; }
+/* ── 9. windows and masterplan ── */
+body.look dialog { border: 0; border-radius: 16px; box-shadow: 0 24px 70px rgba(15,22,34,.28); background: var(--nBg); } body.look dialog::backdrop { background: rgba(22,28,38,.42); }
+body.look dialog h2, body.look .mdHd h2 { font-weight: 650; letter-spacing: -.01em; } body.look dialog h3 { text-transform: none; letter-spacing: 0; color: var(--nInk); font-size: 13.5px; }
+body.look :is(.btn, .btnGhost) { border-radius: 9px; font-weight: 500; } body.look .btn { background: var(--nAcc); border-color: var(--nAcc); color: var(--nBg); } body.look .btnGhost { background: var(--nSoft); border-color: transparent; color: var(--nInk); } body.look .btnGhost:hover { background: var(--nHair); }
+body.look .mSeg { border: 0; background: var(--nSoft); padding: 3px; border-radius: 10px; } body.look #mpCut .mSeg { background: var(--nSoft); } body.look .mSeg button { border-radius: 7px; } body.look .mSeg button.sel { background: var(--nBg); color: var(--nInk); box-shadow: 0 1px 3px rgba(20,28,40,.18); } 
+body.look .mSum { background: var(--nSoft); } body.look .mShow input { accent-color: var(--nAcc); }
+body.look .mpT th { font-weight: 600; } body.look .mpT .mPm { border-color: transparent; } body.look .mpT .mPm button { opacity: .5; } body.look .mpT tr:hover .mPm button { opacity: 1; } @media (hover: none) { body.look .mpT .mPm button { opacity: .6; } }
+body.look #masterplanDialog .mpT input:is(.bh, .bideal) { border-color: var(--nHair); background: transparent; } body.look #masterplanDialog .mpT input:is(.bh, .bideal):hover { border-color: var(--nLine); background: var(--nBg); } body.look #masterplanDialog .mpT input:focus { border-color: var(--nAcc) !important; background: var(--nBg) !important; outline: 2px solid var(--nAccSoft); }
+body.look .mpT tbody tr:not(.budFoot):hover td { background: var(--nSoft); } body.look .mpT tr.fT td { border-top: 1px solid var(--nInk2); } body.look .budSwatch { border-radius: 50%; width: 10px; height: 10px; }
+body.look .mpT :is(td.mpCur, th.mpCur) { background: var(--nAccSoft); } body.look .mpT tr.budFoot td.mpCur { background: var(--nAccSoft); } body.look .mpT th.mpCur { color: var(--nAcc); }
+body.look #medPanel { border: 0; border-radius: 14px; box-shadow: 0 18px 60px rgba(15,22,34,.28); } body.look #mdNew { border: 1px solid transparent; background: var(--nSoft); } body.look #mdNew:focus { border-color: var(--nAcc); background: var(--nBg); outline: 3px solid var(--nAccSoft); } body.look .mdSec { text-transform: none; letter-spacing: 0; font-size: 12px; } body.look .mdBar i { background: var(--nAcc); }
+body.look .checkSec { border-radius: 12px; } body.look :is(.taskMenu, .nPop, #zugPan, #remPan) { border: 1px solid var(--nHair); border-radius: 12px; box-shadow: var(--nShadow); }
+body.look.mv :is(.mvHBtn, #mvRefresh, .mvDayNav button, .mvCut) { border-color: transparent; background: var(--nSoft); border-radius: 12px; } body.look.mv #mvHead { border-bottom-color: transparent; }
+body.look #noteTabs .nTab.bigTg { background: var(--bg); box-shadow: none; border-radius: 0; }   /* the tabs scroll under it */
 </style>
 </head>
-<body class="notranslate">
+<body class="notranslate look">
 <div id="topBar">
-      <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks">🐝</button>
-      <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar">📅</button>
+      <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.6c2.2 0 3.6 1.9 3.6 4.6S12 17.4 10 17.4s-3.6-3.5-3.6-6.2S7.8 6.6 10 6.6zM6.7 10.2h6.6M6.6 13.4h6.8M8.6 6.7C8.4 5 7.6 3.6 6.4 2.9M11.4 6.7c.2-1.7 1-3.1 2.2-3.8M6.6 9C4.600 9.600 2.500 8.900 2.300 7.300 2.100 5.700 5 5.200 7.600 7.400M13.400 9c2 .6 4.100-.1 4.300-1.700.2-1.600-2.700-2.100-5.300.1"/></svg></button>
+      <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.200" width="14" height="12.800" rx="2.400"/><path d="M3 8.200h14M7 2.500v3M13 2.500v3M10 10.500v4M8 12.500h4"/></svg></button>
       <button class="iconBtn" id="medBtn" title="Medium tasks"></button>
       <div id="tbTimer"></div>
-      <button class="iconBtn" id="ftBtn" title="Floating countdown: a small window that stays on top of all other windows" style="display:none"><svg viewBox="-10 -10 20 20" width="19" height="19" aria-hidden="true"><circle r="8.6" fill="#fff" stroke="#3a3f46" stroke-width="1.6"/><path d="M0 0V-7A7 7 0 1 1 -7 0Z" fill="#0f9c8d"/></svg></button>
-      <button class="iconBtn" id="remBtn" title="Reminders: add one — at its time a sun-yellow square shows, like the ZUG square"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M10 2.4c-2.9 0-4.9 2.2-4.9 5.1v3.3l-1.8 2.7v1.1h13.4v-1.1l-1.8-2.7V7.5c0-2.9-2-5.1-4.9-5.1z" fill="#ffb300" stroke="#3a3f46" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 16.4a2 2 0 0 0 4 0" fill="none" stroke="#3a3f46" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <button class="iconBtn" id="ftBtn" title="Floating countdown: a small window that stays on top of all other windows" style="display:none"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11" r="6.500"/><path d="M10 11V7.300M8 2.500h4M10 2.500v2"/></svg></button>
+      <button class="iconBtn" id="remBtn" title="Reminders: add one — at its time a sun-yellow square shows, like the ZUG square"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a4.600 4.600 0 0 0-4.600 4.600v3.200L4 13.600h12l-1.400-2.800V7.600A4.600 4.600 0 0 0 10 3zM8.300 16.200a1.800 1.800 0 0 0 3.400 0"/></svg></button>
       <form id="cmdForm" autocomplete="off">
-        <input id="cmdInput" placeholder="&#9638; Scheduler" autocomplete="off">
+        <input id="cmdInput" placeholder="Schedule something, e.g. Paper mon 10-11" autocomplete="off">
         <div id="cmdHelp">
           <div id="cmdPrev" style="display:none"></div>
           <div class="chH"><b>&lt;what&gt; &lt;when&gt;</b> — the time (and days / weeks) at the end; before it: a masterplan task, a one-off name, <code>event</code> + a name, or a task + a name (comma).</div>
@@ -1374,10 +1486,10 @@ body.noteStack #noteDock .nsGrip:hover::after, body.noteStack #noteDock .nsGrip.
         <button class="iconBtn zBtn" id="rbZoomOut" title="Shorter cells — see more hours">&minus;</button>
         <button class="iconBtn zBtn" id="rbZoomIn" title="Taller cells — see fewer hours">+</button>
       </div>
-      <button class="iconBtn" id="settingsBtn" title="Settings">&#9881;</button>
+      <button class="iconBtn" id="settingsBtn" title="Settings"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h6M13 6h4M3 14h3M10 14h7"/><circle cx="11" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg></button>
       <button class="iconBtn" id="syncBtn" title="Sync status"><span id="syncDot"></span></button>
-      <button class="iconBtn" id="rbUndo" title="Undo (Ctrl+Z)">&#8630;</button>
-      <button class="iconBtn" id="rbRedo" title="Redo (Ctrl+Y)">&#8631;</button>
+      <button class="iconBtn" id="rbUndo" title="Undo (Ctrl+Z)"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3.500 7.500 7 11M4 7.500h7.500a4.200 4.200 0 0 1 0 8.500H8"/></svg></button>
+      <button class="iconBtn" id="rbRedo" title="Redo (Ctrl+Y)"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="m13 4 3.500 3.500L13 11M16 7.500H8.500a4.200 4.200 0 0 0 0 8.500H12"/></svg></button>
       </div>
 </div>
 <div id="body">
@@ -1735,7 +1847,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 <script>
 "use strict";
-/* build v349 */
+/* build v350 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -1807,11 +1919,14 @@ function lightOnDark(hex) {   // v287: a colour lifted towards white (the darker
   const t = L >= 0.62 ? 0 : Math.min(0.62, (0.62 - L) * 1.25), f = (x) => Math.round(x + (255 - x) * t).toString(16).padStart(2, "0");
   return "#" + f(r) + f(g) + f(b);
 }
-function textOn(hex) {
-  const c = (hex || "#888888").replace("#", "");
-  const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
-  const L = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return L > 0.62 ? "#1a1a1a" : "#ffffff";
+const inkMemo = {};
+function textOn(col) {   // v350: dark or white, by the real contrast (WCAG luminance); also for hsl(…) colours, which always got white before
+  if (inkMemo[col]) return inkMemo[col];
+  let r = 136, g = 136, b = 136; const c = String(col || ""), m = /^#([0-9a-f]{6})$/i.exec(c), h = /^hsl\(\s*([\d.]+),\s*([\d.]+)%,\s*([\d.]+)%\)$/i.exec(c);
+  if (m) { const v = parseInt(m[1], 16); r = v >> 16; g = v >> 8 & 255; b = v & 255; }
+  else if (h) { const l = h[3] / 100, a = h[2] / 100 * Math.min(l, 1 - l), f = (n) => { const k = (n + h[1] / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; r = f(0); g = f(8); b = f(4); }
+  const u = (x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }, L = 0.2126 * u(r) + 0.7152 * u(g) + 0.0722 * u(b);
+  return inkMemo[col] = L > 0.28 ? "#1a1a1a" : "#ffffff";   // 0.28: white would fall under 3.2 : 1
 }
 function pickColor(cats) {
   const used = new Set(cats.map((c) => (c.color || "").toLowerCase()));
@@ -1821,7 +1936,7 @@ function pickColor(cats) {
 }
 // ── Task groups: distinct colour families, varied shades within ──
 const GROUPS = {
-  work:  { label: "Work",  palette: ["#1c4e80","#2b6cb0","#3b82c4","#5fa0e0","#0d3b66","#1a5fa0","#4a90d9","#7fb3e6","#245e9e","#0f6fc4"] },
+  work:  { label: "Work",  palette: ["#2f5bd3","#27a3c4","#1b3a6b","#8198ee","#12708f","#6bbcf0","#373a9e","#5d7fa6","#1583e0"] },
   home:  { label: "Home",  palette: ["#e6b800","#ffd633","#c9a227","#f5d76e","#b8920a","#ffe066","#d4af1f","#f0c419","#a87f00","#ffd24d"] },
   fruit: { label: "Fruit", palette: ["#1e7a46","#52b35e","#2b8a3e","#74c365","#157f4a","#43a047","#6abf69","#2f9e44","#3f7d3a","#86c97a"] },
   parents:{ label: "Parents", palette: ["#ff7f50","#f4795e","#ff9478","#e9765b","#ff8a6b","#fb8a6a","#ffa07a","#e06f52"] },   /* coral */
@@ -1837,10 +1952,24 @@ function prio5Bg(v) { v = Math.max(1, Math.min(4, Math.round(+v || 0))); return 
 function prio5Txt(v) { v = Math.max(1, Math.min(4, Math.round(+v || 0))); return v <= 2 ? "#3a2c00" : "#ffffff"; }
 function groupBorderColor(c) { const g = c && c.group; return g === "work" ? "#2b6cb0" : g === "home" ? "#e0a500" : g === "fruit" ? "#2b8a3e" : g === "parents" ? "#0e8a9a" : g === "termin" ? "#e03131" : "#9aa0a8"; }   // pool box border = the task's group colour
 const GROUP_HUE = { work: 225, home: 42, fruit: 135, parents: 16 };
+/* v350 (owner: "more/different shades of blue for work tasks"): nine blues that are easy to tell apart. A task gets the one furthest from the blues already there;
+   with more tasks than blues they repeat, and use (hours per task id) keeps the look-alikes away from the tasks used a lot. */
+function okLab(hex) {
+  const v = parseInt(String(hex).slice(1), 16), f = (x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }, r = f(v >> 16 & 255), g = f(v >> 8 & 255), b = f(v & 255);
+  const l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0515 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b);
+  return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
+}
+function pickBlue(others, use) {
+  const top = use ? Math.max(1, ...Object.values(use)) : 1, near = others.filter((c) => (c.group || "work") === "work" && !c.archived && /^#[0-9a-f]{6}$/i.test(c.color || "")).map((c) => ({ p: okLab(c.color), w: 1 + (use ? 2 * (use[c.id] || 0) / top : 0) }));
+  let best = null, bestV = Infinity;
+  for (const col of GROUPS.work.palette) { const p = okLab(col); let v = 0; for (const n of near) { const d = Math.hypot(p[0] - n.p[0], p[1] - n.p[1], p[2] - n.p[2]); v += n.w * Math.exp(-d * d / 0.003); } if (v < bestV - 1e-9) { bestV = v; best = col; } }
+  return best;
+}
 function groupColorFor(group, cats, exceptId) {
   const g = GROUPS[group] ? group : "work";
   if (g === "none") return GREY;          // light grey
   if (g === "termin") return EVENT_COLOR; // muted red (same as meetings)
+  if (g === "work") return pickBlue(cats.filter((c) => c.id !== exceptId));
   const used = new Set(cats.filter((c) => c.id !== exceptId && (c.group || "work") === g).map((c) => (c.color || "").toLowerCase()));
   for (const col of GROUPS[g].palette) if (!used.has(col.toLowerCase())) return col;
   const L = 40 + (used.size * 9) % 32;
@@ -3513,7 +3642,7 @@ if (IS_BROWSER) (function () {
           : '<span class="sgPstatic">' + fmtHM(bw) + "</span>";
         const eqBtn = editable ? '<button class="sgBtn sgEq" title="Set Assigned to timed + gridded (To grid → 0:00)">=</button>' : SG_EQ_PH;   // v253: "=" sits right of the Open time
         const cls = [rowCls, extraCls].filter(Boolean).join(" ");
-        return '<tr data-cat="' + c.id + '"' + (cls ? ' class="' + cls + '"' : "") + ">" +
+        return '<tr style="--c:' + c.color + '" data-cat="' + c.id + '"' + (cls ? ' class="' + cls + '"' : "") + ">" +
           '<td class="sgPrio"><button class="sgStar' + (hasWp ? " set" : "") + '" style="color:' + starColor + '" title="Weekly priority — click to cycle">★</button></td>' +
           '<td class="sgOpen">' + openTxt + eqBtn + "</td>" +
           '<td class="sgName" style="color:' + nameColor + '" title="' + c.name.replace(/"/g, "&quot;") + '">' + c.name.replace(/</g, "&lt;") + "</td>" +
@@ -3608,7 +3737,7 @@ if (IS_BROWSER) (function () {
     if (state.timer) {
       const tc = state.categories.find((x) => x.id === state.timer.catId);
       const pill = document.createElement("div"); pill.className = "poolTimerPill";
-      { const tcol = tc ? tc.color : "#888"; pill.style.background = tcol; pill.style.color = textOn(tcol); pill.style.borderColor = "#000"; if (textOn(tcol) !== "#ffffff") pill.classList.add("inkDark"); }   // running pill keeps the running task's colour
+      { const tcol = tc ? tc.color : "#888"; pill.style.background = tcol; pill.style.setProperty("--c", tcol); pill.style.color = textOn(tcol); pill.style.borderColor = "#000"; if (textOn(tcol) !== "#ffffff") pill.classList.add("inkDark"); }   // running pill keeps the running task's colour
       // v318 (owner): [duration ⏹ name] in a shaded patch … start time · ✕ (both without a patch, on the right)
       pill.innerHTML = '<span class="ptMain"><span class="runElapsed" title="Running for (h:mm)"></span><button class="ptBtn ptStop" title="Stop timer (log it)" aria-label="Stop timer"><span class="ptSq"></span></button><span class="ptName"></span></span>' +
         '<span class="ptSince"><input class="ptStartIn" spellcheck="false" autocomplete="off" title="Started at — type another time (9:40, 940, 9.40) and press Enter; Esc cancels"></span>' +
@@ -3707,7 +3836,7 @@ if (IS_BROWSER) (function () {
           if (eSlot > sSlot) {
             const color = tcat.color, ink = textOn(color);
             const lb = document.createElement("div"); lb.id = "liveBlock"; lb.className = "block actual live";
-            lb.style.cssText = "background:" + color + ";color:" + ink + ";top:" + (sSlot * SLOT_PX + 1) + "px;height:" + Math.max(3, (eSlot - sSlot) * SLOT_PX - 2) + "px;left:" + colCss(todayCol, 0, 1, 1).left + ";width:" + colCss(todayCol, 0, 1, 1).width + ";pointer-events:none;";
+            lb.style.cssText = "--c:" + color + ";background:" + color + ";color:" + ink + ";top:" + (sSlot * SLOT_PX + 1) + "px;height:" + Math.max(3, (eSlot - sSlot) * SLOT_PX - 2) + "px;left:" + colCss(todayCol, 0, 1, 1).left + ";width:" + colCss(todayCol, 0, 1, 1).width + ";pointer-events:none;";
             lb.innerHTML = '<span class="blockLabel">' + tcat.name.replace(/</g, "&lt;") + '</span><span class="blockTime">' + clock(state.timer.startMs) + "–" + clock(Date.now()) + "</span>";
             layer.appendChild(lb);
           }
@@ -3768,12 +3897,14 @@ if (IS_BROWSER) (function () {
         const el = document.createElement("div");
         const band = blockBand(b, catById);
         el.className = "block" + (b.event ? " event" : "") + (band ? " banded" : "") + (isAct ? " actual" : " plan") + (selectedId === b.id ? " selected" : "") + (cmp < 0 ? " pastBlock" : "");
+        if (hPx < 14) el.classList.add("wink"); else if (hPx < 32) el.classList.add("tiny"); if (isZugBlock(b)) el.classList.add("zug");   // v350: short blocks on one line
         el.dataset.id = b.id;
         const cg = colCss(ci, p.col, p.nCols, 1);
         el.style.cssText =
-          "background:" + color + ";color:" + ink +
+          "--c:" + color + ";background:" + color + ";color:" + ink +
           ";top:" + (vs * SLOT_PX + 1) + "px;height:" + hPx + "px" +
           ";left:" + cg.left + ";width:" + cg.width + ";";
+        if (band) el.style.setProperty("--band", band);
         if (band) el.style.boxShadow = "0 1px 3px rgba(0,0,0,0.18), inset -22px 0 0 0 " + band;   // v332: 22 px (v328: 11)   // event assigned to a task / a specific thing within a task → band on the right in the task's colour (v328: 11 px, was 8; also for "Growth, Fred")
         const nm = blockName(b, catById);
         const tLabel = isAct && b.startMs ? (clock(b.startMs) + "–" + clock(b.endMs)) : (minLabel(vs) + "–" + minLabel(vs + vl));
@@ -4926,9 +5057,10 @@ if (IS_BROWSER) (function () {
   }
   /* ── several coloured notes (v227) ──
      state.notes = [{ id, name, color, html }]; state.dumpNote = the note that collects ticked items; which tab is open is per device (ui.activeNote). */
+  const NOTE_PAPER = { yellow: ["#f3d768", "#fdf5cf"], pink: ["#f2a3bd", "#fdeaf0"], blue: ["#93bfe8", "#e8f2fc"], green: ["#a0d3aa", "#e9f6ea"], orange: ["#f4bd86", "#fdf0e0"], purple: ["#bfaee0", "#f1ecfa"], teal: ["#86d0c5", "#e4f5f2"], grey: ["#bcc3cb", "#f1f3f5"] };   // v350: [tab, sheet], paler sheets (NOTE_COLORS = the list of names)
   const NOTE_COLORS = { yellow: ["#f2d84b", "#f0e39c"], pink: ["#f48fb1", "#f9d3e1"], blue: ["#7fb3e6", "#d3e5f7"], green: ["#8fd19e", "#d6f0d9"], orange: ["#f6b26b", "#fbe0c2"], purple: ["#b39ddb", "#e4dbf4"], teal: ["#6fd0c4", "#cfefeb"], grey: ["#b0b6bd", "#e6e8eb"] };
-  const noteTabCol = (c) => (NOTE_COLORS[c] || NOTE_COLORS.yellow)[0];
-  const noteBg = (c) => (NOTE_COLORS[c] || NOTE_COLORS.yellow)[1];
+  const noteTabCol = (c) => (NOTE_PAPER[c] || NOTE_PAPER.yellow)[0];
+  const noteBg = (c) => (NOTE_PAPER[c] || NOTE_PAPER.yellow)[1];
   let mvLeftmost = MV === "note";   // phone note view: start on the leftmost tab (also after the first sync), until a tab is chosen
   function curNote() {
     if (!Array.isArray(state.notes) || !state.notes.length) { state.notes = [{ id: "n1", name: "Note", color: "yellow", html: "" }]; state.dumpNote = "n1"; }
@@ -7093,7 +7225,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v349";
+  const BUILD = "v350";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -9452,6 +9584,14 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     for (const c of state.categories) { const n = (c.name || "").toLowerCase(); if (/^plan/.test(n)) c.color = "#ffa588"; else if (/^mail/.test(n)) c.color = "#ff7050"; }   // Mails = bright coral, Plann = light coral
     state.colorSeedV = 6; saveLocal(); schedulePush();
   }
+  function applyBlues() {   // v350 one-time: Work tasks that all shared the one fallback blue get distinct blues, the most used ones first; colours chosen before stay
+    if (!state || state.bluesV) return;
+    const L = state.categories || [], isOld = (c) => (c.group || "work") === "work" && !c.lockColor && /^hsl\(225,\s*58%/.test(c.color || ""), use = {}, now = Math.floor((Date.now() - parseYMD(state.anchorMonday)) / 6048e5);
+    (state.weeks || []).forEach((w, i) => { if (i >= now - 8) for (const b of (w.blocks || [])) if (b.catId) use[b.catId] = (use[b.catId] || 0) + (b.lenSlots || 0) / SPH; });
+    const todo = L.filter(isOld).sort((a, b) => !!a.archived - !!b.archived || (use[b.id] || 0) - (use[a.id] || 0) || (a.id < b.id ? -1 : 1));
+    for (const c of todo) c.color = pickBlue(L.filter((x) => x !== c), use);
+    state.bluesV = 1; saveLocal(); schedulePush();
+  }
   function mergeSplitBlocks() {   // one-time: fold existing adjacent child actual-blocks (from old timer splits) into single parent blocks with a stored split
     if (state.splitMergeV) return;
     const parentOf = {}; for (const c of (state.categories || [])) if (c.parent) parentOf[c.id] = c.parent;
@@ -9602,7 +9742,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
   { const b = $("hbLoad"), f = $("hbLoadFile"); b.addEventListener("click", () => f.click());
     f.addEventListener("change", async () => { const x = f.files[0]; f.value = ""; if (!x) return; try { toast(loadHabitPack(JSON.parse(await x.text()))); renderHabitsTable(); renderHistory(); renderChangelog(); } catch (e) { toast("Not loaded: " + (e instanceof SyntaxError ? "this isn’t a Plapp habits file" : e.message)); } }); }
-  loadLocal(); seedHabits(); applyPrio4(); seedColors(); applySmall(); applyEow(); applyNoAuto(); mergeSplitBlocks(); buildGrid(); dockNote(); renderAll(); renderNote(true); (state.notes || []).forEach((n) => nhDirty.add(n.id)); applyRightBar(); setupNoteResize(); setupNoteGrid(); checkReminder(); setupFillHandle(); savePreUpdate();
+  loadLocal(); seedHabits(); applyPrio4(); seedColors(); applySmall(); applyEow(); applyNoAuto(); applyBlues(); mergeSplitBlocks(); buildGrid(); dockNote(); renderAll(); renderNote(true); (state.notes || []).forEach((n) => nhDirty.add(n.id)); applyRightBar(); setupNoteResize(); setupNoteGrid(); checkReminder(); setupFillHandle(); savePreUpdate();
   document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d && !mpFillGuard) d.close(); })); // click outside to close (mpFillGuard blocks the phantom click after a drag-fill)
   if (state.timer) startTimerLoop();
   if (!MV) { let tries = 0; const ask = () => { if (state.trackerStart || tries++ > 8) return; if (document.querySelector("dialog[open]") || document.visibilityState !== "visible" || document.activeElement === $("noteBody")) { setTimeout(ask, 5000); return; } askTrackerStart(); }; setTimeout(ask, 6000); }   // v264: no tracker start yet → ask (once per start, after the cloud had time to bring one)
