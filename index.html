@@ -1656,6 +1656,7 @@ body.look #topBar #medBtn { min-width: 0; padding: 0 7px; background: transparen
   <input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
   <label>Publishable / anon key</label>
   <input type="text" id="sbKey" class="maskKey" autocomplete="off" spellcheck="false">
+  <div id="sbKeyKind" class="muted" style="font-size:11.5px;margin-top:4px;"></div>
   <label>Plan code (same on all devices)</label>
   <input type="text" id="sbPid" autocomplete="off" spellcheck="false" placeholder="pick your plan below, or paste the code from another device">
   <div id="sbPidCheck"></div>
@@ -1675,6 +1676,7 @@ body.look #topBar #medBtn { min-width: 0; padding: 0 7px; background: transparen
 alter table plans enable row level security;
 create policy "planner anon access" on plans
   for all using (true) with check (true);</pre>
+    <p class="muted">Then also run the stricter rules under Safety below.</p>
   </details>
 
   <div id="gmSetBox">
@@ -1699,6 +1701,28 @@ create policy "planner anon access" on plans
 
   <h3>Tips</h3>
   <p class="muted">Type <b>&lt;what&gt; &lt;when&gt;</b> (the time, days and weeks at the end). The what: a masterplan task, a free name (one-off), <b>event</b> + a name, or comma-separated parts in any order: a task, a free name, and/or the word <b>Event</b>. Examples: <i>Growth mon 10-11am</i>, <i>chairs mon 10-11am</i> (one-off), <i>event Fred mon 10-11am</i> (plain event), <i>Growth, Fred mon 10-11am</i> (something within Growth: “Fred (Growth)” in Growth's colour with a grey band), <i>event Growth, Fred mon 10-11am</i> (event on the task). A colon before the time still works and helps when a name ends in a day or a number: <i>Chapter 3 : mon 9</i>. <b>every</b> repeats from today to the end of the masterplan: <i>Growth every wed 8-9</i>, <i>every day</i>, <i>every mon and thu</i>, <i>every 2 weeks</i> (<i>every day this week</i> = this week only); <i>tom</i> / <i>today</i> = that date. While you type, the line under the box shows how Plapp reads it; Tab completes a task name. Days: <b>every day</b> (Mon–Sat), <b>mon-fri</b>, <b>tue and thu</b>, <b>weekends</b> (Sat). Weeks: <b>this week</b>, <b>whole masterplan</b>, or <b>weeks 38-51</b>. Start with <b>delete</b> to bulk-remove matching blocks. Drag either end of a block to resize; tap a block for nudge buttons. The notes in the side bar: coloured tabs on top (click the open tab to rename / recolour / delete it or see its 🕘 History — removed lines and earlier versions; drag a tab to reorder — on the phone hold it first; + for a new note). ⤢ (right of the + above the notes) opens the note large over the grid; Esc, ⤡ or a click outside puts it back. For a second window with just the notes, open this page with <b>?view=note</b> at the end of the address (sticky-note tab icon). Ctrl+B bold, Ctrl+I italic — the whole line, the same as a tap on its grip or Alt+B / Alt+I (select some words first to make only those bold / italic), Ctrl+H pink, Ctrl+Shift+8 bullets, Ctrl+Shift+9 tick boxes, Tab / Shift+Tab indent. Or type <b>-</b> and a space at the start of a line for a bullet, <b>o</b> and a space for a tick box (Backspace right after turns it back into text). A line of just <b>***</b> becomes a row of stars when you press Enter, <b>---</b> or <b>___</b> a plain line, <b>===</b> or <b>ddd</b> a double line; Backspace on the line below removes it. Web addresses (https://… or www.…) become links as soon as a space or Enter follows; a click or tap opens them in a new tab. To make other words a link: select them and paste the address over them, or press <b>Ctrl+K</b> (phone: the &#128279; button). To change or remove a link: Alt+click it, or Ctrl+K / &#128279; with the cursor in it. A bullet with sub-bullets shows ▾ — click it (or Ctrl+↑ / Ctrl+↓) to fold / unfold. Ticked items move to the bottom of the dump note; click one there to untick it. Move a line (with its sub-items): drag the ⠿ grip left of its bullet (drag left below the last sub-item to take it a level up); a tap on the grip cycles that line bold → bold + dark red → bold + dark red + highlight → plain → bold → dark red → highlight → plain → bold + dark red → bold + highlight → dark red + highlight → plain (it knows where a line is for 10 seconds after its last tap; after that, plain is the start again), or Alt+Shift+↑ / ↓, or the ↑ ↓ buttons. <b>Aa</b> marks the line at the cursor: bold (Alt+B), dark red (Alt+R), highlight (Alt+H), italics (Alt+I). Cut / copy / paste and Tab / Shift+Tab take a folded line's hidden sub-items along; Ctrl+C / Ctrl+X with nothing selected copy / cut the cursor's whole line with everything under it. Backspace, Delete, typing and Enter never delete hidden sub-items: they stay with their line (or with the line it is merged into); only deleting or cutting a selection that contains the whole folded line removes them. Undo / redo: <b>Ctrl+Z</b> / <b>Ctrl+Y</b> (or Ctrl+Shift+Z) or ↶ ↷ — one history for everything, also inside the note (in a text field you are still typing in, the field's own undo). Floating countdown: the disc button next to the timer opens a small window that stays on top of all other windows (click / drag its rim = minutes, click the disc = pause). On the phone, open this page with <b>?view=today</b> for the day on one screen: the timer, today's blocks (tap one to time its task) and today's habits. Habits: tap a day letter above the streak grid to let that day start later (up to 5:00) — time before then counts for the day before. <b>All</b> (under the streak grid) shows every week in one table — as an Excel file (.xlsx, also opens in Google Sheets) or copied straight into a new Google Sheet. With <b>Ø</b> on, the grey line above the Ø column counts the finished weeks you missed.</p>
+
+  <h3>Safety</h3>
+  <details>
+    <summary class="muted" style="cursor:pointer;">Nightly copy to your Google Drive (set up once, about 5 minutes)</summary>
+    <ol class="muted" style="padding-left:20px;line-height:1.6;">
+      <li>Open <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com → new project</a>. Click <i>Untitled project</i> and name it <b>Plapp backup</b>.</li>
+      <li><button class="btnGhost" data-safe="gs">Copy the script</button> — in the project, click into the text, then Ctrl+A, Ctrl+V. (Your own database address and key are filled in, so don't share it.)</li>
+      <li>⚙ Project settings (left) → tick <i>Show “appsscript.json” manifest file in editor</i>. Back in the editor (&lt; &gt;), open <i>appsscript.json</i>, <button class="btnGhost" data-safe="man">copy the permissions</button>, then Ctrl+A, Ctrl+V.</li>
+      <li>Save with Ctrl+S, then click <i>Code.gs</i>. At the top, choose <b>setup</b> next to <i>Debug</i> and click <b>Run</b>.</li>
+      <li>Allow access. Google warns that it hasn't verified the app: it is your own → <i>Advanced</i> → <i>Go to Plapp backup</i> → tick everything → <i>Continue</i>.</li>
+      <li>Below, it says “All set”. The folder <b>Plapp backups</b> is now in your Google Drive, with the first file in it.</li>
+    </ol>
+  </details>
+  <details>
+    <summary class="muted" style="cursor:pointer;">Stricter database rules (set up once, about 2 minutes)</summary>
+    <ol class="muted" style="padding-left:20px;line-height:1.6;">
+      <li><button class="btnGhost" data-safe="sql">Copy the rules</button></li>
+      <li>Open <a href="https://supabase.com/dashboard/project/_/sql/new" target="_blank" rel="noopener">Supabase → SQL Editor</a> and choose your project if it asks. Paste with Ctrl+V and click <b>Run</b>.</li>
+      <li>Supabase may warn about a “destructive” query, because old rules are replaced. Your data isn't touched: confirm.</li>
+      <li>Below, it says “Done: deleting is off, the history is on”. Then change something small in Plapp: the dot should turn green again.</li>
+    </ol>
+  </details>
 
   <h3>Data</h3>
   <div class="btnRow">
@@ -1784,6 +1808,135 @@ create policy "planner anon access" on plans
   <div class="btnRow calFoot"><button class="btn" id="calAdd">Add</button><button class="btnGhost" id="calCancel">Cancel</button><span class="calFootNote"><a href="#" id="calSetupLink">Calendar link…</a></span></div>
 </dialog>
 
+<script type="text/plain" id="bkScript">
+/*  Plapp nightly backup — version 1 (31 Dec 2026)
+    Every night it saves the whole plan, with the archive of ticked items, as one file in the folder "Plapp backups" in your Google Drive.
+    It keeps the newest 30 files and the first file of every month. It only READS from Plapp's database.
+    In Google Drive it can only see and change files it made itself. If a night fails, or the plan suddenly is much smaller, it sends you an email.
+
+    To start it: choose "setup" at the top, click Run, and allow it. That makes the first backup at once and one every night from then on.
+    To stop it: script.google.com → Triggers → delete the trigger.
+    A file can be loaded in Plapp with ⚙ → Import.                                                                                     */
+
+const URL_ = "__SB_URL__", KEY = "__SB_KEY__", PLAN = "__SB_PLAN__";
+const FOLDER = "Plapp backups", KEEP = 30, TZ = "Europe/Zurich";
+
+function setup() {
+  ScriptApp.getProjectTriggers().forEach((t) => { if (t.getHandlerFunction() === "nightly") ScriptApp.deleteTrigger(t); });
+  const name = backup();
+  ScriptApp.newTrigger("nightly").timeBased().everyDays(1).atHour(3).inTimezone(TZ).create();
+  console.log("All set. Saved " + name + " in the Drive folder “" + FOLDER + "”. The next one follows tonight between 3 and 4.");
+}
+
+function nightly() {
+  try { backup(); }
+  catch (e) { mail("Plapp: last night's backup failed", "The nightly copy of Plapp could not be saved.\n\nReason: " + ((e && e.message) || e) + "\n\nThe earlier files in “" + FOLDER + "” are still there. It tries again tomorrow night. If this email keeps coming, show it to Claude."); throw e; }
+}
+
+function backup() {
+  const ids = ask("select=id,updated_at").map((r) => r.id);
+  if (ids.indexOf(PLAN) < 0) throw new Error("The plan is not in the database.");
+  const row = one(PLAN), st = row.data;
+  if (!st || !Array.isArray(st.weeks) || !Array.isArray(st.categories)) throw new Error("The plan in the database is empty or damaged.");
+  const archive = ids.filter((id) => id.indexOf(PLAN + "-archive-") === 0).map(one);
+  const now = new Date(), day = Utilities.formatDate(now, TZ, "yyyy-MM-dd"), name = "plapp-" + day + ".json";
+  const text = JSON.stringify({ kind: "plapp-backup", exportedAt: now.toISOString(), savedInCloudAt: row.updated_at, state: st, archive: archive });
+  const dir = folder(), before = files(dir);
+  const made = Drive.Files.create({ name: name, mimeType: "application/json", parents: [dir] }, Utilities.newBlob(text, "application/json", name), { fields: "id,size" });
+  const size = Utilities.newBlob(text).getBytes().length;
+  if (Number(made.size) !== size) throw new Error("The file in Google Drive is not complete.");
+  before.filter((f) => f.name === name).forEach((f) => bin(f.id));   // a second run on the same day replaces the first
+  const old = before.filter((f) => f.name !== name);
+  if (old.length && size < 0.7 * Number(old[0].size)) mail("Plapp: the plan is suddenly much smaller", "Tonight's copy has " + Math.round(size / 1000) + " KB, the one before (" + old[0].name + ") had " + Math.round(Number(old[0].size) / 1000) + " KB.\n\nIf you didn't delete a lot on purpose, something went wrong. The older files are in the Drive folder “" + FOLDER + "”; ⚙ → Import in Plapp loads one.");
+  prune(old, name);
+  return name;
+}
+
+function prune(old, name) {   // old: newest first. Keep the newest 30 (with the new one) and the first file of each month
+  const first = {}; old.map((f) => f.name).concat(name).sort().forEach((n) => { const m = n.slice(6, 13); if (!first[m]) first[m] = n; });
+  old.slice(KEEP - 1).forEach((f) => { if (first[f.name.slice(6, 13)] !== f.name) bin(f.id); });
+}
+
+function ask(q) {
+  const h = { apikey: KEY }; if (KEY.indexOf("eyJ") === 0) h.Authorization = "Bearer " + KEY;
+  let r; for (let i = 0; i < 3; i++) { if (i) Utilities.sleep(20000); r = UrlFetchApp.fetch(URL_ + "/rest/v1/plans?" + q, { headers: h, muteHttpExceptions: true }); if (r.getResponseCode() < 500) break; }
+  if (r.getResponseCode() !== 200) throw new Error("The database answered with error " + r.getResponseCode() + ".");
+  return JSON.parse(r.getContentText("UTF-8"));
+}
+function one(id) { const r = ask("select=id,updated_at,data&id=eq." + encodeURIComponent(id)); if (r.length !== 1) throw new Error("A part of the plan could not be read."); return r[0]; }
+
+function folder() {
+  const p = PropertiesService.getScriptProperties(), id = p.getProperty("folder");
+  if (id) { try { if (!Drive.Files.get(id, { fields: "id,trashed" }).trashed) return id; } catch (e) { if (!/not found/i.test(String(e))) throw e; } }
+  const f = Drive.Files.create({ name: FOLDER, mimeType: "application/vnd.google-apps.folder" }); p.setProperty("folder", f.id); return f.id;
+}
+function files(dir) {   // the backup files, newest first
+  let all = [], tok; do { const r = Drive.Files.list(Object.assign({ q: "'" + dir + "' in parents and trashed = false", fields: "nextPageToken,files(id,name,size)", pageSize: 1000 }, tok ? { pageToken: tok } : {})); all = all.concat(r.files || []); tok = r.nextPageToken; } while (tok);
+  return all.filter((f) => /^plapp-\d{4}-\d\d-\d\d\.json$/.test(f.name)).sort((a, b) => (a.name < b.name ? 1 : -1));
+}
+function bin(id) { Drive.Files.update({ trashed: true }, id); }
+function mail(subject, text) { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, text); }
+</script>
+<script type="text/plain" id="bkManifest">
+{
+  "timeZone": "Europe/Zurich",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "dependencies": {
+    "enabledAdvancedServices": [
+      { "userSymbol": "Drive", "serviceId": "drive", "version": "v3" }
+    ]
+  },
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/drive.file",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/script.scriptapp",
+    "https://www.googleapis.com/auth/script.send_mail",
+    "https://www.googleapis.com/auth/userinfo.email"
+  ]
+}
+</script>
+<script type="text/plain" id="dbRules">
+-- Plapp: stricter rules for the database + a history Plapp's key can't reach (31 Dec 2026). Safe to run more than once; changes no data.
+begin;
+-- 1. Plapp's key may read, add and change, but no longer delete
+do $$ declare p record; begin
+  for p in select policyname from pg_policies where schemaname = 'public' and tablename = 'plans' loop execute format('drop policy %I on public.plans', p.policyname); end loop;
+end $$;
+alter table public.plans enable row level security;
+create policy "plapp read" on public.plans for select to anon using (true);
+create policy "plapp add" on public.plans for insert to anon with check (true);
+create policy "plapp change" on public.plans for update to anon using (true) with check (true);
+revoke delete, truncate, references, trigger on public.plans from anon, authenticated;
+
+-- 2. History: before a change, the old version is kept once a day, and always when the plan becomes much smaller
+create schema if not exists plapp_private;
+create table if not exists plapp_private.history (
+  n bigint generated always as identity primary key,
+  id text not null, data jsonb not null, updated_at timestamptz, saved_at timestamptz not null default now(), why text);
+create index if not exists history_id_saved on plapp_private.history (id, saved_at);
+revoke all on schema plapp_private from public, anon, authenticated;
+revoke all on all tables in schema plapp_private from public, anon, authenticated;
+
+create or replace function plapp_private.keep_old() returns trigger language plpgsql security definer set search_path = '' as $$
+declare smaller boolean;
+begin
+  if old.id ~ '-day-[0-9]$' or old.data = new.data then return new; end if;
+  smaller := length(new.data::text) < 0.8 * length(old.data::text);
+  if smaller or not exists (select 1 from plapp_private.history h where h.id = old.id and h.saved_at > now() - interval '20 hours') then
+    insert into plapp_private.history (id, data, updated_at, why) values (old.id, old.data, old.updated_at, case when smaller then 'much smaller' else 'daily' end);
+    -- keep 60 days, and after that the first version of each month
+    delete from plapp_private.history h where h.id = old.id and h.saved_at < now() - interval '60 days'
+      and h.n not in (select min(m.n) from plapp_private.history m where m.id = old.id group by date_trunc('month', m.saved_at));
+  end if;
+  return new;
+end $$;
+revoke all on function plapp_private.keep_old() from public, anon, authenticated;
+drop trigger if exists plapp_keep_old on public.plans;
+create trigger plapp_keep_old before update on public.plans for each row execute function plapp_private.keep_old();
+commit;
+select 'Done: deleting is off, the history is on' as plapp;
+</script>
 <script type="text/plain" id="gmBridge">
 /*  Plapp Gmail bridge — version 2 (31 Dec 2026) — tells Plapp (1) how many emails are in the inbox, with and without
     the label "Medium", (2) the id and date of the oldest one without that label, and (3) which emails have the label "Medium".
@@ -1876,7 +2029,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 <script>
 "use strict";
-/* build v354 */
+/* build v355 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -2841,11 +2994,15 @@ if (IS_BROWSER) (function () {
   /* v338 (owner: "every time you push a new version, first download my complete data"): the first time a new version opens on the computer, the plan as the old
      version left it is saved to the download folder — read here, before anything is migrated. Same format as ⚙ Export JSON, so ⚙ Import takes it. */
   const LASTBUILD_KEY = "plapp-build"; let preUpdate = null;
-  function savePreUpdate() {
-    if (!preUpdate) return; const p = preUpdate; preUpdate = null;
+  async function archiveRows() {   // v355: the archive of old ticked items lives only in the cloud → it goes into every backup file. null = couldn't be read
+    if (!syncOn()) return [];
+    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000), r = await fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/plans?id=like." + encodeURIComponent(cfg.pid + "-archive-") + "*&select=id,updated_at,data", { headers: sbHeaders(), cache: "no-store", signal: ctl.signal }); const a = r.ok ? await r.json() : null; clearTimeout(t); return Array.isArray(a) ? a : null; } catch (e) { return null; }
+  }
+  async function savePreUpdate() {
+    if (!preUpdate) return; const p = preUpdate; preUpdate = null; const archive = await archiveRows();
     try {
       const d = JSON.parse(p.raw), n = new Date(), two = (x) => String(x).padStart(2, "0"); if (!d || !d.state) return;
-      const a = document.createElement("a"), url = URL.createObjectURL(new Blob([JSON.stringify(Object.assign({ exportedAt: n.toISOString(), before: BUILD }, d.state), null, 2)], { type: "application/json" }));
+      const a = document.createElement("a"), url = URL.createObjectURL(new Blob([JSON.stringify(Object.assign({}, d.state, { exportedAt: n.toISOString(), before: BUILD }, archive && archive.length ? { archive } : {}), null, 2)], { type: "application/json" }));
       a.href = url; a.download = "week-plan-before-" + BUILD + "-" + ymd(n) + "-" + two(n.getHours()) + two(n.getMinutes()) + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 20000);
       setTimeout(() => toast("New version " + BUILD + ": your data from before is in the download folder"), 5200);
     } catch (e) { console.log("[backup before update] " + e.message); }
@@ -2907,7 +3064,8 @@ if (IS_BROWSER) (function () {
   function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg || {})); } catch (e) {} }
 
   /* ── Supabase ── */
-  function sbHeaders(c) { c = c || cfg; return { apikey: c.key, Authorization: "Bearer " + c.key, "Content-Type": "application/json" }; }
+  const oldKey = (k) => /^eyJ/.test(k || "");   // v355: Supabase's older key type (a JWT), to be retired in early 2027; the new one (sb_publishable_…) belongs in the apikey header only
+  function sbHeaders(c) { c = c || cfg; const h = { apikey: c.key, "Content-Type": "application/json" }; if (!/^sb_/.test(c.key || "")) h.Authorization = "Bearer " + c.key; return h; }
   function setDot(cls, title) { const d = $("syncDot"); d.className = cls || ""; d.title = title || "Sync status"; const b = $("syncBtn"); if (b) b.title = d.title; }
   const syncOn = () => !!(cfg && cfg.url && cfg.key && cfg.pid);
   const sameVer = (a, b) => !!a && !!b && Date.parse(a) === Date.parse(b);
@@ -2930,8 +3088,29 @@ if (IS_BROWSER) (function () {
   //  • cloud unchanged since our last sync → nothing to do (push our own changes, if any);
   //  • no unsaved changes here → take the cloud version (ours is backed up first if it differs);
   //  • changes on both sides → 3-way merge (syncMerge3; both inputs are backed up first), then push the result.
+  /* v355 (owner, 31 Dec 2026: protect Plapp from data loss): before a sync takes over a plan that lacks a large part of what is here, ask. Counted: blocks on
+     the grid, note lines, tasks, habit entries (not the ticked items: old ones move to the archive). Not in a hidden window (nobody sees the question): it waits. */
+  let goneWarned = 0;
+  function planCounts(st) {
+    let b = 0, e = 0, l = 0; (st.weeks || []).forEach((w) => { b += (w.blocks || []).length; }); (st.habits || []).forEach((h) => { e += Object.keys(h.entries || {}).length; });
+    (st.notes || []).forEach((n) => { l += ((n.html || "").match(/<li/g) || []).length; });
+    return [["blocks on the grid", b, 20, 0.2], ["note lines", l, 30, 0.4], ["tasks", (st.categories || []).length, 10, 0.2], ["habit entries", e, 20, 0.2]];
+  }
+  function bigLoss(from, to) { const b = planCounts(to); return planCounts(from).map((x, i) => (x[1] - b[i][1] >= Math.max(x[2], x[3] * x[1]) ? x[0] + ": " + x[1] + " here, " + b[i][1] + " after" : "")).filter(Boolean); }
+  function askLoss(next, remoteJson) {   // "ok" = take it over, "hold" = not now, "mine" = keep this device's plan
+    const loss = syncedAt ? bigLoss(state, next) : []; if (!loss.length) return "ok";
+    if (document.visibilityState !== "visible") return "hold";
+    if (confirm("Syncing would remove a large part of your plan on this device:\n\n" + loss.join("\n") + "\n\nOK = that's right, take over the smaller version.\nCancel = keep what is on this device, also for the other devices.\n\n(Both versions are kept under ⚙ → Earlier versions.)")) return "ok";
+    backupState("The smaller version from another device, not taken over", remoteJson); return "mine";
+  }
+  function keepMine(row, remoteJson) { syncedAt = row.updated_at; syncGen++; saveBase(remoteJson); provisionalBase = null; dirty = true; editSeq++; saveLocal(); armPush(); return "mine"; }
   function applyRemote(row) {
-    if (!row) { if (dirty || !syncedAt) { dirty = true; armPush(); } return "upload"; }   // nothing in the cloud yet → upload ours
+    if (!row) {   // nothing in the cloud yet → upload ours
+      if (dirty || !syncedAt) { dirty = true; armPush(); return "upload"; }
+      // v355: this device has synced before, so the cloud copy is GONE (until v354 the dot stayed green). Not uploaded by itself: this device may not be the one with the newest plan
+      const msg = "Your plan is missing in the cloud. This device still has it (⚙ → Export JSON saves it). To upload it again, change anything here — on the device you used last";
+      setDot("err", msg); if (Date.now() - goneWarned > 600000) { goneWarned = Date.now(); toast("⚠ " + msg, 15000); } return "gone";
+    }
     if (sameVer(row.updated_at, syncedAt)) { if (dirty) armPush(); return "same"; }
     const remote = migrate(row.data), remoteJson = JSON.stringify(remote), localJson = JSON.stringify(state);
     if (dirty && syncedAt && syncDeepEq(state, remote)) {   // v263: "unsent changes" that the cloud already has (another window of this device sent them) → just note the version
@@ -2944,11 +3123,13 @@ if (IS_BROWSER) (function () {
     }
     const prevHtml = (curNote() || {}).html;
     if (!dirty) {
+      const q = askLoss(remote, remoteJson); if (q === "hold") return "held"; if (q === "mine") return keepMine(row, remoteJson);
       if (!syncDeepEq(state, remote)) backupState("Before an update from another device", localJson);
       const before = state; state = remote; syncedAt = row.updated_at; syncGen++; saveBase(remoteJson); provisionalBase = null; saveLocal();
       afterRemote(prevHtml, null, !syncSameContent(before, remote)); return "took";   // v267: only content clears the undo history (not the week shown)
     }
     const res = syncMerge3(base ? JSON.parse(base) : null, JSON.parse(localJson), JSON.parse(remoteJson));
+    { const q = askLoss(migrate(JSON.parse(JSON.stringify(res.value))), remoteJson); if (q === "hold") return "held"; if (q === "mine") return keepMine(row, remoteJson); }
     backupState("This device's version, before merging in another device's changes", localJson);
     backupState("The other device's version, before it was merged with this one" + (res.conflicts.length ? " (both changed: " + res.conflicts.slice(0, 3).join(", ") + (res.conflicts.length > 3 ? " …" : "") + ")" : ""), remoteJson);
     state = migrate(res.value); syncedAt = row.updated_at; syncGen++; saveBase(remoteJson); provisionalBase = null;
@@ -2982,14 +3163,15 @@ if (IS_BROWSER) (function () {
     if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
     if (!syncOn() || !dirty) return;
     if (pushing) { pushAgain = true; return; }
-    pushing = true; setDot("saving", "Saving…");
+    pushing = true; let held = false; setDot("saving", "Saving…");
     try {
       const head = await fetchRow("updated_at");
       let ver = head ? head.updated_at : null;   // the cloud version (exactly as the server writes it) that our save is going to replace
       if (head && !sameVer(head.updated_at, syncedAt)) {
         const gen = syncGen, row = await fetchRow("data,updated_at"); lastPull = Date.now();
         if (gen !== syncGen) { pushAgain = true; return; }   // something else synced meanwhile → start over
-        applyRemote(row); ver = row ? row.updated_at : null;
+        if (applyRemote(row) === "held") { held = true; setDot("err", "Not synced yet: Plapp has a question about this when you open it"); return; }
+        ver = row ? row.updated_at : null;
         if (!dirty) { setDot("ok", "Synced"); return; }
       }
       const seq = editSeq, json = JSON.stringify(state), now = new Date().toISOString(), api = cfg.url.replace(/\/$/, "") + "/rest/v1/plans";
@@ -3024,7 +3206,7 @@ if (IS_BROWSER) (function () {
       retryTimer = setTimeout(() => { retryTimer = null; pushRemote(); }, retryDelay);
     } finally {
       pushing = false;
-      if (pushAgain || (dirty && !pushTimer && !retryTimer)) { pushAgain = false; armPush(); }
+      if (!held && (pushAgain || (dirty && !pushTimer && !retryTimer))) { pushAgain = false; armPush(); }
     }
   }
   function armPush() { if (pushTimer) clearTimeout(pushTimer); pushTimer = setTimeout(pushRemote, 900); }
@@ -3174,7 +3356,7 @@ if (IS_BROWSER) (function () {
   }
 
   let toastTimer = null;
-  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2800); }
+  function toast(msg, ms) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), ms || 2800); }
 
   function nameTaken(name, exceptId) {
     const q = name.trim().toLowerCase();
@@ -6748,7 +6930,9 @@ if (IS_BROWSER) (function () {
     const hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     return (diff === 0 ? "today" : diff === 1 ? "yesterday" : SB_WD[d.getDay()] + " " + d.getDate() + " " + SB_MON[d.getMonth()] + (d.getFullYear() !== now.getFullYear() ? " " + d.getFullYear() : "")) + " " + hm;
   }
+  function sbKeyKind() { const k = $("sbKey").value.trim(); $("sbKeyKind").textContent = !k ? "" : oldKey(k) ? "Key type: older. Supabase plans to retire it in early 2027; then a new key is needed here." : /^sb_publishable_/.test(k) ? "Key type: new ✓" : /^sb_secret_/.test(k) ? "⚠ This is a secret key. Use the publishable key instead." : "Key type: not recognised"; }
   async function sbLoadPlans() {
+    sbKeyKind();
     const u = $("sbUrl").value.trim(), k = $("sbKey").value.trim(), seq = ++sbListSeq;
     if (!u || !k) { sbList = null; sbListErr = ""; sbRenderPlans(); return; }
     sbList = null; sbListErr = "loading"; sbRenderPlans();
@@ -7137,13 +7321,25 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
 
   /* ── export / import / clear ── */
-  $("exportBtn").addEventListener("click", () => {
-    const out = Object.assign({ exportedAt: new Date().toISOString() }, state);
+  $("exportBtn").addEventListener("click", async () => {
+    const archive = await archiveRows(), out = Object.assign({}, state, { exportedAt: new Date().toISOString() }, archive && archive.length ? { archive } : {}); delete out.before;
+    if (!archive) toast("Exported, but without the archive of old ticked items: the cloud didn't answer", 6000);
     const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     const d = new Date(); a.download = "week-plan-" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + ".json";
     a.click(); URL.revokeObjectURL(a.href);
   });
+  /* v355: a backup file can hold the archive too (rows of the cloud table). With sync they go back there under this plan's code; without, or if that fails,
+     the items go back into Ticked and move to the archive by themselves once sync works. */
+  async function importArchive(rows) {
+    rows = rows.filter((x) => x && typeof x.id === "string" && x.id.indexOf("-archive-") >= 0 && x.data && Array.isArray(x.data.entries)); if (!rows.length) return;
+    if (syncOn()) try {
+      const r = await fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/plans", { method: "POST", headers: Object.assign(sbHeaders(), { Prefer: "resolution=merge-duplicates" }), body: JSON.stringify(rows.map((x) => ({ id: cfg.pid + x.id.slice(x.id.indexOf("-archive-")), data: x.data, updated_at: x.updated_at || new Date().toISOString() }))) });
+      if (r.ok) return;
+    } catch (e) {}
+    const have = new Set((state.ticked || []).map((t) => t.id)); state.ticked = state.ticked || [];
+    rows.forEach((x) => x.data.entries.forEach((t) => { if (t && !have.has(t.id)) { have.add(t.id); state.ticked.push(t); } })); commit();
+  }
   $("importBtn").addEventListener("click", () => $("fileInput").click());
   async function openBackups() {
     const d = $("bkDialog"), host = $("bkList"); host.innerHTML = '<p class="muted">Loading…</p>'; d.showModal();
@@ -7164,12 +7360,22 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     }));
   }
   $("bkBtn").addEventListener("click", openBackups);
+  $("settingsDialog").addEventListener("click", async (e) => {   // v355: Safety. The key is put into the script here, on this device (this code is public)
+    const b = e.target.closest("[data-safe]"); if (!b) return; const a = b.dataset.safe; let t = $(a === "gs" ? "bkScript" : a === "man" ? "bkManifest" : "dbRules").textContent.trim() + "\n";
+    if (a === "gs") { if (!syncOn()) { toast("Set up sync first"); return; } const q = (x) => JSON.stringify(x).slice(1, -1); t = t.split("__SB_URL__").join(q(cfg.url.replace(/\/+$/, ""))).split("__SB_KEY__").join(q(cfg.key)).split("__SB_PLAN__").join(q(cfg.pid)); }
+    try { await navigator.clipboard.writeText(t); const o = b.textContent; b.textContent = "Copied ✓"; setTimeout(() => (b.textContent = o), 2500); } catch (er) { toast("Copying isn’t allowed here"); }
+  });
   $("bkClose").addEventListener("click", () => $("bkDialog").close());
   $("fileInput").addEventListener("change", (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      try { const d = JSON.parse(ev.target.result); const mig = migrate(d.state || d); if (!mig || !mig.categories) { alert("That file doesn't look like a week plan."); return; } if (curBlocks().length && !confirm("Replace your current plan with the imported one?")) return; snap(); state = mig; commit(); renderNote(true); dlg.close(); }
+      try { const d = JSON.parse(ev.target.result), arch = Array.isArray(d.archive) ? d.archive : [], src = d.state || d;
+        if (!src || !Array.isArray(src.categories) || !Array.isArray(src.weeks)) { alert("That file doesn't look like a week plan."); return; }
+        for (const k of ["archive", "exportedAt", "before"]) delete src[k];
+        const mig = migrate(src); if (!mig || !mig.categories) { alert("That file doesn't look like a week plan."); return; }
+        if (state.weeks.some((w) => (w.blocks || []).length) && !confirm("Replace your current plan with the imported one?\n(Your current plan is kept under Earlier versions.)")) return;
+        backupState("Before importing a file", JSON.stringify(state)); snap(); state = mig; commit(); renderNote(true); dlg.close(); importArchive(arch); }
       catch (err) { alert("Couldn't read that file."); } finally { e.target.value = ""; }
     };
     reader.readAsText(f);
@@ -7254,7 +7460,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v354";
+  const BUILD = "v355";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
