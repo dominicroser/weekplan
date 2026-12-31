@@ -965,42 +965,42 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .rbReopen { position: fixed; top: 88px; right: 0; z-index: 30; border: 1px solid var(--line); border-right: none; background: var(--panel); color: var(--ink2); border-radius: 8px 0 0 8px; width: 20px; height: 44px; cursor: pointer; display: none; font-size: 13px; }
 .rbReopen:hover { background: var(--panel2); }
 /* Habits modal */
-#habitsDialog { max-width: 720px; }
-#habitsTableWrap { overflow-x: auto; }
-.hbTable { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 13px; }
-.hbStartRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; font-size: 13px; }
-.hbStartRow.missing input { outline: 2px solid #f2795f; }
-#hbSunLegend { font-size: 12px; line-height: 1.55; margin: 4px 0 10px; }
-#hbSunLegend .w { color: #7a1f3d; font-weight: 800; }
-#hbSunLegend .warn { color: #b4690e; }
-.hbTable th { text-align: left; font-size: 11px; color: var(--ink2); padding: 4px 6px; border-bottom: 1px solid var(--line); }
-.hbTable td { padding: 3px 6px; border-bottom: 1px solid var(--line); }
-.hbTable input.hbName { width: 100%; min-width: 120px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 5px 7px; font-size: 13px; }
-.hbTable .hbType { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 4px 6px; font-size: 12px; }
-.hbTable .hbHmL { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--ink3); margin-left: 6px; white-space: nowrap; }
+/* v352 (owner, 31 Dec 2026: "a bit messy and complex"): one list on the left (notes, habits, tracker), one thing at a time on the right; a habit = his notes, its settings folded away */
+#habitsDialog { max-width: 920px; width: 94vw; height: 86vh; padding: 0; overflow: hidden; } #habitsDialog[open] { display: flex; flex-direction: column; }
+.hbHead { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px 24px; border-bottom: 1px solid var(--nHair); } .hbHead h2 { margin: 0; }
+.hbX { border: 0; background: transparent; color: var(--nInk3); font-size: 22px; line-height: 1; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; } .hbX:hover { background: var(--nSoft); color: var(--nInk); }
+.hbBody { flex: 1; min-height: 0; display: flex; font-family: 'Inter', sans-serif; color: var(--nInk); }
+#hbNav { width: 214px; flex: none; overflow-y: auto; padding: 12px 10px 16px; background: var(--nSoft); border-right: 1px solid var(--nHair); }
+#hbNav .hbSec { font-size: 11px; font-weight: 600; color: var(--nInk3); padding: 12px 10px 4px; } #hbNav .hbSec:first-child { padding-top: 2px; }
+#hbNav button { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; border: 0; background: transparent; color: var(--nInk); font: 500 13.5px/1.3 'Inter', sans-serif; text-align: left; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+#hbNav button:hover { background: var(--nHair); } #hbNav button.sel { background: var(--nBg); box-shadow: 0 1px 3px rgba(20,28,40,.14); font-weight: 650; } #hbNav button .v { font-weight: 400; font-size: 11.5px; color: var(--nInk3); font-variant-numeric: tabular-nums; }
+#hbNav button.arch, #hbNav button.add { color: var(--nInk3); } #hbNav button:focus-visible, .hbNotes:focus-visible, .hbX:focus-visible { outline: 2px solid var(--nAcc); outline-offset: -2px; }
+#hbMain { flex: 1; min-width: 0; overflow-y: auto; padding: 20px 28px 28px; } #hbMain h3 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; margin: 0 0 4px; }
+.hbFacts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; } .hbFacts span { font-size: 12px; color: var(--nInk2); background: var(--nSoft); border-radius: 999px; padding: 3px 10px; } .hbFacts b { color: var(--nInk); font-weight: 600; }
+.hbNHd { display: flex; align-items: center; justify-content: space-between; min-height: 28px; color: var(--nInk3); font-size: 12px; } .hbNHd .btnRow { margin: 0; gap: 6px; }
+.hbSm { border: 0; background: var(--nSoft); color: var(--nInk); border-radius: 8px; font: 500 12.5px 'Inter', sans-serif; padding: 5px 12px; cursor: pointer; } .hbSm:hover { background: var(--nHair); } .hbSm.pri { background: var(--nAcc); color: #fff; } .hbSm.del { color: var(--nRed); }
+.hbNHd.top { margin-top: -30px; } .hbNotes { font-size: 14px; line-height: 1.55; cursor: text; border-radius: 10px; padding: 4px 8px 6px; margin: 2px -8px 0; } .hbNotes:hover { background: var(--nSoft); } .hbNotes.none { color: var(--nInk3); }
+.hbNotes ul { margin: 0; padding-left: 20px; } .hbNotes li { margin: 3px 0; overflow-wrap: anywhere; } .hbNotes li::marker { color: var(--nInk3); } .hbNotes > ul > li > ul { color: var(--nInk2); }
+.hbNoteEd { display: block; width: 100%; box-sizing: border-box; min-height: 180px; resize: vertical; border: 1px solid var(--nAcc); outline: 3px solid var(--nAccSoft); border-radius: 10px; padding: 10px 12px; font: 400 14px/1.55 'Inter', sans-serif; color: var(--nInk); background: var(--nBg); tab-size: 4; white-space: pre-wrap; }
+.hbEdHint { font-size: 11.5px; color: var(--nInk3); margin-top: 5px; }
+#habitsDialog details { border-top: 1px solid var(--nHair); margin-top: 20px; } #habitsDialog details + details { margin-top: 12px; } #habitsDialog summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 12px 0 6px; color: var(--nInk2); } #habitsDialog summary:hover { color: var(--nInk); }
+.hbHelp { font-size: 12.5px; line-height: 1.6; color: var(--nInk2); } .hbHelp p { margin: 4px 0 8px; } #hbSunLegend .warn { color: #b4690e; }
+.hbStartRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; font-size: 13px; } .hbStartRow label { margin: 0; font-size: 13px; color: var(--nInk); } .hbStartRow.missing input { outline: 2px solid #f2795f; } .hbStartRow input { border: 1px solid var(--nLine); border-radius: 8px; padding: 5px 8px; font: 13px 'Inter', sans-serif; }
+.hbForm { display: grid; grid-template-columns: 130px 1fr; gap: 10px 14px; align-items: center; font-size: 13px; } .hbForm > .l { color: var(--nInk2); align-self: start; padding-top: 7px; } .hbForm .muted { font-size: 11.5px; line-height: 1.45; }
+.hbForm :is(input[type=text], input:not([type]), input[type=number], select, textarea) { border: 1px solid var(--nLine); background: var(--nBg); color: var(--nInk); border-radius: 8px; padding: 6px 9px; font: 13px 'Inter', sans-serif; box-sizing: border-box; } .hbForm :is(.hbName, .hbRule, .hbDesc) { width: 100%; } .hbForm .hbRule { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+.hbForm .hbHmL { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 0 10px; font-size: 12.5px; color: var(--nInk2); } .hbForm .hbHmL:first-child { margin-left: 0; } .hbForm input[type=checkbox] { accent-color: var(--nAcc); }
+.hbForm .hbBuiltin { font-size: 12.5px; line-height: 1.5; color: var(--nInk2); background: var(--nSoft); border-radius: 8px; padding: 7px 10px; } .hbForm .stDays { margin: 0; gap: 4px; } .hbForm .stDays button { width: 28px; height: 26px; border-radius: 7px; font-size: 12px; }
+#habitsDialog code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--nSoft); padding: 0 3px; border-radius: 3px; font-size: 11.5px; }
+.stGrid td.stName { cursor: pointer; } .stGrid td.stName:hover .stNm { text-decoration: underline; text-decoration-color: var(--nLine); text-underline-offset: 2px; }
+@media (max-width: 700px) { #habitsDialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0 !important; } .hbBody { flex-direction: column; } #hbNav { width: auto; display: flex; gap: 4px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--nHair); padding: 8px 10px; } #hbNav .hbSec { display: none; } #hbNav button { width: auto; flex: none; padding: 9px 12px; } #hbNav button .v { display: none; } #hbMain { padding: 16px 18px 40px; } .hbForm { grid-template-columns: 1fr; gap: 4px; } .hbForm > * { margin-bottom: 6px; } .hbNotes, .hbNoteEd { font-size: 16px; } }
 .mpWeeksBlock { display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
 .mpWeeksLine { height: 26px; display: flex; align-items: center; font-size: 12px; color: #111; white-space: nowrap; }
 .mpWeeksHdr { font-weight: 700; }
 /* the + and the three feature toggles: darker grey than the header, white font */
-.hbTable .hbRule { width: 100%; min-width: 200px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 5px 7px; font-size: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
-.hbTable .hbRule:disabled { opacity: .4; }
-.hbTable .hbBuiltin { min-width: 200px; border: 1px dashed var(--line); background: var(--panel2); color: var(--ink); border-radius: 6px; padding: 5px 7px; font-size: 12px; line-height: 1.4; cursor: default; }   /* read-only: rule/note of a habit decided by built-in code */
-.hbTable .hbTag { display: inline-block; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: #8a9099; border-radius: 3px; padding: 0 4px; margin-right: 5px; vertical-align: 1px; }
-#habitsDialog code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--panel2); padding: 0 3px; border-radius: 3px; font-size: 11.5px; }
-#habitReviewDialog { max-width: 660px; }
-.hbReview { max-height: 60vh; overflow: auto; margin-top: 6px; }
-.hbrItem { border-top: 1px solid var(--line); padding: 9px 0; }
-.hbrItem:first-child { border-top: none; }
-.hbrName { font-weight: 700; font-size: 14px; }
-.hbrType { font-size: 11px; color: var(--ink3); font-weight: 500; margin-left: 6px; }
-.hbrDesc { margin: 4px 0 5px; font-size: 13px; line-height: 1.5; color: var(--ink); }
-.hbrRule { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; background: var(--panel2); border-radius: 5px; padding: 4px 7px; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
-.hbrAvg { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
 #bulkDialog, #mpBulkDialog { max-width: 440px; }
 .bulkRow { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
 .bulkRow label { width: 66px; color: var(--ink2); font-size: 13px; }
 .bulkRow select, .bulkRow input { flex: 1; padding: 6px 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; font-size: 13px; }
-.hbTable .hbDel, .hbTable .hbArch { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 12px; }
 .histTable { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 12.5px; }
 .histTable th { text-align: left; font-size: 11px; color: var(--ink2); padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .histTable td { padding: 3px 6px; border-bottom: 1px solid var(--line); }
@@ -1058,7 +1058,6 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .stNote { border: none; background: transparent; cursor: pointer; font-size: 12px; padding: 0 4px; opacity: .45; }
 .stNote.has { opacity: 1; }
 .stNoteTxt { font-size: 10.5px; color: var(--ink2); font-style: italic; margin: 0 0 3px; white-space: pre-wrap; }
-.hbTable input.hbDesc { width: 100%; min-width: 150px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 5px 7px; font-size: 12px; }
 .clVer { margin: 8px 0; }
 .clHd { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
 .clTable { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -1544,16 +1543,21 @@ body.look #noteTabs .nTab.bigTg { background: var(--bg); box-shadow: none; borde
 <div id="medPanel" role="dialog" aria-label="Medium tasks" style="display:none"></div>
 
 <dialog id="habitsDialog">
-  <h2>Habits &amp; streaks</h2>
-  <p class="muted">Each day a habit is <b>Achieved</b> (light yellow), <b>Missed</b> (coral) or <b>UT</b> (grey). <b>UT = untracked</b> (called “NA” until Nov 2026): the day doesn't count — it is neither achieved nor missed, and the week's Joker shrinks a little. Click a cell in the side bar to cycle it. A week is <b>achieved</b> when missed cells ≤ Joker, where Joker = habits × (6·habits − UT) ⁄ (6·habits).</p>
-  <div class="hbStartRow"><label for="hbStart"><b>Streak tracker started on</b></label> <input type="date" id="hbStart"> <span class="muted" id="hbStartNote">The averages (unless a rule names its own start date) and % behind the habit names count from this day (green = blank past days left out, pink = coming days included) — usually 1 January; for this tracker, the day you started recording.</span></div>
-  <div id="hbSunLegend" class="muted"></div>
-  <div id="habitsTableWrap"></div>
-  <div class="btnRow" style="margin-top:12px;"><button class="btnGhost" id="hbAdd">+ Add habit</button><button class="btnGhost" id="hbLoad" title="Load habit changes from a file that Claude made">Load changes</button><input type="file" id="hbLoadFile" accept=".json,application/json" style="display:none"><button class="btnGhost" id="hbReview">📖 Review rules</button><button class="btnGhost" id="hbCsv">&darr; Download all values (CSV)</button><button class="btnGhost" id="hbClearWk">Clear this week</button></div>
-  <h3 style="margin-top:18px;">Past weeks</h3>
-  <div id="histWrap"></div>
-  <h3 style="margin-top:18px;">Change log</h3>
-  <div id="changelogWrap"></div>
+  <div class="hbHead"><h2>Habits &amp; streaks</h2><button class="hbX" id="hbClose" title="Close (Esc)" aria-label="Close">×</button></div>
+  <div class="hbBody">
+    <nav id="hbNav" aria-label="Habits and settings"></nav>
+    <div id="hbMain">
+      <section id="habitsTableWrap"></section>
+      <section id="hbPaneWeeks"><h3>Past weeks</h3><div id="hbRun"></div><div id="histWrap"></div></section>
+      <section id="hbPaneLog"><h3>Rule changes</h3><p class="muted">Every version of the rules and the day it started. Your notes aren't part of it.</p><div id="changelogWrap"></div></section>
+      <section id="hbPaneSetup"><h3>Settings &amp; help</h3>
+        <div class="hbStartRow"><label for="hbStart"><b>Streak tracker started on</b></label> <input type="date" id="hbStart"> <span class="muted" id="hbStartNote">Averages and % behind the habit names count from this day, unless a rule names its own.</span></div>
+        <div class="btnRow"><button class="btnGhost" id="hbLoad" title="Load habit changes from a file that Claude made">Load changes</button><input type="file" id="hbLoadFile" accept=".json,application/json" style="display:none"><button class="btnGhost" id="hbReviewCopy" title="All notes and rules as text, for Claude or a document">Copy all notes and rules</button><button class="btnGhost" id="hbCsv">&darr; All values (CSV)</button><button class="btnGhost" id="hbClearWk">Clear this week</button></div>
+        <details open><summary>How it counts</summary><div class="hbHelp"><p>Each day a habit is <b>achieved</b> (yellow), <b>missed</b> (red) or <b>untracked, UT</b> (grey). An untracked day is neither achieved nor missed, and the week's Joker shrinks a little.</p><p>A week is <b>achieved</b> when no more is missed than the Joker: habits × (6·habits − UT) ⁄ (6·habits).</p><p>Behind the names: green = blank past days are left out, pink = coming days are included.</p><div id="hbSunLegend"></div></div></details>
+        <details><summary>Writing rules (formulas)</summary><div class="hbHelp" id="hbFormHelp"></div></details>
+      </section>
+    </div>
+  </div>
 </dialog>
 
 <dialog id="allWeeksDialog">
@@ -1586,13 +1590,6 @@ body.look #noteTabs .nTab.bigTg { background: var(--bg); box-shadow: none; borde
   <input id="archSearch" placeholder="Search…" autocomplete="off">
   <div id="archBody"></div>
   <div class="btnRow" style="margin-top:12px;"><button class="btnGhost" id="archClose">Close</button></div>
-</dialog>
-
-<dialog id="habitReviewDialog">
-  <h2>Habit rules — review</h2>
-  <p class="muted">Each habit's plain-language note beside its formula, so they're easy to read and compare. Use “Copy for review” to grab the text and paste it to Claude for a formula ↔ wording check.</p>
-  <div id="habitReviewBody" class="hbReview"></div>
-  <div class="btnRow" style="margin-top:12px;"><button class="btn" id="hbReviewCopy">Copy for review</button><button class="btnGhost" id="hbReviewClose">Close</button></div>
 </dialog>
 
 <dialog id="eowDialog"><div id="eowBody"></div></dialog>
@@ -1868,7 +1865,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 <script>
 "use strict";
-/* build v351 */
+/* build v352 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -7246,7 +7243,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v351";
+  const BUILD = "v352";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -9001,7 +8998,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     for (const hb of s.habits) {
       const def = defFor(hb.id, s.dates[5]) || {}, nm = def.name || hb.name, ty = def.type || hb.type || "binary";
       const av = main ? habitNameAvg(hb, ty, ach) : null;
-      h += '<tr><td class="stName" title="' + esc(nm + (def.desc && !builtinKind(hb) ? " — " + def.desc : "") + (av ? " — " + av.tip : "")) + '"><div class="stNmW"><span class="stNm">' + esc(nm) + "</span>" + (av ? '<span class="stNmAvg' + (av.blank ? " gaps" : "") + '">(<span' + (av.ahead ? ' class="ahead"' : "") + ">" + esc(av.txt) + "</span>)</span>" : "") + "</div></td>";
+      h += '<tr><td class="stName" data-hb="' + hb.id + '" title="' + esc(nm + (def.desc && !builtinKind(hb) ? " — " + def.desc : "") + (av ? " — " + av.tip : "")) + '"><div class="stNmW"><span class="stNm">' + esc(nm) + "</span>" + (av ? '<span class="stNmAvg' + (av.blank ? " gaps" : "") + '">(<span' + (av.ahead ? ' class="ahead"' : "") + ">" + esc(av.txt) + "</span>)</span>" : "") + "</div></td>";
       for (let i = 0; i < 6; i++) {
         const d = s.dates[i], st = habitStatus(hb, d), val = (hb.entries || {})[d], uk = utkDay(hb, d) ? utkView(hb, d, val) : null;
         const cls = uk ? uk.cls : st === "ach" ? "ach" : st === "miss" ? "miss" : st === "na" ? "na" : "blank";
@@ -9046,7 +9043,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     host.querySelectorAll(".stDayH").forEach((th) => th.addEventListener("click", () => editDayStart(th.dataset.ds)));
     host.querySelectorAll(".stStep").forEach((x) => x.addEventListener("click", () => openEow(+x.dataset.wi)));
     const br = host.querySelector(".stBtnRow");
-    br.querySelector(".stCfg").addEventListener("click", openHabits);
+    br.querySelector(".stCfg").addEventListener("click", () => openHabits());
+    host.querySelectorAll("td.stName").forEach((x) => x.addEventListener("click", () => openHabits(x.dataset.hb)));   // v352: a name opens its notes
     br.querySelector(".stNext").addEventListener("click", () => { ui.streakNext = !ui.streakNext; saveUI(); renderStreak(); });
     br.querySelector(".stBulk").addEventListener("click", openBulk);
     br.querySelector(".stAll").addEventListener("click", openAllWeeks);
@@ -9089,30 +9087,14 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     });
   }
 
-  function openHabits() { renderHabitsTable(); renderHistory(); renderChangelog(); habitsDlg.showModal(); if (document.activeElement === $("hbStart")) $("hbStart").blur(); if (!state.trackerStart) setTimeout(() => { if (habitsDlg.open && askTrackerStart()) renderHabitsTable(); }, 60); }
+  function openHabits(sel) { if (typeof sel === "string") hbSel = sel; hbFold = false; renderHabitsTable(); renderHistory(); renderChangelog(); if (!habitsDlg.open) habitsDlg.showModal(); $("hbMain").scrollTop = 0; if (document.activeElement === $("hbStart")) $("hbStart").blur(); if (!state.trackerStart) setTimeout(() => { if (habitsDlg.open && askTrackerStart()) renderHabitsTable(); }, 60); }
   const AVG7_RE = /avgSince\s*\([^)]*,\s*7\s*\)/;   // a rule averaging per calendar day (Monday's entry = Sunday + Monday)
   function habitAllAvg(hb) { return habitLongAvg(hb); }   // v264: since the tracker start (was: all entries ever)
   function avgLead(a) { return "Ø " + (a && a.unit ? a.unit + " " : "") + (a && a.from ? "since " + fmtDeadline(a.from) : "(all entries — no tracker start set)") + ": "; }
   function ruleUsesAvg(hb) { return /\b(avgSince|avgGrace|total|bankAvg|avg)\s*\(/.test(hb.rule || ""); }
-  function renderHabitReview() {
-    const host = $("habitReviewBody"); if (!host) return;
-    const list = (state.habits || []).filter((h) => !h.archived);
-    if (!list.length) { host.innerHTML = '<p class="muted">No active habits.</p>'; return; }
-    let h = "";
-    for (const hb of list) {
-      const ty = hb.type || "binary", bi = builtinRule(hb);
-      let block = '<div class="hbrItem"><div class="hbrName">' + esc(hb.name) + '<span class="hbrType">' + (bi ? "built-in" : ty) + '</span></div>' +
-           (bi ? '<div class="hbrDesc">' + esc(bi.desc) + '</div><div class="hbrRule">' + esc(bi.rule) + "</div>"
-               : '<div class="hbrDesc">' + (hb.desc ? esc(hb.desc) : '<span class="muted">— no note —</span>') + '</div>' +
-                 '<div class="hbrRule">' + (hb.rule ? esc(hb.rule) : '<span class="muted">' + (ty === "binary" ? "click — no formula" : "—") + "</span>") + "</div>");
-      if (ruleUsesAvg(hb)) { const a = habitAllAvg(hb); block += '<div class="hbrAvg">' + avgLead(a) + (a ? a.avg.toFixed(2) + ' <span class="muted">(' + a.n + ' entr' + (a.n === 1 ? "y" : "ies") + ')</span>' : '<span class="muted">no numeric entries yet</span>') + "</div>"; }
-      h += block + "</div>";
-    }
-    host.innerHTML = h;
-  }
   function habitReviewText() {
     const list = (state.habits || []).filter((h) => !h.archived);
-    return list.map((hb) => { const ty = hb.type || "binary", bi = builtinRule(hb); let t = bi ? ("HABIT: " + hb.name + " (built-in)\nNote: " + bi.desc + "\nRule: " + bi.rule) : ("HABIT: " + hb.name + " (" + ty + ")\nNote: " + (hb.desc || "—") + "\nFormula: " + (hb.rule || (ty === "binary" ? "click — no formula" : "—"))); if (ruleUsesAvg(hb)) { const a = habitAllAvg(hb); t += "\n" + avgLead(a) + (a ? a.avg.toFixed(2) + " (" + a.n + " entries)" : "none yet"); } return t; }).join("\n\n----------------------------------------\n\n");
+    return list.map((hb) => { const ty = hb.type || "binary", bi = builtinRule(hb); const N = hb.notes ? "\nMy notes:\n" + outText(hb.notes, "- ") : ""; let t = bi ? ("HABIT: " + hb.name + " (built-in)\nNote: " + bi.desc + "\nRule: " + bi.rule) : ("HABIT: " + hb.name + " (" + ty + ")\nNote: " + (hb.desc || "—") + "\nFormula: " + (hb.rule || (ty === "binary" ? "click — no formula" : "—"))); if (ruleUsesAvg(hb)) { const a = habitAllAvg(hb); t += "\n" + avgLead(a) + (a ? a.avg.toFixed(2) + " (" + a.n + " entries)" : "none yet"); } return t + N; }).concat(["general", "ideas"].filter((k) => hbNote(k)).map((k) => HB_NOTES[k].toUpperCase() + "\n" + outText(hbNote(k), "- "))).join("\n\n----------------------------------------\n\n");
   }
   /* v264: top of the 🔥 dialog — the tracker start (all averages count from it) and what each row's 7th column shows */
   function renderSunLegend() {
@@ -9148,53 +9130,119 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const ds = parseDateIn(v); if (!ds) { toast("Couldn't read that date — set it at the top of the 🔥 dialog."); return false; }
     snap(); state.trackerStart = ds; commit(); toast("Tracker start: " + fmtDeadline(ds) + " — averages count from then"); return true;
   }
-  function renderHabitsTable() {
-    const host = $("habitsTableWrap"); if (!host) return;
-    const list = state.habits || [];
-    const help = '<p class="muted" style="margin-top:8px;line-height:1.6;"><b>UT days · enter</b> (v269): the habit is still filled in on UT days — the cell stays grey with the value (or A / M) in white and a dot while it’s empty; the day always counts as achieved, the reminder asks for it; type <code>ut</code> to switch UT on / off (the value stays); Click habits cycle A → M → UT → UT·A → UT·M. <b>Ø</b>: those values count in the averages.<br>Types — <b>Click</b>: tap the cell (achieved→missed→UT). An optional rule acts as a guard — if you tap achieved but the rule is false, the day flips to missed. <b>Number</b>: you type a number each day and the rule decides. <b>Hours</b>: read automatically from your logged time; tap a cell to override it (auto→achieved→missed→UT→auto). A day is achieved when the rule is true; if the rule returns <code>null</code> the cell stays blank so you can click it. Variables: <code>value</code> (today’s number), <code>prev</code> (yesterday’s), <code>avg(n)</code>, <code>sum(n)</code>, <code>avgSince("YYYY-MM-DD")</code> (per entered day) or <code>avgSince("YYYY-MM-DD", 7)</code> (per calendar day — Monday’s entry counts for Sunday + Monday), both rounded as shown behind the habit’s name (.333 → .33), <code>avgGrace("YYYY-MM-DD", 10, 5)</code> = false only once the average since that day has been below 10 and five more days haven’t brought it back, <code>total("YYYY-MM-DD")</code> = everything entered since that day, <code>budget("YYYY-MM-DD", 3, 7, 6, 28)</code> = the total allowed so far: 6 through day 7, then evenly up to 3 per week on day 28, then 3 per week, <code>bankAvg("YYYY-MM-DD")</code> = average per day the habit is for (a day without an entry counts 0; extra hours carry over), <code>hours("Task", n)</code> = hours logged for a task over the last n days, <code>dow</code> (0=Mon … 5=Sat), <code>firstHours("Task", h)</code> = true if the first h logged hours today are that task. Examples: <code>value &gt;= 15</code> · <code>value &gt; 100 + (prev &lt; 100 ? (100-prev)/2 : 0)</code> · <code>avgSince("2026-06-01") &lt; 30</code> · <code>hours("Small", 6) &lt;= 6</code> · <code>dow &lt;= 3 ? firstHours("Growth", 2) : null</code></p>';
-    const effNote = '<p class="muted" style="margin:2px 0 8px;">Edits take effect <b>' + esc(fmtDeadline(nextMondayYmd())) + '</b> — the current week keeps version v' + (versionForWeek(state.currentWeek) || 1) + '.</p>';
-    if (!list.length) { host.innerHTML = '<p class="muted">No habits yet — add your first below.</p>' + help; renderSunLegend(); return; }
-    let h = effNote + '<table class="hbTable"><thead><tr><th>Habit</th><th>Type</th><th>Rule (achieved when true)</th><th>Note (plain language)</th><th title="Fill: left = target per day; right = how far the 7th-column box may fill (a number of days, the word week, or blank = no limit)">Fill /day · max</th><th title="What this habit&#39;s row shows in the 7th (S) column of the side-bar table">7th col</th><th title="enter = you still fill this habit in on UT days; the day always counts as achieved, and the reminder asks for the value. Ø = those values count in the averages (Number habits).">UT days</th><th></th><th></th></tr></thead><tbody>';
-    for (const hb of list) {
-      const ty = hb.type || "binary";
-      h += '<tr data-id="' + hb.id + '"><td><input class="hbName" value="' + esc(hb.name) + '">' + (hb.kind === "eow" ? "" : '<div class="stDays" title="The days this habit is for; the others are untracked">' + DL_WD.slice(0, 6).map((w, i) => '<button data-dw="' + i + '"' + (!(hb.days || []).length || hb.days.includes(i) ? ' class="on"' : "") + ' title="' + w + '">' + w[0] + "</button>").join("") + "</div>") + "</td>";
-      h += '<td><select class="hbType"><option value="binary"' + (ty === "binary" ? " selected" : "") + '>Click</option><option value="numeric"' + (ty === "numeric" ? " selected" : "") + '>Number</option><option value="hours"' + (ty === "hours" ? " selected" : "") + '>Hours</option></select>' + (ty === "numeric" ? '<label class="hbHmL" title="Enter & show values as h:mm (6:50 = 6h50m)"><input type="checkbox" class="hbHm"' + (hb.hm ? " checked" : "") + '> h:mm</label>' : "") + '</td>';
-      const ph = ty === "hours" ? 'hours(&quot;Small&quot;, 6) &lt;= 6' : ty === "numeric" ? 'value &gt;= 15' : 'optional guard, e.g. hours(&quot;Small&quot;,1) &lt;= 1';
-      const bi = builtinRule(hb);
-      if (bi) {   // decided by built-in code → show what really happens, not editable (the stored formula/note are ignored and kept untouched)
-        h += '<td><div class="hbBuiltin" title="Built into the app — the stored formula is ignored for this habit"><span class="hbTag">built-in</span>' + esc(bi.rule.replace(/^Built-in[^:]*:\s*/, "")) + "</div></td>";
-        h += '<td><div class="hbBuiltin">' + esc(bi.desc) + "</div></td>";
-      } else {
-        h += '<td><input class="hbRule" placeholder="' + ph + '" value="' + esc(hb.rule || "") + '"></td>';
-        h += '<td><input class="hbDesc" placeholder="what it means" value="' + esc(hb.desc || "") + '"></td>';
-      }
-      h += '<td style="white-space:nowrap;"><input class="hbFill" type="number" min="0" step="5" placeholder="/day" value="' + (hb.fill ? hb.fill : "") + '" style="width:52px;" title="Target per day"> <input class="hbFillMax" type="text" placeholder="max" value="' + esc(hb.fillMax || "") + '" style="width:48px;" title="Max reach: a number of days, the word week, or blank = no limit"></td>';
-      { const role = sunRole(hb), opts = [["", "—"], ["day", "Sunday"]];   // v264
-        if (+hb.fill > 0 || role === "fill") opts.push(["fill", "+ minutes"]);
-        if (role === "bank") opts.push(["bank", "+ hours"]);
-        if (role && !opts.some((x) => x[0] === role)) opts.push([role, role.indexOf("avg:") === 0 ? "— (was Ø; averages are behind the names now)" : role]);   // v325: no "Ø …" choices any more
-        h += '<td><select class="hbSun" title="Sunday = the Sunday cell (Click: tap; missed counts in the week it ends · Number: Sunday&#39;s value, counts in the average). + minutes / + hours = the green pill: type what you did. — = not tracked on Sundays.">' + opts.map((o) => '<option value="' + esc(o[0]) + '"' + (o[0] === role ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") + "</select></td>"; }
-      h += '<td style="white-space:nowrap;"><label class="hbHmL" title="Still enter this habit on UT days — the day always counts as achieved; the reminder asks for the value"><input type="checkbox" class="hbUtKeep"' + (hb.utKeep ? " checked" : "") + '> enter</label>' + (ty === "numeric" ? '<label class="hbHmL" title="UT-day values count in the averages (and in rules using avgSince / avg)"><input type="checkbox" class="hbUtAvg"' + (hb.utAvg ? " checked" : "") + (hb.utKeep ? "" : " disabled") + '> Ø</label>' : "") + "</td>";   // v269
-      h += '<td><button class="hbArch">' + (hb.archived ? "archived" : "active") + '</button></td><td><button class="hbDel">Delete</button></td></tr>';
+  /* v352: the 🔥 window. hbSel = what is open on the right: "@general" / "@ideas" (his notes, state.habitNotes), "@weeks", "@log", "@setup", or a habit's id.
+     Notes (h.notes, state.habitNotes[…]) are an outline: one point per line, two spaces per level. They are his own words, kept in the plan only (never in this code);
+     they change at once and have no versions. */
+  const HB_NOTES = { general: "General notes", ideas: "Ideas for future changes" }, HB_FORM_HELP = '<p><b>UT days · enter</b> (v269): the habit is still filled in on UT days — the cell stays grey with the value (or A / M) in white and a dot while it’s empty; the day always counts as achieved, the reminder asks for it; type <code>ut</code> to switch UT on / off (the value stays); Click habits cycle A → M → UT → UT·A → UT·M. <b>Ø</b>: those values count in the averages.<br>Types — <b>Click</b>: tap the cell (achieved→missed→UT). An optional rule acts as a guard — if you tap achieved but the rule is false, the day flips to missed. <b>Number</b>: you type a number each day and the rule decides. <b>Hours</b>: read automatically from your logged time; tap a cell to override it (auto→achieved→missed→UT→auto). A day is achieved when the rule is true; if the rule returns <code>null</code> the cell stays blank so you can click it. Variables: <code>value</code> (today’s number), <code>prev</code> (yesterday’s), <code>avg(n)</code>, <code>sum(n)</code>, <code>avgSince("YYYY-MM-DD")</code> (per entered day) or <code>avgSince("YYYY-MM-DD", 7)</code> (per calendar day — Monday’s entry counts for Sunday + Monday), both rounded as shown behind the habit’s name (.333 → .33), <code>avgGrace("YYYY-MM-DD", 10, 5)</code> = false only once the average since that day has been below 10 and five more days haven’t brought it back, <code>total("YYYY-MM-DD")</code> = everything entered since that day, <code>budget("YYYY-MM-DD", 3, 7, 6, 28)</code> = the total allowed so far: 6 through day 7, then evenly up to 3 per week on day 28, then 3 per week, <code>bankAvg("YYYY-MM-DD")</code> = average per day the habit is for (a day without an entry counts 0; extra hours carry over), <code>hours("Task", n)</code> = hours logged for a task over the last n days, <code>dow</code> (0=Mon … 5=Sat), <code>firstHours("Task", h)</code> = true if the first h logged hours today are that task. Examples: <code>value &gt;= 15</code> · <code>value &gt; 100 + (prev &lt; 100 ? (100-prev)/2 : 0)</code> · <code>avgSince("2026-06-01") &lt; 30</code> · <code>hours("Small", 6) &lt;= 6</code> · <code>dow &lt;= 3 ? firstHours("Growth", 2) : null</code></p>';
+  let hbSel = "@general", hbFold = false, hbEd = null;
+  const hbNote = (k) => (state.habitNotes || {})[k] || "";
+  function outParse(text) {   // any indented list (typed, or pasted from Notion / a document) → [{ d: depth, t }]
+    const st = [], out = [];
+    for (const raw of String(text || "").replace(/\r/g, "").split("\n")) {
+      const m = /^([ \t\u00a0]*)(?:[*•◦▪‣–-][ \t\u00a0]+)*(.*)$/.exec(raw), t = m[2].trim(); if (!t || t === "•") continue;
+      const w = m[1].replace(/\t/g, "    ").length; while (st.length && w < st[st.length - 1]) st.pop(); if (!st.length || w > st[st.length - 1]) st.push(w);
+      out.push({ d: st.length - 1, t });
     }
-    host.innerHTML = h + "</tbody></table>" + help;
-    renderSunLegend();
-    host.querySelectorAll("tr[data-id]").forEach((tr) => {
-      const id = tr.dataset.id, hb = (state.habits || []).find((x) => x.id === id); if (!hb) return;
-      tr.querySelector(".hbName").addEventListener("change", (e) => { const v = e.target.value.trim(); if (v) { snap(); hb.name = v; commitDefs(); } });
-      tr.querySelectorAll(".stDays button").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.dw, a = (hb.days || []).length ? hb.days : [0, 1, 2, 3, 4, 5], n = a.includes(i) ? a.filter((x) => x !== i) : a.concat(i).sort(); if (!n.length) { toast("A habit needs at least one day."); return; } snap(); if (n.length === 6) delete hb.days; else hb.days = n; commitDefs(); renderHabitsTable(); }));   // v349
-      tr.querySelector(".hbType").addEventListener("change", (e) => { snap(); hb.type = e.target.value; commitDefs(); renderHabitsTable(); });
-      const hm = tr.querySelector(".hbHm"); if (hm) hm.addEventListener("change", (e) => { snap(); if (e.target.checked) hb.hm = true; else delete hb.hm; commitDefs(); renderStreak(); });
-      const rl = tr.querySelector(".hbRule"); if (rl) rl.addEventListener("change", (e) => { snap(); hb.rule = e.target.value; commitDefs(); });
-      const ds = tr.querySelector(".hbDesc"); if (ds) ds.addEventListener("change", (e) => { snap(); hb.desc = e.target.value; commitDefs(); });
-      const fl = tr.querySelector(".hbFill"); if (fl) fl.addEventListener("change", (e) => { snap(); const n = parseFloat(e.target.value); if (isNaN(n) || n <= 0) delete hb.fill; else hb.fill = n; commit(); });
-      const fm = tr.querySelector(".hbFillMax"); if (fm) fm.addEventListener("change", (e) => { snap(); const v = e.target.value.trim(); if (v === "") delete hb.fillMax; else hb.fillMax = v; commit(); });
-      const uk = tr.querySelector(".hbUtKeep"); if (uk) uk.addEventListener("change", (e) => { snap(); if (e.target.checked) hb.utKeep = true; else delete hb.utKeep; commit(); renderHabitsTable(); });   // v269
-      const ua = tr.querySelector(".hbUtAvg"); if (ua) ua.addEventListener("change", (e) => { snap(); hb.utAvg = !!e.target.checked; commit(); });
-      const sn = tr.querySelector(".hbSun"); if (sn) sn.addEventListener("change", (e) => { snap(); const v = e.target.value; if (v) hb.sun = v; else hb.sun = ""; commit(); renderSunLegend(); });   // "" (not deleted) = chosen "—", so nothing re-seeds it
-      tr.querySelector(".hbArch").addEventListener("click", () => { snap(); hb.archived = !hb.archived; commitDefs(); renderHabitsTable(); });
-      tr.querySelector(".hbDel").addEventListener("click", () => { if (!confirm('Delete "' + hb.name + '" and all its history? (Archiving instead keeps the history.)')) return; snap(); state.habits = (state.habits || []).filter((x) => x.id !== id); commitDefs(); renderHabitsTable(); renderHistory(); });
+    return out;
+  }
+  const outText = (text, b, ind) => outParse(text).map((x) => (ind || "  ").repeat(x.d) + (b || "") + x.t).join("\n"), HB_IND = "      ";   // HB_IND: one level while editing (a space is narrow)
+  function outHtml(text) { let h = "", d = -1; outParse(text).forEach((x, i) => { if (x.d > d) h += "<ul>"; else { h += "</li>"; for (let k = d; k > x.d; k--) h += "</ul></li>"; } d = x.d; h += '<li data-i="' + i + '">' + esc(x.t); }); for (; d >= 0; d--) h += "</li></ul>"; return h; }
+  function hbNoteGet(k) { return k[0] === "@" ? hbNote(k.slice(1)) : ((state.habits || []).find((h) => h.id === k) || {}).notes || ""; }
+  function hbNoteSet(k, v) {
+    if (v === hbNoteGet(k)) return; snap();
+    if (k[0] === "@") { state.habitNotes = Object.assign({}, state.habitNotes, { [k.slice(1)]: v }); }
+    else { const h = (state.habits || []).find((x) => x.id === k); if (!h) return; if (v) h.notes = v; else delete h.notes; }
+    commit();
+  }
+  function hbNotesBox(k, empty) {
+    const v = hbNoteGet(k);
+    return '<div class="hbNHd' + (k[0] === "@" ? " top" : "") + '"><span>' + (k[0] === "@" ? "" : "My notes") + '</span><button class="hbSm hbNoteBtn">Edit</button></div><div class="hbNotes' + (v ? "" : " none") + '" tabindex="0" role="button" aria-label="Edit the notes">' + (v ? outHtml(v) : empty) + "</div>";
+  }
+  function hbEdit(line) {   // the notes become a text field; line = the point that was clicked
+    const box = $("habitsTableWrap").querySelector(".hbNotes"), hd = $("habitsTableWrap").querySelector(".hbNHd"); if (!box) return;
+    const k = hbSel, ta = document.createElement("textarea"), top = $("hbMain").scrollTop; ta.className = "hbNoteEd"; ta.value = outText(hbNoteGet(k), "• ", HB_IND) || "• "; ta.spellcheck = false; ta.setAttribute("aria-label", "Notes");
+    const grow = () => { const y = $("hbMain").scrollTop; ta.style.height = "auto"; ta.style.height = Math.max(180, ta.scrollHeight + 4) + "px"; $("hbMain").scrollTop = y; };
+    const done = (save) => { if (hbEd !== ed) return; hbEd = null; if (save) hbNoteSet(k, outText(ta.value)); renderHabitsTable(); }, ed = hbEd = { k, done };
+    hd.innerHTML = '<span>Editing</span><span class="btnRow"><button class="hbSm" data-e="0">Cancel</button><button class="hbSm pri" data-e="1">Done</button></span>';
+    hd.querySelectorAll("button").forEach((b) => { b.addEventListener("mousedown", (e) => e.preventDefault()); b.addEventListener("click", () => done(b.dataset.e === "1")); });
+    box.replaceWith(ta); ta.insertAdjacentHTML("afterend", '<div class="hbEdHint">One point per line. Tab = one level in, Shift+Tab = one level out. Ctrl+Enter = done, Esc = cancel.</div>'); grow();
+    let at = ta.value.length; if (line != null) { const L = ta.value.split("\n"); at = L.slice(0, line + 1).join("\n").length; } ta.focus({ preventScroll: true }); ta.setSelectionRange(at, at); $("hbMain").scrollTop = top;
+    ta.addEventListener("input", grow); ta.addEventListener("blur", () => done(true));
+    ta.addEventListener("keydown", (e) => {
+      const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, ls = v.lastIndexOf("\n", a - 1) + 1, put = (from, to, x) => { ta.setSelectionRange(from, to); if (!document.execCommand("insertText", false, x)) ta.setRangeText(x, from, to, "end"); };   // (insertText keeps the field's own undo)
+      e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); done(false); } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); }
+      else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); put(a, b, "\n" + /^ */.exec(v.slice(ls, a))[0] + "• "); grow(); }
+      else if (e.key === "Tab") { e.preventDefault(); let le = v.indexOf("\n", Math.max(a, b - 1)); if (le < 0) le = v.length; const old = v.slice(ls, le), nw = old.split("\n").map((l) => e.shiftKey ? l.replace(/^ {1,6}/, "") : HB_IND + l).join("\n"); if (nw !== old) { put(ls, le, nw); const df = nw.length - old.length; if (a === b) { const c = Math.max(ls, a + df); ta.setSelectionRange(c, c); } else ta.setSelectionRange(ls, le + df); } }
     });
+    ta.addEventListener("paste", (e) => {   // a list copied from Notion or a document keeps its levels
+      const html = e.clipboardData && e.clipboardData.getData("text/html"); if (!html || !/<li[\s>]/i.test(html)) return;
+      const doc = new DOMParser().parseFromString(html, "text/html"), out = [];
+      const own = (li) => { const c = li.cloneNode(true); c.querySelectorAll("ul,ol").forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+      doc.querySelectorAll("li").forEach((li) => { let d = 0; for (let p = li.parentElement; p; p = p.parentElement) if (/^(UL|OL)$/.test(p.tagName)) d++; const t = own(li); if (t) out.push(HB_IND.repeat(Math.max(0, d - 1)) + "• " + t); });
+      if (out.length) { e.preventDefault(); const v = ta.value, a = ta.selectionStart, ls = v.lastIndexOf("\n", a - 1) + 1, head = v.slice(ls, a).replace(/• ?$/, ""), ind = /^\s*$/.test(head) ? head : ""; document.execCommand("insertText", false, (head.trim() ? "\n" : "") + out.map((l, i) => (i || head.trim() ? ind + l : l.replace(/^ *• /, head.length < a - ls ? "" : "• "))).join("\n")); grow(); }
+    });
+  }
+  function hbFacts(hb, ach) {
+    const ty = hb.type || "binary", bk = builtinKind(hb), role = sunRole(hb), av = habitNameAvg(hb, ty, ach), F = [];
+    const days = bk === "eow" ? "Sat" : daysText(hb.days) || "Mon–Sat";
+    F.push("<b>" + days + "</b>" + (role === "day" ? (ty === "numeric" ? " + Sunday for the average" : " + Sunday") : ""));
+    F.push(bk === "mails" ? "checked by Plapp" : bk === "hour" || ty === "hours" ? "from the logged time" : bk === "eow" ? "set by the end-of-week session" : ty === "numeric" ? "you type " + (hb.hm ? "hours" : +hb.fill > 0 ? "minutes" : "a number") : "you tick it");
+    if (av) F.push((ty === "numeric" ? "average " : "achieved ") + "<b>" + esc(av.txt) + "</b>");
+    if (hb.utNever) F.push("never untracked"); if (hb.archived) F.push("archived");
+    return '<div class="hbFacts">' + F.map((x) => "<span>" + x + "</span>").join("") + "</div>";
+  }
+  function hbForm(hb) {
+    const ty = hb.type || "binary", bi = builtinRule(hb), row = (l, x, tip) => '<div class="l"' + (tip ? ' title="' + tip + '"' : "") + ">" + l + "</div><div>" + x + "</div>";
+    let h = '<div class="hbForm">' + row("Name", '<input class="hbName" value="' + esc(hb.name) + '">');
+    if (hb.kind !== "eow") h += row("Days", '<div class="stDays">' + DL_WD.slice(0, 6).map((w, i) => '<button data-dw="' + i + '"' + (!(hb.days || []).length || hb.days.includes(i) ? ' class="on"' : "") + ' title="' + w + '">' + w[0] + "</button>").join("") + "</div>", "The days this habit is for; the others are untracked");
+    if (bi) h += row("Rule", '<div class="hbBuiltin">' + esc(bi.rule.replace(/^Built-in[^:]*:\s*/, "")) + "</div>");
+    else {
+      const ph = ty === "hours" ? 'hours(&quot;Small&quot;, 6) &lt;= 6' : ty === "numeric" ? 'value &gt;= 15' : 'optional, e.g. hours(&quot;Small&quot;,1) &lt;= 1';
+      h += row("You enter", '<select class="hbType"><option value="binary"' + (ty === "binary" ? " selected" : "") + '>Tick (achieved / missed)</option><option value="numeric"' + (ty === "numeric" ? " selected" : "") + '>A number</option><option value="hours"' + (ty === "hours" ? " selected" : "") + '>Nothing (from logged time)</option></select>' + (ty === "numeric" ? '<label class="hbHmL" title="6:50 = 6h50m"><input type="checkbox" class="hbHm"' + (hb.hm ? " checked" : "") + "> as h:mm</label>" : ""));
+      h += row("Achieved when", '<input class="hbRule" spellcheck="false" placeholder="' + ph + '" value="' + esc(hb.rule || "") + '">', "The formula; see Settings &amp; help");
+    }
+    if (!bi || hb.sm) h += row("In one line", '<input class="hbDesc" placeholder="what it means" value="' + esc(hb.desc || "") + '"><div class="muted">Shown when you point at the name, and in Rule changes.</div>');
+    { const role = sunRole(hb), opts = [["", "Not tracked"], ["day", ty === "numeric" ? "Counts in the average" : "Can be achieved or missed"]];
+      if (+hb.fill > 0 || role === "fill") opts.push(["fill", "Place to enter minutes"]); if (role === "bank") opts.push(["bank", "Place to enter hours"]); if (role && !opts.some((x) => x[0] === role)) opts.push([role, role]);
+      if (hb.kind !== "eow") h += row("Sunday", '<select class="hbSun">' + opts.map((o) => '<option value="' + esc(o[0]) + '"' + (o[0] === role ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") + "</select>"); }
+    if (ty === "numeric" && !hb.hm) h += row("Minutes a day", '<input class="hbFill" type="number" min="0" step="5" placeholder="none" value="' + (hb.fill ? hb.fill : "") + '" style="width:80px"> <span class="muted">at most</span> <input class="hbFillMax" type="text" placeholder="no limit" value="' + esc(hb.fillMax || "") + '" style="width:80px"> <span class="muted">days ahead</span>', "The green pill fills each day up to this. At most: a number of days, the word week, or blank");
+    if (hb.kind !== "eow") h += row("Untracked days", '<label class="hbHmL"><input type="checkbox" class="hbUtKeep"' + (hb.utKeep ? " checked" : "") + "> still fill it in</label>" + (ty === "numeric" ? '<label class="hbHmL"><input type="checkbox" class="hbUtAvg"' + (hb.utAvg ? " checked" : "") + (hb.utKeep ? "" : " disabled") + "> counts in the average</label>" : "") + (hb.utNever ? '<div class="muted">Never untracked from ' + esc(fmtDeadline(hb.utNever)) + " on.</div>" : ""));
+    return h + "<div></div><div class=\"btnRow\"><button class=\"hbSm hbArch\">" + (hb.archived ? "Take back from the archive" : "Archive") + '</button><button class="hbSm del hbDel">Delete …</button></div></div><p class="hbEdHint">Name, days and rule: changes start on ' + esc(fmtDeadline(nextMondayYmd())) + "; this week stays as it is.</p>";
+  }
+  function renderHabitsTable() {
+    const host = $("habitsTableWrap"), nav = $("hbNav"); if (!host) return;
+    const list = state.habits || [], ach = habitAchCounts(); let hb = list.find((x) => x.id === hbSel); if (!hb && hbSel[0] !== "@") hbSel = "@general";
+    const item = (s, t, v, c) => '<button data-s="' + esc(s) + '" class="' + (c || "") + (s === hbSel ? " sel" : "") + '"' + (s === hbSel ? ' aria-current="page"' : "") + "><span>" + esc(t) + "</span>" + (v ? '<span class="v">' + esc(v) + "</span>" : "") + "</button>", sec = (t) => '<div class="hbSec">' + t + "</div>";
+    const y = nav.scrollTop, av = (h) => { const a = habitNameAvg(h, h.type || "binary", ach); return a ? a.txt : ""; }, arch = list.filter((h) => h.archived);
+    nav.innerHTML = sec("Notes") + Object.keys(HB_NOTES).map((k) => item("@" + k, HB_NOTES[k])).join("") + sec("Habits") + list.filter((h) => !h.archived).map((h) => item(h.id, h.name, av(h))).join("") + '<button id="hbAdd" class="add">+ Add habit</button>' + (arch.length ? sec("Archived") + arch.map((h) => item(h.id, h.name, "", "arch")).join("") : "") + sec("Tracker") + item("@weeks", "Past weeks") + item("@log", "Rule changes") + item("@setup", "Settings & help");
+    nav.scrollTop = y;
+    for (const [k, id] of [["@weeks", "hbPaneWeeks"], ["@log", "hbPaneLog"], ["@setup", "hbPaneSetup"]]) $(id).style.display = hbSel === k ? "" : "none";
+    host.style.display = /^@(weeks|log|setup)$/.test(hbSel) ? "none" : "";
+    $("hbRun").innerHTML = weekRunHtml("stRun"); $("hbFormHelp").innerHTML = HB_FORM_HELP; renderSunLegend();
+    if (hbEd && hbEd.k === hbSel && host.querySelector(".hbNoteEd")) return;   // a note is being written (a sync came in): leave the field alone
+    if (hbEd) { const e = hbEd; e.done(true); return; }
+    if (host.style.display === "none") { host.innerHTML = ""; return; }
+    if (!hb) { const k = hbSel.slice(1); host.innerHTML = "<h3>" + HB_NOTES[k] + "</h3>" + hbNotesBox(hbSel, k === "ideas" ? "Thoughts and ideas for changing the habits later. Click to write." : "What applies to all habits. Click to write."); }
+    else host.innerHTML = "<h3>" + esc(hb.name) + "</h3>" + hbFacts(hb, ach) + hbNotesBox(hb.id, "How this habit is meant, exactly. Click to write.") + '<details class="hbSet"' + (hbFold ? " open" : "") + "><summary>Rule and settings</summary>" + hbForm(hb) + "</details>";
+    host.querySelector(".hbNoteBtn").addEventListener("click", () => hbEdit());
+    { const nb = host.querySelector(".hbNotes"); nb.addEventListener("click", (e) => { if (String(getSelection())) return; const li = e.target.closest("li"); hbEdit(li ? +li.dataset.i : null); }); nb.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); hbEdit(); } }); }
+    if (!hb) return;
+    const tr = host, id = hb.id;
+    host.querySelector(".hbSet").addEventListener("toggle", (e) => { hbFold = e.target.open; });
+    tr.querySelector(".hbName").addEventListener("change", (e) => { const v = e.target.value.trim(); if (v) { snap(); hb.name = v; commitDefs(); renderHabitsTable(); } });
+    tr.querySelectorAll(".stDays button").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.dw, a = (hb.days || []).length ? hb.days : [0, 1, 2, 3, 4, 5], n = a.includes(i) ? a.filter((x) => x !== i) : a.concat(i).sort(); if (!n.length) { toast("A habit needs at least one day."); return; } snap(); if (n.length === 6) delete hb.days; else hb.days = n; commitDefs(); renderHabitsTable(); }));   // v349
+    { const x = tr.querySelector(".hbType"); if (x) x.addEventListener("change", (e) => { snap(); hb.type = e.target.value; commitDefs(); renderHabitsTable(); }); }
+    const hm = tr.querySelector(".hbHm"); if (hm) hm.addEventListener("change", (e) => { snap(); if (e.target.checked) hb.hm = true; else delete hb.hm; commitDefs(); renderStreak(); });
+    const rl = tr.querySelector(".hbRule"); if (rl) rl.addEventListener("change", (e) => { snap(); hb.rule = e.target.value; commitDefs(); });
+    const ds = tr.querySelector(".hbDesc"); if (ds) ds.addEventListener("change", (e) => { snap(); hb.desc = e.target.value; commitDefs(); });
+    const fl = tr.querySelector(".hbFill"); if (fl) fl.addEventListener("change", (e) => { snap(); const n = parseFloat(e.target.value); if (isNaN(n) || n <= 0) delete hb.fill; else hb.fill = n; commit(); });
+    const fm = tr.querySelector(".hbFillMax"); if (fm) fm.addEventListener("change", (e) => { snap(); const v = e.target.value.trim(); if (v === "") delete hb.fillMax; else hb.fillMax = v; commit(); });
+    const uk = tr.querySelector(".hbUtKeep"); if (uk) uk.addEventListener("change", (e) => { snap(); if (e.target.checked) hb.utKeep = true; else delete hb.utKeep; commit(); renderHabitsTable(); });   // v269
+    const ua = tr.querySelector(".hbUtAvg"); if (ua) ua.addEventListener("change", (e) => { snap(); hb.utAvg = !!e.target.checked; commit(); });
+    const sn = tr.querySelector(".hbSun"); if (sn) sn.addEventListener("change", (e) => { snap(); const v = e.target.value; if (v) hb.sun = v; else hb.sun = ""; commit(); renderHabitsTable(); });   // "" (not deleted) = chosen "—", so nothing re-seeds it
+    tr.querySelector(".hbArch").addEventListener("click", () => { snap(); hb.archived = !hb.archived; commitDefs(); renderHabitsTable(); });
+    tr.querySelector(".hbDel").addEventListener("click", () => { if (!confirm('Delete "' + hb.name + '" and all its history? (Archiving instead keeps the history.)')) return; snap(); state.habits = (state.habits || []).filter((x) => x.id !== id); commitDefs(); renderHabitsTable(); renderHistory(); });
   }
   function renderChangelog() {
     const host = $("changelogWrap"); if (!host) return;
@@ -9675,11 +9723,12 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     commit(); renderHistory && renderHistory(); bulkDlg.close(); toast("Updated " + n + " cell" + (n === 1 ? "" : "s") + ".");
   });
   $("hbStart").addEventListener("change", (e) => { const v = e.target.value; if ((v || "") === (state.trackerStart || "")) return; snap(); if (v) state.trackerStart = v; else delete state.trackerStart; commit(); renderHabitsTable(); });   // v264
-  $("hbAdd").addEventListener("click", () => { if (!Array.isArray(state.habits)) state.habits = []; snap(); state.habits.push({ id: "hb" + Date.now(), name: "New habit", type: "binary", rule: "", desc: "", since: ymd(mondayOf(new Date())), entries: {} }); commitDefs(); renderHabitsTable(); renderHistory(); });
+  $("hbNav").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.id !== "hbAdd") { hbSel = b.dataset.s; hbFold = false; renderHabitsTable(); if (hbSel === "@weeks") renderHistory(); $("hbMain").scrollTop = 0; return; } if (!Array.isArray(state.habits)) state.habits = []; snap(); state.habits.push({ id: "hb" + Date.now(), name: "New habit", type: "binary", rule: "", desc: "", since: ymd(mondayOf(new Date())), entries: {} }); hbSel = state.habits[state.habits.length - 1].id; hbFold = true; commitDefs(); renderHabitsTable(); renderHistory(); });
   $("hbCsv").addEventListener("click", exportHabitsCSV);
-  $("hbReview").addEventListener("click", () => { renderHabitReview(); $("habitReviewDialog").showModal(); });
-  $("hbReviewClose").addEventListener("click", () => $("habitReviewDialog").close());
-  $("hbReviewCopy").addEventListener("click", () => { const txt = habitReviewText(); const done = () => toast("Copied — paste it to Claude for a formula check"); if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(() => { window.prompt("Copy the habit rules below:", txt); }); } else { window.prompt("Copy the habit rules below:", txt); } });
+  $("hbClose").addEventListener("click", () => habitsDlg.close());
+  $("hbNav").addEventListener("mousedown", (e) => { if (hbEd) e.preventDefault(); });   // the click itself saves the note (a redraw on blur would swallow it)
+  habitsDlg.addEventListener("close", () => { if (hbEd) hbEd.done(true); });
+  $("hbReviewCopy").addEventListener("click", () => { const txt = habitReviewText(); const done = () => toast("Copied: all notes and rules"); if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(() => { window.prompt("Copy the habit rules below:", txt); }); } else { window.prompt("Copy the habit rules below:", txt); } });
   $("hbClearWk").addEventListener("click", () => {
     const mon = thisMondayYmd(), sat = ymd(addDays(parseYMD(mon), 6));   // v264: through Sunday (the 7th column)
     if (!confirm("Clear all habit marks for this week (" + fmtDeadline(mon) + " – " + fmtDeadline(sat) + ")?\nYour habits and rules stay; only this week’s cells are wiped.")) return;
@@ -9828,8 +9877,11 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     snap(); const act = L.filter((h) => !h.archived), today = ymd(new Date()), hit = [], fresh = [];
     if (!(state.habitVersions || []).length) state.habitVersions = [{ v: 1, from: thisMondayYmd(), defs: defsSnapshot() }];
     const vs = state.habitVersions = JSON.parse(JSON.stringify(state.habitVersions));
-    if (!vs.some((v) => v.from === o.from)) { vs.push({ v: 0, from: o.from, defs: JSON.parse(JSON.stringify(defsEffectiveOn(o.from).defs)) }); vs.sort((a, b) => a.from < b.from ? -1 : 1); vs.forEach((v, i) => { v.v = i + 1; }); }
+    if (o.habits.some((x) => x.set || x.rename || x.new) && !vs.some((v) => v.from === o.from)) { vs.push({ v: 0, from: o.from, defs: JSON.parse(JSON.stringify(defsEffectiveOn(o.from).defs)) }); vs.sort((a, b) => a.from < b.from ? -1 : 1); vs.forEach((v, i) => { v.v = i + 1; }); }
+    let nNew = 0, nKept = 0; const note = (had, v) => { const t = outText(v); if (!t || t === had) return had || ""; if (had) { nKept++; return had; } nNew++; return t; };   // v352: never over notes that are already there (he edits them in Plapp)
+    for (const k in HB_NOTES) if (o.notes && o.notes[k]) { const t = note(hbNote(k), o.notes[k]); if (t !== hbNote(k)) state.habitNotes = Object.assign({}, state.habitNotes, { [k]: t }); }
     for (const x of o.habits) {
+      if (x.notes) { const h = L.find((y) => y.id === x.id); if (h) { const t = note(h.notes, x.notes); if (t) h.notes = t; } if (!x.set && !x.rename && !x.new) continue; }
       let h = L.find((y) => y.id === x.id); const was = h ? +h.fill || 0 : 0; if (h && h.since && x.set && x.set.since && x.set.since < h.since) fresh.push([h, x.set.since, dayDiff(x.set.since, h.since)]);
       if (!h) {
         h = { id: x.id, name: x.rename || "New habit", type: "binary", rule: "", desc: "", since: o.from, entries: {} }; Object.assign(h, x.set || {}); const at = L.findIndex((y) => y.id === x.after); L.splice(at < 0 ? L.length : at + 1, 0, h);
@@ -9846,7 +9898,7 @@ fresh.push([h, h.since, 60]);
     for (const [h, from, n] of fresh) for (let d = parseYMD(from), g = 0; g++ < n; d = addDays(d, 1)) { const k = ymd(d); if (!dayOff(h, k) && d.getDay() !== 0 && h.entries[k] == null && act.some((y) => !utNo(y, k) && y !== h) && act.every((y) => y === h || y.kind === "eow" || utNo(y, k) || utkDay(y, k) || (y.entries && y.entries[k] === "na"))) h.entries[k] = "na"; }   // days already marked UT for all habits (holidays)
     for (const h of hit) if (h.fillWas && h.fillWas.until > o.from) h.fillWas.until = o.from;
     for (const v of vs) if (v.from >= o.from) for (const h of hit) v.defs[h.id] = defOf(h);
-    commit(); return "Loaded: " + hit.length + " habits; the new rules start on " + fmtDeadline(o.from);
+    commit(); return "Loaded: " + [hit.length ? hit.length + " habits; the new rules start on " + fmtDeadline(o.from) : "", nNew ? nNew + " notes" : "", nKept ? nKept + " notes left as they are (yours are different)" : ""].filter(Boolean).join(" · ") + (hit.length || nNew || nKept ? "" : "nothing new");
   }
   { const b = $("hbLoad"), f = $("hbLoadFile"); b.addEventListener("click", () => f.click());
     f.addEventListener("change", async () => { const x = f.files[0]; f.value = ""; if (!x) return; try { toast(loadHabitPack(JSON.parse(await x.text()))); renderHabitsTable(); renderHistory(); renderChangelog(); } catch (e) { toast("Not loaded: " + (e instanceof SyntaxError ? "this isn’t a Plapp habits file" : e.message)); } }); }
