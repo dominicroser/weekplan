@@ -981,7 +981,8 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .hbSm { border: 0; background: var(--nSoft); color: var(--nInk); border-radius: 8px; font: 500 12.5px 'Inter', sans-serif; padding: 5px 12px; cursor: pointer; } .hbSm:hover { background: var(--nHair); } .hbSm.pri { background: var(--nAcc); color: #fff; } .hbSm.del { color: var(--nRed); }
 .hbNHd.top { margin-top: -30px; } .hbNotes { font-size: 14px; line-height: 1.55; cursor: text; border-radius: 10px; padding: 4px 8px 6px; margin: 2px -8px 0; } .hbNotes:hover { background: var(--nSoft); } .hbNotes.none { color: var(--nInk3); }
 .hbNotes ul { margin: 0; padding-left: 20px; } .hbNotes li { margin: 3px 0; overflow-wrap: anywhere; } .hbNotes li::marker { color: var(--nInk3); } .hbNotes > ul > li > ul { color: var(--nInk2); }
-.hbNoteEd { display: block; width: 100%; box-sizing: border-box; min-height: 180px; resize: vertical; border: 1px solid var(--nAcc); outline: 3px solid var(--nAccSoft); border-radius: 10px; padding: 10px 12px; font: 400 14px/1.55 'Inter', sans-serif; color: var(--nInk); background: var(--nBg); tab-size: 4; white-space: pre-wrap; }
+.hbNoteEd { box-sizing: border-box; min-height: 120px; border-radius: 10px; padding: 4px 8px 6px; margin: 2px -8px 0; font-size: 14px; line-height: 1.55; color: var(--nInk); background: #fff; outline: 2px solid var(--nAcc); box-shadow: 0 0 0 5px var(--nAccSoft); cursor: text; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hbNoteEd .ln { position: relative; margin: 3px 0 3px calc(20px + 20px * var(--d, 0)); } .hbNoteEd .ln::before { content: "•"; position: absolute; left: -15px; color: var(--nInk3); } .hbNoteEd .ln[data-d="1"]::before { content: "◦"; } .hbNoteEd .ln:not([data-d="0"]):not([data-d="1"])::before { content: "▪"; }
 .hbEdHint { font-size: 11.5px; color: var(--nInk3); margin-top: 5px; }
 #habitsDialog details { border-top: 1px solid var(--nHair); margin-top: 20px; } #habitsDialog details + details { margin-top: 12px; } #habitsDialog summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 12px 0 6px; color: var(--nInk2); } #habitsDialog summary:hover { color: var(--nInk); }
 .hbHelp { font-size: 12.5px; line-height: 1.6; color: var(--nInk2); } .hbHelp p { margin: 4px 0 8px; } #hbSunLegend .warn { color: #b4690e; }
@@ -1551,9 +1552,9 @@ body.look #noteTabs .nTab.bigTg { background: var(--bg); box-shadow: none; borde
       <section id="hbPaneWeeks"><h3>Past weeks</h3><div id="hbRun"></div><div id="histWrap"></div></section>
       <section id="hbPaneLog"><h3>Rule changes</h3><p class="muted">Every version of the rules and the day it started. Your notes aren't part of it.</p><div id="changelogWrap"></div></section>
       <section id="hbPaneSetup"><h3>Settings &amp; help</h3>
-        <div class="hbStartRow"><label for="hbStart"><b>Streak tracker started on</b></label> <input type="date" id="hbStart"> <span class="muted" id="hbStartNote">Averages and % behind the habit names count from this day, unless a rule names its own.</span></div>
+        <div class="hbStartRow"><label for="hbStart"><b>Streak tracker started on</b></label> <input type="date" id="hbStart"> <span class="muted" id="hbStartNote">Averages and % behind the habit names count from this day, unless a rule names its own: usually 1 January, here the day you started recording.</span></div>
         <div class="btnRow"><button class="btnGhost" id="hbLoad" title="Load habit changes from a file that Claude made">Load changes</button><input type="file" id="hbLoadFile" accept=".json,application/json" style="display:none"><button class="btnGhost" id="hbReviewCopy" title="All notes and rules as text, for Claude or a document">Copy all notes and rules</button><button class="btnGhost" id="hbCsv">&darr; All values (CSV)</button><button class="btnGhost" id="hbClearWk">Clear this week</button></div>
-        <details open><summary>How it counts</summary><div class="hbHelp"><p>Each day a habit is <b>achieved</b> (yellow), <b>missed</b> (red) or <b>untracked, UT</b> (grey). An untracked day is neither achieved nor missed, and the week's Joker shrinks a little.</p><p>A week is <b>achieved</b> when no more is missed than the Joker: habits × (6·habits − UT) ⁄ (6·habits).</p><p>Behind the names: green = blank past days are left out, pink = coming days are included.</p><div id="hbSunLegend"></div></div></details>
+        <details open><summary>How it counts</summary><div class="hbHelp"><p>Each day a habit is <b>achieved</b> (yellow), <b>missed</b> (red) or <b>untracked, UT</b> (grey; called “NA” until Nov 2026). Tap a cell in the side bar to change it. An untracked day is neither achieved nor missed, and the week's Joker shrinks a little.</p><p>A week is <b>achieved</b> when no more is missed than the Joker: habits × (6·habits − UT) ⁄ (6·habits).</p><p>Behind the names: green = blank past days are left out, pink = coming days are included.</p><div id="hbSunLegend"></div></div></details>
         <details><summary>Writing rules (formulas)</summary><div class="hbHelp" id="hbFormHelp"></div></details>
       </section>
     </div>
@@ -9133,7 +9134,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   /* v352: the 🔥 window. hbSel = what is open on the right: "@general" / "@ideas" (his notes, state.habitNotes), "@weeks", "@log", "@setup", or a habit's id.
      Notes (h.notes, state.habitNotes[…]) are an outline: one point per line, two spaces per level. They are his own words, kept in the plan only (never in this code);
      they change at once and have no versions. */
-  const HB_NOTES = { general: "General notes", ideas: "Ideas for future changes" }, HB_FORM_HELP = '<p><b>UT days · enter</b> (v269): the habit is still filled in on UT days — the cell stays grey with the value (or A / M) in white and a dot while it’s empty; the day always counts as achieved, the reminder asks for it; type <code>ut</code> to switch UT on / off (the value stays); Click habits cycle A → M → UT → UT·A → UT·M. <b>Ø</b>: those values count in the averages.<br>Types — <b>Click</b>: tap the cell (achieved→missed→UT). An optional rule acts as a guard — if you tap achieved but the rule is false, the day flips to missed. <b>Number</b>: you type a number each day and the rule decides. <b>Hours</b>: read automatically from your logged time; tap a cell to override it (auto→achieved→missed→UT→auto). A day is achieved when the rule is true; if the rule returns <code>null</code> the cell stays blank so you can click it. Variables: <code>value</code> (today’s number), <code>prev</code> (yesterday’s), <code>avg(n)</code>, <code>sum(n)</code>, <code>avgSince("YYYY-MM-DD")</code> (per entered day) or <code>avgSince("YYYY-MM-DD", 7)</code> (per calendar day — Monday’s entry counts for Sunday + Monday), both rounded as shown behind the habit’s name (.333 → .33), <code>avgGrace("YYYY-MM-DD", 10, 5)</code> = false only once the average since that day has been below 10 and five more days haven’t brought it back, <code>total("YYYY-MM-DD")</code> = everything entered since that day, <code>budget("YYYY-MM-DD", 3, 7, 6, 28)</code> = the total allowed so far: 6 through day 7, then evenly up to 3 per week on day 28, then 3 per week, <code>bankAvg("YYYY-MM-DD")</code> = average per day the habit is for (a day without an entry counts 0; extra hours carry over), <code>hours("Task", n)</code> = hours logged for a task over the last n days, <code>dow</code> (0=Mon … 5=Sat), <code>firstHours("Task", h)</code> = true if the first h logged hours today are that task. Examples: <code>value &gt;= 15</code> · <code>value &gt; 100 + (prev &lt; 100 ? (100-prev)/2 : 0)</code> · <code>avgSince("2026-06-01") &lt; 30</code> · <code>hours("Small", 6) &lt;= 6</code> · <code>dow &lt;= 3 ? firstHours("Growth", 2) : null</code></p>';
+  const HB_NOTES = { general: "General notes", ideas: "Ideas for future changes" }, HB_FORM_HELP = '<p><b>Untracked days, “still fill it in”</b>: the habit is still filled in on UT days — the cell stays grey with the value (or A / M) in white and a dot while it’s empty; the day always counts as achieved, the reminder asks for it; type <code>ut</code> to switch UT on / off (the value stays); Tick habits cycle A → M → UT → UT·A → UT·M. <b>“Counts in the average”</b>: those values count in the averages.<br>What you enter — <b>Tick</b>: tap the cell (achieved→missed→UT). An optional rule acts as a guard — if you tap achieved but the rule is false, the day flips to missed. <b>A number</b>: you type a number each day and the rule decides. <b>Nothing</b>: read automatically from your logged time; tap a cell to override it (auto→achieved→missed→UT→auto). A day is achieved when the rule is true; if the rule returns <code>null</code> the cell stays blank so you can click it. Variables: <code>value</code> (today’s number), <code>prev</code> (yesterday’s), <code>avg(n)</code>, <code>sum(n)</code>, <code>avgSince("YYYY-MM-DD")</code> (per entered day) or <code>avgSince("YYYY-MM-DD", 7)</code> (per calendar day — Monday’s entry counts for Sunday + Monday), both rounded as shown behind the habit’s name (.333 → .33), <code>avgGrace("YYYY-MM-DD", 10, 5)</code> = false only once the average since that day has been below 10 and five more days haven’t brought it back, <code>total("YYYY-MM-DD")</code> = everything entered since that day, <code>budget("YYYY-MM-DD", 3, 7, 6, 28)</code> = the total allowed so far: 6 through day 7, then evenly up to 3 per week on day 28, then 3 per week, <code>bankAvg("YYYY-MM-DD")</code> = average per day the habit is for (a day without an entry counts 0; extra hours carry over), <code>hours("Task", n)</code> = hours logged for a task over the last n days, <code>dow</code> (0=Mon … 5=Sat), <code>firstHours("Task", h)</code> = true if the first h logged hours today are that task. Examples: <code>value &gt;= 15</code> · <code>value &gt; 100 + (prev &lt; 100 ? (100-prev)/2 : 0)</code> · <code>avgSince("2026-06-01") &lt; 30</code> · <code>hours("Small", 6) &lt;= 6</code> · <code>dow &lt;= 3 ? firstHours("Growth", 2) : null</code></p>';
   let hbSel = "@general", hbFold = false, hbEd = null;
   const hbNote = (k) => (state.habitNotes || {})[k] || "";
   function outParse(text) {   // any indented list (typed, or pasted from Notion / a document) → [{ d: depth, t }]
@@ -9145,7 +9146,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     }
     return out;
   }
-  const outText = (text, b, ind) => outParse(text).map((x) => (ind || "  ").repeat(x.d) + (b || "") + x.t).join("\n"), HB_IND = "      ";   // HB_IND: one level while editing (a space is narrow)
+  const outText = (text, b) => outParse(text).map((x) => "  ".repeat(x.d) + (b || "") + x.t).join("\n");
   function outHtml(text) { let h = "", d = -1; outParse(text).forEach((x, i) => { if (x.d > d) h += "<ul>"; else { h += "</li>"; for (let k = d; k > x.d; k--) h += "</ul></li>"; } d = x.d; h += '<li data-i="' + i + '">' + esc(x.t); }); for (; d >= 0; d--) h += "</li></ul>"; return h; }
   function hbNoteGet(k) { return k[0] === "@" ? hbNote(k.slice(1)) : ((state.habits || []).find((h) => h.id === k) || {}).notes || ""; }
   function hbNoteSet(k, v) {
@@ -9158,29 +9159,65 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const v = hbNoteGet(k);
     return '<div class="hbNHd' + (k[0] === "@" ? " top" : "") + '"><span>' + (k[0] === "@" ? "" : "My notes") + '</span><button class="hbSm hbNoteBtn">Edit</button></div><div class="hbNotes' + (v ? "" : " none") + '" tabindex="0" role="button" aria-label="Edit the notes">' + (v ? outHtml(v) : empty) + "</div>";
   }
-  function hbEdit(line) {   // the notes become a text field; line = the point that was clicked
+  function hbEdit(line) {   // the notes become editable, one .ln per point (hanging indent, so a wrapped line stays under its own text); line = the point that was clicked
     const box = $("habitsTableWrap").querySelector(".hbNotes"), hd = $("habitsTableWrap").querySelector(".hbNHd"); if (!box) return;
-    const k = hbSel, ta = document.createElement("textarea"), top = $("hbMain").scrollTop; ta.className = "hbNoteEd"; ta.value = outText(hbNoteGet(k), "• ", HB_IND) || "• "; ta.spellcheck = false; ta.setAttribute("aria-label", "Notes");
-    const grow = () => { const y = $("hbMain").scrollTop; ta.style.height = "auto"; ta.style.height = Math.max(180, ta.scrollHeight + 4) + "px"; $("hbMain").scrollTop = y; };
-    const done = (save) => { if (hbEd !== ed) return; hbEd = null; if (save) hbNoteSet(k, outText(ta.value)); renderHabitsTable(); }, ed = hbEd = { k, done };
-    hd.innerHTML = '<span>Editing</span><span class="btnRow"><button class="hbSm" data-e="0">Cancel</button><button class="hbSm pri" data-e="1">Done</button></span>';
-    hd.querySelectorAll("button").forEach((b) => { b.addEventListener("mousedown", (e) => e.preventDefault()); b.addEventListener("click", () => done(b.dataset.e === "1")); });
-    box.replaceWith(ta); ta.insertAdjacentHTML("afterend", '<div class="hbEdHint">One point per line. Tab = one level in, Shift+Tab = one level out. Ctrl+Enter = done, Esc = cancel.</div>'); grow();
-    let at = ta.value.length; if (line != null) { const L = ta.value.split("\n"); at = L.slice(0, line + 1).join("\n").length; } ta.focus({ preventScroll: true }); ta.setSelectionRange(at, at); $("hbMain").scrollTop = top;
-    ta.addEventListener("input", grow); ta.addEventListener("blur", () => done(true));
-    ta.addEventListener("keydown", (e) => {
-      const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, ls = v.lastIndexOf("\n", a - 1) + 1, put = (from, to, x) => { ta.setSelectionRange(from, to); if (!document.execCommand("insertText", false, x)) ta.setRangeText(x, from, to, "end"); };   // (insertText keeps the field's own undo)
-      e.stopPropagation();
-      if (e.key === "Escape") { e.preventDefault(); done(false); } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); }
-      else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); put(a, b, "\n" + /^ */.exec(v.slice(ls, a))[0] + "• "); grow(); }
-      else if (e.key === "Tab") { e.preventDefault(); let le = v.indexOf("\n", Math.max(a, b - 1)); if (le < 0) le = v.length; const old = v.slice(ls, le), nw = old.split("\n").map((l) => e.shiftKey ? l.replace(/^ {1,6}/, "") : HB_IND + l).join("\n"); if (nw !== old) { put(ls, le, nw); const df = nw.length - old.length; if (a === b) { const c = Math.max(ls, a + df); ta.setSelectionRange(c, c); } else ta.setSelectionRange(ls, le + df); } }
+    const k = hbSel, f = document.createElement("div"), top = $("hbMain").scrollTop; f.className = "hbNoteEd"; f.contentEditable = "true"; f.spellcheck = false; f.setAttribute("role", "textbox"); f.setAttribute("aria-multiline", "true"); f.setAttribute("aria-label", "Notes");
+    const mk = (d, t) => { const x = document.createElement("div"); x.className = "ln"; if (t) x.textContent = t; else x.appendChild(document.createElement("br")); lv(x, d); return x; };
+    const lv = (x, d) => { x.dataset.d = d; x.style.setProperty("--d", d); }, dep = (x) => +x.dataset.d || 0, lines = () => [...f.children];
+    const text = () => lines().map((x) => "  ".repeat(dep(x)) + x.textContent.replace(/[\n\u00a0]/g, " ").trim()).join("\n");
+    const norm = () => {   // whatever the browser did while deleting: only .ln lines are left
+      let d = 0; [...f.childNodes].forEach((n) => { if (n.nodeType === 1 && n.classList.contains("ln")) { d = dep(n); return; } const t = n.textContent; if (!t.trim()) { n.remove(); return; } const c = at(), x = mk(d, t); n.replaceWith(x); if (!c) caret(x, t.length); });
+      if (!f.children.length) { const x = mk(0, ""); f.appendChild(x); caret(x, 0); }
+      lines().forEach((x) => { if (!x.firstChild) x.appendChild(document.createElement("br")); });
+    };
+    const lineOf = (n) => { while (n && n.parentNode !== f) n = n.parentNode; return n && n.classList && n.classList.contains("ln") ? n : null; };
+    const at = () => { const s = getSelection(); if (!s.rangeCount || !f.contains(s.focusNode)) return null; const r = s.getRangeAt(0), x = lineOf(r.startContainer); if (!x) return null; const q = document.createRange(); q.selectNodeContents(x); q.setEnd(r.startContainer, r.startOffset); return { x, i: lines().indexOf(x), o: q.toString().length, r }; };
+    const caret = (x, o) => { const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); let n, r = document.createRange(), ok = false; while ((n = w.nextNode())) { if (o <= n.length) { r.setStart(n, o); ok = true; break; } o -= n.length; } if (!ok) { r.selectNodeContents(x); r.collapse(!x.textContent); } r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    const sel = () => { const s = getSelection(); if (!s.rangeCount) return []; const r = s.getRangeAt(0); return lines().filter((x) => r.intersectsNode(x)); };
+    const U = [], R = []; let last = "", lastT = 0;   // the field's own undo (moving a level isn't text, so the browser's undo doesn't know it)
+    const now = () => { const c = at(); return { h: f.innerHTML, i: c ? c.i : 0, o: c ? c.o : 0 }; };
+    const mark = (kind) => { const t = Date.now(); if (kind && kind === last && t - lastT < 800) { lastT = t; return; } U.push(now()); if (U.length > 200) U.shift(); R.length = 0; last = kind || ""; lastT = t; };
+    const step = (a, b) => { if (!a.length) return; b.push(now()); const e = a.pop(); f.innerHTML = e.h; last = ""; const x = f.children[e.i] || f.lastElementChild; if (x) caret(x, e.o); };
+    const shift = (by) => { mark(); sel().forEach((x) => { const p = x.previousElementSibling; lv(x, Math.max(0, by > 0 ? Math.min(dep(x) + 1, p ? dep(p) + 1 : 0) : dep(x) - 1)); }); };
+    const del = () => { const s = getSelection(); if (s.rangeCount && !s.isCollapsed) { document.execCommand("delete"); norm(); } };
+    const done = (save) => { if (hbEd !== ed) return; hbEd = null; if (save) hbNoteSet(k, outText(text())); renderHabitsTable(); }, ed = hbEd = { k, done };
+    hd.innerHTML = '<span>Editing</span><span class="btnRow"><button class="hbSm" data-l="-1" title="One level out (Shift+Tab)" aria-label="One level out">⇤</button><button class="hbSm" data-l="1" title="One level in (Tab)" aria-label="One level in">⇥</button><button class="hbSm" data-e="0">Cancel</button><button class="hbSm pri" data-e="1">Done</button></span>';
+    hd.querySelectorAll("button").forEach((b) => { b.addEventListener("mousedown", (e) => e.preventDefault()); b.addEventListener("click", () => b.dataset.l ? shift(+b.dataset.l) : done(b.dataset.e === "1")); });
+    outParse(hbNoteGet(k)).forEach((x) => f.appendChild(mk(x.d, x.t))); if (!f.children.length) f.appendChild(mk(0, ""));
+    box.replaceWith(f); f.insertAdjacentHTML("afterend", '<div class="hbEdHint">Enter = new point. Tab = one level in, Shift+Tab = one level out. Ctrl+Enter = done, Esc = cancel.</div>');
+    f.focus({ preventScroll: true }); { const x = (line != null && f.children[line]) || f.lastElementChild; caret(x, x.textContent.length); } $("hbMain").scrollTop = top;
+    f.addEventListener("blur", () => done(true)); f.addEventListener("input", (e) => { e.stopPropagation(); norm(); });
+    f.addEventListener("beforeinput", (e) => {
+      const y = e.inputType;
+      if (y === "historyUndo" || y === "historyRedo") { e.preventDefault(); y === "historyUndo" ? step(U, R) : step(R, U); return; }
+      if (/^format/.test(y)) { e.preventDefault(); return; }
+      if (y !== "insertParagraph" && y !== "insertLineBreak") { if (!del.busy) mark(y); return; }
+      e.preventDefault(); mark(); del.busy = true; del(); del.busy = false; const c = at(); if (!c) return; const t = c.x.textContent;
+      if (!t && dep(c.x)) { lv(c.x, dep(c.x) - 1); return; }   // Enter on an empty point: one level out
+      const n = mk(dep(c.x), t.slice(c.o)); c.x.replaceWith(mk(dep(c.x), t.slice(0, c.o)), n); caret(n, 0); n.scrollIntoView({ block: "nearest" });
     });
-    ta.addEventListener("paste", (e) => {   // a list copied from Notion or a document keeps its levels
-      const html = e.clipboardData && e.clipboardData.getData("text/html"); if (!html || !/<li[\s>]/i.test(html)) return;
-      const doc = new DOMParser().parseFromString(html, "text/html"), out = [];
-      const own = (li) => { const c = li.cloneNode(true); c.querySelectorAll("ul,ol").forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
-      doc.querySelectorAll("li").forEach((li) => { let d = 0; for (let p = li.parentElement; p; p = p.parentElement) if (/^(UL|OL)$/.test(p.tagName)) d++; const t = own(li); if (t) out.push(HB_IND.repeat(Math.max(0, d - 1)) + "• " + t); });
-      if (out.length) { e.preventDefault(); const v = ta.value, a = ta.selectionStart, ls = v.lastIndexOf("\n", a - 1) + 1, head = v.slice(ls, a).replace(/• ?$/, ""), ind = /^\s*$/.test(head) ? head : ""; document.execCommand("insertText", false, (head.trim() ? "\n" : "") + out.map((l, i) => (i || head.trim() ? ind + l : l.replace(/^ *• /, head.length < a - ls ? "" : "• "))).join("\n")); grow(); }
+    f.addEventListener("keydown", (e) => {
+      e.stopPropagation(); const u = undoKey(e);
+      if (u) { e.preventDefault(); u === "undo" ? step(U, R) : step(R, U); }
+      else if (e.key === "Escape") { e.preventDefault(); done(false); } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); }
+      else if (e.key === "Tab") { e.preventDefault(); shift(e.shiftKey ? -1 : 1); }
+      else if (e.key === "Backspace" && getSelection().isCollapsed) { const c = at(); if (c && !c.o && dep(c.x)) { e.preventDefault(); shift(-1); } }
+    });
+    const clip = (e) => {   // copied points keep their levels
+      e.stopPropagation(); const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return; const L = [...s.getRangeAt(0).cloneContents().querySelectorAll(".ln")]; if (L.length < 2) return;
+      const m = Math.min(...L.map(dep)); e.preventDefault(); e.clipboardData.setData("text/plain", L.map((x) => "  ".repeat(dep(x) - m) + "• " + x.textContent).join("\n")); if (e.type === "cut") { mark(); del.busy = true; del(); del.busy = false; }
+    };
+    f.addEventListener("copy", clip); f.addEventListener("cut", clip); f.addEventListener("drop", (e) => e.preventDefault());
+    f.addEventListener("paste", (e) => {   // a list copied from Notion or a document keeps its levels
+      e.preventDefault(); e.stopPropagation(); const cd = e.clipboardData, html = cd.getData("text/html"); let P = [];
+      if (/<li[\s>]/i.test(html)) {
+        const own = (li) => { const c = li.cloneNode(true); c.querySelectorAll("ul,ol").forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+        new DOMParser().parseFromString(html, "text/html").querySelectorAll("li").forEach((li) => { let d = 0; for (let p = li.parentElement; p; p = p.parentElement) if (/^(UL|OL)$/.test(p.tagName)) d++; const t = own(li); if (t) P.push({ d: Math.max(0, d - 1), t }); });
+      } else P = outParse(cd.getData("text/plain"));
+      if (!P.length) return; mark(); del.busy = true; del();
+      if (P.length === 1) document.execCommand("insertText", false, /<li[\s>]/i.test(html) ? P[0].t : cd.getData("text/plain").replace(/\s*\n\s*/g, " "));
+      else { const c = at(); if (c) { const b = dep(c.x), N = P.map((x) => mk(b + x.d, x.t)), rest = c.x.textContent.slice(c.o), z = N[N.length - 1], o = z.textContent.length; if (rest) { c.x.replaceWith(mk(b, c.x.textContent.slice(0, c.o)), ...N, mk(b, rest)); if (!c.o) N[0].previousElementSibling.remove(); } else if (c.x.textContent) c.x.after(...N); else c.x.replaceWith(...N); caret(z, o); } }
+      del.busy = false;
     });
   }
   function hbFacts(hb, ach) {
@@ -9203,12 +9240,14 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       h += row("Achieved when", '<input class="hbRule" spellcheck="false" placeholder="' + ph + '" value="' + esc(hb.rule || "") + '">', "The formula; see Settings &amp; help");
     }
     if (!bi || hb.sm) h += row("In one line", '<input class="hbDesc" placeholder="what it means" value="' + esc(hb.desc || "") + '"><div class="muted">Shown when you point at the name, and in Rule changes.</div>');
+    else if (bi.desc) h += row("In one line", '<div class="hbBuiltin">' + esc(bi.desc) + "</div>");
+    if (ruleUsesAvg(hb)) { const a = habitAllAvg(hb); h += row("Average", '<div class="hbBuiltin">' + avgLead(a) + (a ? a.avg.toFixed(2) + " (" + a.n + " entr" + (a.n === 1 ? "y" : "ies") + ")" : "no numeric entries yet") + "</div>"); }
     { const role = sunRole(hb), opts = [["", "Not tracked"], ["day", ty === "numeric" ? "Counts in the average" : "Can be achieved or missed"]];
-      if (+hb.fill > 0 || role === "fill") opts.push(["fill", "Place to enter minutes"]); if (role === "bank") opts.push(["bank", "Place to enter hours"]); if (role && !opts.some((x) => x[0] === role)) opts.push([role, role]);
+      if (+hb.fill > 0 || role === "fill") opts.push(["fill", "Place to enter minutes"]); if (role === "bank") opts.push(["bank", "Place to enter hours"]); if (role && !opts.some((x) => x[0] === role)) opts.push([role, role.indexOf("avg:") === 0 ? "Not tracked (was an average)" : role]);
       if (hb.kind !== "eow") h += row("Sunday", '<select class="hbSun">' + opts.map((o) => '<option value="' + esc(o[0]) + '"' + (o[0] === role ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") + "</select>"); }
-    if (ty === "numeric" && !hb.hm) h += row("Minutes a day", '<input class="hbFill" type="number" min="0" step="5" placeholder="none" value="' + (hb.fill ? hb.fill : "") + '" style="width:80px"> <span class="muted">at most</span> <input class="hbFillMax" type="text" placeholder="no limit" value="' + esc(hb.fillMax || "") + '" style="width:80px"> <span class="muted">days ahead</span>', "The green pill fills each day up to this. At most: a number of days, the word week, or blank");
+    if (ty === "numeric" && (!hb.hm || +hb.fill > 0)) h += row("Minutes a day", '<input class="hbFill" type="number" min="0" step="5" placeholder="none" value="' + (hb.fill ? hb.fill : "") + '" style="width:80px"> <span class="muted">at most</span> <input class="hbFillMax" type="text" placeholder="no limit" value="' + esc(hb.fillMax || "") + '" style="width:80px"> <span class="muted">days ahead</span>', "The green pill fills each day up to this. At most: a number of days, the word week, or blank");
     if (hb.kind !== "eow") h += row("Untracked days", '<label class="hbHmL"><input type="checkbox" class="hbUtKeep"' + (hb.utKeep ? " checked" : "") + "> still fill it in</label>" + (ty === "numeric" ? '<label class="hbHmL"><input type="checkbox" class="hbUtAvg"' + (hb.utAvg ? " checked" : "") + (hb.utKeep ? "" : " disabled") + "> counts in the average</label>" : "") + (hb.utNever ? '<div class="muted">Never untracked from ' + esc(fmtDeadline(hb.utNever)) + " on.</div>" : ""));
-    return h + "<div></div><div class=\"btnRow\"><button class=\"hbSm hbArch\">" + (hb.archived ? "Take back from the archive" : "Archive") + '</button><button class="hbSm del hbDel">Delete …</button></div></div><p class="hbEdHint">Name, days and rule: changes start on ' + esc(fmtDeadline(nextMondayYmd())) + "; this week stays as it is.</p>";
+    return h + "<div></div><div class=\"btnRow\"><button class=\"hbSm hbArch\">" + (hb.archived ? "Take back from the archive" : "Archive") + '</button><button class="hbSm del hbDel">Delete …</button></div></div><p class="hbEdHint">Name, days and rule: changes start on ' + esc(fmtDeadline(nextMondayYmd())) + "; this week keeps version v" + (versionForWeek(state.currentWeek) || 1) + ".</p>";
   }
   function renderHabitsTable() {
     const host = $("habitsTableWrap"), nav = $("hbNav"); if (!host) return;
