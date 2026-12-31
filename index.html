@@ -8991,7 +8991,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   /* v352 (owner, 31 Dec 2026): the tools sit small in the top left corner; under the table one row: missed / Joker, a dot per week of the masterplan, missed / finished weeks, the streak in a box. */
   function stToolsHtml(note) {
     return '<span class="stTools"><button class="stT stNext" title="' + (ui.streakNext ? "Hide" : "Show") + ' next week" aria-label="Next week" aria-expanded="' + !!ui.streakNext + '"><svg viewBox="0 0 10 10"' + (ui.streakNext ? ' style="transform:rotate(90deg)"' : "") + '><path d="M3 1.2 8 5 3 8.8Z" fill="currentColor"/></svg></button>' +
-      '<button class="stT stAll" title="All weeks in one table — and as a spreadsheet">all</button>' +
+      '<button class="stT stAll" title="All weeks in one table — and as a spreadsheet">All</button>' +
       '<button class="stT stNoteBtn' + (note ? " has" : "") + '" title="Note for this week" aria-label="Note for this week"><svg viewBox="0 0 12 12"><path d="M1.6 10.4 2.2 7.9 8.4 1.7a.9.9 0 0 1 1.3 0l.6.6a.9.9 0 0 1 0 1.3L4.1 9.8Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button>' +
       '<button class="stT stCfg" title="Habits & streaks: notes, rules, past weeks, bulk" aria-label="Habits and streaks">🔥</button></span>';
   }
