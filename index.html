@@ -1459,13 +1459,18 @@ body.look #medPanel { border: 0; border-radius: 14px; box-shadow: 0 18px 60px rg
 body.look .checkSec { border-radius: 12px; } body.look :is(.taskMenu, .nPop, #zugPan, #remPan) { border: 1px solid var(--nHair); border-radius: 12px; box-shadow: var(--nShadow); }
 body.look.mv :is(.mvHBtn, #mvRefresh, .mvDayNav button, .mvCut) { border-color: transparent; background: var(--nSoft); border-radius: 12px; } body.look.mv #mvHead { border-bottom-color: transparent; }
 body.look #noteTabs .nTab.bigTg { background: var(--bg); box-shadow: none; border-radius: 0; }   /* the tabs scroll under it */
+/* v353 (owner, 31 Dec 2026): over rows stand out a bit more, today's date a bit less; undo / redo only where there is no mouse (Ctrl+Z / Ctrl+Y stay) */
+body.look .sgTable tr.sgOver td { background: #f6bcc5 !important; border-bottom-color: #fff; } body.look .sgTable tr.sgOver td.sgOpen { color: #97122a; font-weight: 700; } body.look .sgTable tr.sgOver .sgStar:not(.set) { -webkit-text-stroke-color: var(--nInk2); opacity: .7; } body.look .sgTable tr.sgOver .sgBtn { border-color: #c98a95; opacity: .7; }
+body.look .dayHeader.today .dnum { background: #fbdedb; color: #a92a20; }
+@media (hover: hover) and (pointer: fine) { #topBar #rbUndo, #topBar #rbRedo { display: none; } }
+body.look #topBar #medBtn { min-width: 0; padding: 0 7px; background: transparent; color: var(--nInk2); } body.look #topBar #medBtn:hover { background: var(--nSoft); color: var(--nInk); } body.look #topBar #medBtn .nIc { width: 20px; height: 20px; }
 </style>
 </head>
 <body class="notranslate look">
 <div id="topBar">
       <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.6c2.2 0 3.6 1.9 3.6 4.6S12 17.4 10 17.4s-3.6-3.5-3.6-6.2S7.8 6.6 10 6.6zM6.7 10.2h6.6M6.6 13.4h6.8M8.6 6.7C8.4 5 7.6 3.6 6.4 2.9M11.4 6.7c.2-1.7 1-3.1 2.2-3.8M6.6 9C4.600 9.600 2.500 8.900 2.300 7.300 2.100 5.700 5 5.200 7.600 7.400M13.400 9c2 .6 4.100-.1 4.300-1.700.2-1.600-2.700-2.100-5.300.1"/></svg></button>
       <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.200" width="14" height="12.800" rx="2.400"/><path d="M3 8.200h14M7 2.500v3M13 2.500v3M10 10.500v4M8 12.500h4"/></svg></button>
-      <button class="iconBtn" id="medBtn" title="Medium tasks"></button>
+      <button class="iconBtn" id="medBtn" title="Medium tasks"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.800 9.600v4.200a3 3 0 0 1-3 3H6.200a3 3 0 0 1-3-3V6.200a3 3 0 0 1 3-3h6.300"/><path d="M6.900 9.300l3 3 7.200-8"/></svg></button>
       <div id="tbTimer"></div>
       <button class="iconBtn" id="ftBtn" title="Floating countdown: a small window that stays on top of all other windows" style="display:none"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11" r="6.500"/><path d="M10 11V7.300M8 2.500h4M10 2.500v2"/></svg></button>
       <button class="iconBtn" id="remBtn" title="Reminders: add one — at its time a sun-yellow square shows, like the ZUG square"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a4.600 4.600 0 0 0-4.600 4.600v3.200L4 13.600h12l-1.400-2.800V7.600A4.600 4.600 0 0 0 10 3zM8.300 16.200a1.800 1.800 0 0 0 3.400 0"/></svg></button>
@@ -1871,7 +1876,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 <script>
 "use strict";
-/* build v352 */
+/* build v353 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -2162,7 +2167,7 @@ function parseRemCommand(input, now) {
       maybe?, off (ms it went to Maybe), next "YYYY-MM-DD" (when Maybe asks again), asked (how often it has asked),
       end? (ms), how? "done" | "amnesty", prio0 (its stars before the amnesty) }]
    "maybe" = nice to have: off the list and out of the totals. Merged item by item in the sync (id). */
-const MED = { soon: 2, day: 120 };   // "due soon" = within 2 days; Small + Medium without a project: at most 2 h a day (the Small + Medium habit, MAILS_RULE3_FROM)
+const MED = { soon: 2, day: 120 };   // "due soon" = within 2 days; Small + Medium: at most 2 h a day (the Small + Medium habit, MAILS_RULE3_FROM)
 const medLast = (t) => t.fin || t.due || "";                                             // the date that really counts in the end
 const medDate = (t, today) => t.due && t.fin && today > t.due ? t.fin : t.due || t.fin || "";   // the date in force
 const medOff = (t) => t.maybe ? t.off || 0 : t.end || 0;                                  // when it left the to-do list
@@ -2784,7 +2789,7 @@ if (IS_BROWSER) (function () {
     if (which === "start") b.startMs = ms; else b.endMs = ms;
     reslotSession(b); commit(); return true;
   }
-  function editSessionCat(id, catId) { const f = findSession(id); if (!f) return; snap(); f.b.catId = catId; commit(); }
+  function editSessionCat(id, catId) { const f = findSession(id); if (!f) return; snap(); if (f.b.catId !== catId) delete f.b.med; f.b.catId = catId; commit(); }
   function deleteSession(id) { const f = findSession(id); if (!f) return; snap(); f.wk.blocks = f.wk.blocks.filter((x) => String(x.id) !== String(id)); commit(); }
   function catOptions(sel) { return state.categories.map((c) => '<option value="' + c.id + '"' + (c.id === sel ? " selected" : "") + ">" + (c.name || "").replace(/</g, "&lt;") + "</option>").join(""); }
   function sessionRowHtml(b) {
@@ -3283,11 +3288,11 @@ if (IS_BROWSER) (function () {
   }
   function startTimerLoop() { if (timerTick) clearInterval(timerTick); timerTick = setInterval(updateTimerDisplay, 1000); }
   function stopTimerLoop() { if (timerTick) clearInterval(timerTick); timerTick = null; }
-  function toggleTimer(catId, area) {   // area (v338): a medium task without a project, but known to be Work / Fruit / Home → its time goes to that sub-task of Medium
+  function toggleTimer(catId, area, med) {   // area (v338): a medium task without a project, but known to be Work / Fruit / Home → its time goes to that sub-task of Medium
     if (state.timer && state.timer.catId === catId) { stopTimer(); return; }
     { const c0 = state.categories.find((x) => x.id === catId); if (planTimeBlocked(c0)) { toast("Timing is off for untracked / Event tasks."); return; } }
     if (state.timer) stopTimer();
-    state.timer = { catId: catId, startMs: Date.now() }; if (area) state.timer.area = area;
+    state.timer = { catId: catId, startMs: Date.now() }; if (area) state.timer.area = area; if (med) state.timer.med = med;   // v353: med = the medium task it was started for (▶ in the list), when the time goes to a project
     saveLocal(); schedulePush(); renderAll(); startTimerLoop();
     const c = state.categories.find((x) => x.id === catId);
     toast("Timing “" + (c ? c.name : "task") + "”…");
@@ -3303,9 +3308,9 @@ if (IS_BROWSER) (function () {
       if (kids.length) {   // one parent block that stores the child breakdown as fractions
         const tot = kids.reduce((s, k) => s + (k.splitPct || 0), 0) || 1, split = {};
         for (const k of kids) split[k.id] = (k.splitPct || 0) / tot;
-        createActualBlock(t.catId, t.startMs, endMs, split);
+        createActualBlock(t.catId, t.startMs, endMs, split, t.med);
         commit(); toast("Logged " + fmtDur(dur) + " → " + (kids.length === 1 ? kids[0].name : kids.length + " sub-tasks"));
-      } else { createActualBlock(t.catId, t.startMs, endMs); commit(); toast("Logged " + fmtDur(dur)); }
+      } else { createActualBlock(t.catId, t.startMs, endMs, null, t.med); commit(); toast("Logged " + fmtDur(dur)); }
     }
     else { saveLocal(); schedulePush(); renderAll(); toast("Too short (under 1 min) — not logged"); }
   }
@@ -3340,24 +3345,24 @@ if (IS_BROWSER) (function () {
     let ms = d.getTime(); if (ms > Date.now()) ms = Date.now();
     state.timer.startMs = ms; saveLocal(); schedulePush(); updateTimerDisplay();
   }
-  function createActualBlock(catId, startMs, endMs, split) {
+  function createActualBlock(catId, startMs, endMs, split, med) {
     const sd = new Date(startMs);
     const midnight = new Date(sd.getFullYear(), sd.getMonth(), sd.getDate() + 1, 0, 0, 0, 0).getTime();
     if (endMs - midnight > 1000) {            // session runs past midnight → log up to midnight, then continue on the next day
-      pushActualBlock(catId, startMs, midnight, split);
-      createActualBlock(catId, midnight, endMs, split);
+      pushActualBlock(catId, startMs, midnight, split, med);
+      createActualBlock(catId, midnight, endMs, split, med);
       return;
     }
-    pushActualBlock(catId, startMs, endMs, split);
+    pushActualBlock(catId, startMs, endMs, split, med);
   }
-  function pushActualBlock(catId, startMs, endMs, split) {
+  function pushActualBlock(catId, startMs, endMs, split, med) {
     const cell = cellForDate(state.anchorMonday, new Date(startMs));
     let wi = cell.weekIdx; if (wi < 0) wi = 0;
     while (state.weeks.length <= wi) state.weeks.push({ id: "w" + Date.now() + state.weeks.length, blocks: [], budgets: {} });
     const dateStr = ymd(dateOfCell(state.anchorMonday, wi, cell.dayIdx));
     const ss = actualSlots(startMs, endMs);
     const blk = { id: state.nextId++, kind: "actual", catId: catId, day: DAYS[cell.dayIdx], date: dateStr, startMs: startMs, endMs: endMs, startSlot: ss.startSlot, lenSlots: ss.lenSlots };
-    if (split && Object.keys(split).length) blk.split = split;
+    if (split && Object.keys(split).length) blk.split = split; if (med) blk.med = med;
     state.weeks[wi].blocks.push(blk);
   }
   function syncActualMs(b) {   // after a tracked block is dragged/resized, recompute its real start/end so reports & Activity update
@@ -3542,14 +3547,14 @@ if (IS_BROWSER) (function () {
       if (scope === "week") { const T = sumOf(S, (c) => trackWeek(c.id)), C = sumOf(S, (c) => used[c.id]), P = sumOf(S, (c) => weekBudget(c, cw)); return { T: T, A: C - T, C: C, P: P, O: P - C }; }
       const T = sumOf(S, (c) => trackedAll[c.id]), C = sumOf(S, (c) => allUsed[c.id]), P = sumOf(S, (c) => allBud[c.id]); return { T: T, A: C - T, C: C, P: P, O: P - C };
     };
-    const dayFam = new Set(famIds(smallCat()).concat(famIds(mediumCat()))), mailCats = sumCats.filter((c) => dayFam.has(c.id));   // v338: Small + Medium (= medium tasks without a project)
+    const dayFam = new Set(famIds(smallCat()).concat(famIds(mediumCat()))), mailCats = sumCats.filter((c) => dayFam.has(c.id));   // v338: Small + Medium; v353: medProjOn adds the medium tasks with a project
     const growthCats = sumCats.filter((c) => /growth/i.test(c.name || ""));
     // Small + Medium & Growth today → top-bar fields (in each task's own colour)
     { const mCat = smallCat() || mailCats[0], gCat = growthCats.find((c) => !c.parent) || growthCats[0];
       const hToday = habitToday(), habitDaySum = (cats) => { const ids = new Set(cats.map((c) => c.id)); let t = 0; for (const w of state.weeks) for (const b of (w.blocks || [])) if (b.kind === "actual" && b.endMs != null && ids.has(b.catId) && habitDayOf(b) === hToday) t += (b.endMs - b.startMs) / 3600000; return t; };
-      const mVal = habitDaySum(mailCats), gVal = habitDaySum(growthCats);   // the habit day: after midnight but before the day's start time it's still yesterday's totals
+      const mVal = habitDaySum(mailCats) + medProjOn(hToday), gVal = habitDaySum(growthCats);   // the habit day: after midnight but before the day's start time it's still yesterday's totals
       const mEl = $("tbMails"), gEl = $("tbGrowth");
-      if (mEl) { mEl.style.color = "#111"; mEl.classList.add("tbLab"); mEl.classList.toggle("over", mVal * 60 >= MED.day + 1); mEl.title = sumName() + ": timed today on Small " + fmtHM(famTimedOn(smallCat(), hToday)) + " + Medium (tasks without a project) " + fmtHM(famTimedOn(mediumCat(), hToday)) + " — at most " + fmtHM(MED.day / 60); mEl.innerHTML = '<span class="tbL">' + esc(sumName()) + '</span><b style="color:' + (mCat ? mCat.color : "#d6336c") + '">' + (todayInWeek ? fmtHM(mVal) : "—") + "</b>"; }
+      if (mEl) { mEl.style.color = "#111"; mEl.classList.toggle("over", mVal * 60 >= MED.day + 1); mEl.title = sumName() + ": timed today on Small " + fmtHM(famTimedOn(smallCat(), hToday)) + " + Medium " + fmtHM(medTimedOn(hToday)) + (medProjOn(hToday) ? " (of it " + fmtHM(medProjOn(hToday)) + " on a project)" : "") + " — at most " + fmtHM(MED.day / 60); mEl.innerHTML = '<b style="color:' + (mCat ? mCat.color : "#d6336c") + '">' + (todayInWeek ? fmtHM(mVal) : "—") + "</b>"; }
       if (gEl) { gEl.style.color = "#111"; gEl.innerHTML = '<b style="color:' + (gCat ? gCat.color : "#5aa2e6") + '">' + (todayInWeek ? fmtHM(gVal) : "—") + "</b>"; } }
     ensureSnapshot();   // keep today's baseline captured (shown in the Reports modal)
 
@@ -4060,7 +4065,7 @@ if (IS_BROWSER) (function () {
       let c = null, lab = "";   // v328: "Fred (Growth)" (as shown now) — or the old way round, "Growth (Fred)"
       if (m && task(m[2])) { c = task(m[2]); lab = m[1].trim(); } else if (m && task(m[1])) { c = task(m[1]); lab = m[2].trim(); } else if (!m) c = task(v);
       if (!c) { toast("No task called \u201c" + (m ? m[2] : v).trim() + "\u201d \u2014 type a task, or \u201cName (Task)\u201d"); return false; }
-      snap(); b.catId = c.id; if (lab) b.label = lab; else delete b.label; commit(); return true;
+      snap(); if (b.catId !== c.id) delete b.med; b.catId = c.id; if (lab) b.label = lab; else delete b.label; commit(); return true;
     }
     let sMin, eMin; const r = parseTimeRange(v);
     if (r && !r.error) { sMin = r.startMin; eMin = r.endMin; }
@@ -4309,7 +4314,7 @@ if (IS_BROWSER) (function () {
     snap();
     if (b.event) { const nm = $("editName").value.trim(); b.name = nm || b.name || "Event"; }
     if (b.split) { const mins = {}; let tot = 0; document.querySelectorAll("#editSplit .splitMin").forEach((inp) => { const v = Math.max(0, +inp.value || 0); mins[inp.dataset.k] = v; tot += v; }); if (tot > 0) { const ns = {}; for (const k in mins) if (mins[k] > 0) ns[k] = mins[k] / tot; b.split = ns; } }
-    else if (!b.event) { const tv = $("editTask").value; if (tv) b.catId = tv; }
+    else if (!b.event) { const tv = $("editTask").value; if (tv) { if (b.catId !== tv) delete b.med; b.catId = tv; } }
     b.day = DAYS[di];
     if (b.kind === "actual") {
       const dateStr = ymd(dateOfCell(state.anchorMonday, state.currentWeek, di));
@@ -7249,7 +7254,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v352";
+  const BUILD = "v353";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7278,8 +7283,9 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   function medTimer(t) {
     const pr = state.categories.find((x) => x.id === t.cat), c = pr && !planTimeBlocked(pr) ? pr : mediumCat(), ar = c === pr ? "" : medArea(t, state.categories);
     if (!c) { toast("Give it a project first — or add a task called “Medium” to the masterplan."); return; }
-    if (state.timer && state.timer.catId === c.id && (state.timer.area || "") === ar) { toast("The timer is already running for “" + c.name + "”."); return; }
-    if (state.timer) stopTimer(); toggleTimer(c.id, ar);
+    const md = c === pr && !medNoProj(t) ? t.id : "";
+    if (state.timer && state.timer.catId === c.id && (state.timer.area || "") === ar && !state.timer.med === !md) { toast("The timer is already running for “" + c.name + "”."); return; }
+    if (state.timer) stopTimer(); toggleTimer(c.id, ar, md);
   }
   function medRowHtml(t, today) {
     const lim = ymd(addDays(parseYMD(today), MED.soon)), col = t.prio ? prio5Bg(t.prio) : "", cats = state.categories;
@@ -7299,13 +7305,13 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       inp("due", t.due ? fmtDeadline(t.due) + (t.fin ? "*" : "") : "", "mdDue" + (gone ? " gone" : t.due ? cl(t.due) : ""), "by …", t.due && t.fin ? (gone ? "Missed — now the final date counts: " : "* Not the last word: the final date is ") + fmtDeadline(t.fin) : "By when you want it done: fri · tom · 12.1. (empty = no date)") +
       inp("fin", t.fin ? fmtDeadline(t.fin) : "", "mdFin" + (gone || (t.fin && !t.due) ? " on" + cl(t.fin) : ""), t.due ? "final …" : "", "Final date (optional): takes over once the first date has passed") + area +
       '<select data-k="cat" title="Project = masterplan task (optional)"><option value="">—</option>' + cs.map((c) => '<option value="' + medEsc(c.id) + '"' + (c.id === t.cat ? " selected" : "") + ">" + medEsc(c.name) + "</option>").join("") + "</select>" +
-      '<span class="mdAct"><button data-a="time" title="Start the timer (on its project; without one on “Medium”)">▶</button><button data-a="maybe" title="Nice to have: off the list, into Maybe">Maybe</button><button data-a="amnesty" title="Decide not to do it: into the amnesty box (counts as dealt with)">🕊</button></span>');
+      '<span class="mdAct"><button data-a="time" title="Start the timer (on its project; without one on “Medium”). Either way the time counts for Small + Medium.">▶</button><button data-a="maybe" title="Nice to have: off the list, into Maybe">Maybe</button><button data-a="amnesty" title="Decide not to do it: into the amnesty box (counts as dealt with)">🕊</button></span>');
   }
   function medNoProj(t) { return !state.categories.some((c) => c.id === t.cat) || famIds(smallCat()).concat(famIds(mediumCat())).indexOf(t.cat) >= 0; }   // no project = its time goes to Medium (also when the project was deleted)
   function renderMed() {
     const btn = $("medBtn"), P = $("medPanel"); if (!btn || !P || MV) return;
     const L = medList(), now = new Date(), today = ymd(now), S = medStats(L, now, state.categories), hT = habitToday();
-    btn.textContent = "☑ " + medHM(S.total); btn.classList.toggle("late", S.past > 0); btn.classList.toggle("on", medShown && !S.past);
+    btn.classList.toggle("late", S.past > 0); btn.classList.toggle("on", medShown && !S.past);
     btn.title = "Medium tasks: " + S.n + " on the list, " + medHM(S.total) + (S.past ? " · " + S.past + " past the date" : "") + (S.ask ? " · " + S.ask + " from Maybe to decide" : "");
     P.style.display = medShown ? "" : "none"; if (!medShown) { P.textContent = ""; return; }
     const act = document.activeElement, holder = act && P.contains(act) ? act : null, key = holder ? { id: (holder.closest(".mdItem") || { dataset: {} }).dataset.id, k: holder.dataset.k || holder.id, v: holder.value, t0: holder._v0, a: holder.selectionStart, b: holder.selectionEnd } : null, sc = P.scrollTop;   // redrawn while a field is open (sync, another field's change): the field keeps its text and cursor
@@ -7313,10 +7319,10 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const V = medFree ? L.filter((t) => medNoProj(t) || t.id === medNew) : L;   // (a task just added with a project stays in view, so its minutes can be typed)
     const draft = $("mdNew") ? $("mdNew").value : "", lim = ymd(addDays(parseYMD(today), MED.soon)), open = medSort(V, today), isSoon = (t) => { const d = medDate(t, today); return !!d && d <= lim; }, soon = open.filter(isSoon), rest = open.filter((t) => !isSoon(t));
     const asks = V.filter((t) => t.maybe && !t.end && t.next && t.next <= today), mb = V.filter((t) => t.maybe && !t.end && asks.indexOf(t) < 0).sort((a, b) => (b.prio || 0) - (a.prio || 0) || (a.created || 0) - (b.created || 0)), done = V.filter((t) => t.end && t.how !== "amnesty").sort((a, b) => b.end - a.end), amn = V.filter((t) => t.end && t.how === "amnesty").sort((a, b) => (b.prio || 0) - (a.prio || 0) || b.end - a.end);
-    const row = (t) => medRowHtml(t, today), sm = famTimedOn(smallCat(), hT), md = famTimedOn(mediumCat(), hT), used = (sm + md) * 60, ars = [["work", "Work"], ["fruit", "Fruit"], ["home", "Home"]].filter((a) => S.area[a[0]]).map((a) => a[1] + " " + medHM(S.area[a[0]])).join(" · ");
+    const row = (t) => medRowHtml(t, today), sm = famTimedOn(smallCat(), hT), md = medTimedOn(hT), mp = medProjOn(hT), used = (sm + md) * 60, ars = [["work", "Work"], ["fruit", "Fruit"], ["home", "Home"]].filter((a) => S.area[a[0]]).map((a) => a[1] + " " + medHM(S.area[a[0]])).join(" · ");
     const free = medSort(L, today).filter(medNoProj);
     let h = '<div class="mdHd"><h2>Medium tasks</h2><span class="mdTot">' + medHM(S.total) + '</span><span class="mdMuted">' + S.n + " task" + (S.n === 1 ? "" : "s") + (S.noMin ? " · " + S.noMin + " without minutes" : "") + (ars ? " · " + ars : "") + "</span>" + (S.past ? '<span class="mdLate">' + S.past + " past the date</span>" : "") + '<button class="mdFree' + (medFree ? " on" : "") + '" data-a="free" aria-pressed="' + medFree + '" title="' + (medFree ? "Show all tasks again" : "Show only the tasks without a project (also if they are Work, Fruit or Home)") + '">Without a project: ' + free.length + " · " + medHM(free.reduce((x, t) => x + (t.min || 0), 0)) + (medFree ? " ✕" : "") + "</button>" + '<button class="mdX" data-a="close" title="Close (Esc)">×</button></div>';
-    h += '<div class="mdWeek"><b>' + esc(sumName()) + ': ' + medHM(used) + " of " + medHM(MED.day) + '</b> <span class="mdMuted">— Small ' + fmtHM(sm) + " + Medium without a project " + fmtHM(md) + (S.done || S.monday ? " · this week dealt with " + medHM(S.done) + (S.monday ? " (Monday's total: " + medHM(S.monday) + ")" : "") : "") + '</span><div class="mdBar' + (used >= MED.day + 1 ? " over" : "") + '"><i style="width:' + Math.min(100, Math.round(100 * used / MED.day)) + '%"></i></div></div>';
+    h += '<div class="mdWeek"><b>' + esc(sumName()) + ': ' + medHM(used) + " of " + medHM(MED.day) + '</b> <span class="mdMuted">— Small ' + fmtHM(sm) + " + Medium " + fmtHM(md) + (mp ? " (of it " + fmtHM(mp) + " on a project)" : "") + (S.done || S.monday ? " · this week dealt with " + medHM(S.done) + (S.monday ? " (Monday's total: " + medHM(S.monday) + ")" : "") : "") + '</span><div class="mdBar' + (used >= MED.day + 1 ? " over" : "") + '"><i style="width:' + Math.min(100, Math.round(100 * used / MED.day)) + '%"></i></div></div>';
     { const sh = smHab(hT); if (sh) h += '<div class="mdSm">' + smState(sh, hT).L.slice(0, 4).map((x) => '<span class="' + (x.ok ? "ok" : "") + '">' + (x.ok ? "✓ " : "○ ") + medEsc(x.t) + (x.ok && x.at ? " " + x.at : "") + "</span>").join("") + "</div>"; }
     h += gmHtml(hT);
     h += '<input id="mdNew" placeholder="New task …  e.g. Reply to the dean 30 fri *** #ethics" autocomplete="off"><div class="mdHint">Name, then in any order: minutes <code>30</code> <code>1h30</code> · by when <code>fri</code> <code>12.1.</code> (two dates: the later one is final) · importance <code>*</code>–<code>****</code> · project <code>#ethics</code> or <code>#work</code> <code>#fruit</code> <code>#home</code> · <code>maybe</code>. In the scheduler: <code>med …</code></div>';
@@ -7382,7 +7388,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     o.push("TOTAL | " + hm(goals(W)) + " | " + hm(planSum(G)) + " | " + hm(sum(T)), "Events without a task: " + hm(G.ev), "", "DAY BY DAY", "Day | gridded | timed | Small + Medium | first start – last stop");
     for (let i = 0; i < 7; i++) {
       const ds = days[i], a = W.blocks.filter((b) => b.kind === "actual" && b.date === ds && b.endMs != null), t = (rep.days[ds] || {}).total || 0; if (i === 6 && !t) continue;
-      o.push(dm(ds) + " | " + (i < 6 ? hm(G.d[i]) : "–") + " | " + hm(t) + " | " + hm(mailsTimedOn(ds) + famTimedOn(mediumCat(), ds)) + " | " + (a.length ? clock(Math.min(...a.map((b) => b.startMs))) + " – " + clock(Math.max(...a.map((b) => b.endMs))) : "–"));
+      o.push(dm(ds) + " | " + (i < 6 ? hm(G.d[i]) : "–") + " | " + hm(t) + " | " + hm(smTimedOn(ds)) + " | " + (a.length ? clock(Math.min(...a.map((b) => b.startMs))) + " – " + clock(Math.max(...a.map((b) => b.endMs))) : "–"));
     }
     const s = computeWeekStats(wi), mark = { ach: "yes", miss: "no", na: "UT" };
     o.push("", "HABITS Mon–Sat, plus Sunday where it can be missed: " + s.miss + " missed, Joker " + fmtJoker(s.joker) + " (UT = doesn't count, · = blank)");
@@ -7670,7 +7676,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     return smPut(day, c);
   }
   function smState(h, day) {
-    const r = (state.smDay || {})[day] || {}, min = (mailsTimedOn(day) + famTimedOn(mediumCat(), day)) * 60, over = min >= MED.day + 1, old = (k) => r[k + "Old"] === "-" || !!r[k + "Done"], s = !!r.sOk && old("s"), m = !!r.mOk && old("m");
+    const r = (state.smDay || {})[day] || {}, min = smTimedOn(day) * 60, over = min >= MED.day + 1, old = (k) => r[k + "Old"] === "-" || !!r[k + "Done"], s = !!r.sOk && old("s"), m = !!r.mOk && old("m");
     const past = day < habitToday(), st = over ? "miss" : s && m ? "ach" : past && r.mOld && !m ? "miss" : null;   // Small may have been finished where Plapp didn't see it, so that part alone never turns a day red
     const mt = r.mOld && r.mOld !== "-" ? (state.medium || []).find((t) => t.id === r.mOld) : null, no = past ? "not seen" : "not yet";
     const L = [["Small: at most " + h.sm.small + " open", !!r.sOk, r.sOk], ["oldest email" + (r.sAt ? " (" + fmtDeadline(ymd(new Date(r.sAt))) + ")" : "") + " done", old("s"), r.sDone], ["Medium: at most " + h.sm.medium + " open", !!r.mOk, r.mOk], ["oldest" + (mt ? " (“" + mt.name + "”)" : "") + " done", old("m"), r.mDone], [fmtHM(min / 60) + " of at most " + fmtHM(MED.day / 60) + " timed", !over, ""]];
@@ -7720,6 +7726,14 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     for (const wk of state.weeks) for (const b of (wk.blocks || [])) { if (b.kind === "actual" && ids.has(b.catId) && b.endMs != null && habitDayOf(b) === date) s += (b.endMs - b.startMs) / 3600000; }
     return s;
   }
+  /* v353 (owner, 31 Dec 2026): Small + Medium also counts medium tasks with a project. Their time is on the project; what tells it apart is the mark b.med, set when the
+     timer was started with ▶ in the list of medium tasks. Blocks from before have no mark, so past days stay as they were. */
+  function medProjOn(date) {
+    const own = new Set(famIds(smallCat()).concat(famIds(mediumCat()))); let s = 0;
+    for (const wk of state.weeks) for (const b of (wk.blocks || [])) if (b.med && b.kind === "actual" && !own.has(b.catId) && b.endMs != null && habitDayOf(b) === date) s += (b.endMs - b.startMs) / 3600000;
+    return s;
+  }
+  const medTimedOn = (date) => famTimedOn(mediumCat(), date) + medProjOn(date), smTimedOn = (date) => mailsTimedOn(date) + medTimedOn(date);
   function mailsTimedOn(date) { return famTimedOn(smallCat(), date); }   // "Small" + its children (hsmall, wsmall, fsmall …)
   function growthTimedFirstHour(date, h) {   // the first-hour habit: is the FIRST full hour of the day entirely "Growth" (task or child)? → 'ok' | 'fail' | 'pending'
     const g = (state.categories || []).find((c) => (c.name || "").trim().toLowerCase() === firstTask(h).toLowerCase());
@@ -7755,7 +7769,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       desc: h.desc || "",
     };
     if (k === "mails" && d >= MAILS_RULE3_FROM) return {
-      rule: "Built-in: missed when more than " + fmtHM(MED.day / 60) + " is timed that day on Small + Medium together (Medium = medium tasks without a project), or when a medium task, with or without a project, is past its date (the final date, if it has one); otherwise achieved once the Gmail inbox was seen at zero that day, else blank — you click achieved. A day can start up to 05:00 (tap its letter above the streak grid): sessions before that count for the day before.",
+      rule: "Built-in: missed when more than " + fmtHM(MED.day / 60) + " is timed that day on Small + Medium together (a medium task with a project counts if its timer was started with ▶ in the list of medium tasks), or when a medium task, with or without a project, is past its date (the final date, if it has one); otherwise achieved once the Gmail inbox was seen at zero that day, else blank — you click achieved. A day can start up to 05:00 (tap its letter above the streak grid): sessions before that count for the day before.",
       desc: "Turns red by itself once Small + Medium take more than " + fmtHM(MED.day / 60) + " in a day, or while a medium task is past its (final) date. Otherwise it turns achieved by itself once Plapp has seen your Gmail inbox at zero that day (☑ → Gmail; checked every 3 minutes while Plapp is open on the computer). Without the Gmail link, or if the zero was missed, it stays blank and you mark it yourself. A manual mark always wins.",
     };
     if (k === "mails") {
@@ -7873,7 +7887,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       if (raw === "miss") return "miss";
       if (raw === "ach") return "ach";
       if (h.sm && date >= h.sm.from) return date > habitToday() ? null : smState(h, date).st;   // v351
-      if (date >= MAILS_RULE3_FROM) return (mailsTimedOn(date) + famTimedOn(mediumCat(), date)) * 60 >= MED.day + 1 || (date <= habitToday() && medLateOn(state.medium, date, habitToday())) ? "miss" : (state.inbox0 || {})[date] ? "ach" : null;   // v338; v339: the inbox was at zero that day (seen by the Gmail bridge) → achieved
+      if (date >= MAILS_RULE3_FROM) return smTimedOn(date) * 60 >= MED.day + 1 || (date <= habitToday() && medLateOn(state.medium, date, habitToday())) ? "miss" : (state.inbox0 || {})[date] ? "ach" : null;   // v338; v339: the inbox was at zero that day (seen by the Gmail bridge) → achieved
       const min = mailsTimedOn(date) * 60;
       const over = date < MAILS_RULE2_FROM ? min > 60 : min >= 91;   // before 19 Oct 2026: more than 60 min (kept for past days so history/scores don't change) · from then on: 91 min or more
       return over ? "miss" : null;   // over the limit → auto-missed; within it → blank, and you click achieved yourself (the two daily emails)
