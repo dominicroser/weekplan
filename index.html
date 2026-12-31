@@ -903,11 +903,16 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .dlEmpty, .stEmpty { color: var(--ink3); font-size: 11.5px; font-style: italic; }
 /* Streak grid */
 .stWeek { margin-bottom: 8px; }
-.stGrid th.stScoreCell { text-align: left; font-weight: 800; white-space: nowrap; }   /* joker score sits in the top-left header cell, same size as M/T/W… */
-.stGrid th.stScoreCell.ok { color: #1f9d55; }
-.stGrid th.stScoreCell.bad { color: #d64545; }
+.stScoreCell { text-align: left; font-weight: 800; white-space: nowrap; }   /* joker score sits in the top-left header cell, same size as M/T/W… */
+.stScoreCell.ok { color: #1f9d55; }
+.stScoreCell.bad { color: #d64545; }
 .stRun { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 0; font: 400 11px/1.3 'Inter', sans-serif; color: var(--ink2); } .stRun b { font-weight: 700; color: var(--ink); }
 .stRun .wrDots { display: flex; gap: 3px; flex: none; } .stRun i { width: 8px; height: 8px; border-radius: 50%; background: #e58a78; } .stRun i.ok { background: #3f9d6b; }
+.stTools { display: flex; align-items: center; gap: 1px; } .stT { border: 0; background: transparent; color: var(--ink2); font: 600 10px/1 'Inter', sans-serif; height: 17px; min-width: 16px; padding: 0 2px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; } .stT:hover { background: var(--panel2); color: var(--ink); } .stT svg { width: 10px; height: 10px; } .stT.has { color: var(--accent); }
+.stTools .stT:first-child { margin-left: -4px; }
+.stFoot { display: flex; align-items: center; gap: 9px; margin: 7px 0 4px; font: 600 11px/1 'Inter', sans-serif; font-variant-numeric: tabular-nums; color: var(--ink2); } .stFoot > span { flex: none; white-space: nowrap; }
+.stFoot .wrDots { flex: 1 1 0; min-width: 0; display: grid; gap: 3px; justify-content: start; cursor: pointer; } .stFoot i { width: 7px; height: 7px; box-sizing: border-box; border-radius: 50%; background: #e58a78; } .stFoot i.ok { background: #3f9d6b; } .stFoot i.na { background: #c9ced6; } .stFoot i.fut { background: transparent; border: 1px solid #c9ced6; } .stFoot i.cur { background: transparent; border: 1.5px solid #59616e; }
+.stWks, .stStreak { cursor: pointer; } .stStreak { border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; color: var(--ink); font-weight: 700; } .stStreak .cup { font-size: 10px; }
 .stRun.wrPhone { justify-content: center; flex-wrap: wrap; font-size: 14px; margin: 4px 0 8px; }
 body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b { color: var(--nInk); }
 .stBtnRow { display: flex; align-items: stretch; gap: 5px; margin: 4px 0 8px; }
@@ -1299,8 +1304,8 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
   body:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNmAvg { color: #b4b9c0; }   /* … the averages behind them grey (v332: a touch lighter, was #9aa0a8) */
   body:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNmAvg.gaps { color: #3dff6e; }   /* v335: … bright green while blank past days are left out */
   body:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNmAvg .ahead { color: #ff4db8; }   /* v334: … bright pink while coming days are included */
-  body:not(.mv) :is(#rightBar, #pairPanel) .stGrid th.stScoreCell.ok { color: #5fe08f; }
-  body:not(.mv) :is(#rightBar, #pairPanel) .stGrid th.stScoreCell.bad { color: #ff8a80; }
+  body:not(.mv) :is(#rightBar, #pairPanel) .stScoreCell.ok { color: #5fe08f; }
+  body:not(.mv) :is(#rightBar, #pairPanel) .stScoreCell.bad { color: #ff8a80; }
   body:not(.mv) :is(#rightBar, #pairPanel) .stGrid th.stDayH.cut { color: #f0a54a; }
   /* deadlines keep their orange / yellow rows with dark text */
   body:not(.mv) :is(#rightBar, #pairPanel) .dlTable { --ink: #1f2328; --ink2: #5b626b; --ink3: #8b919a; --line: rgba(0,0,0,0.12); color: #1f2328; outline-color: rgba(255,255,255,0.3); }
@@ -1398,7 +1403,7 @@ body.look:not(.mv) #sgPanel .sgWrap { box-shadow: 0 0 0 1px var(--nHair); }
 body.look:not(.mv) #rightBar .nsHd { color: var(--nInk2); } body.look:not(.mv) #rightBar .nsHd.on { color: var(--nInk); }
 body.look:not(.mv) #rightBar #noteDock > #noteTools2 { --panel: var(--nBg); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --line: var(--nLine); }
 body.look:not(.mv) #pairPanel .stGrid .stNm { color: var(--nInk); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg { color: var(--nInk3); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg.gaps { color: var(--nGreen); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg .ahead { color: #c81e78; }
-body.look:not(.mv) #pairPanel .stGrid th.stScoreCell.ok { color: var(--nGreen); } body.look:not(.mv) #pairPanel .stGrid th.stScoreCell.bad { color: var(--nRed); }
+body.look:not(.mv) #pairPanel .stScoreCell.ok { color: var(--nGreen); } body.look:not(.mv) #pairPanel .stScoreCell.bad { color: var(--nRed); }
 body.look:not(.mv) :is(#rightBar, #pairPanel) .stGrid :is(.stNm) { color: var(--nInk); }
 /* ── 6. hours table ── */
 body.look:not(.mv) #rightBar #sgPanel { --ink: var(--nInk); --ink2: var(--nInk2); --ink3: var(--nInk3); --line: var(--nLine); --panel2: var(--nHair); }
@@ -8976,20 +8981,48 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
         grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
       });
     });
-    let raf = 0; const again = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; layoutChrome(); }); };
+    let raf = 0; const again = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; layoutChrome(); fitWeekDots($("streakBody")); }); };
     window.addEventListener("resize", again);
     if (window.ResizeObserver) { const ro = new ResizeObserver(again); ro.observe($("gridScroll")); ro.observe($("gridWrap")); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
     layoutChrome();
   }
 
+  /* v352 (owner, 31 Dec 2026): the tools sit small in the top left corner; under the table one row: missed / Joker, a dot per week of the masterplan, missed / finished weeks, the streak in a box. */
+  function stToolsHtml(note) {
+    return '<span class="stTools"><button class="stT stNext" title="' + (ui.streakNext ? "Hide" : "Show") + ' next week" aria-label="Next week" aria-expanded="' + !!ui.streakNext + '"><svg viewBox="0 0 10 10"' + (ui.streakNext ? ' style="transform:rotate(90deg)"' : "") + '><path d="M3 1.2 8 5 3 8.8Z" fill="currentColor"/></svg></button>' +
+      '<button class="stT stAll" title="All weeks in one table — and as a spreadsheet">all</button>' +
+      '<button class="stT stNoteBtn' + (note ? " has" : "") + '" title="Note for this week" aria-label="Note for this week"><svg viewBox="0 0 12 12"><path d="M1.6 10.4 2.2 7.9 8.4 1.7a.9.9 0 0 1 1.3 0l.6.6a.9.9 0 0 1 0 1.3L4.1 9.8Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button>' +
+      '<button class="stT stCfg" title="Habits & streaks: notes, rules, past weeks, bulk" aria-label="Habits and streaks">🔥</button></span>';
+  }
+  function planWeeksRun(weekIdx) {   // the weeks of the masterplan that holds this week (none: from the end of the last one on)
+    habitAchCounts(); const mon = ymd(dateOfCell(state.anchorMonday, weekIdx, 0)), now = ymd(mondayOf(new Date())), plus = (d, n) => ymd(addDays(parseYMD(d), n)), mps = state.masterplans || [];
+    let m = mps.find((x) => x.from <= mon && mon <= x.to), from, to;
+    if (m) { from = m.from; to = m.to; }
+    else { const e = mps.map((x) => x.to).filter((x) => x < mon).sort().pop(), nx = mps.map((x) => x.from).filter((x) => x > mon).sort()[0]; from = e ? plus(e, 7) : mon; to = nx ? plus(nx, -7) : mon > now ? mon : now; }
+    if (state.trackerStart) { const t = ymd(mondayOf(parseYMD(state.trackerStart))); if (from < t) from = t; }
+    const by = {}; achMemo.wk.forEach((w) => (by[w.mon] = w)); const W = [];
+    for (let d = from; d <= to && W.length < 80; d = plus(d, 7)) W.push({ mon: d, w: by[d], cur: d === now, fut: d > now });
+    let run = 0, old = 0; for (const w of achMemo.wk) { if (w.mon > to) break; if (w.ok) run++; else { if (w.mon >= from) old = Math.max(old, run); run = 0; } }
+    const L = W.filter((x) => x.w); return { W, n: L.length, miss: L.filter((x) => !x.w.ok).length, run, record: run >= 3 && run > old, plan: !!m };
+  }
+  function stFootHtml(weekIdx, score) {
+    const r = planWeeksRun(weekIdx), of = r.plan ? " of this masterplan" : " since the last masterplan";
+    return '<div class="stFoot">' + score + '<span class="wrDots">' + r.W.map((x) => '<i class="' + (x.w ? (x.w.ok ? "ok" : "bad") : x.cur ? "cur" : x.fut ? "fut" : "na") + '" title="Week of ' + esc(fmtDeadline(x.mon)) + ": " + (x.w ? (x.w.ok ? "achieved" : "missed") + ", " + x.w.miss + " / " + fmtJoker(x.w.joker) : x.cur ? "this week, counts from Monday" : x.fut ? "to come" : "untracked") + '"></i>').join("") + "</span>" +
+      '<span class="stWks" title="Missed weeks / finished weeks' + of + '">' + r.miss + " / " + r.n + "</span>" +
+      '<span class="stStreak" title="Weeks achieved in a row' + (r.record ? ": the longest streak" + of : "") + '">' + r.run + (r.record ? ' <span class="cup">🏆</span>' : "") + "</span></div>";
+  }
+  function fitWeekDots(host) {   // the dots on as few lines as fit, the lines equally long
+    host.querySelectorAll(".stFoot .wrDots").forEach((x) => { x.style.maxWidth = ""; const n = x.children.length, max = Math.max(4, Math.floor((x.clientWidth + 3) / 10)), rows = Math.ceil(n / max); x.style.gridTemplateColumns = "repeat(" + Math.max(1, Math.ceil(n / Math.max(1, rows))) + ", 7px)"; x.style.maxWidth = Math.ceil(n / Math.max(1, rows)) * 10 - 3 + "px"; });
+  }
   function streakWeekHtml(weekIdx, main) {
     const s = computeWeekStats(weekIdx), today = ymd(new Date());
     const dayLbls = ["M", "T", "W", "T", "F", "S"];
     const mon = ymd(dateOfCell(state.anchorMonday, weekIdx, 0)), ver = versionForWeek(weekIdx), note = (state.weekNotes || {})[mon];
+    const score = '<span class="stScoreCell ' + (s.achieved ? "ok" : "bad") + '" title="Missed cells / Joker of this week">' + s.miss + " / " + fmtJoker(s.joker) + "</span>";
     let h = '<div class="stWeek">';
     if (note) h += '<div class="stNoteTxt">' + esc(note) + "</div>";
-    h += '<table class="stGrid"><thead><tr><th class="stNameH stScoreCell ' + (s.achieved ? "ok" : "bad") + '" title="missed cells / Joker (used / available)">' + s.miss + " / " + fmtJoker(s.joker) + '</th>';
+    h += '<table class="stGrid"><thead><tr><th class="stNameH">' + (main ? stToolsHtml(note) : score) + '</th>';
     for (let i = 0; i < 6; i++) { const ds = s.dates[i], cut = dayStartMin(ds); h += '<th class="stDayH' + (cut ? " cut" : "") + '" data-ds="' + ds + '" title="' + esc(fmtDeadline(ds)) + " — the day starts at " + (cut ? fmtDayStart(cut) : "midnight") + ' (for the habits). Tap to change.">' + dayLbls[i] + (cut ? "<sup>" + fmtDayStart(cut) + "</sup>" : "") + "</th>"; }
     // v264: the 7th column; v351 (owner): a day like the others — untracked (grey) where a habit has no Sunday; the green pill for H3 minutes and H8 hours
     const sun = ymd(addDays(parseYMD(s.dates[0]), 6)), sunOk = sunOpen(sun);
@@ -9021,33 +9054,24 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       h += "</tr>";
     }
     const step = ((state.eow || {})[ymd(addDays(parseYMD(mon), -7))] || {}).step;   // v340: the step agreed at the end of the week before
-    return h + "</tbody></table>" + (main ? weekRunHtml("stRun") : "") + (step ? '<div class="stStep" data-wi="' + weekIdx + '" title="The step for this week, from the end-of-week reflection">' + esc(step) + "</div>" : "") + "</div>";
+    return h + "</tbody></table>" + (main ? stFootHtml(weekIdx, score) : "") + (step ? '<div class="stStep" data-wi="' + weekIdx + '" title="The step for this week, from the end-of-week reflection">' + esc(step) + "</div>" : "") + "</div>";
   }
   function renderStreak() {
     const host = $("streakBody"); if (!host) return;
     if (!(state.habits || []).length) { host.innerHTML = '<div class="stEmpty">No habits yet — click the ⚙ to add some.</div>'; return; }
     const curMon = ymd(dateOfCell(state.anchorMonday, state.currentWeek, 0)), curNote = (state.weekNotes || {})[curMon] || "";
     let h = streakWeekHtml(state.currentWeek, true);
-    // button row sits between the present week and the next week (so "Nxt Wk" stays put when toggled)
-    h += '<div class="stBtnRow">' +
-      '<button class="stBtn stCfg" title="Manage habits & history">🔥</button>' +
-      '<button class="stBtn stNext' + (ui.streakNext ? " on" : "") + '" title="Show / hide next week">Next</button>' +
-      '<button class="stBtn stBulk" title="Bulk-mark a range of days (holiday, illness…)">Bulk</button>' +
-      '<button class="stBtn stNoteBtn' + (curNote ? " has" : "") + '" title="Note for this week">🖉</button>' +
-      '<button class="stBtn stAll" title="All weeks in one table — and as a spreadsheet">All</button>' +
-      "</div>";
     if (ui.streakNext) h += streakWeekHtml(state.currentWeek + 1);
     host.innerHTML = h;
-    fitStreakNames(host);
-    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if (host.isConnected) fitStreakNames(host); });
+    fitStreakNames(host); fitWeekDots(host);
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if (host.isConnected) { fitStreakNames(host); fitWeekDots(host); } });
     host.querySelectorAll(".stCell").forEach((c) => c.addEventListener("click", () => habitCellClick(c)));
     host.querySelectorAll(".stDayH").forEach((th) => th.addEventListener("click", () => editDayStart(th.dataset.ds)));
     host.querySelectorAll(".stStep").forEach((x) => x.addEventListener("click", () => openEow(+x.dataset.wi)));
-    const br = host.querySelector(".stBtnRow");
+    const br = host.querySelector(".stTools"), ft = host.querySelector(".stFoot"); if (ft) ft.querySelectorAll(".wrDots, .stWks, .stStreak").forEach((x) => x.addEventListener("click", () => openHabits("@weeks")));
     br.querySelector(".stCfg").addEventListener("click", () => openHabits());
     host.querySelectorAll("td.stName").forEach((x) => x.addEventListener("click", () => openHabits(x.dataset.hb)));   // v352: a name opens its notes
     br.querySelector(".stNext").addEventListener("click", () => { ui.streakNext = !ui.streakNext; saveUI(); renderStreak(); });
-    br.querySelector(".stBulk").addEventListener("click", openBulk);
     br.querySelector(".stAll").addEventListener("click", openAllWeeks);
     br.querySelector(".stNoteBtn").addEventListener("click", () => {
       const cur = (state.weekNotes || {})[curMon] || "";
@@ -9254,7 +9278,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const list = state.habits || [], ach = habitAchCounts(); let hb = list.find((x) => x.id === hbSel); if (!hb && hbSel[0] !== "@") hbSel = "@general";
     const item = (s, t, v, c) => '<button data-s="' + esc(s) + '" class="' + (c || "") + (s === hbSel ? " sel" : "") + '"' + (s === hbSel ? ' aria-current="page"' : "") + "><span>" + esc(t) + "</span>" + (v ? '<span class="v">' + esc(v) + "</span>" : "") + "</button>", sec = (t) => '<div class="hbSec">' + t + "</div>";
     const y = nav.scrollTop, av = (h) => { const a = habitNameAvg(h, h.type || "binary", ach); return a ? a.txt : ""; }, arch = list.filter((h) => h.archived);
-    nav.innerHTML = sec("Notes") + Object.keys(HB_NOTES).map((k) => item("@" + k, HB_NOTES[k])).join("") + sec("Habits") + list.filter((h) => !h.archived).map((h) => item(h.id, h.name, av(h))).join("") + '<button id="hbAdd" class="add">+ Add habit</button>' + (arch.length ? sec("Archived") + arch.map((h) => item(h.id, h.name, "", "arch")).join("") : "") + sec("Tracker") + item("@weeks", "Past weeks") + item("@log", "Rule changes") + item("@setup", "Settings & help");
+    nav.innerHTML = sec("Notes") + Object.keys(HB_NOTES).map((k) => item("@" + k, HB_NOTES[k])).join("") + sec("Habits") + list.filter((h) => !h.archived).map((h) => item(h.id, h.name, av(h))).join("") + '<button id="hbAdd" class="add">+ Add habit</button>' + (arch.length ? sec("Archived") + arch.map((h) => item(h.id, h.name, "", "arch")).join("") : "") + sec("Tracker") + item("@weeks", "Past weeks") + item("@log", "Rule changes") + item("@setup", "Settings & help") + '<button id="hbBulk" title="Mark a range of days at once (holiday, illness …)">Bulk-mark days …</button>';
     nav.scrollTop = y;
     for (const [k, id] of [["@weeks", "hbPaneWeeks"], ["@log", "hbPaneLog"], ["@setup", "hbPaneSetup"]]) $(id).style.display = hbSel === k ? "" : "none";
     host.style.display = /^@(weeks|log|setup)$/.test(hbSel) ? "none" : "";
@@ -9426,7 +9450,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   function fitStreakNames(host) {   // the name column as wide as the longest name + average (all tables of the side bar alike, so they line up)
     let w = 0;
     host.querySelectorAll(".stGrid .stNmW").forEach((x) => { const nm = x.querySelector(".stNm"), av = x.querySelector(".stNmAvg"); w = Math.max(w, (nm ? nm.scrollWidth : 0) + (av ? av.offsetWidth + 3 : 0)); });
-    const tw = (host.querySelector(".stGrid") || host).clientWidth || 0, px = Math.max(54, Math.min(Math.ceil(w) + 6, tw ? Math.round(tw * 0.45) : 120));
+    const tw = (host.querySelector(".stGrid") || host).clientWidth || 0, px = Math.max(host.querySelector(".stTools") ? 74 : 54, Math.min(Math.ceil(w) + 6, tw ? Math.round(tw * 0.45) : 120));
     host.querySelectorAll(".stGrid th.stNameH").forEach((th) => { th.style.width = px + "px"; });
   }
   function allWeeksModel() {
@@ -9762,7 +9786,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     commit(); renderHistory && renderHistory(); bulkDlg.close(); toast("Updated " + n + " cell" + (n === 1 ? "" : "s") + ".");
   });
   $("hbStart").addEventListener("change", (e) => { const v = e.target.value; if ((v || "") === (state.trackerStart || "")) return; snap(); if (v) state.trackerStart = v; else delete state.trackerStart; commit(); renderHabitsTable(); });   // v264
-  $("hbNav").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.id !== "hbAdd") { hbSel = b.dataset.s; hbFold = false; renderHabitsTable(); if (hbSel === "@weeks") renderHistory(); $("hbMain").scrollTop = 0; return; } if (!Array.isArray(state.habits)) state.habits = []; snap(); state.habits.push({ id: "hb" + Date.now(), name: "New habit", type: "binary", rule: "", desc: "", since: ymd(mondayOf(new Date())), entries: {} }); hbSel = state.habits[state.habits.length - 1].id; hbFold = true; commitDefs(); renderHabitsTable(); renderHistory(); });
+  $("hbNav").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.id === "hbBulk") { if (hbEd) hbEd.done(true); openBulk(); return; } if (b.id !== "hbAdd") { hbSel = b.dataset.s; hbFold = false; renderHabitsTable(); if (hbSel === "@weeks") renderHistory(); $("hbMain").scrollTop = 0; return; } if (!Array.isArray(state.habits)) state.habits = []; snap(); state.habits.push({ id: "hb" + Date.now(), name: "New habit", type: "binary", rule: "", desc: "", since: ymd(mondayOf(new Date())), entries: {} }); hbSel = state.habits[state.habits.length - 1].id; hbFold = true; commitDefs(); renderHabitsTable(); renderHistory(); });
   $("hbCsv").addEventListener("click", exportHabitsCSV);
   $("hbClose").addEventListener("click", () => habitsDlg.close());
   $("hbNav").addEventListener("mousedown", (e) => { if (hbEd) e.preventDefault(); });   // the click itself saves the note (a redraw on blur would swallow it)
