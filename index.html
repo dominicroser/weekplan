@@ -906,6 +906,10 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .stGrid th.stScoreCell { text-align: left; font-weight: 800; white-space: nowrap; }   /* joker score sits in the top-left header cell, same size as M/T/W… */
 .stGrid th.stScoreCell.ok { color: #1f9d55; }
 .stGrid th.stScoreCell.bad { color: #d64545; }
+.stRun { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 0; font: 400 11px/1.3 'Inter', sans-serif; color: var(--ink2); } .stRun b { font-weight: 700; color: var(--ink); }
+.stRun .wrDots { display: flex; gap: 3px; flex: none; } .stRun i { width: 8px; height: 8px; border-radius: 50%; background: #e58a78; } .stRun i.ok { background: #3f9d6b; }
+.stRun.wrPhone { justify-content: center; flex-wrap: wrap; font-size: 14px; margin: 4px 0 8px; }
+body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b { color: var(--nInk); }
 .stBtnRow { display: flex; align-items: stretch; gap: 5px; margin: 4px 0 8px; }
 .stBtn { flex: 1; min-width: 0; height: 22px; border: 1px solid var(--line); background: var(--panel); color: var(--ink2); border-radius: 6px; font-size: 11px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
 .stBtn:hover { background: var(--panel2); }
@@ -924,7 +928,6 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .stGrid .stNmW { display: flex; gap: 3px; min-width: 0; white-space: nowrap; }
 .stGrid .stNm { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .stGrid .stNmAvg { flex: none; font-weight: 400; }
-.stGrid .stSunMiss { flex: none; font-weight: 700; color: #f2795f; }   /* v349: "+1" = the Sunday before was missed */
 .stDays { display: flex; gap: 2px; margin-top: 3px; } .stDays button { width: 18px; height: 18px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel2); color: var(--ink3); font: 600 10px Inter, sans-serif; cursor: pointer; } .stDays button.on { background: #fff2ab; color: #6b5500; }
 .stGrid .stNmAvg.gaps, .awTbl tfoot td.gaps { color: #0a9a3c; }   /* v335 (owner): bright green while blank days in the past are left out … */
 .stGrid .stNmAvg .ahead, .awTbl tfoot .ahead { color: #e60d84; }   /* v334 (owner): … bright pink while the average includes values entered for coming days (both: pink number in green brackets) */
@@ -938,15 +941,14 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .stCell.utk .utv, .awCell.utk .utv { color: #fff; font-weight: 800; }
 .stCell.utk.todo::after, .awCell.utk.todo::after { content: ""; position: absolute; top: 2px; right: 2px; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
 .stGrid th.stSunH { color: var(--ink3); cursor: default; }
-.stGrid td.stSunTd { padding-left: 3px; }   /* the 7th column (Sunday / + / averages) sits a little apart from Mon–Sat */
 .stCell.stPlus { background: #f3f4f6; color: #8a8f99; font-size: 11px; font-weight: 700; border: 1px dashed #c9ccd3; }
 .stCell.stPlus:hover { background: #e8eaee; color: var(--ink); }
-.stCell.stEntry { background: #d3efc6; border: 1px solid #93c486; color: var(--ink); font-size: 8.5px; font-weight: 600; cursor: text; }   /* v266: the box you type H3 minutes into (v325: light green, was white) */
-.stCell.stEntry:hover { border-color: #5f9a52; }
+/* v351 (owner): S is a normal seventh day; a habit whose amounts go into + (H3 minutes, H8 hours) has a round green pill there, unlike any day cell in colour and shape */
+.stCell.stEntry, body.look .stCell.stEntry { background: #dff3e6; border: 1.5px solid #3f9d6b; border-radius: 999px; color: #1f7a4b; font-size: 11px; font-weight: 700; line-height: 1; cursor: text; }
+.stCell.stEntry:hover, body.look .stCell.stEntry:hover { background: #c9ead5; }
+.stCell.stEntry .stCellIn { border: 0; border-radius: 999px; background: transparent; }
 .stCell.stSunNum { cursor: text; color: #3d434b; font-size: 8.5px; }   /* v325: a Number habit's Sunday (H1) — the look of the Sunday cell above / below it (H4) before it is tapped */
-.stCell.stEntry.future { opacity: 1; }
-.stCell.stSunOff { background: repeating-linear-gradient(135deg, #f1f2f5 0 3px, #fff 3px 6px); cursor: default; }
-.mvPlus { margin-left: 8px; height: 46px; padding: 0 12px; border-radius: 9px; border: 1px dashed #93c486; background: #d3efc6; color: var(--ink2); font: 600 15px/1 'Inter', sans-serif; flex-shrink: 0; }
+.mvPlus, body.look.mv .mvPlus { margin-left: 8px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #3f9d6b; background: #dff3e6; color: #1f7a4b; font: 600 15px/1 'Inter', sans-serif; flex-shrink: 0; }
 .mvSunNote { font-size: 13px; color: var(--ink3); margin: 2px 0 8px; }
 .stCell.miss { background: #f2795f; color: #ffdcd4; }
 .stCell.blank { background: #e8eaee; }   /* v258: a little darker than --panel */
@@ -1092,6 +1094,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 #eowDialog .eowGo { background: #4b3fb0; border: 1px solid #4b3fb0; color: #fff; border-radius: 7px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; } #eowDialog .eowGo.on { background: #fff2ab; border-color: #d9bd4a; color: #6b5300; }
 #eowDialog pre { max-height: 260px; overflow: auto; background: #f7f8fa; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 11px; line-height: 1.4; white-space: pre-wrap; } #eowDialog summary { cursor: pointer; color: var(--ink2); font-size: 12px; margin-top: 6px; } #eowDialog input[type=text] { font-size: 13px; }
 /* v339: Gmail link */
+.mdSm { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 7px 0 0; color: #5b626b; } .mdSm .ok { color: #1e7a46; font-weight: 600; }
 .mdGm { display: flex; align-items: center; gap: 8px; margin: 7px 0 0; } .mdGm button { border: 1px solid #cfd4da; background: #fff; border-radius: 6px; padding: 1px 8px; color: #3a3f46; } .mdGm .ok { color: #1e7a46; font-weight: 700; }
 .mdSet { margin: 8px 0 4px; padding: 10px 12px; border: 1px solid #cfd4da; border-radius: 8px; background: #f7f8fa; } .mdSet ol { margin: 6px 0 8px; padding-left: 20px; } .mdSet li { margin: 3px 0; } .mdSet button { border: 1px solid #9aa0a8; background: #fff; border-radius: 6px; padding: 2px 9px; } .mdSet input { width: 100%; box-sizing: border-box; font: inherit; border: 1px solid #9aa0a8; border-radius: 6px; padding: 6px 8px; margin: 4px 0 8px; }
 /* v337: medium tasks */
@@ -1291,7 +1294,7 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
   body:not(.mv) #sgPanel .sgTable { background: #eceff2; }
   body:not(.mv) #sgPanel .sgTable tr.sgMuted td { background: #dde1e6; }
   /* streak tracker: light entry boxes keep dark text; score / averages lighter */
-  body:not(.mv) :is(#rightBar, #pairPanel) .stCellIn, body:not(.mv) :is(#rightBar, #pairPanel) .stCell.stEntry { color: #1f2328; }
+  body:not(.mv) :is(#rightBar, #pairPanel) .stCellIn { color: #1f2328; }
   body:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNm { color: #fff2ab; }      /* v331 (owner): habit names in the light yellow of an achieved cell … */
   body:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNmAvg { color: #b4b9c0; }   /* … the averages behind them grey (v332: a touch lighter, was #9aa0a8) */
   body:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNmAvg.gaps { color: #3dff6e; }   /* v335: … bright green while blank past days are left out */
@@ -1417,15 +1420,15 @@ body.look .dlTable { outline: 0; font-size: 11.5px; } body.look .dlTable tr:nth-
 body.look:not(.mv) :is(#rightBar, #pairPanel) .dlTable { --ink: inherit; color: inherit; } body.look .dlTable :is(input.dlName, .dlDateTxt) { color: inherit; font-size: 11.5px; } body.look .dlTable .dlDateTxt { font-weight: 600; } body.look .dlTable :is(.dlDays, .dlDel) { color: inherit; opacity: .65; } body.look .dlTable tr.past .dlDateTxt { color: var(--nRed); }
 /* ── 7. streaks: neighbouring achieved days grow together, so a run is one long bar ── */
 body { --sAch: #ffdf78; --sAchInk: #7a5a00; --sMiss: #f7b3a3; --sMissInk: #8c2a17; --sNa: #cfd4db; --sBlank: #eef0f3; }
-body.look .stGrid td { padding: 1px 0; } body.look .stGrid td.stName { font-size: 11px; } body.look .stGrid th { font-size: 10px; font-weight: 600; } body.look .stGrid td.stSunTd { padding-left: 5px; }
+body.look .stGrid td { padding: 1px 0; } body.look .stGrid td.stName { font-size: 11px; } body.look .stGrid th { font-size: 10px; font-weight: 600; }
 body.look .stCell { height: 19px; border: 0; margin: 0 1.5px; border-radius: 6px; font-size: 9px; font-variant-numeric: tabular-nums; }
 body.look .stCell.ach { background: var(--sAch); color: var(--sAchInk); } body.look .stCell.miss { background: var(--sMiss); color: var(--sMissInk); } body.look .stCell.na { background: var(--sNa); } body.look .stCell.blank { background: var(--sBlank); }
-body.look .stGrid td:not(.stSunTd):has(> .stCell.ach) + td:not(.stSunTd) > .stCell.ach { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
-body.look .stGrid td:not(.stSunTd):has(> .stCell.ach):has(+ td:not(.stSunTd) > .stCell.ach) > .stCell.ach { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-body.look .stCell.today { box-shadow: inset 0 0 0 1.5px var(--ink3); } body.look .stCell.stSunOff { background: transparent; } body.look .stCell.stEntry { background: transparent; border: 1px dashed #7fb98f; }
+body.look .stGrid td:has(> .stCell.ach) + td > .stCell.ach { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+body.look .stGrid td:has(> .stCell.ach):has(+ td > .stCell.ach) > .stCell.ach { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+body.look .stCell.today { box-shadow: inset 0 0 0 1.5px var(--ink3); }
 body.look .stBtnRow { gap: 2px; margin-top: 7px; } body.look .stBtn { border-color: transparent; background: transparent; font-weight: 500; height: 24px; } body.look .stBtn:hover { background: var(--panel2); }
 body.look .awCell { border-radius: 5px; } body.look .awCell.ach { background: var(--sAch); color: var(--sAchInk); } body.look .awCell.miss { background: var(--sMiss); color: var(--sMissInk); } body.look .awCell.na { background: var(--sNa); }
-body.look.mv .mvCell.stCell { height: 44px; border-radius: 12px; font-size: 16px; margin: 0; } body.look.mv .mvHRow { padding: 7px 0; } body.look.mv .mvPlus { border-radius: 12px; height: 44px; background: transparent; }
+body.look.mv .mvCell.stCell { height: 44px; border-radius: 12px; font-size: 16px; margin: 0; } body.look.mv .mvHRow { padding: 7px 0; }
 /* ── 8. sticky notes ── */
 body.look { --nPap: #2f2c25; } 
 body.look #noteDock :is(#noteBody, .nsPrev) { color: var(--nPap); border-radius: 10px; font-size: 13px; line-height: 1.5; padding-top: 7px; padding-bottom: 8px; box-shadow: none; } body.look.mv-note #noteDock :is(#noteBody, .nsPrev) { font-size: 17px; border: 0; }
@@ -1774,7 +1777,8 @@ create policy "planner anon access" on plans
 </dialog>
 
 <script type="text/plain" id="gmBridge">
-/*  Plapp Gmail bridge — tells Plapp (1) how many emails are in the inbox and (2) which emails have the label "Medium".
+/*  Plapp Gmail bridge — version 2 (31 Dec 2026) — tells Plapp (1) how many emails are in the inbox, with and without
+    the label "Medium", (2) the id and date of the oldest one without that label, and (3) which emails have the label "Medium".
     It can only READ: the permission in appsscript.json is gmail.readonly, so it cannot send, change or delete anything.
     It hands out the text of emails with the label "Medium" only, never of any other email.
     The web app link works like a password. To switch everything off: Deploy → Manage deployments → Archive.            */
@@ -1791,8 +1795,25 @@ function doGet(e) {
     }
     const inbox = Gmail.Users.Labels.get("me", "INBOX");
     const list = lab ? (Gmail.Users.Messages.list("me", { labelIds: [lab], maxResults: 100 }).messages || []) : [];
-    return out({ plapp: 1, inbox: Number(inbox.messagesTotal || 0), label: !!lab, ids: list.map((m) => m.id) });
+    return out({ plapp: 2, inbox: Number(inbox.messagesTotal || 0), label: !!lab, ids: list.map((m) => m.id), small: small(lab, String(p.old || "")) });
   } catch (x) { return out({ error: String((x && x.message) || x) }); }
+}
+
+function idsOf(labs) {   // the ids of all emails with these labels, newest first
+  let tok = null, a = [], n = 0;
+  do { const r = Gmail.Users.Messages.list("me", Object.assign({ labelIds: labs, maxResults: 500 }, tok ? { pageToken: tok } : {})); a = a.concat((r.messages || []).map((m) => m.id)); tok = r.nextPageToken; } while (tok && ++n < 10);
+  return a;
+}
+function small(lab, old) {   // inbox emails without the label "Medium": how many, the oldest one, and whether the email `old` is still among them
+  const all = idsOf(["INBOX"]), med = {}; if (lab) idsOf(["INBOX", lab]).forEach((id) => { med[id] = 1; });
+  const s = all.filter((id) => !med[id]), get = (id) => Gmail.Users.Messages.get("me", id, { format: "minimal" });
+  const last = s.slice(-3).map(get).sort((a, b) => Number(a.internalDate) - Number(b.internalDate))[0];
+  let was = null;
+  if (/^[0-9a-f]{8,20}$/.test(old)) {
+    if (s.indexOf(old) >= 0) was = { id: old, in: true, med: false };
+    else { try { const l = get(old).labelIds || []; was = { id: old, in: l.indexOf("INBOX") >= 0, med: !!lab && l.indexOf(lab) >= 0 }; } catch (x) { if (!/not found/i.test(String(x))) throw x; was = { id: old, in: false, med: false }; } }
+  }
+  return { n: s.length, old: last ? { id: last.id, date: Number(last.internalDate) } : null, was: was };
 }
 
 function labels() { return Gmail.Users.Labels.list("me").labels || []; }
@@ -1847,7 +1868,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 <script>
 "use strict";
-/* build v350 */
+/* build v351 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -2589,7 +2610,7 @@ function syncKeepView(merged, mine) {   // a window keeps its own view after tak
   if (mine.currentMasterplan && (merged.masterplans || []).some((m) => m.id === mine.currentMasterplan)) merged.currentMasterplan = mine.currentMasterplan;
 }
 const SYNC_ATOMIC = { timer: 1, habitVersions: 1 };              // replaced as a whole when both sides changed them
-const SYNC_QUIET = { inbox0: 1, planStart: 1, currentWeek: 1, currentMasterplan: 1, version: 1, nextId: 1, id: 1, note: 1, snapshot: 1 };   // clashes here aren't worth reporting (view state, per-device geometry of the old floating note, the daily plan snapshot)
+const SYNC_QUIET = { inbox0: 1, smDay: 1, planStart: 1, currentWeek: 1, currentMasterplan: 1, version: 1, nextId: 1, id: 1, note: 1, snapshot: 1 };   // clashes here aren't worth reporting (view state, per-device geometry of the old floating note, the daily plan snapshot)
 function syncIdArray(a) {
   if (!Array.isArray(a)) return false;
   const seen = new Set();
@@ -3056,7 +3077,7 @@ if (IS_BROWSER) (function () {
   function commit() {
     state.weeks.forEach((w) => { w.blocks = mergeAdjacent(w.blocks); });
     if (selectedId != null && !curBlocks().some((b) => b.id === selectedId)) selectedId = null;
-    localUpdatedAt = Date.now(); editSeq++; dirty = true; saveLocal(); armPush(); renderAll();   // (= saveLocal + schedulePush, with one write to storage instead of two)
+    smMedium(); localUpdatedAt = Date.now(); editSeq++; dirty = true; saveLocal(); armPush(); renderAll();   // (= saveLocal + schedulePush, with one write to storage instead of two)
   }
   /* ── one undo history for everything (v236) ──
      Entries are either a whole-plan snapshot (a JSON string, taken by snap() before any Plapp-level change: grid, tasks, habits, ticking,
@@ -3094,7 +3115,7 @@ if (IS_BROWSER) (function () {
       if (hadFocus && body.dataset.nid === curNote().id) curNote().html = body.innerHTML;   // the open note's latest typing is part of "now"
       if (typeof e === "string") {   // whole-plan snapshot
         to.push(JSON.stringify(state)); if (to.length > UNDO_MAX) to.shift();
-        { const seen = { inbox0: state.inbox0, planStart: state.planStart }; state = migrate(JSON.parse(e)); for (const k in seen) if (seen[k]) state[k] = Object.assign({}, state[k], seen[k]); }   // v340: what Plapp only noted (inbox at zero, the plan at the start of a week) is not undone
+        { const seen = { inbox0: state.inbox0, smDay: state.smDay, planStart: state.planStart }; state = migrate(JSON.parse(e)); for (const k in seen) if (seen[k]) state[k] = Object.assign({}, state[k], seen[k]); }   // v340: what Plapp only noted (inbox at zero, the plan at the start of a week) is not undone
         selectedId = null; noteBurst = null; commit(); renderNote(true);
         if (state.timer) startTimerLoop(); else stopTimerLoop();   // v317: an undone discard (or stop) ticks on
         if (hadFocus) { body.focus(); setNoteCaretOffset(off); }
@@ -7225,7 +7246,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v350";
+  const BUILD = "v351";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7293,6 +7314,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const free = medSort(L, today).filter(medNoProj);
     let h = '<div class="mdHd"><h2>Medium tasks</h2><span class="mdTot">' + medHM(S.total) + '</span><span class="mdMuted">' + S.n + " task" + (S.n === 1 ? "" : "s") + (S.noMin ? " · " + S.noMin + " without minutes" : "") + (ars ? " · " + ars : "") + "</span>" + (S.past ? '<span class="mdLate">' + S.past + " past the date</span>" : "") + '<button class="mdFree' + (medFree ? " on" : "") + '" data-a="free" aria-pressed="' + medFree + '" title="' + (medFree ? "Show all tasks again" : "Show only the tasks without a project (also if they are Work, Fruit or Home)") + '">Without a project: ' + free.length + " · " + medHM(free.reduce((x, t) => x + (t.min || 0), 0)) + (medFree ? " ✕" : "") + "</button>" + '<button class="mdX" data-a="close" title="Close (Esc)">×</button></div>';
     h += '<div class="mdWeek"><b>' + esc(sumName()) + ': ' + medHM(used) + " of " + medHM(MED.day) + '</b> <span class="mdMuted">— Small ' + fmtHM(sm) + " + Medium without a project " + fmtHM(md) + (S.done || S.monday ? " · this week dealt with " + medHM(S.done) + (S.monday ? " (Monday's total: " + medHM(S.monday) + ")" : "") : "") + '</span><div class="mdBar' + (used >= MED.day + 1 ? " over" : "") + '"><i style="width:' + Math.min(100, Math.round(100 * used / MED.day)) + '%"></i></div></div>';
+    { const sh = smHab(hT); if (sh) h += '<div class="mdSm">' + smState(sh, hT).L.slice(0, 4).map((x) => '<span class="' + (x.ok ? "ok" : "") + '">' + (x.ok ? "✓ " : "○ ") + medEsc(x.t) + (x.ok && x.at ? " " + x.at : "") + "</span>").join("") + "</div>"; }
     h += gmHtml(hT);
     h += '<input id="mdNew" placeholder="New task …  e.g. Reply to the dean 30 fri *** #ethics" autocomplete="off"><div class="mdHint">Name, then in any order: minutes <code>30</code> <code>1h30</code> · by when <code>fri</code> <code>12.1.</code> (two dates: the later one is final) · importance <code>*</code>–<code>****</code> · project <code>#ethics</code> or <code>#work</code> <code>#fruit</code> <code>#home</code> · <code>maybe</code>. In the scheduler: <code>med …</code></div>';
     if (asks.length) h += '<div class="mdAsk"><div class="mdSec">From Maybe — decide</div>' + asks.map((t) => '<div class="mdItem" data-id="' + t.id + '"><div class="mdRow" style="grid-template-columns:minmax(120px,1fr) 50px 110px auto;border:0"><span>' + medEsc(t.name) + '</span><span class="mdMuted">' + (t.min ? medHM(t.min) : "") + '</span><span class="mdMuted">reminder no. ' + ((t.asked || 0) + 1) + '</span><span class="mdAct"><button data-a="list">Do it</button><button data-a="snooze">Not now, ask again in</button><input data-k="snz" placeholder="1 month" title="1d · 2w · 3 months · 10 dec · 11 january — Enter" autocomplete="off" style="margin-left:5px"><button data-a="amnesty">🕊 Let it go</button></span></div></div>').join("") + "</div>";
@@ -7360,8 +7382,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       o.push(dm(ds) + " | " + (i < 6 ? hm(G.d[i]) : "–") + " | " + hm(t) + " | " + hm(mailsTimedOn(ds) + famTimedOn(mediumCat(), ds)) + " | " + (a.length ? clock(Math.min(...a.map((b) => b.startMs))) + " – " + clock(Math.max(...a.map((b) => b.endMs))) : "–"));
     }
     const s = computeWeekStats(wi), mark = { ach: "yes", miss: "no", na: "UT" };
-    o.push("", "HABITS Mon–Sat: " + s.miss + " missed, Joker " + fmtJoker(s.joker) + " (UT = doesn't count, · = blank)");
-    for (const h of s.habits) { if (builtinKind(h) === "eow") continue; const nm = (defFor(h.id, mon) || {}).name || h.name; o.push(nm + ": " + s.dates.map((d) => { const st = habitStatus(h, d), v = (h.entries || {})[d]; return (mark[st] || "·") + (typeof v === "number" ? " (" + (h.hm ? fmtHM(v) : fmtNum(v)) + ")" : ""); }).join(", ")); }
+    o.push("", "HABITS Mon–Sat, plus Sunday where it can be missed: " + s.miss + " missed, Joker " + fmtJoker(s.joker) + " (UT = doesn't count, · = blank)");
+    for (const h of s.habits) { if (builtinKind(h) === "eow") continue; const nm = (defFor(h.id, mon) || {}).name || h.name; o.push(nm + ": " + s.dates.concat(sunDay(h, mon) || []).map((d) => { const st = habitStatus(h, d), v = (h.entries || {})[d]; return (mark[st] || "·") + (typeof v === "number" ? " (" + (h.hm ? fmtHM(v) : fmtNum(v)) + ")" : ""); }).join(", ")); }
     const M = medList(), ms = medStats(M, now, L), td = ymd(now), late = M.filter((t) => medOpen(t) && medLast(t) && medLast(t) < td);
     o.push("", "MEDIUM TASKS (as of now): " + ms.n + " open, " + hm(ms.total / 60) + (ms.noMin ? " (" + ms.noMin + " without minutes)" : "") + "; dealt with this week " + hm(ms.done / 60) + "; past their date: " + ms.past); for (const t of late.slice(0, 10)) o.push("- " + t.name + " (" + dm(medLast(t)) + (t.min ? ", " + t.min + " min" : "") + ")"); if (late.length > 10) o.push("- … and " + (late.length - 10) + " more");
     const note = (state.weekNotes || {})[mon]; if (note) o.push("", "MY NOTE FOR THE WEEK: " + note);
@@ -7406,14 +7428,16 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
      again, whatever happens to the task or the label). hh / ww / ff labels → Home / Work / Fruit; in emails from himself the subject may carry minutes, date,
      stars … like the line in the panel. state.inbox0 = { day: "HH:MM" } = when the inbox was first seen at zero that day (the Small + Medium habit). The link of the
      script is a password for those emails: it stays in this browser (localStorage), out of the synced plan and out of the backup files. */
-  const GM_KEY = "plapp-gmail", GM_EVERY = 180000; let gm = { url: "" }, gmBusy = false, gmLast = 0, gmN = null, gmErr = "", gmSetup = false, gmMsg = "", gmNoLabel = false, gmFails = 0;
+  const GM_KEY = "plapp-gmail", GM_EVERY = 180000; let gm = { url: "" }, gmBusy = false, gmLast = 0, gmN = null, gmErr = "", gmSetup = false, gmMsg = "", gmUpdOn = false, gmNoLabel = false, gmOldScript = false, gmSmall = null, gmFails = 0;
   try { gm = Object.assign(gm, JSON.parse(localStorage.getItem(GM_KEY) || "{}")); } catch (e) {}
   const gmSave = () => { try { localStorage.setItem(GM_KEY, JSON.stringify(gm)); } catch (e) {} };
   function gmHtml(day) {
     if (gmSetup) return '<div class="mdSet"><b>Connect Gmail</b> <span class="mdMuted">(once per computer, about 5 minutes)</span><ol><li>Open <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com → new project</a>. Delete what is there, <button data-a="gmCopy1">copy the script</button> and paste it in.</li><li>⚙ Project settings (left) → tick <i>Show “appsscript.json” manifest file in editor</i>. Back in the editor, open appsscript.json, delete what is there, <button data-a="gmCopy2">copy the settings</button> and paste them in. Save (Ctrl+S).</li><li>Deploy → New deployment → ⚙ → <i>Web app</i> → Execute as <i>Me</i>, access <i>Anyone</i> → Deploy → Authorise access. Google warns that it hasn’t verified the app: it is your own → Advanced → Go to … → Allow (“View your email messages and settings”).</li><li>Copy the <i>Web app URL</i> and paste it here:</li></ol><input id="gmUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" value="' + medEsc(gm.url) + '"><button data-a="gmTest">Save &amp; test</button> <button data-a="gmCancel">Close</button>' + (gm.url ? ' <button data-a="gmOff">Disconnect</button>' : "") + (gmMsg ? ' <span class="mdMuted">' + medEsc(gmMsg) + "</span>" : "") + "</div>";
     if (!gm.url) return '<div class="mdGm mdMuted">✉ Gmail isn’t connected on this computer. <button data-a="gmSetup">Connect …</button></div>';
-    const z = (state.inbox0 || {})[day];
-    return '<div class="mdGm">✉ ' + (gmErr ? '<span class="mdLate">Gmail doesn’t answer: ' + medEsc(gmErr) + "</span>" : gmN == null ? '<span class="mdMuted">Asking Gmail …</span>' : "<span>Inbox: <b>" + gmN + "</b></span>") + (z ? '<span class="ok">✓ at zero today (' + medEsc(z) + ")</span>" : gmN ? '<span class="mdMuted">not at zero yet today</span>' : "") + (gmNoLabel ? '<span class="mdLate">There is no label “Medium” in Gmail</span>' : "") + '<button data-a="gmNow" title="Ask Gmail now">↻</button>' + (gmErr ? '<button data-a="gmSetup" title="Link of the script">Check the link …</button>' : "") + "</div>";   // v342: once it works, the link is only reached through ⚙
+    const z = (state.inbox0 || {})[day], sh = smHab(day);
+    const upd = !gmErr && gmN != null && gmOldScript ? '<div class="mdGm"><span class="mdLate">Your Gmail script is an older version: it can’t tell which email is the oldest.</span><button data-a="gmUpd">How to update it</button></div>' : "";
+    if (gmUpdOn) return '<div class="mdSet"><b>Update the Gmail script</b> <span class="mdMuted">(once, about 3 minutes; the link stays the same)</span><ol><li><button data-a="gmCopy1">Copy the new script</button></li><li>Open <a href="https://script.google.com/home/my" target="_blank" rel="noopener">script.google.com → My projects</a> and click the project you made for Plapp.</li><li>Click <i>Code.gs</i> on the left, then into the text: Ctrl+A, Ctrl+V, then Ctrl+S to save.</li><li>Top right: Deploy → <i>Manage deployments</i> → the pencil (Edit) → under <i>Version</i> choose <i>New version</i> → Deploy → Done.</li><li>Back here: <button data-a="gmNow">↻ Check</button></li></ol><button data-a="gmUpdOff">Close</button></div>';
+    return '<div class="mdGm">✉ ' + (gmErr ? '<span class="mdLate">Gmail doesn’t answer: ' + medEsc(gmErr) + "</span>" : gmN == null ? '<span class="mdMuted">Asking Gmail …</span>' : "<span>Inbox: <b>" + gmN + "</b>" + (gmSmall != null && gmSmall !== gmN ? " · Small: <b>" + gmSmall + "</b>" : "") + "</span>") + (sh ? "" : z ? '<span class="ok">✓ at zero today (' + medEsc(z) + ")</span>" : gmN ? '<span class="mdMuted">not at zero yet today</span>' : "") + (gmNoLabel ? '<span class="mdLate">There is no label “Medium” in Gmail</span>' : "") + '<button data-a="gmNow" title="Ask Gmail now">↻</button>' + (gmErr ? '<button data-a="gmSetup" title="Link of the script">Check the link …</button>' : "") + "</div>" + upd;   // v342: once it works, the link is only reached through ⚙
   }
   async function gmAsk(q) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), 45000);
@@ -7428,19 +7452,21 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   async function gmPoll(force) {
     if (MV || !gm.url || gmBusy || (!force && Date.now() - gmLast < 45000)) return false; gmBusy = true; gmLast = Date.now();
     try {
-      const a = await gmAsk("a=poll"); if (typeof a.inbox !== "number") throw new Error("this isn’t the Gmail script"); gmErr = ""; gmFails = 0; gmN = a.inbox; gmNoLabel = !a.label; let ch = false; const day = habitToday();
+      const day0 = habitToday(), was = ((state.smDay || {})[day0] || {}).sOld || "", a = await gmAsk("a=poll" + (was && was !== "-" ? "&old=" + was : "")); if (typeof a.inbox !== "number") throw new Error("this isn’t the Gmail script"); gmErr = ""; gmFails = 0; gmN = a.inbox; gmNoLabel = !a.label; gmOldScript = !a.small; gmSmall = a.small ? a.small.n : null; let ch = false; const day = habitToday();
       const have = new Set(medList().map((t) => t.id)), fresh = (a.ids || []).filter((id) => !have.has("mail-" + id)).slice(0, 15); let mails = []; if (fresh.length) mails = (await gmAsk("a=get&ids=" + fresh.join(","))).mails || [];
       for (let i = 0; i < 40 && (drag || lineDrag); i++) await new Promise((ok) => setTimeout(ok, 500));   // not under a running drag
       const now = new Set(medList().map((t) => t.id)), add = mails.filter((m) => m && m.id && !now.has("mail-" + m.id)).map(gmTask);
       if (add.length) { state.medium = medList().concat(add); ch = true; }
       if (a.inbox === 0 && !(state.inbox0 || {})[day]) { const n = new Date(); state.inbox0 = Object.assign({}, state.inbox0, { [day]: String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0") }); ch = true; toast("📭 Inbox at zero"); }
+      if (day === day0 && smSmall(day, a)) ch = true;
       if (ch) commit(); else renderMed();
       if (add.length) toast("✉ " + (add.length === 1 ? "“" + add[0].name + "” is" : add.length + " emails are") + " on the medium list" + (add.some((t) => !t.min) ? " — how many minutes?" : ""));
       return true;
     } catch (e) { gmErr = e.message; gmFails++; renderMed(); return false; } finally { gmBusy = false; }
   }
   async function gmClick(a, b) {
-    if (a === "gmSetup") { gmSetup = true; gmMsg = ""; renderMed(); } else if (a === "gmCancel") { gmSetup = false; renderMed(); } else if (a === "gmNow") gmPoll(true);
+    if (a === "gmSetup") { gmSetup = true; gmMsg = ""; renderMed(); } else if (a === "gmCancel") { gmSetup = false; renderMed(); } else if (a === "gmNow") gmPoll(true).then((ok) => { if (ok && gmUpdOn) { if (gmOldScript) toast("Still the older version — was “New version” chosen before Deploy?"); else { gmUpdOn = false; renderMed(); toast("The new Gmail script works"); } } });
+    else if (a === "gmUpd" || a === "gmUpdOff") { gmUpdOn = a === "gmUpd"; renderMed(); }
     else if (a === "gmOff") { gm.url = ""; gmN = null; gmErr = ""; gmSave(); gmSetup = false; renderMed(); toast("Gmail disconnected on this computer"); }
     else if (a === "gmCopy1" || a === "gmCopy2") { try { await navigator.clipboard.writeText($(a === "gmCopy1" ? "gmBridge" : "gmManifest").textContent.trim() + "\n"); toast("Copied"); } catch (e) { toast("Copying isn’t allowed here"); } }
     else if (a === "gmTest") {
@@ -7449,6 +7475,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       if (await gmPoll(true)) { gmSave(); gmSetup = false; gmMsg = ""; renderMed(); toast("Gmail connected — inbox: " + gmN); } else { gm.url = old; gmMsg = "Didn’t work: " + gmErr; gmErr = ""; renderMed(); }
     }
   }
+  if (!MV) { const look = () => { if (!drag && !lineDrag && smMedium()) commit(); }; setTimeout(look, 7000); setInterval(look, 60000); }   // v351: the day's first look at the medium list
   if (!MV) { setTimeout(() => gmPoll(), 6000); setInterval(() => { if (gmFails > 3 && gmFails++ % 5) return; gmPoll(); }, GM_EVERY); document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(() => gmPoll(), 1200); }); }
   if (!MV) { const b = $("gmSet"); $("settingsBtn").addEventListener("click", () => { $("gmSetSt").textContent = gm.url ? "Gmail is connected on this computer." : "Gmail isn’t connected on this computer."; b.textContent = gm.url ? "Change or disconnect …" : "Connect …"; }); b.addEventListener("click", () => { $("settingsDialog").close(); gmSetup = true; gmMsg = ""; medShow(true); $("medPanel").scrollTop = 0; }); }
   function medShow(on) { medShown = on; if (!on) { medNew = ""; const a = document.activeElement; if (a && $("medPanel").contains(a)) a.blur(); } renderMed(); if (on) { $("mdNew").focus(); gmPoll(); } }
@@ -7587,8 +7614,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     if ((m = /total\(\s*"([0-9-]{10})"\s*\)\s*<=\s*budget\(([^)]*)\)/.exec(ru))) { if (date < m[1]) return ""; const a = m[2].split(",").slice(1).map(Number); return fmtDeadline(m[1]) + " – " + fmtDeadline(date) + ": " + fmtAvg(habitCtx(h, date, null).total(m[1])) + " so far, up to " + fmtAvg(totalBudget(dayDiff(m[1], date) + 1, ...a)) + " allowed"; }
     return "";
   }
-  function sunAdds(h, mon) {   // H4, H5: the Sunday before was missed → one more missed in this week (Monday keeps its own mark)
-    const sun = ymd(addDays(parseYMD(mon), -1)); return sun >= SUN_ADD_FROM && sunRole(h) === "day" && sunOpenFor(h, sun) && !!(h.entries && h.entries[sun] === "miss") && !utkDay(h, sun);
+  function sunDay(h, mon) {   // v351 (owner, 31 Dec 2026): H4, H5 — the Sunday at the end of the week from `mon` counts in that week like any day ("" = this habit has no such Sunday)
+    const sun = ymd(addDays(parseYMD(mon), 6)); return sun >= SUN_ADD_FROM && sunRole(h) === "day" && ((defFor(h.id, mon) || {}).type || h.type || "binary") !== "numeric" && sunOpenFor(h, sun) ? sun : "";
   }
   function sunOpenFor(h, sun) { return sunOpen(sun) && (!h.sunFrom || sun >= h.sunFrom); }
   function fillOf(h, date) { return h.fillWas && date < h.fillWas.until ? +h.fillWas.fill || 0 : +h.fill || 0; }   // H3: the daily minutes at the time
@@ -7603,7 +7630,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   function defOf(h) { const d = { name: h.name, type: h.type || "binary", rule: h.rule || "", desc: h.desc || "", archived: !!h.archived }; if (Array.isArray(h.days) && h.days.length) d.days = h.days.slice(); return d; }
   function defsSnapshot() { const d = {}; for (const h of (state.habits || [])) d[h.id] = defOf(h); return d; }
   function defsEffectiveOn(mon) { const vs = state.habitVersions || []; if (!vs.length) return null; let best = null; for (const v of vs) if (v.from <= mon && (!best || v.from > best.from)) best = v; if (!best) best = vs.reduce((a, b) => a.from < b.from ? a : b); return best; }
-  function defFor(habitId, date) { const mon = ymd(mondayOf(parseYMD(date))); const ver = defsEffectiveOn(mon); if (ver) return ver.defs[habitId] || null; const h = (state.habits || []).find((x) => x.id === habitId); return h ? defOf(h) : null; }
+  function defFor(habitId, date) { const ver = defsEffectiveOn(date); if (ver) return ver.defs[habitId] || null; const h = (state.habits || []).find((x) => x.id === habitId); return h ? defOf(h) : null; }
   function versionForWeek(weekIdx) { const ver = defsEffectiveOn(ymd(dateOfCell(state.anchorMonday, weekIdx, 0))); return ver ? ver.v : null; }
   function stampHabitChange() {
     if (!Array.isArray(state.habitVersions)) state.habitVersions = [];
@@ -7614,6 +7641,39 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     else vs.push({ v: last.v + 1, from: eff, defs: defsSnapshot() }); // new version, effective next Monday
   }
   function commitDefs() { stampHabitChange(); commit(); renderChangelog && renderChangelog(); }
+  /* v351 (owner, 31 Dec 2026): the new Small + Medium rule, h.sm = { from, small, medium } (the numbers come with the habits file): at one point in the day at most
+     `small` small emails are in the inbox (without those labelled Medium) and the oldest one is done; the same for the medium list; at most MED.day minutes.
+     state.smDay[day] = what Plapp saw that day: sOk / mOk = "HH:MM" when the number was first low enough (stays); sOld / mOld = the oldest one, at the day's first look
+     ("-" = there was none); sAt = date of that email (ms); sDone / mDone = "HH:MM" when it was seen done (goes again if it comes back). Small needs the Gmail script v2. */
+  const smHab = (day) => (state.habits || []).find((h) => h.sm && h.kind === "mails" && !h.archived && day >= h.sm.from);
+  const smClock = () => { const n = new Date(); return String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"); };
+  function smPut(day, c) { const o = (state.smDay || {})[day] || {}, n = Object.assign({}, o, c); for (const k in n) if (!n[k]) delete n[k]; if (JSON.stringify(o) === JSON.stringify(n)) return false; state.smDay = Object.assign({}, state.smDay, { [day]: n }); return true; }
+  function smMedium() {   // looks at the medium list → true if there is something new to keep
+    const day = habitToday(), h = smHab(day); if (!h || MV) return false;
+    const L = state.medium || [], r = (state.smDay || {})[day] || {}, open = L.filter(medOpen), c = {};
+    if (!r.mOk && open.length <= h.sm.medium) c.mOk = smClock();
+    const t = r.mOld && r.mOld !== "-" ? L.find((x) => x.id === r.mOld) : null, ok = t && t.end && t.how === "done";
+    if (!r.mOld || (r.mOld !== "-" && (!t || (!medOpen(t) && !ok)))) { const o = open.slice().sort((a, b) => (a.start || a.created || 0) - (b.start || b.created || 0))[0]; c.mOld = o ? o.id : "-"; c.mDone = ""; }   // let go, deleted or put on Maybe isn't done: the next oldest one takes its place
+    else if (t) c.mDone = ok ? r.mDone || smClock() : "";
+    return smPut(day, c);
+  }
+  function smSmall(day, a) {   // a = the Gmail script's answer; a.small = { n, old: { id, date } | null, was: { in, med } } (script v2)
+    const h = smHab(day); if (!h) return false; const r = (state.smDay || {})[day] || {}, c = {}, S = a.small, n = S ? S.n : a.inbox;
+    if (!r.sOk && n <= h.sm.small) c.sOk = smClock();
+    if (S) {
+      const put = () => { c.sOld = S.old ? S.old.id : "-"; c.sAt = S.old ? S.old.date : 0; c.sDone = ""; };
+      if (!r.sOld) put(); else if (r.sOld !== "-" && S.was && S.was.id === r.sOld) { if (S.was.med) put(); else c.sDone = S.was.in ? "" : r.sDone || smClock(); }   // moved to Medium: the next oldest one
+    }
+    return smPut(day, c);
+  }
+  function smState(h, day) {
+    const r = (state.smDay || {})[day] || {}, min = (mailsTimedOn(day) + famTimedOn(mediumCat(), day)) * 60, over = min >= MED.day + 1, old = (k) => r[k + "Old"] === "-" || !!r[k + "Done"], s = !!r.sOk && old("s"), m = !!r.mOk && old("m");
+    const past = day < habitToday(), st = over ? "miss" : s && m ? "ach" : past && r.mOld && !m ? "miss" : null;   // Small may have been finished where Plapp didn't see it, so that part alone never turns a day red
+    const mt = r.mOld && r.mOld !== "-" ? (state.medium || []).find((t) => t.id === r.mOld) : null, no = past ? "not seen" : "not yet";
+    const L = [["Small: at most " + h.sm.small + " open", !!r.sOk, r.sOk], ["oldest email" + (r.sAt ? " (" + fmtDeadline(ymd(new Date(r.sAt))) + ")" : "") + " done", old("s"), r.sDone], ["Medium: at most " + h.sm.medium + " open", !!r.mOk, r.mOk], ["oldest" + (mt ? " (“" + mt.name + "”)" : "") + " done", old("m"), r.mDone], [fmtHM(min / 60) + " of at most " + fmtHM(MED.day / 60) + " timed", !over, ""]];
+    return { st, L: L.map((x) => ({ t: x[0], ok: x[1], at: x[2] || "", no })) };
+  }
+  const smTip = (h, day) => smState(h, day).L.map((x) => (x.ok ? "✓ " : "✕ ") + x.t + (x.ok ? (x.at ? " " + x.at : "") : x.t.indexOf(" timed") > 0 ? "" : " — " + x.no)).join("\n") + "\nTap to mark it yourself.";
   const MAILS_RULE3_FROM = "2027-01-04";   // v338 (owner, 28 Dec 2026), the Small + Medium habit from Mon 4 Jan 2027: Small + Medium (without a project) at most 2 h timed, and no medium task past its (final) date
   const MAILS_RULE2_FROM = "2026-10-19";   // Mails habit: from Mon 19 Oct 2026 on, the auto-red limit is "91 min or more" instead of "more than 60 min" (owner request 16 Oct 2026)
   /* ── when a day starts (v236) ── state.dayStart = { "YYYY-MM-DD": minutes } (0–300): that day starts at that time instead of midnight
@@ -7687,6 +7747,10 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       rule: "Built-in (once a week): achieved when that week's reflection with Claude is marked as done. It must be done by Saturday, else Saturday is missed; the other days are untracked.",
       desc: "The end-of-week reflection with Claude, in the planning of the next week, by Saturday. How long it takes doesn't matter, and neither does whether last week's step worked. Click Saturday to open it.",
     };
+    if (k === "mails" && h.sm && d >= h.sm.from) return {
+      rule: "Built-in: Plapp notes during the day whether the small emails and the medium list were down to the number allowed, whether the oldest of each is done, and the time. All met → achieved. More than " + fmtHM(MED.day / 60) + " timed → missed at once; the Medium part not met by the end of the day → missed. If Plapp didn't see the Small part met, the day stays blank and you mark it. The oldest = the oldest one when Plapp first looked that day.",
+      desc: h.desc || "",
+    };
     if (k === "mails" && d >= MAILS_RULE3_FROM) return {
       rule: "Built-in: missed when more than " + fmtHM(MED.day / 60) + " is timed that day on Small + Medium together (Medium = medium tasks without a project), or when a medium task, with or without a project, is past its date (the final date, if it has one); otherwise achieved once the Gmail inbox was seen at zero that day, else blank — you click achieved. A day can start up to 05:00 (tap its letter above the streak grid): sessions before that count for the day before.",
       desc: "Turns red by itself once Small + Medium take more than " + fmtHM(MED.day / 60) + " in a day, or while a medium task is past its (final) date. Otherwise it turns achieved by itself once Plapp has seen your Gmail inbox at zero that day (☑ → Gmail; checked every 3 minutes while Plapp is open on the computer). Without the Gmail link, or if the zero was missed, it stays blank and you mark it yourself. A manual mark always wins.",
@@ -7714,15 +7778,17 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
      Each habit can have a role there (hb.sun — chosen in the 🔥 dialog, seeded once by name in applySunCol):
        "fill"     → an entry box (v266 white, was "+"; v325 light green): type the minutes you did; they fill each Mon–Sat day from today on up to the daily target (bankFill).
                     The day cells themselves are now plain values: typing in one replaces it (no spilling over any more).
-       "day"      → the Sunday itself. A Click habit (H4) is tapped like any day; a missed Sunday makes the next Monday missed too.
+       "day"      → the Sunday itself. A Click habit (H4) is tapped like any day; a missed Sunday counts in its own week from 3 Jan 2027 on (sunDay); before, it made the next Monday missed.
                     A Number habit (H1) takes Sunday's value, which counts in its averages (Sundays are never scored); v266: shown as a white entry box, no longer UT; v325: grey, like an untapped Sunday cell.
+       "bank"     → v351 (owner): the same pill for a habit whose extra hours carry over (H8, bankAvg): the hours are added to one of its days (bankAdd). Without a choice, such a habit has this role.
+       ""         → not tracked on Sundays: an untracked (grey) cell.
        "avg:<id>" → (until v324) the long-run average of habit <id> in wine red; v325 shows the averages behind the names, cleared these roles once.
      state.sunFrom = the first Sunday with its own column (the Sunday of the week v264 first started in). Before it, a per-calendar-day
      habit's Monday entry covered Sunday + Monday (v236), so those Mondays still count twice and earlier Sundays can't be entered. */
-  function sunRole(hb) { const r = hb && hb.sun; return typeof r === "string" ? r : ""; }
+  function sunRole(hb) { const r = hb && hb.sun; return typeof r === "string" ? r : hb && (hb.type || "") === "numeric" && /\bbankAvg\s*\(/.test(hb.rule || "") ? "bank" : ""; }
   function sunOpen(sunDs) { return !!(state.sunFrom && sunDs >= state.sunFrom); }
   function sunPenalty(h, date) {
-    if (!state.sunFrom || date <= state.sunFrom || date > SUN_ADD_FROM) return false;   // v349: from Sunday 3 Jan 2027 on, a missed Sunday adds a missed instead (sunAdds)
+    if (!state.sunFrom || date <= state.sunFrom || date > SUN_ADD_FROM) return false;   // v349: from Sunday 3 Jan 2027 on, a missed Sunday counts in its own week instead (sunDay)
     const d = parseYMD(date); if (d.getDay() !== 1) return false;
     const sun = ymd(addDays(d, -1)); return !!(h.entries && h.entries[sun] === "miss" && !utkDay(h, sun));   // v269: a UT Sunday never makes Monday missed
   }
@@ -7732,7 +7798,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
      its number counts in the averages only if hb.utAvg (🔥 "Ø": on for H1, off for H2). Other habits: UT replaces the entry as before.
      An old-style UT ("na") on such a habit becomes the flag as soon as you enter something. */
   function utKeep(h) { return !!(h && h.utKeep); }
-  function utkDay(h, d) { return utKeep(h) && !!(h.ut && h.ut[d]); }
+  function utkDay(h, d) { return utKeep(h) && !!(h.ut && h.ut[d]) && !utNo(h, d); }
+  function utNo(h, d) { return !!(h && h.utNever && d >= h.utNever); }   // v351 (owner, 31 Dec 2026): H4, H5 are never untracked from that day on: marks UT on such days (Bulk, older ones) are ignored
   function utkHas(h, d) { const v = h.entries ? h.entries[d] : undefined; return typeof v === "number" || v === "ach" || v === "miss"; }
   function utAvgOn(h, d) { return !!h.utAvg && (!h.utAvgFrom || d >= h.utAvgFrom); }
   function utkInAvg(h, d) { return !utkDay(h, d) || utAvgOn(h, d); }
@@ -7793,14 +7860,16 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const type = def.type || "binary";
     const raw = h.entries ? h.entries[date] : undefined;
     if (dayOff(def, date)) return "na";        // v349: a habit for certain weekdays only
+    if (raw == null && h.since && date < h.since) return "na";   // v351: it started later in that week
     if (utkDay(h, date)) return "ach";        // v269: a UT day of a habit you still fill in always counts as achieved
     if (sunPenalty(h, date)) return "miss";   // v264: the Sunday before was missed → this Monday is missed, whatever is marked here
-    if (raw === "na") return "na";
+    if (raw === "na" && !utNo(h, date)) return "na";
     const bk = builtinKind(h);
     if (bk === "eow") return parseYMD(date).getDay() !== 6 ? "na" : raw === "ach" || raw === "miss" ? raw : habitToday() > date ? "miss" : null;   // v340: one cell a week (Saturday's); v349 (owner): done by Saturday, else missed
     if (bk === "mails") {   // Mails — a manual ach/miss always wins (you can override)
       if (raw === "miss") return "miss";
       if (raw === "ach") return "ach";
+      if (h.sm && date >= h.sm.from) return date > habitToday() ? null : smState(h, date).st;   // v351
       if (date >= MAILS_RULE3_FROM) return (mailsTimedOn(date) + famTimedOn(mediumCat(), date)) * 60 >= MED.day + 1 || (date <= habitToday() && medLateOn(state.medium, date, habitToday())) ? "miss" : (state.inbox0 || {})[date] ? "ach" : null;   // v338; v339: the inbox was at zero that day (seen by the Gmail bridge) → achieved
       const min = mailsTimedOn(date) * 60;
       const over = date < MAILS_RULE2_FROM ? min > 60 : min >= 91;   // before 19 Oct 2026: more than 60 min (kept for past days so history/scores don't change) · from then on: 91 min or more
@@ -7829,6 +7898,24 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
      by hand are skipped. A negative number takes minutes back from the last filled days (again only from today on; a day taken back to 0
      becomes blank). From next week's "+", filling starts on that Monday. Replaces the v2xx fill-forward from a day cell (distributeFill). */
   function bankStart(weekMon) { let d = parseYMD(habitToday()); const m = weekMon ? parseYMD(weekMon) : null; if (m && d < m) d = m; if (d.getDay() === 0) d = addDays(d, 1); return ymd(d); }
+  // v351: H8 — hours typed into the pill (weekMon: the week shown; phone: today's) go to today if it is one of the habit's days, else to the last such day before today in that week, else to that week's first
+  function bankTo(h, weekMon) {
+    const t = habitToday(), mon = weekMon ? parseYMD(weekMon) : mondayOf(parseYMD(t)), days = [];
+    for (let i = 0; i < 6; i++) { const ds = ymd(addDays(mon, i)); if (!dayOff(defFor(h.id, ds) || h, ds)) days.push(ds); }
+    return days.filter((d) => d <= t).pop() || days[0];
+  }
+  function bankAmount(h, raw) {   // "1:30", "1.5", "-0:30" → hours (or the plain number); NaN = unreadable
+    const v = String(raw).trim().replace(",", ".").replace(/^[−–]/, "-"), neg = v[0] === "-", a = v.replace(/^[-+]\s*/, "");
+    if (!/^(\d+(\.\d*)?|\.\d+|\d*:\d{1,2})$/.test(a)) return NaN;
+    const n = a.indexOf(":") >= 0 ? parseHM(a) : parseFloat(a); return neg ? -n : n;
+  }
+  function bankAdd(h, weekMon, amount) {
+    const ds = bankTo(h, weekMon), F = (x) => h.hm ? fmtHM(x) : fmtNum(x); if (!ds) return;
+    const raw = (h.entries || {})[ds], cur = typeof raw === "number" ? raw : 0, now = Math.max(0, Math.round((cur + amount) * 10000) / 10000);
+    if (amount < 0 && !cur) { toast(h.name + ": nothing to take back on " + bankDay(ds) + "."); rerenderHabitCells(); return; }
+    snap(); if (!h.entries) h.entries = {}; if (now > 0) h.entries[ds] = now; else delete h.entries[ds]; commit();
+    toast(h.name + " " + (amount > 0 ? "+" : "−") + F(Math.abs(amount)) + " → " + bankDay(ds) + ": " + F(now));
+  }
   const bankDay = (ds) => { const d = parseYMD(ds); return DL_WD[(d.getDay() + 6) % 7] + " " + d.getDate(); };
   function bankFill(h, weekMon, amount) {
     const T = +h.fill || 0; if (!(T > 0) || !amount || !isFinite(amount)) return;
@@ -7840,6 +7927,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       const maxDays = (!weekLimit && maxRaw !== "" && !isNaN(parseFloat(maxRaw))) ? Math.max(1, Math.floor(parseFloat(maxRaw))) : 0;   // 0 = no day-count limit
       const satOfWeek = ymd(addDays(mondayOf(parseYMD(start)), 5));
       let pool = amount, d = parseYMD(start), guard = 0, spanned = 0;
+      // v351 (owner, 31 Dec 2026): H3's average counts every Mon–Sat day (bankAvg: a day without an entry = 0), so the first day also takes what is missing from the days before
+      const byAvg = start === bankStart() && /\bbankAvg\s*\(/.test(ruleAt(h, start)), need = (ds) => { const b = bankSum(h, avgStart(h), ds, (defFor(h.id, ds) || {}).days); return T * b.n - b.sum; };
       while (pool > 0.0001 && guard++ < 800) {
         if (d.getDay() !== 0) {   // Mon–Sat only
           const ds = ymd(d);
@@ -7847,7 +7936,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
           if (maxDays && spanned >= maxDays) break;
           spanned++;
           const raw = h.entries[ds];
-          if (raw == null || typeof raw === "number") { const cur = typeof raw === "number" ? raw : 0, room = T - cur; if (room > 0.0001) { const add = Math.min(pool, room); h.entries[ds] = r2(cur + add); pool -= add; touched.push(ds); } }
+          if (raw == null || typeof raw === "number") { const cur = typeof raw === "number" ? raw : 0, room = byAvg ? need(ds) : T - cur; if (room > 0.0001) { const add = Math.min(pool, room); h.entries[ds] = r2(cur + add); pool -= add; touched.push(ds); } }
         }
         d = addDays(d, 1);
       }
@@ -7867,7 +7956,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const yest = prevTrackerDay(habitToday()), has = !!(h.entries && h.entries[date] != null);
     if (date > yest || (date === yest && !has)) return true;
     const v = has ? h.entries[date] : null, vt = v === "na" ? "UT" : typeof v === "number" ? fmtNum(v) : v;
-    return confirm((has ? "Do you really want to change this value?" : "Do you really want to enter a value for this day?") + "\n\n" + h.name + ", " + fmtDeadline(date) + (has ? ": " + vt : "") + "\n\nWhat you type replaces it. (Minutes you did go into + in the last column — they fill from today on.)");
+    return confirm((has ? "Do you really want to change this value?" : "Do you really want to enter a value for this day?") + "\n\n" + h.name + ", " + fmtDeadline(date) + (has ? ": " + vt : "") + "\n\nWhat you type replaces it. (Minutes you did go into the green + in the S column — they fill from today on.)");
   }
   function editHabitCell(h, date) {
     const def = defFor(h.id, date) || {}; const type = def.type || h.type || "binary";
@@ -7943,12 +8032,14 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   function inlinePlusEdit(h, weekMon, cell) {   // v264: the "+" cell → type minutes → bankFill
     if (!cell || cell.querySelector("input")) return;
     const inp = document.createElement("input"); inp.className = "stCellIn"; inp.setAttribute("autocomplete", "off"); inp.setAttribute("inputmode", "decimal");
-    inp.title = "Minutes you did — they fill from " + bankDay(bankStart(weekMon)) + " on, " + h.fill + " per day. A negative number takes minutes back.";
+    const bank = sunRole(h) === "bank";
+    inp.title = bank ? (h.hm ? "Hours" : "Amount") + " you did — added to " + bankDay(bankTo(h, weekMon)) + ". A negative number takes some back." : "Minutes you did — they fill from " + bankDay(bankStart(weekMon)) + " on, " + h.fill + " per day. A negative number takes minutes back.";
     cell.textContent = ""; cell.appendChild(inp); inp.focus();
     let done = false;
     const finish = () => {
       if (done) return; done = true; inp.dataset.done = "1";
       const raw = inp.value.trim(); if (!raw) { rerenderHabitCells(); return; }
+      if (bank) { const x = bankAmount(h, raw); if (!x) { toast("Enter the " + (h.hm ? "hours you did, e.g. 1:30 or 1.5" : "amount") + " (a negative number takes some back)."); rerenderHabitCells(); return; } bankAdd(h, weekMon, x); return; }
       const num = parseFloat(raw.replace(",", ".").replace(/^[−–]/, "-")); if (isNaN(num) || !num) { toast("Enter the minutes you did (a negative number takes minutes back)."); rerenderHabitCells(); return; }
       bankFill(h, weekMon, num);
     };
@@ -7956,7 +8047,11 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     inp.addEventListener("blur", finish);
     inp.addEventListener("click", (e) => e.stopPropagation());
   }
-  function askBank(h) {   // v264, phone: "+ min" button
+  function askBank(h) {   // v264, phone: "+ min" button (v351: H8 "+ h")
+    if (sunRole(h) === "bank") {
+      const v = prompt(h.name + ": " + (h.hm ? "hours you did, e.g. 1:30?" : "how much?") + "\nAdded to " + fmtDeadline(bankTo(h)) + " (a negative number takes some back).", ""); if (v === null || !v.trim()) return;
+      const x = bankAmount(h, v); if (!x) { toast("Enter the hours you did, e.g. 1:30."); return; } bankAdd(h, null, x); return;
+    }
     const v = prompt(h.name + ": minutes you did?\nThey fill from " + fmtDeadline(bankStart()) + " on, " + h.fill + " per day (a negative number takes minutes back).", "");
     if (v === null || !v.trim()) return;
     const num = parseFloat(v.trim().replace(",", ".").replace(/^[−–]/, "-")); if (isNaN(num) || !num) { toast("Enter the minutes you did."); return; }
@@ -7971,7 +8066,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const isSun = parseYMD(day).getDay() === 0, plusOk = day === mvToday(); let h = "";
     for (const hb of habits) {
       if (builtinKind(hb) === "eow") { const sat = ymd(addDays(mondayOf(parseYMD(day)), 5)), st = habitStatus(hb, sat); h += '<div class="mvHRow"><div class="mvHName">' + esc(hb.name) + ' <span class="muted">(by Saturday)</span></div><div class="stCell mvCell ' + (st || "blank") + '" data-h="' + hb.id + '" data-d="' + sat + '">' + habitGlyph(hb, "binary", st, null, true) + "</div></div>"; continue; }   // v340
-      const role = isSun && sunRole(hb) === "day" && !sunOpenFor(hb, day) ? "" : sunRole(hb), fill = role === "fill" && +hb.fill > 0;
+      const role = isSun && sunRole(hb) === "day" && !sunOpenFor(hb, day) ? "" : sunRole(hb), bank = role === "bank", fill = bank || (role === "fill" && +hb.fill > 0);
       if (isSun && role !== "day" && !fill) continue;
       const def = defFor(hb.id, day) || {}, nm = def.name || hb.name, ty = def.type || hb.type || "binary", val = (hb.entries || {})[day];
       let cell = "";
@@ -7980,9 +8075,9 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
         const st = habitStatus(hb, day), uk = utkDay(hb, day) ? utkView(hb, day, val) : null, cls = uk ? uk.cls : st === "ach" ? "ach" : st === "miss" ? "miss" : st === "na" ? "na" : "blank";
         cell = '<div class="stCell mvCell ' + cls + '" data-h="' + hb.id + '" data-d="' + day + '"' + (uk ? ' title="' + esc(uk.tip) + '"' : "") + ">" + (uk ? uk.glyph : habitGlyph(hb, ty, st, val, true, day)) + "</div>";
       }
-      h += '<div class="mvHRow"><div class="mvHName">' + esc(nm) + (!isSun && sunAdds(hb, ymd(mondayOf(parseYMD(day)))) ? ' <span class="stSunMiss" title="Sunday was missed: one more missed this week">+1</span>' : "") + "</div>" + cell + (fill && plusOk ? '<button class="mvPlus" data-h="' + hb.id + '" title="Minutes you did — they fill from today on, ' + hb.fill + ' per day">+ min</button>' : "") + "</div>";
+      h += '<div class="mvHRow"><div class="mvHName">' + esc(nm) + "</div>" + cell + (fill && plusOk ? '<button class="mvPlus" data-h="' + hb.id + '" title="' + (bank ? "Hours you did — added to " + esc(fmtDeadline(bankTo(hb))) : "Minutes you did — they fill from today on, " + hb.fill + " per day") + '">' + (bank ? (hb.hm ? "+ h" : "+") : "+ min") + '</button>' : "") + "</div>";
     }
-    if (isSun) h = '<div class="mvSunNote">A missed Sunday adds one missed to the week after, and Sunday\'s numbers count in the averages.</div>' + h;
+    if (isSun) h = '<div class="mvSunNote">A missed Sunday counts in the week that ends today, and Sunday\'s numbers count in the averages.</div>' + h;
     return h;
   }
   function mvBindHabitRows(host) {
@@ -8047,7 +8142,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const today = mvToday(); if (!mvDay) mvDay = today;
     const wi = cellForDate(state.anchorMonday, parseYMD(mvDay)).weekIdx, s = computeWeekStats(wi);
     let h = '<div class="mvDayNav"><button class="mvPrev" title="Previous day">&lsaquo;</button><div class="mvDay">' + (mvDay === today ? "Today · " : "") + esc(fmtDeadline(mvDay)) + '</div><button class="mvNext" title="Next day"' + (mvDay >= today ? " disabled" : "") + ">&rsaquo;</button></div>";
-    h += '<div class="mvScore ' + (s.achieved ? "ok" : "bad") + '">This week: ' + s.miss + " missed · Joker " + fmtJoker(s.joker) + "</div>";
+    h += '<div class="mvScore ' + (s.achieved ? "ok" : "bad") + '">This week: ' + s.miss + " missed · Joker " + fmtJoker(s.joker) + "</div>" + weekRunHtml("stRun wrPhone");
     if (parseYMD(mvDay).getDay() !== 0) { const cut = dayStartMin(mvDay); h += '<button class="mvCut' + (cut ? " cut" : "") + '">Day starts ' + (cut ? fmtDayStart(cut) : "at midnight") + "</button>"; }
     if (!s.habits.length) h += '<p class="muted">No habits this week.</p>';
     h += mvHabitRowsHtml(mvDay, s.habits);
@@ -8087,7 +8182,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   function weekHabitsFor(weekIdx) {
     const dates = habitWeekDates(weekIdx);
     return (state.habits || []).filter((h) => {
-      const def = defFor(h.id, dates[0]);              // did this habit exist (and unarchived) in that week's version?
+      const def = defFor(h.id, dates[5]);              // did this habit exist (and unarchived) in that week's version? (v351: at the week's end — a version can start within a week)
       if (def && def.archived) return false;           // v267: archived that week → hidden, even if it has marks (Bulk → "All habits" used to mark archived habits too, which brought an archived one back)
       const hasEntry = h.entries && dates.some((d) => h.entries[d] != null);
       if (hasEntry) return true;
@@ -8100,11 +8195,12 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const dates = habitWeekDates(weekIdx), habits = weekHabitsFor(weekIdx), H = habits.length;
     let na = 0, miss = 0, ach = 0, blank = 0;
     for (const h of habits) for (const d of dates) { const st = habitStatus(h, d); if (st === "na") na++; else if (st === "miss") miss++; else if (st === "ach") ach++; else blank++; }
-    const sunAdd = habits.filter((h) => sunAdds(h, dates[0])).map((h) => h.id); miss += sunAdd.length;   // v349
+    for (const h of habits) { const sun = sunDay(h, dates[0]); if (sun && habitStatus(h, sun) === "miss") miss++; }   // v351; the Joker stays per Mon–Sat
     const joker = H > 0 ? (6 * H - na) / 6 : 0;
-    return { sunAdd, dates, habits, H, na, miss, ach, blank, joker, achieved: H > 0 && miss <= joker };
+    return { dates, habits, H, na, miss, ach, blank, joker, achieved: H > 0 && miss <= joker };
   }
   function cycleHabit(h, date) {
+    if (utNo(h, date)) { const c = (h.entries || {})[date], nx = c === "ach" ? "miss" : c === "miss" ? null : "ach"; snap(); if (!h.entries) h.entries = {}; if (nx) h.entries[date] = nx; else delete h.entries[date]; commit(); return; }   // v351
     if (utKeep(h)) {   // v269: blank → A → M → UT → UT·A → UT·M → blank (the UT flag and the value are separate)
       const raw = h.entries ? h.entries[date] : undefined, u = utkDay(h, date) || raw === "na", v = raw === "ach" || raw === "miss" ? raw : null;
       const nx = !u ? (v === null ? [false, "ach"] : v === "ach" ? [false, "miss"] : [true, null]) : (v === null ? [true, "ach"] : v === "ach" ? [true, "miss"] : [false, null]);
@@ -8897,38 +8993,37 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     if (note) h += '<div class="stNoteTxt">' + esc(note) + "</div>";
     h += '<table class="stGrid"><thead><tr><th class="stNameH stScoreCell ' + (s.achieved ? "ok" : "bad") + '" title="missed cells / Joker (used / available)">' + s.miss + " / " + fmtJoker(s.joker) + '</th>';
     for (let i = 0; i < 6; i++) { const ds = s.dates[i], cut = dayStartMin(ds); h += '<th class="stDayH' + (cut ? " cut" : "") + '" data-ds="' + ds + '" title="' + esc(fmtDeadline(ds)) + " — the day starts at " + (cut ? fmtDayStart(cut) : "midnight") + ' (for the habits). Tap to change.">' + dayLbls[i] + (cut ? "<sup>" + fmtDayStart(cut) + "</sup>" : "") + "</th>"; }
-    // v264: the 7th column — Sunday (H4, H1) and the green box for H3 minutes (v325: no averages there any more — they sit behind the names)
+    // v264: the 7th column; v351 (owner): a day like the others — untracked (grey) where a habit has no Sunday; the green pill for H3 minutes and H8 hours
     const sun = ymd(addDays(parseYMD(s.dates[0]), 6)), sunOk = sunOpen(sun);
-    h += '<th class="stSunH" title="' + esc(fmtDeadline(sun)) + ' — the 7th column: Sunday cells (never scored; a Number habit\'s Sunday value counts in its average) and the green box for minutes. The 🔥 dialog says which row has what.">S</th>';
+    h += '<th class="stSunH" title="' + esc(fmtDeadline(sun)) + ' — Tick habits: a missed Sunday counts in this week. Number habits: never missed, the value counts in the average. Green pill: type what you did.">S</th>';
     h += "</tr></thead><tbody>";
     const ach = main ? habitAchCounts() : null;   // v325: % achieved of the tick habits (this week's table only)
     for (const hb of s.habits) {
-      const def = defFor(hb.id, s.dates[0]) || {}, nm = def.name || hb.name, ty = def.type || hb.type || "binary";
+      const def = defFor(hb.id, s.dates[5]) || {}, nm = def.name || hb.name, ty = def.type || hb.type || "binary";
       const av = main ? habitNameAvg(hb, ty, ach) : null;
-      h += '<tr><td class="stName" title="' + esc(nm + (def.desc && !builtinKind(hb) ? " — " + def.desc : "") + (av ? " — " + av.tip : "")) + '"><div class="stNmW"><span class="stNm">' + esc(nm) + "</span>" + (av ? '<span class="stNmAvg' + (av.blank ? " gaps" : "") + '">(<span' + (av.ahead ? ' class="ahead"' : "") + ">" + esc(av.txt) + "</span>)</span>" : "") + (s.sunAdd.includes(hb.id) ? '<span class="stSunMiss" title="Sunday was missed: one more missed this week">+1</span>' : "") + "</div></td>";
+      h += '<tr><td class="stName" title="' + esc(nm + (def.desc && !builtinKind(hb) ? " — " + def.desc : "") + (av ? " — " + av.tip : "")) + '"><div class="stNmW"><span class="stNm">' + esc(nm) + "</span>" + (av ? '<span class="stNmAvg' + (av.blank ? " gaps" : "") + '">(<span' + (av.ahead ? ' class="ahead"' : "") + ">" + esc(av.txt) + "</span>)</span>" : "") + "</div></td>";
       for (let i = 0; i < 6; i++) {
         const d = s.dates[i], st = habitStatus(hb, d), val = (hb.entries || {})[d], uk = utkDay(hb, d) ? utkView(hb, d, val) : null;
         const cls = uk ? uk.cls : st === "ach" ? "ach" : st === "miss" ? "miss" : st === "na" ? "na" : "blank";
         const glyph = uk ? uk.glyph : habitGlyph(hb, ty, st, val, false, d);
-        h += '<td><div class="stCell ' + cls + (d === today ? " today" : "") + (d > today ? " future" : "") + (dayOff(def, d) || (builtinKind(hb) === "eow" && i < 5) ? " off" : "") + '" data-h="' + hb.id + '" data-d="' + d + '"' + (uk ? ' title="' + esc(uk.tip) + '"' : builtinKind(hb) === "mails" && d >= MAILS_RULE3_FROM && (state.inbox0 || {})[d] ? ' title="Inbox at zero: ' + esc(state.inbox0[d]) + '"' : sunPenalty(hb, d) ? ' title="Missed because Sunday was missed"' : builtinKind(hb) === "eow" ? ' title="' + (i === 5 ? "End-of-week reflection with Claude, by Saturday: " + (st === "ach" ? "done" : st === "miss" ? "missed" : "not yet") + ". Click to open it." : esc(nm) + " is only for Sat") + '"' : dayOff(def, d) ? ' title="' + esc(nm) + " is only for " + esc(daysText(def.days)) + '"' : st === "na" ? ' title="untracked"' : typeof val === "number" && ruleNote(hb, d) ? ' title="' + esc(ruleNote(hb, d)) + '"' : "") + ">" + glyph + "</div></td>";
+        h += '<td><div class="stCell ' + cls + (d === today ? " today" : "") + (d > today ? " future" : "") + (dayOff(defFor(hb.id, d), d) || (builtinKind(hb) === "eow" && i < 5) ? " off" : "") + '" data-h="' + hb.id + '" data-d="' + d + '"' + (uk ? ' title="' + esc(uk.tip) + '"' : builtinKind(hb) === "mails" && hb.sm && d >= hb.sm.from && d <= today && val == null ? ' title="' + esc(smTip(hb, d)) + '"' : builtinKind(hb) === "mails" && d >= MAILS_RULE3_FROM && (state.inbox0 || {})[d] ? ' title="Inbox at zero: ' + esc(state.inbox0[d]) + '"' : sunPenalty(hb, d) ? ' title="Missed because Sunday was missed"' : builtinKind(hb) === "eow" ? ' title="' + (i === 5 ? "End-of-week reflection with Claude, by Saturday: " + (st === "ach" ? "done" : st === "miss" ? "missed" : "not yet") + ". Click to open it." : esc(nm) + " is only for Sat") + '"' : dayOff(defFor(hb.id, d), d) ? ' title="' + esc(nm) + " is only for " + esc(daysText(defFor(hb.id, d).days)) + '"' : st === "na" ? ' title="untracked"' : typeof val === "number" && ruleNote(hb, d) ? ' title="' + esc(ruleNote(hb, d)) + '"' : "") + ">" + glyph + "</div></td>";
       }
       { const role = sunRole(hb); let c = "";
-        if (role === "fill" && +hb.fill > 0) c = '<td class="stSunTd"><div class="stCell stEntry" data-h="' + hb.id + '" data-plus="' + s.dates[0] + '" title="' + esc(hb.name) + ': type the minutes you did — they fill each day from ' + esc(bankDay(bankStart(s.dates[0]))) + " on, up to " + hb.fill + ' (a negative number takes minutes back)"></div></td>';
-        else if (role === "day") {
-          if (!sunOk || !sunOpenFor(hb, sun)) c = '<td class="stSunTd"><div class="stCell stSunOff" title="Sundays have their own cell from ' + esc(hb.sunFrom || state.sunFrom ? fmtDeadline(hb.sunFrom || state.sunFrom) : "—") + ' on"></div></td>';
-          else {
+        if (role === "bank" || (role === "fill" && +hb.fill > 0)) c = '<td class="stSunTd"><div class="stCell stEntry" data-h="' + hb.id + '" data-plus="' + s.dates[0] + '" title="' + esc(hb.name) + (role === "bank" ? ": type the " + (hb.hm ? "hours" : "amount") + " you did — added to " + esc(bankDay(bankTo(hb, s.dates[0]))) + "; extra carries over (a negative number takes some back)" : ': type the minutes you did — they fill each day from ' + esc(bankDay(bankStart(s.dates[0]))) + " on, up to " + hb.fill + (/\bbankAvg/.test(hb.rule || "") ? ", after making up for days that are short" : "") + ' (a negative number takes minutes back)') + '">+</div></td>';
+        else if (role === "day" && sunOk && sunOpenFor(hb, sun)) {
+          {
             const val = (hb.entries || {})[sun], num = ty === "numeric", st = num ? "na" : habitStatus(hb, sun), uk = !num && utkDay(hb, sun) ? utkView(hb, sun, val) : null;
             const cls = num ? "blank stSunNum" : uk ? uk.cls : st === "ach" ? "ach" : st === "miss" ? "miss" : st === "na" ? "na" : "blank";   // v325: a number Sunday (H1) looks like an untapped Sunday cell (H4) — was a white entry box (v266)
             const glyph = num ? (typeof val === "number" ? (hb.hm ? fmtHM(val) : fmtNum(val)) : "") : uk ? uk.glyph : habitGlyph(hb, ty, st, val);
-            const tip = num ? esc(hb.name) + " on Sunday " + esc(fmtDeadline(sun)) + ": type the value. It counts in the average (Sundays aren't scored)." : esc(hb.name) + " on Sunday " + esc(fmtDeadline(sun)) + ": tap to cycle achieved → missed → UT. Missed → one more missed in the week after.";
+            const tip = num ? esc(hb.name) + " on Sunday " + esc(fmtDeadline(sun)) + ": type the value. It counts in the average (never missed)." : esc(hb.name) + " on Sunday " + esc(fmtDeadline(sun)) + ": tap to cycle achieved → missed" + (utNo(hb, sun) ? "" : " → UT") + ". Missed counts in this week.";
             c = '<td class="stSunTd"><div class="stCell ' + cls + (sun === today ? " today" : "") + (sun > today ? " future" : "") + '" data-h="' + hb.id + '" data-d="' + sun + '" title="' + tip + '">' + glyph + "</div></td>";
           }
         }   // (v325: an "avg:…" role from before shows nothing)
-        h += c || '<td class="stSunTd"></td>'; }
+        h += c || '<td class="stSunTd"><div class="stCell na off' + (sun === today ? " today" : "") + (sun > today ? " future" : "") + '" title="' + esc(nm) + (role === "day" ? ": Sundays are tracked from " + esc(hb.sunFrom || state.sunFrom ? fmtDeadline(hb.sunFrom || state.sunFrom) : "—") + " on" : " isn't tracked on Sundays") + '"></div></td>'; }
       h += "</tr>";
     }
     const step = ((state.eow || {})[ymd(addDays(parseYMD(mon), -7))] || {}).step;   // v340: the step agreed at the end of the week before
-    return h + "</tbody></table>" + (step ? '<div class="stStep" data-wi="' + weekIdx + '" title="The step for this week, from the end-of-week reflection">' + esc(step) + "</div>" : "") + "</div>";
+    return h + "</tbody></table>" + (main ? weekRunHtml("stRun") : "") + (step ? '<div class="stStep" data-wi="' + weekIdx + '" title="The step for this week, from the end-of-week reflection">' + esc(step) + "</div>" : "") + "</div>";
   }
   function renderStreak() {
     const host = $("streakBody"); if (!host) return;
@@ -9025,14 +9120,17 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const row = inp && inp.closest(".hbStartRow"); if (row) row.classList.toggle("missing", !state.trackerStart);
     const host = $("hbSunLegend"); if (!host) return;
     const list = (state.habits || []).filter((h) => !h.archived), byId = {}; (state.habits || []).forEach((h) => (byId[h.id] = h));
-    const items = [], warn = [];
+    const items = [], warn = [], none = [];
     for (const hb of list) {
       const r = sunRole(hb), ty = hb.type || "binary", nm = "<b>" + esc(hb.name) + "</b>";
-      if (r === "fill" && +hb.fill > 0) items.push(nm + ": the green box = the minutes you did; they fill each day from today on, up to " + hb.fill + (hb.fillMax ? " (max: " + esc(hb.fillMax) + ")" : "") + " — a negative number takes minutes back. Its day cells are plain values (typing replaces; asks first before yesterday) and show a number only while short of " + hb.fill + ".");
-      else if (r === "day" && ty === "numeric") items.push(nm + ": the Sunday box = Sunday's value; it counts in the average (Sundays aren't scored)" + (AVG7_RE.test(hb.rule || "") ? " (per calendar day" + (state.sunFrom ? "; Mondays up to " + esc(fmtDeadline(ymd(addDays(parseYMD(state.sunFrom), -6)))) + " still count for Sunday + Monday" : "") + ")" : "") + ".");
-      else if (r === "day") items.push(nm + ": Sunday — tap achieved / missed / UT; <b>missed → one more missed in the week after</b>.");
+      if (r === "fill" && +hb.fill > 0) items.push(nm + ": the green pill = the minutes you did; they fill each day from today on, up to " + hb.fill + (/\bbankAvg/.test(hb.rule || "") ? ", after making up for days that are short (a day without an entry counts as 0)" : "") + (hb.fillMax ? " (max: " + esc(hb.fillMax) + ")" : "") + " — a negative number takes minutes back. Its day cells are plain values (typing replaces; asks first before yesterday) and show a number only while short of " + hb.fill + ".");
+      else if (r === "bank") items.push(nm + ": the green pill = the " + (hb.hm ? "hours" : "amount") + " you did; added to today if it is one of its days (" + esc(daysText(hb.days) || "Mon–Sat") + "), else to the last one before today in that week, else to that week's first. Extra carries over. You can still type into the day itself.");
+      else if (!r) none.push(nm);
+      else if (r === "day" && ty === "numeric") items.push(nm + ": the Sunday box = Sunday's value; it counts in the average (never missed)" + (AVG7_RE.test(hb.rule || "") ? " (per calendar day" + (state.sunFrom ? "; Mondays up to " + esc(fmtDeadline(ymd(addDays(parseYMD(state.sunFrom), -6)))) + " still count for Sunday + Monday" : "") + ")" : "") + ".");
+      else if (r === "day") items.push(nm + ": Sunday — tap achieved / missed" + (hb.utNever ? "" : " / UT") + "; <b>missed counts in the week it ends</b>." + (hb.utNever ? " Never untracked from " + esc(fmtDeadline(hb.utNever)) + " on." : ""));
     }
-    host.innerHTML = items.length ? "<b>7th column (S)</b> of the side-bar table:<br>" + items.map((x) => "– " + x).join("<br>") + (warn.length ? '<br><span class="warn">' + warn.join("<br>") + "</span>" : "") : "";
+    if (none.length) items.push("Not tracked on Sundays (grey): " + none.join(", ") + ".");
+    host.innerHTML = items.length ? "<b>Sunday column (S)</b> of the side-bar table:<br>" + items.map((x) => "– " + x).join("<br>") + (warn.length ? '<br><span class="warn">' + warn.join("<br>") + "</span>" : "") : "";
   }
   function parseDateIn(v) {   // "2026-01-01", "1.1.2026", "1.1.26", "1.1." → YYYY-MM-DD (null = unreadable)
     v = String(v || "").trim(); let m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v), y, mo, d;
@@ -9073,8 +9171,9 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       h += '<td style="white-space:nowrap;"><input class="hbFill" type="number" min="0" step="5" placeholder="/day" value="' + (hb.fill ? hb.fill : "") + '" style="width:52px;" title="Target per day"> <input class="hbFillMax" type="text" placeholder="max" value="' + esc(hb.fillMax || "") + '" style="width:48px;" title="Max reach: a number of days, the word week, or blank = no limit"></td>';
       { const role = sunRole(hb), opts = [["", "—"], ["day", "Sunday"]];   // v264
         if (+hb.fill > 0 || role === "fill") opts.push(["fill", "+ minutes"]);
+        if (role === "bank") opts.push(["bank", "+ hours"]);
         if (role && !opts.some((x) => x[0] === role)) opts.push([role, role.indexOf("avg:") === 0 ? "— (was Ø; averages are behind the names now)" : role]);   // v325: no "Ø …" choices any more
-        h += '<td><select class="hbSun" title="Sunday = the Sunday cell (Click: tap; missed → one more missed in the week after · Number: Sunday&#39;s value, counts in the average). + minutes = the green box: add minutes that fill from today on.">' + opts.map((o) => '<option value="' + esc(o[0]) + '"' + (o[0] === role ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") + "</select></td>"; }
+        h += '<td><select class="hbSun" title="Sunday = the Sunday cell (Click: tap; missed counts in the week it ends · Number: Sunday&#39;s value, counts in the average). + minutes / + hours = the green pill: type what you did. — = not tracked on Sundays.">' + opts.map((o) => '<option value="' + esc(o[0]) + '"' + (o[0] === role ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") + "</select></td>"; }
       h += '<td style="white-space:nowrap;"><label class="hbHmL" title="Still enter this habit on UT days — the day always counts as achieved; the reminder asks for the value"><input type="checkbox" class="hbUtKeep"' + (hb.utKeep ? " checked" : "") + '> enter</label>' + (ty === "numeric" ? '<label class="hbHmL" title="UT-day values count in the averages (and in rules using avgSince / avg)"><input type="checkbox" class="hbUtAvg"' + (hb.utAvg ? " checked" : "") + (hb.utKeep ? "" : " disabled") + '> Ø</label>' : "") + "</td>";   // v269
       h += '<td><button class="hbArch">' + (hb.archived ? "archived" : "active") + '</button></td><td><button class="hbDel">Delete</button></td></tr>';
     }
@@ -9136,7 +9235,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     }
     host.innerHTML = h + "</tbody></table>";
     host.querySelectorAll(".histDel").forEach((btn) => btn.addEventListener("click", () => {
-      const wi = +btn.dataset.wi, dates = habitWeekDates(wi), mon = ymd(dateOfCell(state.anchorMonday, wi, 0));
+      const wi = +btn.dataset.wi, dates = habitWeekDates(wi).concat(ymd(dateOfCell(state.anchorMonday, wi, 6))), mon = ymd(dateOfCell(state.anchorMonday, wi, 0));
       if (!confirm("Delete Week " + isoWeek(dateOfCell(state.anchorMonday, wi, 0)) + " from the streak tracker? Its habit marks for that week will be removed and the week will disappear.")) return;
       snap();
       for (const hb of (state.habits || [])) { if (hb.entries) for (const d of dates) delete hb.entries[d]; if (hb.ut) for (const d of dates) delete hb.ut[d]; }
@@ -9162,7 +9261,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
      day starts and tracked sessions dated up to this week's Monday. Ticking Tue–Sat of this week doesn't recompute. */
   function trackerSig() {
     const mon = ymd(dateOfCell(state.anchorMonday, todayWeekIdx(), 0)), cutMs = parseYMD(mon).getTime() + 86400000;
-    const hs = (state.habits || []).map((h) => { const e = []; for (const d in (h.entries || {})) if (d <= mon) e.push(d, h.entries[d]); return [h.id, h.name, h.type, h.rule, h.since, h.archived, e]; });
+    const hs = (state.habits || []).map((h) => { const e = []; for (const d in (h.entries || {})) if (d <= mon) e.push(d, h.entries[d]); return [h.sm || 0, h.utNever || 0, h.id, h.name, h.type, h.rule, h.since, h.archived, e]; });
     const ds = []; for (const d in (state.dayStart || {})) if (d <= mon) ds.push(d, state.dayStart[d]);
     let bs = 0;
     for (const w of (state.weeks || [])) for (const b of (w.blocks || [])) {
@@ -9171,11 +9270,11 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       let x = 0; for (let i = 0; i < t.length; i++) x = (Math.imul(x, 33) + t.charCodeAt(i)) | 0;
       bs = (Math.imul(bs, 31) + x) | 0;
     }
-    return JSON.stringify([state.anchorMonday, mon, habitToday() > mon, ds, state.inbox0 || 0, state.smallCat || "", state.mediumCat || "", (state.medium || []).filter((t) => t.due || t.fin || t.late).map((t) => [t.id, medLast(t), t.start, t.created, t.maybe ? 1 : 0, medOff(t), t.late || 0]), state.habitVersions || null, hs, (state.categories || []).map((c) => [c.id, c.name, c.parent || ""])]) + "#" + bs;
+    return JSON.stringify([state.anchorMonday, mon, habitToday() > mon, ds, state.inbox0 || 0, state.smDay || 0, state.smallCat || "", state.mediumCat || "", (state.medium || []).filter((t) => t.due || t.fin || t.late).map((t) => [t.id, medLast(t), t.start, t.created, t.maybe ? 1 : 0, medOff(t), t.late || 0]), state.habitVersions || null, hs, (state.categories || []).map((c) => [c.id, c.name, c.parent || ""])]) + "#" + bs;
   }
   /* v325 (owner request 21 Dec 2026): averages behind the habit names (this week's table) instead of the Ø button / Ø column / wine-red 7th-column
      numbers. Number habits: the long-run average since the tracker start (habitLongAvg — as before). Tick habits (Click, Hours, built-in ones):
-     % achieved = achieved ÷ (achieved + missed) Mon–Sat days since the tracker start through today, UT and blank days left out — the same as the
+     % achieved = achieved ÷ (achieved + missed) days (Mon–Sat, from 3 Jan 2027 on also Sundays that can be missed) since the tracker start through today, UT and blank days left out — the same as the
      "Achieved" row in All. Finished weeks are counted once and kept while nothing they depend on changes (trackerSig, as the weeks-missed count
      before — plus the tracker start and the UT flags); the current week is counted on every render. (The "x / y weeks missed" line went with Ø;
      All shows it.) */
@@ -9189,7 +9288,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     for (const h of weekHabitsFor(wi)) {
       const beg = habitBegin(h); if (!beg) continue;
       const num = ((defFor(h.id, dates[0]) || {}).type || h.type) === "numeric", list = acc[h.id] || (acc[h.id] = []);
-      for (const d of (num && sunRole(h) === "day" && sunOpenFor(h, sun) ? dates.concat(sun) : dates)) {
+      for (const d of ((num && sunRole(h) === "day" && sunOpenFor(h, sun)) || sunDay(h, dates[0]) ? dates.concat(sun) : dates)) {
         if (d < (num ? avgStart(h) : from) || d < beg || d >= before || (h.entries && h.entries[d] != null)) continue;
         if (utkDay(h, d) ? num && utAvgOn(h, d) : habitStatus(h, d) === null) list.push(d);
       }
@@ -9200,22 +9299,34 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const from = state.trackerStart || "", dates = habitWeekDates(wi);
     for (const h of weekHabitsFor(wi)) {
       const c = acc[h.id] || (acc[h.id] = [0, 0]);
-      for (const d of dates) { if ((from && d < from) || (upTo && d > upTo)) continue; const st = habitStatus(h, d); if (st === "ach") c[0]++; else if (st === "miss") c[1]++; }
+      for (const d of dates.concat(sunDay(h, dates[0]) || [])) { if ((from && d < from) || (upTo && d > upTo)) continue; const st = habitStatus(h, d); if (st === "ach") c[0]++; else if (st === "miss") c[1]++; }
     }
   }
   function habitAchCounts() {   // → { habitId: [achieved, missed, [blank days before today]] }
     const uts = (state.habits || []).map((h) => [h.id, !!h.utKeep, !!h.utAvg, h.utAvgFrom || "", h.sunFrom || "", avgStart(h), h.days || 0, h.sun || "", h.ut ? Object.keys(h.ut).sort() : 0]);
     const key = trackerSig() + "|" + (state.trackerStart || "") + "|" + (state.sunFrom || "") + "|" + JSON.stringify(uts), cur = todayWeekIdx();
-    if (!achMemo || achMemo.key !== key) { const past = {}; for (const wi of trackedWeeks()) if (wi < cur) achCountWeek(wi, past);
+    if (!achMemo || achMemo.key !== key) { const past = {}, wk = []; for (const wi of trackedWeeks()) if (wi < cur) { achCountWeek(wi, past); const x = computeWeekStats(wi); if (x.joker > 0 && x.dates[5] >= (state.trackerStart || "")) wk.push({ wi, ok: x.achieved, miss: x.miss, joker: x.joker, mon: x.dates[0] }); }
       const blk = {}, begin = (state.habits || []).map(habitBegin).filter(Boolean).sort()[0] || "", first = begin > (state.trackerStart || "") ? begin : state.trackerStart;
       if (first) for (let wi = cellForDate(state.anchorMonday, parseYMD(first)).weekIdx; wi < cur; wi++) blankWeek(wi, blk, habitToday());   // every week, also one with no marks at all
-      achMemo = { key, past, blk }; }
+      achMemo = { key, past, blk, wk }; }
     const all = {}; for (const id in achMemo.past) all[id] = achMemo.past[id].slice();
     achCountWeek(cur, all, habitToday());
     const blk = {}; for (const id in achMemo.blk) blk[id] = achMemo.blk[id].slice();
     blankWeek(cur, blk, habitToday());
     for (const id in blk) (all[id] || (all[id] = [0, 0]))[2] = blk[id];
     return all;
+  }
+  /* v351 (owner, 31 Dec 2026: "how many weeks I've achieved in a row or in total"): finished weeks since the tracker start with no more missed than the Joker.
+     This week joins once it is over (Monday). A week in which everything was untracked neither counts nor breaks the row. */
+  function weekRun() {
+    habitAchCounts(); const L = achMemo.wk; if (!L.length) return null;
+    let run = 0, best = 0, tot = 0; for (const w of L) { run = w.ok ? run + 1 : 0; if (w.ok) tot++; best = Math.max(best, run); }
+    return { L, run, best, tot, n: L.length };
+  }
+  function weekRunHtml(cls) {
+    const r = weekRun(); if (!r) return "";
+    const tip = "A week is achieved when no more is missed than the Joker allows. Finished weeks" + (state.trackerStart ? " since " + fmtDeadline(state.trackerStart) : "") + "; this week joins on Monday. Weeks in which everything was untracked are left out.";
+    return '<div class="' + cls + '" title="' + esc(tip) + '"><span>Weeks achieved: <b>' + r.run + "</b> in a row · best " + r.best + " · total <b>" + r.tot + "</b> of " + r.n + '</span><span class="wrDots">' + r.L.slice(-8).map((w) => '<i class="' + (w.ok ? "ok" : "bad") + '" title="Week of ' + esc(fmtDeadline(w.mon)) + ": " + (w.ok ? "achieved" : "missed") + ", " + w.miss + " / " + fmtJoker(w.joker) + '"></i>').join("") + "</span></div>";
   }
   function habitNameAvg(hb, ty, ach) {   // → { txt, tip } or null (nothing to average yet)
     const since = state.trackerStart ? " since " + fmtDeadline(state.trackerStart) : " (no tracker start set — all entries)";
@@ -9227,7 +9338,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
   function fitStreakNames(host) {   // the name column as wide as the longest name + average (all tables of the side bar alike, so they line up)
     let w = 0;
-    host.querySelectorAll(".stGrid .stNmW").forEach((x) => { const nm = x.querySelector(".stNm"), av = x.querySelector(".stNmAvg"); const sm = x.querySelector(".stSunMiss"); w = Math.max(w, (nm ? nm.scrollWidth : 0) + (av ? av.offsetWidth + 3 : 0) + (sm ? sm.offsetWidth + 3 : 0)); });
+    host.querySelectorAll(".stGrid .stNmW").forEach((x) => { const nm = x.querySelector(".stNm"), av = x.querySelector(".stNmAvg"); w = Math.max(w, (nm ? nm.scrollWidth : 0) + (av ? av.offsetWidth + 3 : 0)); });
     const tw = (host.querySelector(".stGrid") || host).clientWidth || 0, px = Math.max(54, Math.min(Math.ceil(w) + 6, tw ? Math.round(tw * 0.45) : 120));
     host.querySelectorAll(".stGrid th.stNameH").forEach((th) => { th.style.width = px + "px"; });
   }
@@ -9238,8 +9349,14 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const cols = (state.habits || []).filter((hb) => weeks.some((w) => w.ids.has(hb.id))).map((hb) => ({ hb, gaps: (cnt[hb.id] && cnt[hb.id][2]) || [], name: hb.name, hm: !!hb.hm, ach: 0, miss: 0, avg: (hb.type || "binary") === "numeric" ? habitAllAvg(hb) : null }));
     for (const w of weeks) {
       const thu = parseYMD(w.s.dates[3]); w.iso = thu.getFullYear() + "-W" + String(isoWeek(thu)).padStart(2, "0"); w.wk = isoWeek(thu);
-      w.days = w.s.dates.map((ds) => ({ ds, cells: cols.map((c) => {
+      const sun = ymd(addDays(parseYMD(w.s.dates[0]), 6));   // v351: Sundays from the first one with its own cells on
+      w.days = w.s.dates.concat(sunOpen(sun) ? sun : []).map((ds) => ({ ds, cells: cols.map((c) => {
         if (!w.ids.has(c.hb.id)) return { off: true };
+        if (ds === sun) {
+          if (sunRole(c.hb) !== "day" || !sunOpenFor(c.hb, sun)) return { st: "na", ds, num: null };
+          const v = (c.hb.entries || {})[sun]; if (((defFor(c.hb.id, w.s.dates[0]) || {}).type || c.hb.type) === "numeric") return { st: null, ds, num: typeof v === "number" ? v : null };
+          if (!sunDay(c.hb, w.s.dates[0])) return { st: habitStatus(c.hb, sun), ds, num: null, utk: utkDay(c.hb, sun), am: v === "ach" ? "A" : v === "miss" ? "M" : "" };
+        }
         const st = habitStatus(c.hb, ds), val = (c.hb.entries || {})[ds];
         if (st === "ach") c.ach++; else if (st === "miss") c.miss++;
         return { st, ds, num: typeof val === "number" ? val : null, utk: utkDay(c.hb, ds), am: val === "ach" ? "A" : val === "miss" ? "M" : "" };   // v269
@@ -9263,8 +9380,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const hs = state.habits || [], ids = hs.map((h) => h.id), first = m.weeks[0].s.dates[0];
     for (const v of (state.habitVersions || [])) for (const id in (v.defs || {})) if (!ids.includes(id)) ids.push(id);   // habits deleted since: still in old versions
     const live = (id) => hs.find((h) => h.id === id);
-    const active = (id, mon) => { const d = defFor(id, mon), h = live(id); if (!d || d.archived) return false; return !(h && h.since && ymd(addDays(parseYMD(mon), 5)) < h.since); };   // as weekHabitsFor, from the definitions
-    const look = (id, mon) => { const d = defFor(id, mon); return Object.assign({ name: d.name, type: d.type || "binary" }, habitText(id, d, mon)); };
+    const active = (id, mon) => { const d = defFor(id, ymd(addDays(parseYMD(mon), 5))), h = live(id); if (!d || d.archived) return false; return !(h && h.since && ymd(addDays(parseYMD(mon), 5)) < h.since); };   // as weekHabitsFor, from the definitions
+    const look = (id, mon0) => { const mon = ymd(addDays(parseYMD(mon0), 5)), d = defFor(id, mon); return Object.assign({ name: d.name, type: d.type || "binary" }, habitText(id, d, mon)); };
     const full = (id, mon, tag) => { const x = look(id, mon); return { name: x.name, tag: tag || "", lines: [{ k: "desc", t: x.verbal }, { k: "formula", t: x.formula }] }; };
     const out = [];
     const start = ids.filter((id) => active(id, first));
@@ -9294,7 +9411,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       if (arch.length) parts.push(n(arch.length, "1 habit archived", "habits archived"));
       if (rem.length) parts.push(n(rem.length, "1 habit removed", "habits removed"));
       if (!parts.length) continue;
-      const head = parts.join(", "); out.push({ mon: P, head: head.charAt(0).toUpperCase() + head.slice(1) + " as of " + fmtDay(P) + ":", items: ch.concat(add, back, arch, rem) });
+      const head = parts.join(", "); out.push({ mon: P, head: head.charAt(0).toUpperCase() + head.slice(1) + " as of " + fmtDay(((state.habitVersions || []).find((v) => v.from > P && v.from <= ymd(addDays(parseYMD(P), 5))) || { from: P }).from) + ":", items: ch.concat(add, back, arch, rem) });
     }
     return out;
   }
@@ -9337,7 +9454,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       w.days.forEach((dy, i) => {
         h += "<tr" + (i === 0 ? ' class="awFirst" data-wi="' + w.wi + '"' : "") + ">";
         if (i === 0) {
-          h += '<td class="awWk" rowspan="6" title="' + esc(w.iso + " · " + fmtDeadline(w.s.dates[0]) + " – " + fmtDeadline(w.s.dates[5]) + " " + d0.getFullYear() + (w.note ? "\n" + w.note : "")) + '"><span class="wkBadge ' + (w.finished || w.isCur ? res : "cur") + '">W' + w.wk + "</span>" +
+          h += '<td class="awWk" rowspan="' + w.days.length + '" title="' + esc(w.iso + " · " + fmtDeadline(w.s.dates[0]) + " – " + fmtDeadline(w.s.dates[5]) + " " + d0.getFullYear() + (w.note ? "\n" + w.note : "")) + '"><span class="wkBadge ' + (w.finished || w.isCur ? res : "cur") + '">W' + w.wk + "</span>" +
                '<div class="awScore ' + res + '">' + w.s.miss + " / " + fmtJoker(w.s.joker) + "</div>" +
                (w.isCur ? '<div class="awTag">this week</div>' : w.finished ? "" : '<div class="awTag">upcoming</div>') +
                (w.note ? '<div class="awNote">' + esc(w.note) + "</div>" : "") + "</td>";
@@ -9550,7 +9667,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     while (d <= end && guard < 800) {
       guard++;
       if (d.getDay() !== 0) { const ds = ymd(d), shown = hid === "__all" && st !== "clear" ? new Set(weekHabitsFor(cellForDate(state.anchorMonday, d).weekIdx).map((x) => x.id)) : null;   // v267: "All habits" = the habits in that week's table (not archived ones)
-        for (const h of habits) { if (shown && !shown.has(h.id)) continue; if (!h.entries) h.entries = {};
+        for (const h of habits) { if ((shown && !shown.has(h.id)) || (st === "na" && utNo(h, ds))) continue; if (!h.entries) h.entries = {};
           if (utKeep(h)) { if (st === "na") utkSet(h, ds, true); else { utkSet(h, ds, false); if (st === "clear") delete h.entries[ds]; else h.entries[ds] = st; } n++; continue; }   // v269: UT keeps what's entered
           if (st === "clear") delete h.entries[ds]; else h.entries[ds] = st; n++; } }
       d = addDays(d, 1);
@@ -9701,33 +9818,22 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     if (msg || state.eowHabV === 1) { if (state.eowHabV === 1) state.eowHabV = 2; saveLocal(); schedulePush(); }
     if (msg) setTimeout(() => { try { toast(msg); } catch (e) {} }, 2600);
   }
-  function applyPlainNames() {
-    if (!state || state.plainNamesV) return;
-    const ch = [], words = [], bare = (n) => String(n || "").replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200d\ufe0e\ufe0f\u20e3]/gu, "").replace(/\s+/g, " ").trim();
-    for (const h of (state.habits || [])) {
-      const nn = plainHabitName(h.name); if (nn && nn !== h.name) { ch.push(h.name + " → " + nn); if (bare(h.name) && bare(h.name) !== nn) words.push(bare(h.name) + " → " + nn); h.name = nn; }
-      if (sunRole(h).indexOf("avg:") === 0) h.sun = "";   // "" = chosen "—" (nothing re-seeds it)
-    }
-    for (const v of (state.habitVersions || [])) for (const id in (v.defs || {})) { const d = v.defs[id]; if (d) { const nn = plainHabitName(d.name); if (nn) d.name = nn; } }
-    state.plainNamesV = 1; saveLocal(); schedulePush();
-    if (ch.length) { console.log("[habit update] " + ch.join(" · ")); setTimeout(() => { try { toast("Habit names without emojis" + (words.length ? "; " + words.join(", ") : "")); } catch (e) {} }, 1500); }   // v326: short toast (v325 listed every name)
-  }
   /* v349 (owner, 29 Dec 2026): changes to habits come as a private file that is loaded once (🔥 → Load changes), so names, notes and rules stay out of the public code.
-     { plapp: "habits", from: "<Monday the new rules start>", habits: [{ id, rename, set: { … }, new, after }] }. rename = in every week, also past ones;
+     { plapp: "habits", from: "<Monday the new rules start>", habits: [{ id, rename, set: { … }, new, after }] }. (v351: from can be any day.) rename = in every week, also past ones;
      set goes into the version of `from` and later ones; past weeks keep their rules. Loading a file twice changes nothing more. */
-  const PACK_KEYS = ["type", "hm", "days", "rule", "desc", "ruleFrom", "ruleTo", "utKeep", "utAvg", "utAvgFrom", "sun", "sunFrom", "fill", "since", "kind"];
+  const PACK_KEYS = ["type", "hm", "days", "rule", "desc", "ruleFrom", "ruleTo", "utKeep", "utAvg", "utAvgFrom", "sun", "sunFrom", "fill", "since", "kind", "utNever", "sm"];
   function loadHabitPack(o) {   // → a message; throws if the file isn't usable
-    if (!o || o.plapp !== "habits" || !/^\d{4}-\d\d-\d\d$/.test(o.from || "") || parseYMD(o.from).getDay() !== 1 || !Array.isArray(o.habits)) throw new Error("this isn’t a Plapp habits file");
+    if (!o || o.plapp !== "habits" || !/^\d{4}-\d\d-\d\d$/.test(o.from || "") || !Array.isArray(o.habits)) throw new Error("this isn’t a Plapp habits file");
     const L = state.habits || (state.habits = []), lost = o.habits.filter((x) => !x.new && !L.some((h) => h.id === x.id)); if (lost.length) throw new Error(lost.length + " of its habits aren’t in this plan");
-    snap(); const act = L.filter((h) => !h.archived), today = ymd(new Date()), hit = [];
+    snap(); const act = L.filter((h) => !h.archived), today = ymd(new Date()), hit = [], fresh = [];
     if (!(state.habitVersions || []).length) state.habitVersions = [{ v: 1, from: thisMondayYmd(), defs: defsSnapshot() }];
     const vs = state.habitVersions = JSON.parse(JSON.stringify(state.habitVersions));
     if (!vs.some((v) => v.from === o.from)) { vs.push({ v: 0, from: o.from, defs: JSON.parse(JSON.stringify(defsEffectiveOn(o.from).defs)) }); vs.sort((a, b) => a.from < b.from ? -1 : 1); vs.forEach((v, i) => { v.v = i + 1; }); }
     for (const x of o.habits) {
-      let h = L.find((y) => y.id === x.id); const was = h ? +h.fill || 0 : 0;
+      let h = L.find((y) => y.id === x.id); const was = h ? +h.fill || 0 : 0; if (h && h.since && x.set && x.set.since && x.set.since < h.since) fresh.push([h, x.set.since, dayDiff(x.set.since, h.since)]);
       if (!h) {
         h = { id: x.id, name: x.rename || "New habit", type: "binary", rule: "", desc: "", since: o.from, entries: {} }; Object.assign(h, x.set || {}); const at = L.findIndex((y) => y.id === x.after); L.splice(at < 0 ? L.length : at + 1, 0, h);
-        for (let d = parseYMD(h.since), g = 0; g++ < 60; d = addDays(d, 1)) { const k = ymd(d); if (!dayOff(h, k) && d.getDay() !== 0 && act.length && act.every((y) => y.kind === "eow" || utkDay(y, k) || (y.entries && y.entries[k] === "na"))) h.entries[k] = "na"; }   // days already marked UT for all habits (holidays)
+fresh.push([h, h.since, 60]);
       }
       if (x.rename) { h.name = x.rename; for (const v of vs) if (v.defs && v.defs[h.id]) v.defs[h.id].name = x.rename; }
       for (const k of PACK_KEYS) if (x.set && k in x.set) h[k] = x.set[k];
@@ -9737,6 +9843,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       }
       hit.push(h);
     }
+    for (const [h, from, n] of fresh) for (let d = parseYMD(from), g = 0; g++ < n; d = addDays(d, 1)) { const k = ymd(d); if (!dayOff(h, k) && d.getDay() !== 0 && h.entries[k] == null && act.some((y) => !utNo(y, k) && y !== h) && act.every((y) => y === h || y.kind === "eow" || utNo(y, k) || utkDay(y, k) || (y.entries && y.entries[k] === "na"))) h.entries[k] = "na"; }   // days already marked UT for all habits (holidays)
+    for (const h of hit) if (h.fillWas && h.fillWas.until > o.from) h.fillWas.until = o.from;
     for (const v of vs) if (v.from >= o.from) for (const h of hit) v.defs[h.id] = defOf(h);
     commit(); return "Loaded: " + hit.length + " habits; the new rules start on " + fmtDeadline(o.from);
   }
