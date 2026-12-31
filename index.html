@@ -1876,7 +1876,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 <script>
 "use strict";
-/* build v353 */
+/* build v354 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -3554,7 +3554,7 @@ if (IS_BROWSER) (function () {
       const hToday = habitToday(), habitDaySum = (cats) => { const ids = new Set(cats.map((c) => c.id)); let t = 0; for (const w of state.weeks) for (const b of (w.blocks || [])) if (b.kind === "actual" && b.endMs != null && ids.has(b.catId) && habitDayOf(b) === hToday) t += (b.endMs - b.startMs) / 3600000; return t; };
       const mVal = habitDaySum(mailCats) + medProjOn(hToday), gVal = habitDaySum(growthCats);   // the habit day: after midnight but before the day's start time it's still yesterday's totals
       const mEl = $("tbMails"), gEl = $("tbGrowth");
-      if (mEl) { mEl.style.color = "#111"; mEl.classList.toggle("over", mVal * 60 >= MED.day + 1); mEl.title = sumName() + ": timed today on Small " + fmtHM(famTimedOn(smallCat(), hToday)) + " + Medium " + fmtHM(medTimedOn(hToday)) + (medProjOn(hToday) ? " (of it " + fmtHM(medProjOn(hToday)) + " on a project)" : "") + " — at most " + fmtHM(MED.day / 60); mEl.innerHTML = '<b style="color:' + (mCat ? mCat.color : "#d6336c") + '">' + (todayInWeek ? fmtHM(mVal) : "—") + "</b>"; }
+      if (mEl) { mEl.style.color = "#111"; mEl.classList.toggle("over", mVal * 60 >= MED.day + 1); mEl.title = sumName() + ": timed today on Small " + fmtHM(famTimedOn(smallCat(), hToday)) + (MED_PROJ ? " + Medium " : " + Medium (tasks without a project) ") + fmtHM(medTimedOn(hToday)) + (medProjOn(hToday) ? " (of it " + fmtHM(medProjOn(hToday)) + " on a project)" : "") + " — at most " + fmtHM(MED.day / 60); mEl.innerHTML = '<b style="color:' + (mCat ? mCat.color : "#d6336c") + '">' + (todayInWeek ? fmtHM(mVal) : "—") + "</b>"; }
       if (gEl) { gEl.style.color = "#111"; gEl.innerHTML = '<b style="color:' + (gCat ? gCat.color : "#5aa2e6") + '">' + (todayInWeek ? fmtHM(gVal) : "—") + "</b>"; } }
     ensureSnapshot();   // keep today's baseline captured (shown in the Reports modal)
 
@@ -7254,7 +7254,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v353";
+  const BUILD = "v354";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -7305,7 +7305,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       inp("due", t.due ? fmtDeadline(t.due) + (t.fin ? "*" : "") : "", "mdDue" + (gone ? " gone" : t.due ? cl(t.due) : ""), "by …", t.due && t.fin ? (gone ? "Missed — now the final date counts: " : "* Not the last word: the final date is ") + fmtDeadline(t.fin) : "By when you want it done: fri · tom · 12.1. (empty = no date)") +
       inp("fin", t.fin ? fmtDeadline(t.fin) : "", "mdFin" + (gone || (t.fin && !t.due) ? " on" + cl(t.fin) : ""), t.due ? "final …" : "", "Final date (optional): takes over once the first date has passed") + area +
       '<select data-k="cat" title="Project = masterplan task (optional)"><option value="">—</option>' + cs.map((c) => '<option value="' + medEsc(c.id) + '"' + (c.id === t.cat ? " selected" : "") + ">" + medEsc(c.name) + "</option>").join("") + "</select>" +
-      '<span class="mdAct"><button data-a="time" title="Start the timer (on its project; without one on “Medium”). Either way the time counts for Small + Medium.">▶</button><button data-a="maybe" title="Nice to have: off the list, into Maybe">Maybe</button><button data-a="amnesty" title="Decide not to do it: into the amnesty box (counts as dealt with)">🕊</button></span>');
+      '<span class="mdAct"><button data-a="time" title="Start the timer (on its project; without one on “Medium”).">▶</button><button data-a="maybe" title="Nice to have: off the list, into Maybe">Maybe</button><button data-a="amnesty" title="Decide not to do it: into the amnesty box (counts as dealt with)">🕊</button></span>');
   }
   function medNoProj(t) { return !state.categories.some((c) => c.id === t.cat) || famIds(smallCat()).concat(famIds(mediumCat())).indexOf(t.cat) >= 0; }   // no project = its time goes to Medium (also when the project was deleted)
   function renderMed() {
@@ -7322,7 +7322,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const row = (t) => medRowHtml(t, today), sm = famTimedOn(smallCat(), hT), md = medTimedOn(hT), mp = medProjOn(hT), used = (sm + md) * 60, ars = [["work", "Work"], ["fruit", "Fruit"], ["home", "Home"]].filter((a) => S.area[a[0]]).map((a) => a[1] + " " + medHM(S.area[a[0]])).join(" · ");
     const free = medSort(L, today).filter(medNoProj);
     let h = '<div class="mdHd"><h2>Medium tasks</h2><span class="mdTot">' + medHM(S.total) + '</span><span class="mdMuted">' + S.n + " task" + (S.n === 1 ? "" : "s") + (S.noMin ? " · " + S.noMin + " without minutes" : "") + (ars ? " · " + ars : "") + "</span>" + (S.past ? '<span class="mdLate">' + S.past + " past the date</span>" : "") + '<button class="mdFree' + (medFree ? " on" : "") + '" data-a="free" aria-pressed="' + medFree + '" title="' + (medFree ? "Show all tasks again" : "Show only the tasks without a project (also if they are Work, Fruit or Home)") + '">Without a project: ' + free.length + " · " + medHM(free.reduce((x, t) => x + (t.min || 0), 0)) + (medFree ? " ✕" : "") + "</button>" + '<button class="mdX" data-a="close" title="Close (Esc)">×</button></div>';
-    h += '<div class="mdWeek"><b>' + esc(sumName()) + ': ' + medHM(used) + " of " + medHM(MED.day) + '</b> <span class="mdMuted">— Small ' + fmtHM(sm) + " + Medium " + fmtHM(md) + (mp ? " (of it " + fmtHM(mp) + " on a project)" : "") + (S.done || S.monday ? " · this week dealt with " + medHM(S.done) + (S.monday ? " (Monday's total: " + medHM(S.monday) + ")" : "") : "") + '</span><div class="mdBar' + (used >= MED.day + 1 ? " over" : "") + '"><i style="width:' + Math.min(100, Math.round(100 * used / MED.day)) + '%"></i></div></div>';
+    h += '<div class="mdWeek"><b>' + esc(sumName()) + ': ' + medHM(used) + " of " + medHM(MED.day) + '</b> <span class="mdMuted">— Small ' + fmtHM(sm) + (MED_PROJ ? " + Medium " : " + Medium without a project ") + fmtHM(md) + (mp ? " (of it " + fmtHM(mp) + " on a project)" : "") + (S.done || S.monday ? " · this week dealt with " + medHM(S.done) + (S.monday ? " (Monday's total: " + medHM(S.monday) + ")" : "") : "") + '</span><div class="mdBar' + (used >= MED.day + 1 ? " over" : "") + '"><i style="width:' + Math.min(100, Math.round(100 * used / MED.day)) + '%"></i></div></div>';
     { const sh = smHab(hT); if (sh) h += '<div class="mdSm">' + smState(sh, hT).L.slice(0, 4).map((x) => '<span class="' + (x.ok ? "ok" : "") + '">' + (x.ok ? "✓ " : "○ ") + medEsc(x.t) + (x.ok && x.at ? " " + x.at : "") + "</span>").join("") + "</div>"; }
     h += gmHtml(hT);
     h += '<input id="mdNew" placeholder="New task …  e.g. Reply to the dean 30 fri *** #ethics" autocomplete="off"><div class="mdHint">Name, then in any order: minutes <code>30</code> <code>1h30</code> · by when <code>fri</code> <code>12.1.</code> (two dates: the later one is final) · importance <code>*</code>–<code>****</code> · project <code>#ethics</code> or <code>#work</code> <code>#fruit</code> <code>#home</code> · <code>maybe</code>. In the scheduler: <code>med …</code></div>';
@@ -7728,7 +7728,9 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
   /* v353 (owner, 31 Dec 2026): Small + Medium also counts medium tasks with a project. Their time is on the project; what tells it apart is the mark b.med, set when the
      timer was started with ▶ in the list of medium tasks. Blocks from before have no mark, so past days stay as they were. */
+  const MED_PROJ = false;   // v354 (owner, 31 Dec 2026, "for now"): medium tasks with a project do NOT count for Small + Medium after all. true = they count again (the marks b.med are still set)
   function medProjOn(date) {
+    if (!MED_PROJ) return 0;
     const own = new Set(famIds(smallCat()).concat(famIds(mediumCat()))); let s = 0;
     for (const wk of state.weeks) for (const b of (wk.blocks || [])) if (b.med && b.kind === "actual" && !own.has(b.catId) && b.endMs != null && habitDayOf(b) === date) s += (b.endMs - b.startMs) / 3600000;
     return s;
@@ -7769,7 +7771,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
       desc: h.desc || "",
     };
     if (k === "mails" && d >= MAILS_RULE3_FROM) return {
-      rule: "Built-in: missed when more than " + fmtHM(MED.day / 60) + " is timed that day on Small + Medium together (a medium task with a project counts if its timer was started with ▶ in the list of medium tasks), or when a medium task, with or without a project, is past its date (the final date, if it has one); otherwise achieved once the Gmail inbox was seen at zero that day, else blank — you click achieved. A day can start up to 05:00 (tap its letter above the streak grid): sessions before that count for the day before.",
+      rule: "Built-in: missed when more than " + fmtHM(MED.day / 60) + " is timed that day on Small + Medium together (Medium = medium tasks without a project), or when a medium task, with or without a project, is past its date (the final date, if it has one); otherwise achieved once the Gmail inbox was seen at zero that day, else blank — you click achieved. A day can start up to 05:00 (tap its letter above the streak grid): sessions before that count for the day before.",
       desc: "Turns red by itself once Small + Medium take more than " + fmtHM(MED.day / 60) + " in a day, or while a medium task is past its (final) date. Otherwise it turns achieved by itself once Plapp has seen your Gmail inbox at zero that day (☑ → Gmail; checked every 3 minutes while Plapp is open on the computer). Without the Gmail link, or if the zero was missed, it stays blank and you mark it yourself. A manual mark always wins.",
     };
     if (k === "mails") {
