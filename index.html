@@ -1282,11 +1282,11 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 #noteDock > #noteTools2 { justify-content: flex-end; padding: 8px 0 2px; }   /* v306: after the last note */
 /* ── v287 (owner request 3 Dec 2026): dark side bar (Stretch table + note); streak tracker + deadlines in a dark panel over half of two days ── */
 @media (min-width: 761px) {
-  body:not(.mv) #rightBar, body:not(.mv) #pairPanel { --bg: #3e434a; --panel: #484e56; --panel2: #535a63; --ink: #eef0f3; --ink2: #c9ced5; --ink3: #a0a7b0;
+  body:not(.mv) :is(#rightBar, #leftBar), body:not(.mv) #pairPanel { --bg: #3e434a; --panel: #484e56; --panel2: #535a63; --ink: #eef0f3; --ink2: #c9ced5; --ink3: #a0a7b0;
     --line: rgba(255,255,255,0.15); --line2: rgba(255,255,255,0.08); background: var(--bg); color: var(--ink); }
-  body:not(.mv) #rightBar :is(#noteDock, #tickedWrap) { --bg: #ffffff; --panel: #f5f6f8; --panel2: #eceef1; --ink: #1f2328; --ink2: #5b626b; --ink3: #8b919a;
+  body:not(.mv) :is(#rightBar, #leftBar) :is(#noteDock, #tickedWrap) { --bg: #ffffff; --panel: #f5f6f8; --panel2: #eceef1; --ink: #1f2328; --ink2: #5b626b; --ink3: #8b919a;
     --line: rgba(0,0,0,0.09); --line2: rgba(0,0,0,0.05); color: var(--ink); }   /* the note itself stays a light sheet */
-  body:not(.mv) #rightBar #noteDock > #noteTools2 { --panel: #484e56; --panel2: #535a63; --ink: #eef0f3; --ink2: #c9ced5; --line: rgba(255,255,255,0.15); }   /* v306: the buttons sit on the dark ground, not on a note */
+  body:not(.mv) :is(#rightBar, #leftBar) #noteDock > #noteTools2 { --panel: #484e56; --panel2: #535a63; --ink: #eef0f3; --ink2: #c9ced5; --line: rgba(255,255,255,0.15); }   /* v306: the buttons sit on the dark ground, not on a note */
   body.pairGrid #rbDiv3 { display: none; }
   body.pairGrid #notePanel { flex: 1 1 auto; min-height: 240px; display: flex; flex-direction: column; }
   body.pairGrid #noteDock { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
@@ -1310,8 +1310,8 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
   /* deadlines keep their orange / yellow rows with dark text */
   body:not(.mv) :is(#rightBar, #pairPanel) .dlTable { --ink: #1f2328; --ink2: #5b626b; --ink3: #8b919a; --line: rgba(0,0,0,0.12); color: #1f2328; outline-color: rgba(255,255,255,0.3); }
   /* note list headings (stacked notes) on the dark ground */
-  body:not(.mv) #rightBar .nsHd { color: #c9ced5; }
-  body:not(.mv) #rightBar .nsHd.on { color: #ffffff; }
+  body:not(.mv) :is(#rightBar, #leftBar) .nsHd { color: #c9ced5; }
+  body:not(.mv) :is(#rightBar, #leftBar) .nsHd.on { color: #ffffff; }
 }
 #pairPanel { display: none; }
 body.pairGrid #pairPanel { display: flex; flex-direction: column; position: absolute; z-index: 25; border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.28); box-sizing: border-box; padding: 8px 10px 8px; }
@@ -1327,12 +1327,12 @@ body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22p
 /* ── v320 (owner request 10 Dec 2026): side bar — a light rim round the Stretch table, the notes and their tabs; the table with rounded corners;
    less room above and below the table. (v259 had dropped a grey outline on the then light side bar; on the dark one a light rim reads as a soft frame.) ── */
 @media (min-width: 761px) {
-  body:not(.mv) #rightBar { --rbRim: rgba(255,255,255,0.38); }
+  body:not(.mv) :is(#rightBar, #leftBar) { --rbRim: rgba(255,255,255,0.38); }
   body:not(.mv) #sgPanel .sgWrap { width: max-content; min-width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--rbRim); }   /* rounded corners need the wrapper (a collapsed-border table ignores border-radius); max-content: it grows with the table in a too-narrow bar, so nothing is cut off */
   body:not(.mv) #sgPanel .sgTable tr > :first-child { border-left: 0; }  body:not(.mv) #sgPanel .sgTable tr > :last-child { border-right: 0; }
   body:not(.mv) #sgPanel .sgTable thead tr > * { border-top: 0; }  body:not(.mv) #sgPanel .sgTable tbody tr:last-child > * { border-bottom: 0; }   /* the rim is the frame — no second line just inside it */
-  body:not(.mv) #rightBar #noteDock :is(#noteBody, .nsPrev) { box-shadow: inset 0 0 0 1px var(--rbRim); }   /* inset: lines up with the tabs' border */
-  body:not(.mv) #rightBar .nTab { border-color: var(--rbRim); }
+  body:not(.mv) :is(#rightBar, #leftBar) #noteDock :is(#noteBody, .nsPrev) { box-shadow: inset 0 0 0 1px var(--rbRim); }   /* inset: lines up with the tabs' border */
+  body:not(.mv) :is(#rightBar, #leftBar) .nTab { border-color: var(--rbRim); }
   body:not(.mv) .rbDivTop { margin: 0; height: 2px; }   /* the table starts 14 px below the top bar (was 30, level with the grid's top line when no pink field shows) */
   body.pairGrid:not(.mv) #rbDiv1 { display: none; }  body.pairGrid:not(.mv) #sgPanel { margin-bottom: 2px; }   /* the note tabs 14 px below the table (was 28) */
 }
@@ -1395,15 +1395,15 @@ body.look .block.chip :is(.blockLabel, .blockTime) { background: none; box-shado
 body.look .nowLine { height: 2px; background: var(--nNow); opacity: 1; }
 body.look .nowGlow { z-index: 1; animation: none; box-shadow: none; background: radial-gradient(closest-side, rgba(255,190,40,.6), rgba(255,204,70,.26) 55%, transparent); transform: scale(1, .8); }
 /* ── 5. side bar and streak panel ── */
-body.look:not(.mv) #rightBar { --bg: var(--nSoft); --panel: var(--nBg); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --ink3: var(--nInk3); --line: var(--nLine); --line2: var(--nHair); --rbRim: transparent; background: var(--nSoft); }
+body.look:not(.mv) :is(#rightBar, #leftBar) { --bg: var(--nSoft); --panel: var(--nBg); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --ink3: var(--nInk3); --line: var(--nLine); --line2: var(--nHair); --rbRim: transparent; background: var(--nSoft); }
 body.look:not(.mv) #pairPanel { --bg: var(--nBg); --panel: var(--nSoft); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --ink3: var(--nInk3); --line: var(--nLine); --line2: var(--nHair); background: var(--nBg); border: 1px solid var(--nHair); }
 body.look:not(.mv) #pairPanel { border-radius: 12px; box-shadow: var(--nShadow); }
 body.look:not(.mv) #sgPanel .sgWrap { border-radius: 10px; }
 body.look:not(.mv) #sgPanel .sgWrap { box-shadow: 0 0 0 1px var(--nHair); }
-body.look:not(.mv) #rightBar .nsHd { color: var(--nInk2); } body.look:not(.mv) #rightBar .nsHd.on { color: var(--nInk); }
-body.look:not(.mv) #rightBar #noteDock > #noteTools2 { --panel: var(--nBg); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --line: var(--nLine); }
-body.look:not(.mv) #pairPanel .stGrid .stNm { color: var(--nInk); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg { color: var(--nInk3); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg.gaps { color: var(--nGreen); } body.look:not(.mv) #pairPanel .stGrid .stNmAvg .ahead { color: #c81e78; }
-body.look:not(.mv) #pairPanel .stScoreCell.ok { color: var(--nGreen); } body.look:not(.mv) #pairPanel .stScoreCell.bad { color: var(--nRed); }
+body.look:not(.mv) :is(#rightBar, #leftBar) .nsHd { color: var(--nInk2); } body.look:not(.mv) :is(#rightBar, #leftBar) .nsHd.on { color: var(--nInk); }
+body.look:not(.mv) :is(#rightBar, #leftBar) #noteDock > #noteTools2 { --panel: var(--nBg); --panel2: var(--nHair); --ink: var(--nInk); --ink2: var(--nInk2); --line: var(--nLine); }
+body.look:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNm { color: var(--nInk); } body.look:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNmAvg { color: var(--nInk3); } body.look:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNmAvg.gaps { color: var(--nGreen); } body.look:not(.mv) :is(#rightBar, #pairPanel) .stGrid .stNmAvg .ahead { color: #c81e78; }
+body.look:not(.mv) :is(#rightBar, #pairPanel) .stScoreCell.ok { color: var(--nGreen); } body.look:not(.mv) :is(#rightBar, #pairPanel) .stScoreCell.bad { color: var(--nRed); }
 body.look:not(.mv) :is(#rightBar, #pairPanel) .stGrid :is(.stNm) { color: var(--nInk); }
 /* ── 6. hours table ── */
 body.look:not(.mv) #rightBar #sgPanel { --ink: var(--nInk); --ink2: var(--nInk2); --ink3: var(--nInk3); --line: var(--nLine); --panel2: var(--nHair); }
@@ -1437,7 +1437,7 @@ body.look.mv .mvCell.stCell { height: 44px; border-radius: 12px; font-size: 16px
 /* ── 8. sticky notes ── */
 body.look { --nPap: #2f2c25; } 
 body.look #noteDock :is(#noteBody, .nsPrev) { color: var(--nPap); border-radius: 10px; font-size: 13px; line-height: 1.5; padding-top: 7px; padding-bottom: 8px; box-shadow: none; } body.look.mv-note #noteDock :is(#noteBody, .nsPrev) { font-size: 17px; border: 0; }
-body.look:not(.mv) #rightBar #noteDock :is(#noteBody, .nsPrev) { box-shadow: 0 1px 2px rgba(20,28,40,.10); } body.look.noteStack #noteDock :is(#noteBody, .nsPrev) { border-radius: 10px; }
+body.look:not(.mv) :is(#rightBar, #leftBar) #noteDock :is(#noteBody, .nsPrev) { box-shadow: 0 1px 2px rgba(20,28,40,.10); } body.look.noteStack #noteDock :is(#noteBody, .nsPrev) { border-radius: 10px; }
 body.look #noteTabs { gap: 5px; padding-bottom: 7px; } body.look .nTab { border: 0 !important; border-radius: 14px; padding: 4px 11px; opacity: 1; font-weight: 500; box-shadow: none; background-image: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.45)); color: #35322b; } body.look .nTab.on { padding-top: 4px; font-weight: 700; background-image: none; }
 body.look .nTab.on { background-color: var(--nTabOn, #fffdf6) !important; box-shadow: inset 0 0 0 1.5px rgba(30,30,20,.28); } body.look :is(.nTab.add, .nTab.bigTg) { background: transparent; background-image: none; color: var(--ink2); padding: 4px 8px; }
  
@@ -1464,6 +1464,41 @@ body.look .sgTable tr.sgOver td { background: #f6bcc5 !important; border-bottom-
 body.look .dayHeader.today .dnum { background: #fbdedb; color: #a92a20; }
 @media (hover: hover) and (pointer: fine) { #topBar #rbUndo, #topBar #rbRedo { display: none; } }
 body.look #topBar #medBtn { min-width: 0; padding: 0 7px; background: transparent; color: var(--nInk2); } body.look #topBar #medBtn:hover { background: var(--nSoft); color: var(--nInk); } body.look #topBar #medBtn .nIc { width: 20px; height: 20px; }
+/* ── v356 (1 Jan 2027, owner): from 1000 px width, left to right: slim sticky notes (open wide on hover / writing), the bar with tracker, Week table and deadlines, the grid with Fri + Sat at half width ── */
+/* times like 10:30 fit their cells: smaller, not bold; grey cells get readable dark figures */
+body.look:not(.mv) .stCell { font-size: 8.5px; font-weight: 400; letter-spacing: -.25px; font-variant-numeric: normal; margin: 0 1px; overflow: hidden; white-space: nowrap; }
+body.look:not(.mv) .stCell.utk .utv { font-weight: 400; color: #4b535f; }
+body.look:not(.mv) .stCell.ach { color: #6b4e00; }
+#leftBar { display: none; }
+body.twoBars #leftBar { display: block; position: relative; flex: 0 0 auto; width: var(--lbW, 180px); background: var(--nSoft); }
+body.twoBars #pairPanel { display: none; }
+body.twoBars.nbOpen #leftBar { z-index: 70; }
+body.twoBars #leftBar #notePanel { position: absolute; left: 6px; top: 6px; bottom: 8px; width: calc(var(--lbW, 180px) - 10px); min-height: 0; box-sizing: border-box; }
+body.twoBars:not(.nbOpen) #leftBar :is(#noteTop, #noteTools2, #tickedWrap) { display: none; }
+body.twoBars #leftBar #noteDock { scrollbar-width: none; } body.twoBars.nbOpen #leftBar #noteDock { scrollbar-width: thin; }
+body.twoBars #leftBar .nsHd:first-child { display: flex; }
+body.twoBars #leftBar .nsGrip { display: none !important; }
+body.twoBars #noteTabs .nTab.bigTg { display: none; }
+body.look.look.twoBars.noteR.noteR #leftBar #noteDock :is(#noteBody, .nsPrev) { font-size: 11px; line-height: 1.4; padding: 5px 13px 6px 2px; --mk: 13px; --fd: 16px; --bx: 9.5px; --mkfs: 11px; }
+body.twoBars:not(.nbOpen) #leftBar :is(#noteBody, .nsPrev) :is(ul ul, ul ol, ol ul, ol ol) { margin-left: 9px; }
+body.twoBars.nbOpen #leftBar #notePanel { width: var(--lbOpen, 800px); padding: 10px 12px 6px; left: 0; top: 0; bottom: 4px; background: var(--nBg); border: 1px solid var(--nHair); border-left: 0; border-radius: 0 14px 14px 0; box-shadow: 0 18px 60px rgba(15,22,34,.28); animation: nbIn .14s ease-out; }
+/* the bar with tracker, Week table and deadlines between the notes and the grid */
+body.twoBars.barL #leftBar { order: 0; } body.twoBars.barL #rightBar { order: 1; } body.twoBars.barL #gridWrap { order: 2; }
+body.twoBars.barL #rbInner { padding-left: 6px; padding-right: 8px; } body.twoBars.barL #rbGrip { display: none; }
+/* narrow Fri + Sat: names wrap instead of being cut off; the x only under the mouse */
+body.look .block.slimCol { padding-left: 7px; padding-right: 2px; } body.look .block.slimCol:not(.tiny) .blockLabel { white-space: normal; max-width: 100%; font-size: 10.5px; letter-spacing: -.15px; line-height: 1.15; max-height: 2.35em; }
+body.look .block.slimCol .blockTime { font-size: 9.5px; letter-spacing: -.3px; } @media (hover: hover) { body.look .block.slimCol:not(:hover) .blockX { opacity: 0; } }
+@keyframes nbIn { from { clip-path: inset(0 calc(100% - var(--lbW, 180px)) 0 0); } to { clip-path: inset(0 -60px -60px 0); } }
+@media (prefers-reduced-motion: reduce) { body.twoBars.nbOpen #leftBar #notePanel { animation: none; } }
+body.look.look.twoBars.nbOpen.noteR.noteR #leftBar #noteDock :is(#noteBody, .nsPrev) { font-size: 15px; line-height: 1.5; padding: 8px 20px 9px 6px; --mk: 18px; --fd: 24px; --bx: 13px; }
+body.twoBars:not(.mv) #rightBar .stCell { font-size: 9.5px; }
+body.twoBars #rightBar #streakPanel { padding-bottom: 6px; } body.twoBars #rightBar :is(.stWeek, .stBtnRow) { margin-bottom: 0; }
+body.twoBars #rightBar #sgPanel::before { content: "Week table"; display: block; font: 600 11.5px 'Inter', sans-serif; color: var(--nInk2); padding: 0 0 5px 10px; }
+body.twoBars #rbInner { gap: 10px; }
+body.twoBars #rightBar :is(#streakPanel, #deadlinePanel) { background: var(--nBg); border: 1px solid var(--nHair); border-radius: 10px; padding: 7px 9px 8px; flex: 0 0 auto; }
+body.twoBars #rightBar #deadlinePanel { flex: 0 1 auto; min-height: 96px; display: flex; flex-direction: column; }
+body.twoBars #rightBar #deadlinePanel.dlNone { min-height: 0; } body.twoBars #rightBar #deadlineBody { overflow-y: auto; min-height: 0; }
+body.twoBars #rightBar #sgPanel { flex: 0 0 auto; margin: 0; }
 </style>
 </head>
 <body class="notranslate look">
@@ -1506,6 +1541,7 @@ body.look #topBar #medBtn { min-width: 0; padding: 0 7px; background: transparen
       </div>
 </div>
 <div id="body">
+  <aside id="leftBar"></aside>
   <div id="gridWrap">
     <div id="checkPop"></div>
     <div class="weekNav">
@@ -2029,7 +2065,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 <script>
 "use strict";
-/* build v355 */
+/* build v356 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -4046,7 +4082,7 @@ if (IS_BROWSER) (function () {
           const eSlot = (now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60) / SLOT_MIN;
           if (eSlot > sSlot) {
             const color = tcat.color, ink = textOn(color);
-            const lb = document.createElement("div"); lb.id = "liveBlock"; lb.className = "block actual live";
+            const lb = document.createElement("div"); lb.id = "liveBlock"; lb.className = "block actual live" + (colWeight(todayCol) < 1 ? " slimCol" : "");
             lb.style.cssText = "--c:" + color + ";background:" + color + ";color:" + ink + ";top:" + (sSlot * SLOT_PX + 1) + "px;height:" + Math.max(3, (eSlot - sSlot) * SLOT_PX - 2) + "px;left:" + colCss(todayCol, 0, 1, 1).left + ";width:" + colCss(todayCol, 0, 1, 1).width + ";pointer-events:none;";
             lb.innerHTML = '<span class="blockLabel">' + tcat.name.replace(/</g, "&lt;") + '</span><span class="blockTime">' + clock(state.timer.startMs) + "–" + clock(Date.now()) + "</span>";
             layer.appendChild(lb);
@@ -4108,7 +4144,7 @@ if (IS_BROWSER) (function () {
         const el = document.createElement("div");
         const band = blockBand(b, catById);
         el.className = "block" + (b.event ? " event" : "") + (band ? " banded" : "") + (isAct ? " actual" : " plan") + (selectedId === b.id ? " selected" : "") + (cmp < 0 ? " pastBlock" : "");
-        if (hPx < 14) el.classList.add("wink"); else if (hPx < 32) el.classList.add("tiny"); if (isZugBlock(b)) el.classList.add("zug");   // v350: short blocks on one line
+        if (hPx < 14) el.classList.add("wink"); else if (hPx < 32) el.classList.add("tiny"); if (colWeight(ci) < 1) el.classList.add("slimCol"); if (isZugBlock(b)) el.classList.add("zug");   // v350: short blocks on one line
         el.dataset.id = b.id;
         const cg = colCss(ci, p.col, p.nCols, 1);
         el.style.cssText =
@@ -7460,7 +7496,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v355";
+  const BUILD = "v356";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -8443,7 +8479,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const rb = $("rightBar"), ro = $("rbReopen"); if (!rb) return;
     const closed = false;   // right bar is always shown (collapse removed)
     rb.classList.toggle("closed", closed);
-    if (!closed && ui.rightBarW) rb.style.width = ui.rightBarW + "px";
+    if (!closed && ui.rightBarW && !document.body.classList.contains("barL")) rb.style.width = ui.rightBarW + "px";
     if (ro) ro.style.display = closed ? "block" : "none";
   }
   /* v237: ⤢ opens the note as a large panel over the grid (laptop); ⤡, Esc or a click outside closes it. The same #notePanel is just
@@ -8541,7 +8577,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const rb = $("rightBar"), inner = $("rbInner"), t = document.querySelector("#sgPanel table"); if (!rb || !inner || !t || !t.offsetWidth) return;
     const w0 = t.style.width; t.style.width = "max-content"; const tw = Math.min(420, t.offsetWidth); t.style.width = w0;
     const cs = getComputedStyle(inner), chrome = rb.offsetWidth - inner.clientWidth + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-    const want = Math.max(+ui.rightBarW || 264, Math.ceil(tw + chrome));
+    const want = Math.max((!document.body.classList.contains("barL") && +ui.rightBarW) || 264, Math.ceil(tw + chrome));
     if (Math.abs(rb.offsetWidth - want) > 1) rb.style.width = want + "px";
   }
   /* v283: the buttons right of the scheduler (Mails, Growth, − + ⚙ ● ↶ ↷) span exactly the side bar's content width */
@@ -8549,6 +8585,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const tr = $("tbRight"), tb = $("topBar"), sg = $("sgPanel"); if (!tr || !tb) return;
     if (MV || window.innerWidth <= 760 || !sg || !sg.offsetWidth) { tr.style.width = ""; tr.style.marginLeft = ""; tb.style.paddingRight = ""; return; }
     const r = sg.getBoundingClientRect();
+    if (document.body.classList.contains("barL")) { tr.style.width = Math.round(r.width) + "px"; tr.style.marginLeft = ""; tb.style.paddingRight = "8px"; return; }
     tb.style.paddingRight = Math.max(4, Math.round(window.innerWidth - r.right)) + "px"; tr.style.width = Math.round(r.width) + "px";
     // v284: the scheduler ends where the grid ends (right edge of the grid box); the room up to the side bar's buttons stays empty
     const gs = $("gridScroll"), gap = parseFloat(getComputedStyle(tb).columnGap) || 6;
@@ -8556,15 +8593,22 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
   function layoutChrome() {
     if (MV) return;
+    document.body.classList.toggle("barL", twoBarsOk());
     fitSideBar(); fitTopRight();
     const g = $("grid"), gs = $("gridScroll"), gw = $("gridWrap"); if (!g || !gs || !gw) return;
-    if (COLW) { COLW = null; buildGrid(); renderDayHeaders(); renderBlocks(); }   // v287: equal widths always
-    const plan = pairPlan(), mode = plan.ok ? "pairGrid" : "classic";
+    const two = twoBarsOk(), plan = two ? { ok: true, cols: [4, 5] } : pairPlan(), mode = two ? "twoBars" : plan.ok ? "pairGrid" : "classic";
+    const fsW = 0.5, want = two ? [1, 1, 1, 1, fsW, fsW] : null;   // Fri + Sat narrower
+    if (two) {   // the left bar is as wide as one full day
+      const free = window.innerWidth - $("rightBar").offsetWidth - LABEL_W - 16, day = free / (5 + 2 * fsW), b = document.body.style;
+      b.setProperty("--lbW", Math.round(Math.max(130, Math.min(260, day))) + "px");
+      b.setProperty("--lbOpen", Math.round(Math.min(free, Math.max(560, window.innerWidth * 0.6))) + "px");
+    }
+    if (JSON.stringify(COLW) !== JSON.stringify(want)) { COLW = want; buildGrid(); renderDayHeaders(); renderBlocks(); }
     pairColsNow = plan.cols;
     if (mode !== layoutMode) applyLayoutMode(mode);
     const pad = $("gridPad"), pp = $("pairPanel");
     const setPad = (h) => { if (!pad || Math.abs(pad.offsetHeight - h) < 0.5) return; const d = h - pad.offsetHeight; pad.style.height = h + "px"; gs.scrollTop = Math.max(0, gs.scrollTop + d); };   // keeps the hours in view where they were
-    if (mode === "classic") { setPad(0); fitSideBar(); fitTopRight(); return; }
+    if (mode !== "pairGrid") { setPad(0); fitSideBar(); fitTopRight(); return; }
     const fb = $("pairFlip"); if (fb) { const toL = plan.cols[0] === 4; fb.textContent = toL ? "\u25C0 Mon + Tue" : "Fri + Sat \u25B6"; fb.title = "Move this panel over " + (toL ? "Mon + Tue" : "Fri + Sat") + " (back to the usual place at midnight)"; }
     const wr = gw.getBoundingClientRect(), gr = g.getBoundingClientRect(), sr = gs.getBoundingClientRect(), span = gr.width - LABEL_W;
     const f0 = colFrac(plan.cols[0]), f1 = colFrac(plan.cols[1]);
@@ -8576,16 +8620,66 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     fitSideBar(); fitTopRight();
   }
   setInterval(() => { if (!MV && document.visibilityState === "visible") layoutChrome(); }, 60000);   // midnight: the day's arrangement
+  function twoBarsOk() {
+    const gs = $("gridScroll"); return !(MV || viewDay >= 0 || colList().length !== 6 || window.innerWidth < 1000 || !gs || gs.clientHeight + checkPopH() < 300);
+  }
+  /* the slim notes: resting on them (0.25 s) or writing opens them wide, over the grid. The line under the pointer (or the cursor) stays at its height. */
+  const nb = { over: false, t: 0, x: -1, y: -1, st0: 0, st1: -1, down: false, mute: false };
+  const nbIsOpen = () => document.body.classList.contains("nbOpen");
+  const nbBusy = () => $("noteBody").contains(document.activeElement) || document.activeElement === $("noteBody") || nb.down || !!lineDrag || !!document.querySelector(".nPop, .sPop") || ($("notePanel").contains(document.activeElement) && document.activeElement.matches("input, select"));
+  function nbLine() {   // the line to hold still: the cursor's, else the one under the pointer, else the first one in view
+    const dock = $("noteDock"), dr = dock.getBoundingClientRect(), body = $("noteBody"), sel = getSelection();
+    let li = null;
+    if (document.activeElement === body && sel.rangeCount && body.contains(sel.anchorNode)) { const n = sel.anchorNode; li = (n.nodeType === 1 ? n : n.parentElement).closest("li, p, div"); if (li === body || !body.contains(li)) li = null; const r = li && li.getBoundingClientRect(); if (r && (r.top > dr.bottom || r.top < dr.top - r.height)) li = null; }
+    if (li) return { el: li, y: null };
+    const e = nb.over ? document.elementFromPoint(nb.x, nb.y) : null; li = e && dock.contains(e) && e.closest("li, .nsHd");
+    if (li) return { el: li, y: nb.y };
+    li = Array.from(dock.querySelectorAll("li, .nsHd")).find((x) => x.offsetParent && x.getBoundingClientRect().top >= dr.top - 2);
+    return li ? { el: li, y: null } : null;
+  }
+  const nbRow = (el) => { const r = el.getBoundingClientRect(); return { top: r.top, h: parseFloat(getComputedStyle(el).lineHeight) || 16, own: (() => { const k = el.querySelector && el.querySelector("ul, ol"); return (k ? k.getBoundingClientRect().top : r.bottom) - r.top; })() }; };
+  function nbHold(change) {
+    const dock = $("noteDock"), a = nbLine(), b = a && nbRow(a.el); dock.style.paddingTop = ""; change(); if (!a) return;
+    const c = nbRow(a.el); let goal = b.top;
+    if (a.y != null && (a.y < goal || a.y > goal + c.own)) goal = a.y - c.h / 2;   // the line has fewer rows now: keep it under the pointer
+    if (nbIsOpen()) goal = Math.max(goal, dock.getBoundingClientRect().top + 2);   // not behind the tabs
+    let d = c.top - goal; const s0 = dock.scrollTop; dock.scrollTop = s0 + d; d -= dock.scrollTop - s0;
+    if (d < -1 && nbIsOpen()) dock.style.paddingTop = Math.round(-d) + "px";   // nothing left to scroll: free room above
+  }
+  function nbOpen() {
+    clearTimeout(nb.t); nb.t = 0; if (layoutMode !== "twoBars" || nbIsOpen()) return;
+    nb.st0 = $("noteDock").scrollTop; nbHold(() => document.body.classList.add("nbOpen")); nb.st1 = $("noteDock").scrollTop; dotsSoon();
+  }
+  function nbClose() {
+    clearTimeout(nb.t); nb.t = 0; if (!nbIsOpen()) return;
+    const dock = $("noteDock"), still = Math.abs(dock.scrollTop - nb.st1) < 2; nb.over = false;
+    nbHold(() => document.body.classList.remove("nbOpen")); if (still) dock.scrollTop = nb.st0; dotsSoon();
+  }
+  function nbLater(open) { clearTimeout(nb.t); nb.t = setTimeout(() => { nb.t = 0; if (open) { if (nb.over && !nb.down && !nb.mute) nbOpen(); } else if (!nb.over && !nbBusy()) nbClose(); }, open ? 250 : 350); }
+  function setupSlimNotes() {
+    const lb = $("leftBar"), body = $("noteBody"); if (MV || !lb) return;
+    lb.addEventListener("pointerenter", (e) => { if (e.pointerType === "touch") return; nb.over = true; nb.x = e.clientX; nb.y = e.clientY; if (!e.buttons) nbLater(true); else clearTimeout(nb.t); });
+    lb.addEventListener("pointermove", (e) => { nb.x = e.clientX; nb.y = e.clientY; if (!nbIsOpen() && !nb.t && !e.buttons) nbLater(true); });
+    lb.addEventListener("pointerleave", () => { nb.over = false; nb.mute = false; nbLater(false); });
+    lb.addEventListener("pointerdown", () => { nb.down = true; }, true);
+    for (const t of ["pointerup", "pointercancel"]) document.addEventListener(t, () => { if (nb.down) { nb.down = false; if (document.activeElement === body) setTimeout(nbOpen, 0); } if (nbIsOpen() && !nb.over) nbLater(false); });
+    body.addEventListener("focus", () => { if (layoutMode === "twoBars" && !nb.down) requestAnimationFrame(() => { if (document.activeElement === body) nbOpen(); }); });
+    body.addEventListener("blur", () => { if (nbIsOpen() && !nb.over) nbLater(false); });
+    document.addEventListener("pointerdown", (e) => { if (!nbIsOpen() || e.target.closest("#leftBar, dialog, #toast, .nPop, .sPop")) return; if (document.activeElement === body) body.blur(); nb.over = false; nbClose(); }, true);
+    document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || !nbIsOpen() || document.querySelector(".nPop, .sPop, dialog[open]")) return; e.preventDefault(); e.stopPropagation(); nb.mute = nb.over; if (document.activeElement === body) body.blur(); nbClose(); }, true);
+  }
   function applyLayoutMode(mode) {
+    document.body.classList.toggle("twoBars", mode === "twoBars"); document.body.classList.remove("nbOpen"); $("noteDock").style.paddingTop = "";
     const p = $("notePanel"), body = $("noteBody"), rb = $("rbInner"), foot = $("rbFooter"), pin = $("pairInner"), d3 = $("rbDiv3"); if (!p || !body || !rb || !pin || !d3) return;
     const moving = [$("streakPanel"), $("rbDiv2"), $("deadlinePanel")], ae = document.activeElement;
     if (ae && ae !== document.body && moving.some((el) => el && el.contains(ae))) ae.blur();
     layoutMode = mode; noteGridOn = false;
     document.body.classList.remove("noteGrid");
-    document.body.classList.toggle("pairGrid", mode === "pairGrid");
+    document.body.classList.toggle("pairGrid", mode !== "classic");
     if (mode === "pairGrid") moving.forEach((el) => { if (el) pin.appendChild(el); });   // streaks · divider · deadlines → the panel over the grid
     else moving.forEach((el) => { if (el) rb.insertBefore(el, d3); });                  // back: table · streaks · deadlines · note
-    if (p.parentElement !== rb) rb.insertBefore(p, foot);
+    if (mode === "twoBars") { const sg = $("sgPanel"); rb.insertBefore(moving[0], sg); rb.insertBefore(moving[1], sg); $("leftBar").appendChild(p); }   // right: tracker · hours table · deadlines; left: the notes
+    else if (p.parentElement !== rb) rb.insertBefore(p, foot);
     ["left", "top", "width", "height"].forEach((k) => { p.style[k] = ""; });
     body.style.height = mode === "classic" && ui.noteH ? ui.noteH + "px" : "";
     renderNoteStack();
@@ -8599,7 +8693,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
   function renderNoteStack() {
     const dock = $("noteDock"), body = $("noteBody"); if (!dock || !body) return;
-    const on = layoutMode === "pairGrid" && ui.noteStack !== false && !MV;
+    const on = (layoutMode === "twoBars" || (layoutMode === "pairGrid" && ui.noteStack !== false)) && !MV;
     document.body.classList.toggle("noteStack", on);
     placeNoteTools(on);
     const sb = $("noteTools2") && $("noteTools2").querySelector('[data-nc="stack"]');
@@ -8635,7 +8729,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   const NS_MIN = 30, nsScr = {};
   function nsApplyH() {
     const dock = $("noteDock"), body = $("noteBody"); if (!dock || !body) return;
-    const H = ui.nsH || {};
+    const H = layoutMode === "twoBars" ? {} : ui.nsH || {};
     const set = (el, id) => { const h = +H[id] || 0; el.classList.toggle("nsSized", h > 0); if (h > 0) el.style.setProperty("--nsH", h + "px"); else el.style.removeProperty("--nsH"); };
     dock.querySelectorAll(".nsPrev").forEach((p) => set(p, p.dataset.nid));
     set(body, curNote().id);
@@ -9180,6 +9274,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
   function setupNoteGrid() {
     if (MV) return;
+    setupSlimNotes();
     { const t = $("noteTools2"), np = $("notePanel"); if (t && np) np.appendChild(t); }   // v288 (owner): the tool buttons go under the note — "let's see whether I miss them up there"
     const fb = $("pairFlip");
     if (fb) fb.addEventListener("click", () => { ui.pairFlip = pairFlipOn() ? null : { d: ymd(new Date()), w: state.currentWeek }; saveUI(); layoutChrome(); });
