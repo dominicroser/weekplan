@@ -16,8 +16,10 @@
 <!-- v262: the web fonts load on the side (media=print → all once loaded). As an @import inside the style sheet they blocked the whole app:
      on a connection that hangs (train wifi) nothing started until the fonts request gave up. sw.js keeps a copy of the fonts for offline use. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin="anonymous" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Overpass:wght@400;500;600;700&display=swap">
 <style>
+@font-face { font-family: 'PfDot'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); unicode-range: U+B7; }   /* Overpass's own middle dot sticks to the next word */
+:root { --pf: 'PfDot', 'Overpass'; }   /* v357: the font of all of Plapp */
 :root{
   --bg:#ffffff; --panel:#f5f6f8; --panel2:#eceef1; --ink:#1f2328; --ink2:#5b626b;
   --ink3:#8b919a; --line:rgba(0,0,0,0.09); --line2:rgba(0,0,0,0.05);
@@ -27,11 +29,11 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; padding: 0; }
 body {
-  font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink);
+  font-family: var(--pf), system-ui, sans-serif; background: var(--bg); color: var(--ink);
   min-height: 100vh; user-select: none; -webkit-user-select: none; overscroll-behavior: none;
 }
-button { font-family: 'Inter', system-ui, sans-serif; }
-input, textarea { font-family: 'Inter', system-ui, sans-serif; }
+button { font-family: var(--pf), system-ui, sans-serif; }
+input, textarea { font-family: var(--pf), system-ui, sans-serif; }
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -44,7 +46,7 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 .weekNav { position: relative; align-self: flex-start; flex: 0 0 auto; margin: 0 0 -24px -1px; width: 40px; height: 24px; display: flex; align-items: center; justify-content: center; gap: 0; z-index: 40; background: var(--bg); }   /* z-index keeps the week arrows clickable above the pool / check-off overlays */
 .weekNav button { background: transparent; border: none; color: var(--ink2); width: 14px; height: 22px; padding: 0; font-size: 13px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .weekNav button:hover { color: var(--ink); }
-#weekLabel { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; line-height: 1; color: var(--ink2); min-width: 13px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0;  position: relative; top: -1px; }   /* v280: bold, digits centred on the arrows (they sit low in their line box) */
+#weekLabel { font-family: var(--pf), sans-serif; font-size: 11px; font-weight: 700; line-height: 1; color: var(--ink2); min-width: 13px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0;  position: relative; top: -1px; }   /* v280: bold, digits centred on the arrows (they sit low in their line box) */
 #cmdForm { flex: 1; min-width: 200px; display: flex; }
 #cmdInput { flex: 1; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; transition: width 0.12s ease, box-shadow 0.12s ease; }
 /* while typing, the pill spills past the left pool's edge, out over the grid; it snaps back on Enter/blur */
@@ -65,7 +67,7 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 #cmdPrev .cpTab { font-size: 11.5px; color: var(--ink3); margin-left: 4px; }
 #cmdHelp .chEx { margin: 2px 0; color: var(--ink2); }
 #cmdHelp .chH2 { margin-top: 8px; color: var(--ink3); font-size: 11px; line-height: 1.6; }
-#cmdHelp code { background: var(--panel2); border-radius: 4px; padding: 0 4px; font-family: 'Inter', sans-serif; color: var(--ink); }
+#cmdHelp code { background: var(--panel2); border-radius: 4px; padding: 0 4px; font-family: var(--pf), sans-serif; color: var(--ink); }
 #cmdInput::placeholder { color: #565c66; opacity: 1; font-weight: 600; }
 .iconBtn { background: transparent; border: 1px solid var(--line); color: var(--ink2); width: 34px; height: 34px; border-radius: 8px; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .iconBtn:active { background: var(--panel2); }
@@ -91,7 +93,7 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 /* timer matches the bee / scheduler height (34px) in the top bar */
 #tbTimer .poolTimerPill { min-height: 34px; height: 34px; border-width: 2px; padding: 2px 10px; gap: 5px; }
 #tbTimer .poolStartIn { height: 34px; border-width: 2px; }
-.tbStat { flex-shrink: 0; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; white-space: nowrap; padding: 0 8px; height: 34px; display: inline-flex; align-items: center; box-sizing: border-box; border: 2px solid #9aa0a8; border-radius: 8px; }   /* same border as the scheduler pill */
+.tbStat { flex-shrink: 0; font-family: var(--pf), sans-serif; font-size: 12px; font-weight: 700; white-space: nowrap; padding: 0 8px; height: 34px; display: inline-flex; align-items: center; box-sizing: border-box; border: 2px solid #9aa0a8; border-radius: 8px; }   /* same border as the scheduler pill */
 .tbStat b { font-weight: 800; font-variant-numeric: tabular-nums; }
 /* ── task-box pool: floats over the grid, toggled by the ▸ button ── */
 #pool { position: absolute; top: 4px; left: 44px; width: 272px; max-height: calc(100% - 60px); box-sizing: border-box; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); padding: 8px 11px 12px; display: none; flex-direction: column; gap: 6px; overflow-y: auto; z-index: 30; }
@@ -105,8 +107,8 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 .checkSec.pink { --sBg: #e60d84; --sFg: #fff; --sInk: #e60d84; }
 .checkSec.zug { --sBg: #ffe600; --sFg: #1d1d1f; --sInk: #1d1d1f; }
 .checkSec.rem { --sBg: #ffb300; --sFg: #1d1d1f; --sInk: #1d1d1f; }
-.checkRow { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font: 700 15px/1.25 'Inter', sans-serif; }
-.checkTick { width: 28px; height: 28px; padding: 0; margin-right: 1px; border: 3px solid var(--sFg); border-radius: 6px; background: transparent; color: transparent; font: 700 17px/1 'Inter', sans-serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.checkRow { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font: 700 15px/1.25 var(--pf), sans-serif; }
+.checkTick { width: 28px; height: 28px; padding: 0; margin-right: 1px; border: 3px solid var(--sFg); border-radius: 6px; background: transparent; color: transparent; font: 700 17px/1 var(--pf), sans-serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .checkTick::before { content: "\2713"; -webkit-text-stroke: 1px currentColor; }
 .checkTick:hover { background: rgba(255,255,255,0.3); color: var(--sFg); }
 .checkTick:active { background: var(--sFg); color: var(--sBg); }
@@ -125,11 +127,11 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 .checkRow .checkName { min-width: 120px; }   /* (the names' column never narrower than this: the field scrolls sideways instead) */
 .checkName .ckNm { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }   /* (short of room: the note gives way first) */
 .checkName .ckMiss { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #9b0e1a; font-size: 13px; -webkit-text-stroke: 0.3px currentColor; }
-.checkSnz button { font: 600 12px/1 'Inter', sans-serif; color: #1d1d1f; background: rgba(255,255,255,0.45); border: 1.5px solid rgba(29,29,31,0.55); border-radius: 11px; padding: 4px 6px; cursor: pointer; white-space: nowrap; }
+.checkSnz button { font: 600 12px/1 var(--pf), sans-serif; color: #1d1d1f; background: rgba(255,255,255,0.45); border: 1.5px solid rgba(29,29,31,0.55); border-radius: 11px; padding: 4px 6px; cursor: pointer; white-space: nowrap; }
 .checkSnz button:hover { background: #fff; border-color: #1d1d1f; }
 
 #pool > * { flex-shrink: 0; }   /* keep every section at its natural height so the pool scrolls instead of squishing boxes */
-.poolSummary { font-size: 11px; color: var(--ink2); font-family: 'Inter', sans-serif; padding: 2px 3px 0; margin-bottom: 0; flex-shrink: 0; line-height: 1.55; }
+.poolSummary { font-size: 11px; color: var(--ink2); font-family: var(--pf), sans-serif; padding: 2px 3px 0; margin-bottom: 0; flex-shrink: 0; line-height: 1.55; }
 .poolSummary .sumSec:last-child { margin-bottom: 0; }
 .poolSummary .opHead { font-weight: 400; margin-bottom: 0; }
 .poolSummary .sumSec { margin-bottom: 7px; }
@@ -162,7 +164,7 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 .poolTimerPill .ptBtn { border: none; background: rgba(0,0,0,0.18); color: inherit; cursor: pointer; border-radius: 5px; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1; padding: 0; }
 .poolTimerPill .ptBtn:hover { background: rgba(0,0,0,0.3); }
 .poolStartWrap { display: flex; }
-.poolStartIn { flex: 1; width: 100%; height: 54px; border: 4px solid #0f9c8d; border-radius: 8px; padding: 0 11px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; color: #e2e6ea; background: #7a828c; box-sizing: border-box; }   /* idle timer pill: same height/shape as the task boxes */
+.poolStartIn { flex: 1; width: 100%; height: 54px; border: 4px solid #0f9c8d; border-radius: 8px; padding: 0 11px; font-family: var(--pf), sans-serif; font-size: 13px; font-weight: 700; color: #e2e6ea; background: #7a828c; box-sizing: border-box; }   /* idle timer pill: same height/shape as the task boxes */
 .poolStartIn::placeholder { color: #e2e6ea; opacity: 0.92; }
 .poolStartIn:focus { outline: none; border-color: #12b3a3; background: #8a929c; color: #fff; }
 .taskMenu.floatMenu { position: fixed; top: auto; left: auto; }
@@ -192,15 +194,15 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 .obCtrls input.obPlan:focus { outline: none; box-shadow: 0 0 0 1px currentColor; }
 .poolTop { display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 11px; }
 .nameInput { background: transparent; border: none; color: #111; font-size: 11px; font-weight: 800; padding: 0; flex: 1; min-width: 0; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.poolHours { font-size: 11px; font-weight: 700; font-family: 'Inter', sans-serif; white-space: nowrap; color: var(--good); }
+.poolHours { font-size: 11px; font-weight: 700; font-family: var(--pf), sans-serif; white-space: nowrap; color: var(--good); }
 .poolTop .goalSet { font-weight: 700; margin-left: 3px; }
 .poolHours.isover { color: var(--over); font-weight: 700; }
 .poolHours.isdone { color: var(--ink3); }
 .barTrack { height: 4px; background: rgba(0,0,0,0.08); border-radius: 3px; margin: 4px 0 3px; overflow: hidden; }
 .barFill { height: 100%; border-radius: 3px; transition: width .2s; }
 .barFill.isover { background: var(--over) !important; }
-.poolMeta { font-size: 11px; font-weight: 400; color: var(--ink3); font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 3px; }
-.poolCalc { margin-top: 4px; font-size: 11px; font-weight: 400; color: #111; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 2px; white-space: nowrap; overflow: hidden; }
+.poolMeta { font-size: 11px; font-weight: 400; color: var(--ink3); font-family: var(--pf), sans-serif; display: flex; align-items: center; gap: 3px; }
+.poolCalc { margin-top: 4px; font-size: 11px; font-weight: 400; color: #111; font-family: var(--pf), sans-serif; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 2px; white-space: nowrap; overflow: hidden; }
 .poolCalc .calcClock { background: transparent; border: none; padding: 0 3px 0 0; margin: 0; color: #111; font-size: 14px; line-height: 1; cursor: pointer; }   /* play/pause always black */
 .poolCalc .ofWord { color: #111; margin: 0 3px; }
 .poolCalc input.calcP { width: 38px; border: 1px solid transparent; background: transparent; font: inherit; font-variant-numeric: tabular-nums; text-align: center; color: #111; border-radius: 3px; padding: 0 1px; cursor: text; }
@@ -227,28 +229,28 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 /* ── Grid ── */
 #gridWrap { position: relative; flex: 1; padding: 0 14px 0 2px; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
 #dayHeaderRow { display: flex; align-items: center; min-height: 24px; margin-bottom: 6px; }
-.dayHeader { flex: 1 1 0%; min-width: 0; overflow: hidden; white-space: nowrap; text-align: center; font-size: 11px; font-weight: 700; color: var(--ink2); letter-spacing: 0.04em; font-family: 'Inter', sans-serif; text-transform: uppercase; }
+.dayHeader { flex: 1 1 0%; min-width: 0; overflow: hidden; white-space: nowrap; text-align: center; font-size: 11px; font-weight: 700; color: var(--ink2); letter-spacing: 0.04em; font-family: var(--pf), sans-serif; text-transform: uppercase; }
 #gridScroll { flex: 1; min-height: 0; overflow: auto; border-radius: 8px; border: 1px solid var(--line); }
 #dayHeaderRow, #gridScroll { transition: margin-left .16s ease; }
 #gridWrap.poolOpen #dayHeaderRow, #gridWrap.poolOpen #gridScroll { margin-left: 322px; }   /* task-box pool is open → slide the days right so Monday sits beside the pool, not under it */
 #grid { position: relative; background: var(--grid); border-radius: 8px; touch-action: pan-y pan-x; }
 .slotLine { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
-.timeLabel { position: absolute; left: 3px; top: -7px; font-size: 9.5px; color: var(--ink3); font-family: 'Inter', sans-serif; background: var(--grid); padding: 0 2px; }
+.timeLabel { position: absolute; left: 3px; top: -7px; font-size: 9.5px; color: var(--ink3); font-family: var(--pf), sans-serif; background: var(--grid); padding: 0 2px; }
 .colSep { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(55,60,66,0.30); pointer-events: none; z-index: 2; }   /* v287: thicker line between the days (was 1 px, 5 % black) */
 .block { position: absolute; border-radius: 5px; padding: 1px 5px; overflow: hidden; cursor: grab; box-shadow: 0 1px 3px rgba(0,0,0,0.18); display: flex; flex-direction: column; justify-content: flex-start; touch-action: none; z-index: 2; }
 .block.event { border: 1.5px dashed rgba(0,0,0,0.45); }
 .block.pastBlock::after { content: ""; position: absolute; inset: 0; background: rgba(150,214,205,0.42); border-radius: inherit; pointer-events: none; }   /* blocks on past days get a teal-tinted white frost */
 .block.selected { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 6; }
 .block.dragging { opacity: 0.45; }
-.blockLabel { font-size: 10.5px; font-weight: 700; line-height: 1.1; font-family: 'Inter', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-.blockTime { font-size: 8.5px; opacity: 0.78; font-family: 'Inter', sans-serif; pointer-events: none; line-height: 1.05; }
+.blockLabel { font-size: 10.5px; font-weight: 700; line-height: 1.1; font-family: var(--pf), sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.blockTime { font-size: 8.5px; opacity: 0.78; font-family: var(--pf), sans-serif; pointer-events: none; line-height: 1.05; }
 .blockX { position: absolute; top: -1px; right: 0; background: transparent; border: none; font-size: 13px; cursor: pointer; line-height: 1; color: rgba(0,0,0,0.45); padding: 2px 3px; }
 .resizeHandle { position: absolute; left: 0; right: 0; cursor: ns-resize; z-index: 3; }
 .resizeHandle.top { top: 0; }
 .resizeHandle.bot { bottom: 0; }
 .overlap { position: absolute; background: rgba(255,221,0,0.5); border: 1px solid #f5c000; border-radius: 3px; pointer-events: none; z-index: 4; }
 .dropPreview { position: absolute; border: 2px dashed rgba(0,0,0,0.5); border-radius: 5px; opacity: 0.42; pointer-events: none; z-index: 5; }
-#ghost { position: fixed; pointer-events: none; z-index: 999; padding: 4px 9px; border-radius: 5px; font-size: 11.5px; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.25); font-family: 'Inter', sans-serif; display: none; }
+#ghost { position: fixed; pointer-events: none; z-index: 999; padding: 4px 9px; border-radius: 5px; font-size: 11.5px; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.25); font-family: var(--pf), sans-serif; display: none; }
 
 /* ── Sticky note ── */
 #stickyNote { position: fixed; z-index: 40; width: 230px; height: 150px; background: #fbf3c9; border: 1px solid #ece1b3; border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.14); display: none; overflow: hidden; min-width: 150px; min-height: 92px; cursor: move; touch-action: none; }
@@ -258,14 +260,14 @@ h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; whit
 .nh.ne { right: 0; top: 0; cursor: nesw-resize; }
 .nh.sw { left: 0; bottom: 0; cursor: nesw-resize; }
 .nh.se { right: 0; bottom: 0; cursor: nwse-resize; }
-#noteBar { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 8px; background: #fbf5d6; cursor: move; font-family: 'Inter', sans-serif; font-size: 11px; color: #9a8c3e; flex-shrink: 0; }
+#noteBar { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 8px; background: #fbf5d6; cursor: move; font-family: var(--pf), sans-serif; font-size: 11px; color: #9a8c3e; flex-shrink: 0; }
 #noteGrip { flex: 1; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; }
 #noteTools { display: flex; gap: 2px; }
 #noteTools button { width: 22px; height: 22px; border: 1px solid rgba(0,0,0,0.12); background: rgba(255,255,255,0.6); border-radius: 5px; cursor: pointer; font-size: 12px; line-height: 1; color: #5b5320; padding: 0; }
 #noteTools button:active { background: #fff; }
 #noteTools button[data-cmd=pink] { color: var(--pink); font-weight: 700; }
 #noteClose { width: 22px; height: 22px; border: none; background: transparent; cursor: pointer; font-size: 15px; line-height: 1; color: #8a7c2e; padding: 0; }
-:is(#noteBody, .nsPrev) { position: absolute; inset: 7px; padding: 5px 7px; overflow: auto; background: #f0e39c; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); font-family: 'Inter', sans-serif; font-size: 12.5px; line-height: 1.45; color: #3a3320; outline: none; -webkit-user-select: text; user-select: text; cursor: text; }
+:is(#noteBody, .nsPrev) { position: absolute; inset: 7px; padding: 5px 7px; overflow: auto; background: #f0e39c; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); font-family: var(--pf), sans-serif; font-size: 12.5px; line-height: 1.45; color: #3a3320; outline: none; -webkit-user-select: text; user-select: text; cursor: text; }
 :is(#noteBody, .nsPrev):empty:before { content: 'Quick notes…'; color: #b3a86a; }
 /* v326 (owner): all text in a note has the note's own size, font and line height — also pasted text (Word / Google Docs / web spans with their own
    size, headings, <font size>, <small>, code) and text copied inside Plapp (Chrome bakes the computed 12.5px / Inter into it, which then looked small
@@ -378,7 +380,7 @@ body.noteDragging, body.noteDragging * { cursor: grabbing !important; user-selec
 .sPop .sHint { font-size: 10.5px; color: var(--ink3); line-height: 1.4; }
 #noteTools2 button[data-nc=style] { font-weight: 800; font-size: 10.5px; }
 /* v305: the link box (Ctrl+K / 🔗) — placed next to the words by placeLinkPop(); the words it is about stay marked while you type in it */
-.nPop.lPop { position: fixed; top: 0; left: 0; z-index: 95; width: 290px; max-width: calc(100vw - 16px); box-sizing: border-box; gap: 6px; font-family: 'Inter', sans-serif; }
+.nPop.lPop { position: fixed; top: 0; left: 0; z-index: 95; width: 290px; max-width: calc(100vw - 16px); box-sizing: border-box; gap: 6px; font-family: var(--pf), sans-serif; }
 .nPop.lPop label { display: grid; grid-template-columns: 52px 1fr; gap: 6px; }
 .nPop.lPop input.bad { border-color: #c53030; outline-color: #c53030; }
 .nPop.lPop .lBtns { display: flex; gap: 6px; align-items: center; }
@@ -396,7 +398,7 @@ body.mv-note #noteTools2 { max-width: 100%; }   /* eight buttons now: they get n
 #noteTop { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 3px; }   /* tool buttons on a small row above the tabs; tabs sit right on the note */
 #noteTabs { display: flex; flex-wrap: nowrap; gap: 3px; flex: 1; min-width: 0; align-items: flex-end; overflow-x: auto; scrollbar-width: none; }
 #noteTabs::-webkit-scrollbar { display: none; }
-.nTab { flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); border-bottom: none; border-radius: 7px 7px 0 0; padding: 2px 8px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: #3a3320; cursor: pointer; opacity: 0.72; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; }
+.nTab { flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); border-bottom: none; border-radius: 7px 7px 0 0; padding: 2px 8px; font-family: var(--pf), sans-serif; font-size: 11px; font-weight: 600; color: #3a3320; cursor: pointer; opacity: 0.72; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; }
 .nTab.on { opacity: 1; font-weight: 800; padding-top: 4px; box-shadow: 0 -1px 0 rgba(0,0,0,0.05); }
 .nTab.add { background: var(--panel); color: var(--ink2); opacity: 1; font-weight: 700; }
 .nTab.nTabDrag { position: relative; z-index: 5; opacity: 1; box-shadow: 0 3px 10px rgba(0,0,0,0.25); cursor: grabbing; }
@@ -431,7 +433,7 @@ body.mv-note .nPop .nMv button { padding: 7px 12px; font-size: 14px; }
 .nPop .nPopBtns button { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 3px 9px; cursor: pointer; font-size: 12px; }
 .nPop .nPopBtns .nDel { color: #c53030; }
 /* Ticked section (dump note) */
-#tickedWrap { margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 12px; }
+#tickedWrap { margin-top: 6px; font-family: var(--pf), sans-serif; font-size: 12px; }
 #tickedWrap:empty { display: none; }
 .tkHead { cursor: pointer; color: var(--ink2); font-weight: 700; user-select: none; padding: 2px 0; display: flex; align-items: center; gap: 6px; }
 .tkHead .tkArch { margin-left: auto; font-weight: 500; border: 1px solid var(--line); background: var(--panel); border-radius: 5px; font-size: 10.5px; padding: 1px 6px; cursor: pointer; color: var(--ink2); }
@@ -571,23 +573,23 @@ body.mv-note .nPop { width: min(300px, 90vw); font-size: 14px; }
 /* ── Action bar ── */
 #actionBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 7px 9px; display: none; align-items: center; gap: 5px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); flex-wrap: wrap; max-width: 94vw; justify-content: center; }
 #actionBar.show { display: flex; }
-#abInfo { font-size: 11.5px; font-weight: 600; font-family: 'Inter', sans-serif; margin-right: 4px; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#abInfo { font-size: 11.5px; font-weight: 600; font-family: var(--pf), sans-serif; margin-right: 4px; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #actionBar button { background: var(--panel); border: 1px solid var(--line); color: var(--ink); min-width: 38px; height: 38px; border-radius: 8px; font-size: 14px; cursor: pointer; }
 #actionBar button:active { background: var(--panel2); }
 #abDel { color: #c53030 !important; }
 .abGroup { display: flex; gap: 3px; align-items: center; }
-.abLbl { font-size: 9px; color: var(--ink3); font-family: 'Inter', sans-serif; margin: 0 1px; }
+.abLbl { font-size: 9px; color: var(--ink3); font-family: var(--pf), sans-serif; margin: 0 1px; }
 
 /* ── Toast ── */
-#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 78px; z-index: 100; background: #2d3138; color: #fff; padding: 9px 16px; border-radius: 9px; font-size: 12.5px; font-family: 'Inter', sans-serif; opacity: 0; transition: opacity .25s; pointer-events: none; max-width: 86vw; text-align: center; }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 78px; z-index: 100; background: #2d3138; color: #fff; padding: 9px 16px; border-radius: 9px; font-size: 12.5px; font-family: var(--pf), sans-serif; opacity: 0; transition: opacity .25s; pointer-events: none; max-width: 86vw; text-align: center; }
 #toast.show { opacity: 1; }
 
 /* ── Dialog ── */
 dialog { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 20px; max-width: 470px; width: 92vw; max-height: 86vh; overflow-y: auto; box-shadow: 0 12px 48px rgba(0,0,0,0.2); }
 dialog::backdrop { background: rgba(0,0,0,0.35); }
 dialog h2 { font-size: 17px; margin: 0 0 4px; }
-dialog h3 { font-size: 13px; margin: 18px 0 6px; color: var(--ink2); font-family: 'Inter', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
-dialog label { display: block; font-size: 11.5px; color: var(--ink2); font-family: 'Inter', sans-serif; margin: 8px 0 3px; }
+dialog h3 { font-size: 13px; margin: 18px 0 6px; color: var(--ink2); font-family: var(--pf), sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+dialog label { display: block; font-size: 11.5px; color: var(--ink2); font-family: var(--pf), sans-serif; margin: 8px 0 3px; }
 dialog input[type=text], dialog input[type=password] { width: 100%; background: #fff; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: 7px 9px; font-size: 12.5px; }
 /* 📅 calendar import (v257) */
 #calDialog { max-width: 960px; width: 96vw; }
@@ -621,14 +623,14 @@ dialog input[type=text], dialog input[type=password] { width: 100%; background: 
 .btnRow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .btn { background: var(--accent); border: 1px solid var(--accent); color: #fff; padding: 7px 13px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .btnGhost { background: #fff; border: 1px solid var(--line); color: var(--ink); padding: 7px 13px; border-radius: 7px; font-size: 12.5px; cursor: pointer; }
-.muted { font-size: 11.5px; color: var(--ink2); font-family: 'Inter', sans-serif; line-height: 1.5; }
+.muted { font-size: 11.5px; color: var(--ink2); font-family: var(--pf), sans-serif; line-height: 1.5; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 10px; font-size: 10.5px; overflow-x: auto; user-select: text; -webkit-user-select: text; white-space: pre-wrap; }
-#syncStatus { font-size: 11.5px; font-family: 'Inter', sans-serif; margin-top: 8px; min-height: 16px; }
+#syncStatus { font-size: 11.5px; font-family: var(--pf), sans-serif; margin-top: 8px; min-height: 16px; }
 /* v324: plan code check + the plans found in the Supabase project */
-#sbPidCheck { font-size: 11.5px; font-family: 'Inter', sans-serif; margin-top: 5px; line-height: 1.45; color: var(--ink2); }
+#sbPidCheck { font-size: 11.5px; font-family: var(--pf), sans-serif; margin-top: 5px; line-height: 1.45; color: var(--ink2); }
 #sbPidCheck:empty { display: none; }
 #sbPidCheck.ok { color: var(--good); } #sbPidCheck.warn { color: #b45309; font-weight: 600; } #sbPidCheck.err { color: #c0392b; }
-#sbPlans { margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 11.5px; }
+#sbPlans { margin-top: 6px; font-family: var(--pf), sans-serif; font-size: 11.5px; }
 #sbPlans .sbpHead { color: var(--ink2); margin: 2px 0 4px; }
 #sbPlans .sbpRow { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; padding: 5px 6px 5px 9px; border: 1px solid var(--line); border-radius: 7px; margin-bottom: 4px; background: var(--panel); }
 #sbPlans .sbpRow.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -660,7 +662,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .mShow label { display: inline-flex; align-items: center; gap: 5px; margin: 0; font-size: 12.5px; color: var(--ink); cursor: pointer; } .mShow input { margin: 0; width: 14px; height: 14px; } .mShow i { width: 1px; height: 16px; background: var(--line); }
 .mId { margin-left: auto; display: inline-flex; gap: 7px; align-items: center; } .mId select { font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 3px 5px; background: #fff; }
 .budWrap { max-height: max(300px, calc(96vh - 330px)); overflow: auto; margin-top: 10px; border-top: 1px solid var(--line); }
-.mpT { border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; font-family: 'Inter', sans-serif; }
+.mpT { border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; font-family: var(--pf), sans-serif; }
 .budWrap[data-t="set"] { max-height: max(300px, calc(96vh - 235px)); } .mpPad { width: max-content; }   /* v347: Plan has room to the right, so any week can be scrolled next to the task names */
 .mpT.plan th, .mpT.plan td { border-right: 1px solid #eceef1; padding-left: 7px; padding-right: 7px; } .mpT.plan .budFoot td { border-right-color: #e2e5e9; } .mpT.plan th.lastNum, .mpT.plan td.lastNum { border-right-color: #c9ced6; } .mpT.plan td.mWk { padding-left: 3px; padding-right: 3px; }
 .mpT.plan .name { width: var(--nmw); min-width: var(--nmw); max-width: var(--nmw); box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; border-right-color: #c9ced6; }
@@ -680,7 +682,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 #masterplanDialog .mpT input.bgoal { width: 48px; padding: 3px 0; font-size: 12.5px; border-color: transparent; background: transparent; } #masterplanDialog .mpT input.bh, #masterplanDialog .mpT input.bideal { width: 48px; padding: 4px 0; border-color: #e3e6ea; background: #fff; font-size: 12.5px; }
 #masterplanDialog .mpT input.bh[readonly] { border-color: transparent; background: transparent; color: var(--ink2); } #masterplanDialog .mpT input.tname { width: 170px; padding: 4px; text-align: left; font-weight: 500; border-color: transparent; background: transparent; font-size: 12.5px; }
 #masterplanDialog .mpT input.tname:hover, #masterplanDialog .mpT input.tname:focus, #masterplanDialog .mpT input.bgoal:focus { border-color: #9aa3ad; background: #fff; }
-.mpT .mPm { display: inline-flex; align-items: center; border: 1px solid #dfe3e8; border-radius: 6px; } .mpT .mPm button { border: 0; background: none; font: 600 13px/1 Inter, sans-serif; width: 17px; padding: 0; height: 24px; cursor: pointer; color: var(--ink2); } .mpT .mPm button:hover { color: #111; background: var(--panel); }
+.mpT .mPm { display: inline-flex; align-items: center; border: 1px solid #dfe3e8; border-radius: 6px; } .mpT .mPm button { border: 0; background: none; font: 600 13px/1 var(--pf), sans-serif; width: 17px; padding: 0; height: 24px; cursor: pointer; color: var(--ink2); } .mpT .mPm button:hover { color: #111; background: var(--panel); }
 .mpT td.mWk { padding: 2px 4px; text-align: center; } .mpT th.mWk { text-align: center; } .mpT td.mpCur, .mpT th.mpCur { background: #eef1f4; } .mpT th.mpCur { color: #111; font-weight: 700; }
 .mpT input.bdef { width: 58px; } .mpT input.bsplit { width: 46px; } .mpT input[type=number] { border-color: #e3e6ea; } .mpT input[type=checkbox] { width: 15px; height: 15px; }
 .mpT input.bcolor { width: 28px; height: 19px; padding: 0; border: 1px solid #8a9099; border-radius: 4px; cursor: pointer; } .mpT select { font: inherit; border: 1px solid #e3e6ea; border-radius: 5px; padding: 3px; background: #fff; max-width: 120px; }
@@ -737,15 +739,15 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .block.actual { box-shadow: 0 1px 3px rgba(0,0,0,0.22); }
 .block.live { z-index: 5; box-shadow: 0 1px 4px rgba(0,0,0,0.3); animation: livePulse 1.8s ease-in-out infinite; }   /* v296: the glow now lies on top of it; v288: the glow is the oval halo (.nowGlow) behind it */
 @keyframes livePulse { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
-.runBar { display: inline-flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; padding: 3px 6px 3px 11px; border-radius: 15px; white-space: nowrap; }
+.runBar { display: inline-flex; align-items: center; gap: 6px; font-family: var(--pf), sans-serif; font-size: 12px; font-weight: 600; padding: 3px 6px 3px 11px; border-radius: 15px; white-space: nowrap; }
 .runBar .rbElapsed { font-variant-numeric: tabular-nums; opacity: 0.92; }
 .runBar .rbBtn { background: rgba(255,255,255,0.28); border: none; color: inherit; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .runBar .rbBtn:hover { background: rgba(255,255,255,0.45); }
-.startTimerIn { width: 150px; border: 1px solid var(--line); border-radius: 15px; padding: 3px 11px; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--ink); background: var(--panel); }
+.startTimerIn { width: 150px; border: 1px solid var(--line); border-radius: 15px; padding: 3px 11px; font-family: var(--pf), sans-serif; font-size: 12px; color: var(--ink); background: var(--panel); }
 .startTimerIn:focus { outline: none; border-color: rgba(43,108,176,0.5); background: #fff; }
 .startTimerWrap { position: relative; display: inline-block; }
 .taskMenu { position: absolute; top: 100%; left: 0; z-index: 60; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.16); max-height: 60vh; overflow-y: auto; min-width: 160px; margin-top: 3px; padding: 3px 0; }
-.taskOpt { padding: 4px 12px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.taskOpt { padding: 4px 12px; font-family: var(--pf), sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .taskOpt:hover { background: var(--panel2); }
 .goalGin { width: 58px; text-align: center; border: 1px solid var(--line); border-radius: 5px; padding: 2px 4px; font: inherit; }
 .goalSet2 { margin: 6px 0 12px; font-size: 13px; color: var(--ink); }
@@ -792,7 +794,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .sgTable input.sgPlan:focus { border-color: rgba(43,108,176,0.5); background: #fff; outline: none; }
 .poolDivider { height: 6px; background: rgba(0,0,0,0.55); border-radius: 3px; margin: 11px 2px; flex-shrink: 0; }
 .poolDivider.abDiv { height: 2px; background: #9aa0a8; opacity: 0.8; border-radius: 2px; margin: 7px 2px; }
-.poolDivider.lbl { height: auto; background: #16335c; border-radius: 0; border-top: 4px solid #000; border-bottom: 4px solid #000; padding: 5px 0; margin: 13px 2px 6px; color: #b6ff7a; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; text-align: center; }
+.poolDivider.lbl { height: auto; background: #16335c; border-radius: 0; border-top: 4px solid #000; border-bottom: 4px solid #000; padding: 5px 0; margin: 13px 2px 6px; color: #b6ff7a; font-family: var(--pf), sans-serif; font-size: 13px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; text-align: center; }
 .poolDivider.lbl.tOpen { background: #f0369b; color: #111; border-top-color: #c01277; border-bottom-color: #c01277; }   /* Open → intense pink, black text */
 .poolDivider.lbl.tOver { background: #b06be8; color: #111; border-top-color: #7c3fb0; border-bottom-color: #7c3fb0; }   /* Over → purple, black text */
 .poolDivider.lbl.tAll  { background: #17c3b2; color: #06322d; border-top-color: #0f8f83; border-bottom-color: #0f8f83; } /* All → teal, near-black text */
@@ -813,7 +815,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .pRed { color: #e03131; font-weight: 700; }
 .pPurple { color: #8b3bd6; font-weight: 700; }
 .prioStar { background: transparent; border: none; cursor: pointer; font-size: 15px; line-height: 1; padding: 0 1px; color: transparent; -webkit-text-stroke: 0.6px rgba(0,0,0,0.42); }   /* colour set inline from weekly Prio; thin outline gives the border */
-.origPlan { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--ink2); padding: 1px 3px 8px; border-bottom: 1px solid var(--line); margin-bottom: 2px; flex-shrink: 0; }
+.origPlan { font-family: var(--pf), sans-serif; font-size: 11px; color: var(--ink2); padding: 1px 3px 8px; border-bottom: 1px solid var(--line); margin-bottom: 2px; flex-shrink: 0; }
 .opHead { font-weight: 700; color: var(--ink); margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
 .opBtn { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; font-size: 11px; cursor: pointer; padding: 0 6px; color: var(--ink2); line-height: 1.6; }
 .opRow { line-height: 1.55; }
@@ -830,7 +832,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .collapsible.open .secBody { display: block; }
 .logDay { margin-bottom: 8px; }
 .logDate { font-weight: 700; color: var(--ink2); font-size: 11px; margin: 5px 0 1px; }
-.logRow { font-family: 'Inter', sans-serif; font-size: 12.5px; padding: 2px 0; display: flex; align-items: center; gap: 1px; }
+.logRow { font-family: var(--pf), sans-serif; font-size: 12.5px; padding: 2px 0; display: flex; align-items: center; gap: 1px; }
 .logRow .logT { color: var(--ink2); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .logTime { width: 42px; border: 1px solid transparent; background: transparent; font: inherit; text-align: center; border-radius: 4px; color: var(--ink2); font-variant-numeric: tabular-nums; padding: 1px 0; }
 .logTime:focus { border-color: rgba(43,108,176,0.45); background: #fff; outline: none; }
@@ -839,16 +841,16 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .logCat:hover, .logCat:focus { border-color: var(--line); background: #fff; outline: none; }
 .logDel { background: transparent; border: none; color: var(--ink3); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 2px; margin-left: auto; }
 .logDel:hover { color: #e03131; }
-.logTot { font-size: 11px; color: var(--ink3); font-family: 'Inter', sans-serif; margin-top: 2px; }
+.logTot { font-size: 11px; color: var(--ink3); font-family: var(--pf), sans-serif; margin-top: 2px; }
 @media (max-width: 760px) { .poolDivider { width: 6px; height: auto; margin: 0 5px; align-self: stretch; border-radius: 3px; } }
-.repTable { border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 12px; width: 100%; margin-top: 4px; }
+.repTable { border-collapse: collapse; font-family: var(--pf), sans-serif; font-size: 12px; width: 100%; margin-top: 4px; }
 .repTable th, .repTable td { border: 1px solid var(--line); padding: 3px 6px; text-align: center; }
 .repTable th { background: var(--panel); font-weight: 600; color: var(--ink2); }
 .repTable td.rname { text-align: left; white-space: nowrap; }
 .repTable td.rtot, .repTable tr.rfoot td { font-weight: 700; }
 .repTable tr.rfoot td { background: var(--panel); }
 #editRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-#editRow label { font-size: 11.5px; color: var(--ink2); font-family: 'Inter', sans-serif; }
+#editRow label { font-size: 11.5px; color: var(--ink2); font-family: var(--pf), sans-serif; }
 #editRow input, #editRow select { font: inherit; font-size: 12.5px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
 
 /* ── Mobile ── */
@@ -886,7 +888,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .rbHd .rbAdd { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; width: 20px; height: 20px; line-height: 1; cursor: pointer; font-size: 14px; }
 .rbHd .rbAdd:hover { background: var(--panel2); }
 /* Deadlines */
-.dlTable { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 11px; outline: 1px solid #b0b6be; outline-offset: -1px; }   /* v258: 10.5 → 11 px, outer frame */
+.dlTable { width: 100%; border-collapse: collapse; font-family: var(--pf), sans-serif; font-size: 11px; outline: 1px solid #b0b6be; outline-offset: -1px; }   /* v258: 10.5 → 11 px, outer frame */
 .dlTable td { padding: 2px 4px; vertical-align: middle; border: 1px solid rgba(0,0,0,0.06); }   /* very light gridlines */
 /* v258: rows alternate orange / yellow — light tints of the unmuddied hues behind the text (v259: left stripe removed) */
 .dlTable tr:nth-child(odd) td { background: #ffe2c4; }
@@ -906,11 +908,11 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 7p
 .stScoreCell { text-align: left; font-weight: 800; white-space: nowrap; }   /* joker score sits in the top-left header cell, same size as M/T/W… */
 .stScoreCell.ok { color: #1f9d55; }
 .stScoreCell.bad { color: #d64545; }
-.stRun { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 0; font: 400 11px/1.3 'Inter', sans-serif; color: var(--ink2); } .stRun b { font-weight: 700; color: var(--ink); }
+.stRun { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 0; font: 400 11px/1.3 var(--pf), sans-serif; color: var(--ink2); } .stRun b { font-weight: 700; color: var(--ink); }
 .stRun .wrDots { display: flex; gap: 3px; flex: none; } .stRun i { width: 8px; height: 8px; border-radius: 50%; background: #e58a78; } .stRun i.ok { background: #3f9d6b; }
-.stTools { display: flex; align-items: center; gap: 1px; } .stT { border: 0; background: transparent; color: var(--ink2); font: 600 10px/1 'Inter', sans-serif; height: 17px; min-width: 16px; padding: 0 2px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; } .stT:hover { background: var(--panel2); color: var(--ink); } .stT svg { width: 10px; height: 10px; } .stT.has { color: var(--accent); }
+.stTools { display: flex; align-items: center; gap: 1px; } .stT { border: 0; background: transparent; color: var(--ink2); font: 600 10px/1 var(--pf), sans-serif; height: 17px; min-width: 16px; padding: 0 2px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; } .stT:hover { background: var(--panel2); color: var(--ink); } .stT svg { width: 10px; height: 10px; } .stT.has { color: var(--accent); }
 .stTools .stT:first-child { margin-left: -4px; }
-.stFoot { display: flex; align-items: center; gap: 9px; margin: 7px 0 4px; font: 600 11px/1 'Inter', sans-serif; font-variant-numeric: tabular-nums; color: var(--ink2); } .stFoot > span { flex: none; white-space: nowrap; }
+.stFoot { display: flex; align-items: center; gap: 9px; margin: 7px 0 4px; font: 600 11px/1 var(--pf), sans-serif; font-variant-numeric: tabular-nums; color: var(--ink2); } .stFoot > span { flex: none; white-space: nowrap; }
 .stFoot .wrDots { flex: 1 1 0; min-width: 0; display: grid; gap: 3px; justify-content: start; cursor: pointer; } .stFoot i { width: 7px; height: 7px; box-sizing: border-box; border-radius: 50%; background: #e58a78; } .stFoot i.ok { background: #3f9d6b; } .stFoot i.na { background: #c9ced6; } .stFoot i.fut { background: transparent; border: 1px solid #c9ced6; } .stFoot i.cur { background: transparent; border: 1.5px solid #59616e; }
 .stWks, .stStreak { cursor: pointer; } .stStreak { border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; color: var(--ink); font-weight: 700; } .stStreak .cup { font-size: 10px; }
 .stRun.wrPhone { justify-content: center; flex-wrap: wrap; font-size: 14px; margin: 4px 0 8px; }
@@ -920,7 +922,7 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .stBtn:hover { background: var(--panel2); }
 .stBtn.on { background: #8f959d; color: #fff; border-color: #8f959d; }
 .stBtn.has { color: var(--accent); }
-.stGrid { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; table-layout: fixed; }   /* v259: no outer frame (v258 had one) */
+.stGrid { width: 100%; border-collapse: collapse; font-family: var(--pf), sans-serif; table-layout: fixed; }   /* v259: no outer frame (v258 had one) */
 .stGrid th { font-size: 9.5px; font-weight: 700; color: var(--ink3); padding: 1px 0; text-align: center; }
 .stGrid th.stNameH { text-align: left; width: 54px; }
 .stGrid th.stDayH { cursor: pointer; border-radius: 3px; }
@@ -933,7 +935,7 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .stGrid .stNmW { display: flex; gap: 3px; min-width: 0; white-space: nowrap; }
 .stGrid .stNm { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .stGrid .stNmAvg { flex: none; font-weight: 400; }
-.stDays { display: flex; gap: 2px; margin-top: 3px; } .stDays button { width: 18px; height: 18px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel2); color: var(--ink3); font: 600 10px Inter, sans-serif; cursor: pointer; } .stDays button.on { background: #fff2ab; color: #6b5500; }
+.stDays { display: flex; gap: 2px; margin-top: 3px; } .stDays button { width: 18px; height: 18px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel2); color: var(--ink3); font: 600 10px var(--pf), sans-serif; cursor: pointer; } .stDays button.on { background: #fff2ab; color: #6b5500; }
 .stGrid .stNmAvg.gaps, .awTbl tfoot td.gaps { color: #0a9a3c; }   /* v335 (owner): bright green while blank days in the past are left out … */
 .stGrid .stNmAvg .ahead, .awTbl tfoot .ahead { color: #e60d84; }   /* v334 (owner): … bright pink while the average includes values entered for coming days (both: pink number in green brackets) */
 .stCell { height: 18px; border: 1px solid var(--bg); border-radius: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 600; color: #7a6a20; user-select: none; }
@@ -953,7 +955,7 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .stCell.stEntry:hover, body.look .stCell.stEntry:hover { background: #c9ead5; }
 .stCell.stEntry .stCellIn { border: 0; border-radius: 999px; background: transparent; }
 .stCell.stSunNum { cursor: text; color: #3d434b; font-size: 8.5px; }   /* v325: a Number habit's Sunday (H1) — the look of the Sunday cell above / below it (H4) before it is tapped */
-.mvPlus, body.look.mv .mvPlus { margin-left: 8px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #3f9d6b; background: #dff3e6; color: #1f7a4b; font: 600 15px/1 'Inter', sans-serif; flex-shrink: 0; }
+.mvPlus, body.look.mv .mvPlus { margin-left: 8px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #3f9d6b; background: #dff3e6; color: #1f7a4b; font: 600 15px/1 var(--pf), sans-serif; flex-shrink: 0; }
 .mvSunNote { font-size: 13px; color: var(--ink3); margin: 2px 0 8px; }
 .stCell.miss { background: #f2795f; color: #ffdcd4; }
 .stCell.blank { background: #e8eaee; }   /* v258: a little darker than --panel */
@@ -974,16 +976,16 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 #habitsDialog { max-width: 920px; width: 94vw; height: 86vh; padding: 0; overflow: hidden; } #habitsDialog[open] { display: flex; flex-direction: column; }
 .hbHead { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px 24px; border-bottom: 1px solid var(--nHair); } .hbHead h2 { margin: 0; }
 .hbX { border: 0; background: transparent; color: var(--nInk3); font-size: 22px; line-height: 1; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; } .hbX:hover { background: var(--nSoft); color: var(--nInk); }
-.hbBody { flex: 1; min-height: 0; display: flex; font-family: 'Inter', sans-serif; color: var(--nInk); }
+.hbBody { flex: 1; min-height: 0; display: flex; font-family: var(--pf), sans-serif; color: var(--nInk); }
 #hbNav { width: 214px; flex: none; overflow-y: auto; padding: 12px 10px 16px; background: var(--nSoft); border-right: 1px solid var(--nHair); }
 #hbNav .hbSec { font-size: 11px; font-weight: 600; color: var(--nInk3); padding: 12px 10px 4px; } #hbNav .hbSec:first-child { padding-top: 2px; }
-#hbNav button { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; border: 0; background: transparent; color: var(--nInk); font: 500 13.5px/1.3 'Inter', sans-serif; text-align: left; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+#hbNav button { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; border: 0; background: transparent; color: var(--nInk); font: 500 13.5px/1.3 var(--pf), sans-serif; text-align: left; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
 #hbNav button:hover { background: var(--nHair); } #hbNav button.sel { background: var(--nBg); box-shadow: 0 1px 3px rgba(20,28,40,.14); font-weight: 650; } #hbNav button .v { font-weight: 400; font-size: 11.5px; color: var(--nInk3); font-variant-numeric: tabular-nums; }
 #hbNav button.arch, #hbNav button.add { color: var(--nInk3); } #hbNav button:focus-visible, .hbNotes:focus-visible, .hbX:focus-visible { outline: 2px solid var(--nAcc); outline-offset: -2px; }
 #hbMain { flex: 1; min-width: 0; overflow-y: auto; padding: 20px 28px 28px; } #hbMain h3 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; margin: 0 0 4px; }
 .hbFacts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; } .hbFacts span { font-size: 12px; color: var(--nInk2); background: var(--nSoft); border-radius: 999px; padding: 3px 10px; } .hbFacts b { color: var(--nInk); font-weight: 600; }
 .hbNHd { display: flex; align-items: center; justify-content: space-between; min-height: 28px; color: var(--nInk3); font-size: 12px; } .hbNHd .btnRow { margin: 0; gap: 6px; }
-.hbSm { border: 0; background: var(--nSoft); color: var(--nInk); border-radius: 8px; font: 500 12.5px 'Inter', sans-serif; padding: 5px 12px; cursor: pointer; } .hbSm:hover { background: var(--nHair); } .hbSm.pri { background: var(--nAcc); color: #fff; } .hbSm.del { color: var(--nRed); }
+.hbSm { border: 0; background: var(--nSoft); color: var(--nInk); border-radius: 8px; font: 500 12.5px var(--pf), sans-serif; padding: 5px 12px; cursor: pointer; } .hbSm:hover { background: var(--nHair); } .hbSm.pri { background: var(--nAcc); color: #fff; } .hbSm.del { color: var(--nRed); }
 .hbNHd.top { margin-top: -30px; } .hbNotes { font-size: 14px; line-height: 1.55; cursor: text; border-radius: 10px; padding: 4px 8px 6px; margin: 2px -8px 0; } .hbNotes:hover { background: var(--nSoft); } .hbNotes.none { color: var(--nInk3); }
 .hbNotes ul { margin: 0; padding-left: 20px; } .hbNotes li { margin: 3px 0; overflow-wrap: anywhere; } .hbNotes li::marker { color: var(--nInk3); } .hbNotes > ul > li > ul { color: var(--nInk2); }
 .hbNoteEd { box-sizing: border-box; min-height: 120px; border-radius: 10px; padding: 4px 8px 6px; margin: 2px -8px 0; font-size: 14px; line-height: 1.55; color: var(--nInk); background: #fff; outline: 2px solid var(--nAcc); box-shadow: 0 0 0 5px var(--nAccSoft); cursor: text; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -991,9 +993,9 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .hbEdHint { font-size: 11.5px; color: var(--nInk3); margin-top: 5px; }
 #habitsDialog details { border-top: 1px solid var(--nHair); margin-top: 20px; } #habitsDialog details + details { margin-top: 12px; } #habitsDialog summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 12px 0 6px; color: var(--nInk2); } #habitsDialog summary:hover { color: var(--nInk); }
 .hbHelp { font-size: 12.5px; line-height: 1.6; color: var(--nInk2); } .hbHelp p { margin: 4px 0 8px; } #hbSunLegend .warn { color: #b4690e; }
-.hbStartRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; font-size: 13px; } .hbStartRow label { margin: 0; font-size: 13px; color: var(--nInk); } .hbStartRow.missing input { outline: 2px solid #f2795f; } .hbStartRow input { border: 1px solid var(--nLine); border-radius: 8px; padding: 5px 8px; font: 13px 'Inter', sans-serif; }
+.hbStartRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; font-size: 13px; } .hbStartRow label { margin: 0; font-size: 13px; color: var(--nInk); } .hbStartRow.missing input { outline: 2px solid #f2795f; } .hbStartRow input { border: 1px solid var(--nLine); border-radius: 8px; padding: 5px 8px; font: 13px var(--pf), sans-serif; }
 .hbForm { display: grid; grid-template-columns: 130px 1fr; gap: 10px 14px; align-items: center; font-size: 13px; } .hbForm > .l { color: var(--nInk2); align-self: start; padding-top: 7px; } .hbForm .muted { font-size: 11.5px; line-height: 1.45; }
-.hbForm :is(input[type=text], input:not([type]), input[type=number], select, textarea) { border: 1px solid var(--nLine); background: var(--nBg); color: var(--nInk); border-radius: 8px; padding: 6px 9px; font: 13px 'Inter', sans-serif; box-sizing: border-box; } .hbForm :is(.hbName, .hbRule, .hbDesc) { width: 100%; } .hbForm .hbRule { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+.hbForm :is(input[type=text], input:not([type]), input[type=number], select, textarea) { border: 1px solid var(--nLine); background: var(--nBg); color: var(--nInk); border-radius: 8px; padding: 6px 9px; font: 13px var(--pf), sans-serif; box-sizing: border-box; } .hbForm :is(.hbName, .hbRule, .hbDesc) { width: 100%; } .hbForm .hbRule { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
 .hbForm .hbHmL { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 0 10px; font-size: 12.5px; color: var(--nInk2); } .hbForm .hbHmL:first-child { margin-left: 0; } .hbForm input[type=checkbox] { accent-color: var(--nAcc); }
 .hbForm .hbBuiltin { font-size: 12.5px; line-height: 1.5; color: var(--nInk2); background: var(--nSoft); border-radius: 8px; padding: 7px 10px; } .hbForm .stDays { margin: 0; gap: 4px; } .hbForm .stDays button { width: 28px; height: 26px; border-radius: 7px; font-size: 12px; }
 #habitsDialog code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--nSoft); padding: 0 3px; border-radius: 3px; font-size: 11.5px; }
@@ -1007,7 +1009,7 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .bulkRow { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
 .bulkRow label { width: 66px; color: var(--ink2); font-size: 13px; }
 .bulkRow select, .bulkRow input { flex: 1; padding: 6px 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; font-size: 13px; }
-.histTable { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 12.5px; }
+.histTable { width: 100%; border-collapse: collapse; font-family: var(--pf), sans-serif; font-size: 12.5px; }
 .histTable th { text-align: left; font-size: 11px; color: var(--ink2); padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .histTable td { padding: 3px 6px; border-bottom: 1px solid var(--line); }
 .histTable .hOk { color: #1f9d55; font-weight: 700; }
@@ -1021,7 +1023,7 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 #allWeeksDialog { width: fit-content; min-width: min(520px, 92vw); max-width: 96vw; }
 .awSum { font-size: 12.5px; font-weight: 600; color: var(--ink3); margin-left: 8px; }
 .awWrap { max-height: 68vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
-.awTbl { border-collapse: separate; border-spacing: 0; font-family: 'Inter', sans-serif; font-size: 11px; width: max-content; }
+.awTbl { border-collapse: separate; border-spacing: 0; font-family: var(--pf), sans-serif; font-size: 11px; width: max-content; }
 .awTbl th, .awTbl td { padding: 1px 2px; background: #fff; }
 .awTbl thead th { position: sticky; top: 0; z-index: 2; font-size: 10.5px; font-weight: 700; color: var(--ink2); text-align: center; vertical-align: bottom; padding: 5px 2px 4px; border-bottom: 1px solid var(--line); }
 .awTbl th.awHb { width: 46px; max-width: 64px; white-space: normal; word-break: break-word; line-height: 1.2; }
@@ -1088,14 +1090,14 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .block:not(.live) .blockTime { align-self: flex-start; max-width: 100%; pointer-events: auto; cursor: text; }
 .block:not(.live) .blockLabel:hover, .block:not(.live) .blockTime:hover { text-decoration: underline dotted; text-underline-offset: 2px; }
 .block.editing { outline: 2px solid #0f9c8d; outline-offset: 1px; z-index: 6; }
-.blkEd { position: fixed; z-index: 120; height: 21px; box-sizing: border-box; margin: 0; padding: 1px 5px; border: 1.5px solid #0f9c8d; border-radius: 5px; background: #fff; color: #1f2328; font: 700 11.5px 'Inter', sans-serif; box-shadow: 0 3px 12px rgba(0,0,0,0.25); outline: none; }
+.blkEd { position: fixed; z-index: 120; height: 21px; box-sizing: border-box; margin: 0; padding: 1px 5px; border: 1.5px solid #0f9c8d; border-radius: 5px; background: #fff; color: #1f2328; font: 700 11.5px var(--pf), sans-serif; box-shadow: 0 3px 12px rgba(0,0,0,0.25); outline: none; }
 .blkEd.time { font-weight: 600; font-variant-numeric: tabular-nums; }
 /* v308 / v310: the reminder boxes — #zugPan next to a clicked Zug, #remPan under the bell in the top bar. A reminder row: time (bold) · (n minutes before) · sound · × */
 /* v340: end of week */
 .eowCell { font-size: 9px; letter-spacing: .02em; } .eowCell.blank { color: #8a8f99; font-weight: 500; }
-.stStep { font-family: 'Inter', sans-serif; font-size: 10.5px; line-height: 1.35; color: #23262d; margin: 4px 0 1px; padding: 3px 6px; background: #eef1fb; border-left: 3px solid #4b3fb0; border-radius: 3px; cursor: pointer; overflow-wrap: anywhere; }
+.stStep { font-family: var(--pf), sans-serif; font-size: 10.5px; line-height: 1.35; color: #23262d; margin: 4px 0 1px; padding: 3px 6px; background: #eef1fb; border-left: 3px solid #4b3fb0; border-radius: 3px; cursor: pointer; overflow-wrap: anywhere; }
 #eowDialog { max-width: 620px; } #eowDialog h2 { display: flex; align-items: center; gap: 8px; } #eowDialog h2 span { flex: 1; } #eowDialog h2 button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 1px 8px; font-size: 13px; cursor: pointer; }
-#eowDialog .eowS { display: flex; gap: 10px; margin: 14px 0 0; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.45; } #eowDialog .eowS > b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #4b3fb0; color: #fff; text-align: center; line-height: 22px; font-size: 12px; } #eowDialog .eowS > div { flex: 1; min-width: 0; }
+#eowDialog .eowS { display: flex; gap: 10px; margin: 14px 0 0; font-family: var(--pf), sans-serif; font-size: 13px; line-height: 1.45; } #eowDialog .eowS > b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #4b3fb0; color: #fff; text-align: center; line-height: 22px; font-size: 12px; } #eowDialog .eowS > div { flex: 1; min-width: 0; }
 #eowDialog .eowGo { background: #4b3fb0; border: 1px solid #4b3fb0; color: #fff; border-radius: 7px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; } #eowDialog .eowGo.on { background: #fff2ab; border-color: #d9bd4a; color: #6b5300; }
 #eowDialog pre { max-height: 260px; overflow: auto; background: #f7f8fa; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 11px; line-height: 1.4; white-space: pre-wrap; } #eowDialog summary { cursor: pointer; color: var(--ink2); font-size: 12px; margin-top: 6px; } #eowDialog input[type=text] { font-size: 13px; }
 /* v339: Gmail link */
@@ -1103,9 +1105,9 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .mdGm { display: flex; align-items: center; gap: 8px; margin: 7px 0 0; } .mdGm button { border: 1px solid #cfd4da; background: #fff; border-radius: 6px; padding: 1px 8px; color: #3a3f46; } .mdGm .ok { color: #1e7a46; font-weight: 700; }
 .mdSet { margin: 8px 0 4px; padding: 10px 12px; border: 1px solid #cfd4da; border-radius: 8px; background: #f7f8fa; } .mdSet ol { margin: 6px 0 8px; padding-left: 20px; } .mdSet li { margin: 3px 0; } .mdSet button { border: 1px solid #9aa0a8; background: #fff; border-radius: 6px; padding: 2px 9px; } .mdSet input { width: 100%; box-sizing: border-box; font: inherit; border: 1px solid #9aa0a8; border-radius: 6px; padding: 6px 8px; margin: 4px 0 8px; }
 /* v337: medium tasks */
-#topBar #medBtn { width: auto; min-width: 34px; padding: 0 8px; gap: 5px; font: 700 12px 'Inter', sans-serif; font-variant-numeric: tabular-nums; }
+#topBar #medBtn { width: auto; min-width: 34px; padding: 0 8px; gap: 5px; font: 700 12px var(--pf), sans-serif; font-variant-numeric: tabular-nums; }
 #topBar #medBtn.late { background: #fde3df; color: #a3261a; } #topBar #medBtn.on { background: #dfe9f7; }
-#medPanel { position: fixed; top: 52px; left: 8px; z-index: 48; box-sizing: border-box; width: min(1010px, calc(100vw - 16px)); max-height: calc(100vh - 64px); overflow-y: auto; background: #fff; color: #1f2328; border: 1.5px solid #3a3f46; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.3); padding: 12px 14px 14px; font: 500 13px/1.35 'Inter', sans-serif; }
+#medPanel { position: fixed; top: 52px; left: 8px; z-index: 48; box-sizing: border-box; width: min(1010px, calc(100vw - 16px)); max-height: calc(100vh - 64px); overflow-y: auto; background: #fff; color: #1f2328; border: 1.5px solid #3a3f46; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.3); padding: 12px 14px 14px; font: 500 13px/1.35 var(--pf), sans-serif; }
 #medPanel button { font: inherit; cursor: pointer; }
 .mdHd { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; } .mdHd h2 { font-size: 16px; margin: 0; } .mdHd .mdTot { font-weight: 700; font-variant-numeric: tabular-nums; } .mdHd .mdX { margin-left: auto; border: 0; background: none; font-size: 18px; line-height: 1; color: #6b727b; padding: 2px 6px; }
 #medPanel .mdFree { border: 1px solid #9aa0a8; background: #fff; border-radius: 6px; padding: 1px 9px; color: #3a3f46; font-variant-numeric: tabular-nums; } #medPanel .mdFree:hover { background: #eef0f3; } #medPanel .mdFree.on { background: #1c4e80; border-color: #1c4e80; color: #fff; }
@@ -1128,7 +1130,7 @@ body.look:not(.mv) .stRun { color: var(--nInk3); } body.look:not(.mv) .stRun b {
 .mdNote { display: block; width: calc(100% - 58px); margin: 0 0 6px 52px; box-sizing: border-box; min-height: 58px; font: inherit; border: 1px solid #cfd4da; border-radius: 6px; padding: 6px 8px; background: #fffdf2; resize: vertical; }
 .mdAsk { background: #fff6d6; border-radius: 8px; padding: 2px 8px 6px; margin-top: 10px; } .mdAsk .mdSec { margin-top: 6px; } .mdAsk .mdAct button { border: 1px solid #d9c98a; background: #fff; margin-left: 5px; }
 body.mv #gmSetBox { display: none; } @media (max-width: 760px) { #topBar #medBtn, #gmSetBox { display: none; } }   /* (laptop first; the owner hardly plans on the phone) */
-#zugPan, #remPan { position: fixed; z-index: 119; box-sizing: border-box; width: 284px; padding: 10px 12px; background: #fff; color: #1f2328; border: 1.5px solid #e6cf00; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.28); font: 500 13px/1.3 'Inter', sans-serif; display: flex; flex-direction: column; gap: 6px; }
+#zugPan, #remPan { position: fixed; z-index: 119; box-sizing: border-box; width: 284px; padding: 10px 12px; background: #fff; color: #1f2328; border: 1.5px solid #e6cf00; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.28); font: 500 13px/1.3 var(--pf), sans-serif; display: flex; flex-direction: column; gap: 6px; }
 #remPan { width: 330px; border-color: #ffb300; overflow-y: auto; }
 .zpHd { display: flex; align-items: center; gap: 8px; font-weight: 700; }
 .zpHd span { flex: 1; font-weight: 500; color: #6b727b; font-variant-numeric: tabular-nums; }
@@ -1168,7 +1170,7 @@ body.mv #gmSetBox { display: none; } @media (max-width: 760px) { #topBar #medBtn
 .poolTimerPill .ptStartIn:focus { background: #fff; color: #1f2328; border-color: #0f9c8d; outline: none; }
 /* ── v281: the big button that moves the note between Fri + Sat and Mon – Wed (same row as the tabs, at the right) ── */
 #noteFlip { display: none; }
-body.noteGrid:not(.noteBig) #noteFlip { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: flex-end; height: 26px; margin-bottom: 1px; padding: 0 10px; border: 1.5px solid #3a3f46; border-radius: 7px; background: #d3eeea; color: var(--ink); font: 700 11.5px 'Inter', sans-serif; white-space: nowrap; cursor: pointer; }
+body.noteGrid:not(.noteBig) #noteFlip { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: flex-end; height: 26px; margin-bottom: 1px; padding: 0 10px; border: 1.5px solid #3a3f46; border-radius: 7px; background: #d3eeea; color: var(--ink); font: 700 11.5px var(--pf), sans-serif; white-space: nowrap; cursor: pointer; }
 body.noteGrid:not(.noteBig) #noteFlip:hover { background: #bfe6e0; }
 #noteTop.ntWrap { flex-wrap: wrap; row-gap: 3px; }   /* not enough room for tabs + tools + button in one row: tools get their own row above */
 #noteTop.ntWrap #noteTools2 { order: -1; flex-basis: 100%; justify-content: flex-end; margin-bottom: 0; }
@@ -1230,7 +1232,7 @@ body.noteStack #noteDock::after { content: ""; display: block; height: calc(100%
 body.noteStack #noteDock .nsPrev { cursor: text; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
 body.noteStack #noteDock .nsPrev li::before { background-image: none !important; }
 body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
-.nsHd { display: flex; align-items: center; gap: 5px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--ink2); padding: 7px 2px 2px; cursor: pointer; user-select: none; }
+.nsHd { display: flex; align-items: center; gap: 5px; font-family: var(--pf), sans-serif; font-size: 11px; font-weight: 700; color: var(--ink2); padding: 7px 2px 2px; cursor: pointer; user-select: none; }
 .nsHd:first-child { display: none; }   /* the first note's name is the leftmost tab right above it */
 .nsHd.on { color: var(--ink); font-weight: 800; }
 .nsDot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
@@ -1317,7 +1319,7 @@ body.noteStack #noteDock .nsPrev a[href] { pointer-events: none; }
 body.pairGrid #pairPanel { display: flex; flex-direction: column; position: absolute; z-index: 25; border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.28); box-sizing: border-box; padding: 8px 10px 8px; }
 body.pairGrid #pairPanel .stWeek { margin-bottom: 2px; }  body.pairGrid #pairPanel .stBtnRow { margin-bottom: 2px; }   /* compact: the deadlines start higher up */
 #pairFlip { display: none; }
-body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22px; padding: 0 10px; border: 1.5px solid rgba(255,255,255,0.45); border-radius: 7px; background: rgba(255,255,255,0.10); color: #fff; font: 700 11px 'Inter', sans-serif; white-space: nowrap; cursor: pointer; }
+body.pairGrid #pairFlip { display: inline-block; margin-right: auto; height: 22px; padding: 0 10px; border: 1.5px solid rgba(255,255,255,0.45); border-radius: 7px; background: rgba(255,255,255,0.10); color: #fff; font: 700 11px var(--pf), sans-serif; white-space: nowrap; cursor: pointer; }
 #pairFlip:hover { background: rgba(255,255,255,0.22); }
 #pairInner { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 #pairGrip { position: absolute; left: 30%; right: 30%; bottom: -5px; height: 9px; cursor: ns-resize; border-radius: 5px; z-index: 2; }   /* drag: taller / shorter; double-click: back to the fitted height */
@@ -1420,7 +1422,7 @@ body.look .sgTable tr.sgSumW td.sgName { color: #2f5fb3 !important; } body.look 
  
 body.look:not(.mv) #sgPanel .sgTable tr.sgSumA td { color: var(--nInk); font-weight: 600; padding-bottom: 5px; }
 /* deadlines go with it */
-body.look.pairGrid #rbDiv2 { display: none; } body.look #deadlinePanel .rbHd { justify-content: space-between; margin: 0; } body.look #deadlinePanel .rbHd::before { content: "Deadlines"; font: 600 11.5px 'Inter', sans-serif; color: var(--ink2); } body.look #deadlinePanel { gap: 3px; } body.look #deadlinePanel.dlNone { flex-direction: column; align-items: stretch; } body.look .rbHd .rbAdd { border-color: transparent; background: transparent; color: var(--ink2); }
+body.look.pairGrid #rbDiv2 { display: none; } body.look #deadlinePanel .rbHd { justify-content: space-between; margin: 0; } body.look #deadlinePanel .rbHd::before { content: "Deadlines"; font: 600 11.5px var(--pf), sans-serif; color: var(--ink2); } body.look #deadlinePanel { gap: 3px; } body.look #deadlinePanel.dlNone { flex-direction: column; align-items: stretch; } body.look .rbHd .rbAdd { border-color: transparent; background: transparent; color: var(--ink2); }
 body.look .dlTable { outline: 0; font-size: 11.5px; } body.look .dlTable tr:nth-child(n) td { background: transparent; border: 0; border-top: 1px solid var(--nDl, var(--nHair)); padding: 4px 3px; }
 body.look:not(.mv) :is(#rightBar, #pairPanel) .dlTable { --ink: inherit; color: inherit; } body.look .dlTable :is(input.dlName, .dlDateTxt) { color: inherit; font-size: 11.5px; } body.look .dlTable .dlDateTxt { font-weight: 600; } body.look .dlTable :is(.dlDays, .dlDel) { color: inherit; opacity: .65; } body.look .dlTable tr.past .dlDateTxt { color: var(--nRed); }
 /* ── 7. streaks: neighbouring achieved days grow together, so a run is one long bar ── */
@@ -1473,37 +1475,84 @@ body.look:not(.mv) .stCell.ach { color: #6b4e00; }
 body.twoBars #leftBar { display: block; position: relative; flex: 0 0 auto; width: var(--lbW, 180px); background: var(--nSoft); }
 body.twoBars #pairPanel { display: none; }
 body.twoBars.nbOpen #leftBar { z-index: 70; }
-body.twoBars #leftBar #notePanel { position: absolute; left: 6px; top: 6px; bottom: 8px; width: calc(var(--lbW, 180px) - 10px); min-height: 0; box-sizing: border-box; }
+body.twoBars #leftBar #notePanel { position: absolute; left: 0; top: 6px; bottom: 40px; width: calc(var(--lbW, 180px) - 4px); padding-left: 6px; min-height: 0; box-sizing: border-box; }
 body.twoBars:not(.nbOpen) #leftBar :is(#noteTop, #noteTools2, #tickedWrap) { display: none; }
 body.twoBars #leftBar #noteDock { scrollbar-width: none; } body.twoBars.nbOpen #leftBar #noteDock { scrollbar-width: thin; }
 body.twoBars #leftBar .nsHd:first-child { display: flex; }
-body.twoBars #leftBar .nsGrip { display: none !important; }
 body.twoBars #noteTabs .nTab.bigTg { display: none; }
 body.look.look.twoBars.noteR.noteR #leftBar #noteDock :is(#noteBody, .nsPrev) { font-size: 11px; line-height: 1.4; padding: 5px 13px 6px 2px; --mk: 13px; --fd: 16px; --bx: 9.5px; --mkfs: 11px; }
 body.twoBars:not(.nbOpen) #leftBar :is(#noteBody, .nsPrev) :is(ul ul, ul ol, ol ul, ol ol) { margin-left: 9px; }
-body.twoBars.nbOpen #leftBar #notePanel { width: var(--lbOpen, 800px); padding: 10px 12px 6px; left: 0; top: 0; bottom: 4px; background: var(--nBg); border: 1px solid var(--nHair); border-left: 0; border-radius: 0 14px 14px 0; box-shadow: 0 18px 60px rgba(15,22,34,.28); animation: nbIn .14s ease-out; }
+body.twoBars.nbOpen #leftBar #notePanel { width: var(--lbOpen, 800px); padding: 10px 12px 6px; left: 0; top: 0; bottom: 38px; background: var(--nBg); border: 1px solid var(--nHair); border-left: 0; border-radius: 0 14px 14px 0; box-shadow: 14px 0 44px -10px rgba(15,22,34,.34); animation: nbIn .14s ease-out; }
 /* the bar with tracker, Week table and deadlines between the notes and the grid */
 body.twoBars.barL #leftBar { order: 0; } body.twoBars.barL #rightBar { order: 1; } body.twoBars.barL #gridWrap { order: 2; }
-body.twoBars.barL #rbInner { padding-left: 6px; padding-right: 8px; } body.twoBars.barL #rbGrip { display: none; }
-/* narrow Fri + Sat: names wrap instead of being cut off; the x only under the mouse */
-body.look .block.slimCol { padding-left: 7px; padding-right: 2px; } body.look .block.slimCol:not(.tiny) .blockLabel { white-space: normal; max-width: 100%; font-size: 10.5px; letter-spacing: -.15px; line-height: 1.15; max-height: 2.35em; }
-body.look .block.slimCol .blockTime { font-size: 9.5px; letter-spacing: -.3px; } @media (hover: hover) { body.look .block.slimCol:not(:hover) .blockX { opacity: 0; } }
+body.twoBars.barL #rbInner { padding-left: 6px; padding-right: 8px; } 
 @keyframes nbIn { from { clip-path: inset(0 calc(100% - var(--lbW, 180px)) 0 0); } to { clip-path: inset(0 -60px -60px 0); } }
 @media (prefers-reduced-motion: reduce) { body.twoBars.nbOpen #leftBar #notePanel { animation: none; } }
-body.look.look.twoBars.nbOpen.noteR.noteR #leftBar #noteDock :is(#noteBody, .nsPrev) { font-size: 15px; line-height: 1.5; padding: 8px 20px 9px 6px; --mk: 18px; --fd: 24px; --bx: 13px; }
+body.look.look.twoBars.nbOpen.noteR.noteR #leftBar #noteDock :is(#noteBody, .nsPrev) { font-size: 13px; line-height: 1.45; padding: 7px 18px 8px 5px; --mk: 16px; --fd: 22px; --bx: 11.5px; --mkfs: 13px; }
 body.twoBars:not(.mv) #rightBar .stCell { font-size: 9.5px; }
 body.twoBars #rightBar #streakPanel { padding-bottom: 6px; } body.twoBars #rightBar :is(.stWeek, .stBtnRow) { margin-bottom: 0; }
-body.twoBars #rightBar #sgPanel::before { content: "Week table"; display: block; font: 600 11.5px 'Inter', sans-serif; color: var(--nInk2); padding: 0 0 5px 10px; }
+body.twoBars #rightBar #sgPanel::before { content: "Week table"; display: block; font: 600 11.5px var(--pf), sans-serif; color: var(--nInk2); padding: 0 0 5px 10px; }
 body.twoBars #rbInner { gap: 10px; }
 body.twoBars #rightBar :is(#streakPanel, #deadlinePanel) { background: var(--nBg); border: 1px solid var(--nHair); border-radius: 10px; padding: 7px 9px 8px; flex: 0 0 auto; }
 body.twoBars #rightBar #deadlinePanel { flex: 0 1 auto; min-height: 96px; display: flex; flex-direction: column; }
 body.twoBars #rightBar #deadlinePanel.dlNone { min-height: 0; } body.twoBars #rightBar #deadlineBody { overflow-y: auto; min-height: 0; }
 body.twoBars #rightBar #sgPanel { flex: 0 0 auto; margin: 0; }
+/* ── v357 (2 Jan 2027, owner's feedback on v356) ── */
+/* names use all the lines there are (--nl, set in renderBlocks); narrow blocks (Fri + Sat, side by side): smaller, the x only under the mouse */
+body.look .block:not(.tiny):not(.wink) .blockLabel { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--nl, 1); overflow-wrap: anywhere; }
+body.look .block.narrow { padding-left: 7px; padding-right: 2px; } body.look .block.narrow:not(.tiny) .blockLabel { max-width: 100%; }
+body.look .block.narrow.banded { padding-right: 8px; }
+@media (hover: hover) { body.look .block.narrow:not(:hover) .blockX { opacity: 0; } }
+body.look .block.slimCol .blockLabel { font-size: 9.5px; line-height: 1.16; letter-spacing: -.1px; } body.look .block.slimCol .blockTime { font-size: 8.5px; letter-spacing: -.25px; line-height: 1.2; }
+/* two side by side on a half-width day: the name runs downwards, the time is in the box on hover */
+body.look .block.vert { padding: 3px 1px 2px 5px; } body.look .block.vert:not(.tiny):not(.wink) .blockLabel { writing-mode: vertical-rl; display: block; white-space: nowrap; text-overflow: ellipsis; max-height: 100%; line-height: 1.5; } body.look .block.vert .blockTime { display: none; }
+body.look .block.wink:not(:hover) .blockX { display: none; }
+/* very short blocks: under the mouse they open to one readable line (upwards if another short one follows) */
+body.look .block .blockTime.tHid { display: none; }
+@media (hover: hover) {
+  body.look .block:is(.wink, .tiny.grow):is(:hover, .editing) { min-height: 25px; z-index: 30; margin-top: var(--up, 0px); flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; padding: 0 18px 0 9px; font-size: 11px; box-shadow: 0 3px 12px rgba(20,28,40,.28) !important; }
+  body.look .block:is(.wink, .tiny.grow):is(:hover, .editing) :is(.blockLabel, .blockTime) { display: block; font-size: 11px; align-self: auto; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; margin: 0; max-width: none; } body.look .block:is(.wink, .tiny.grow):is(:hover, .editing) .blockTime { flex: 0 0 auto; }
+  body.look .block:is(.wink, .tiny.grow):is(:hover, .editing) .blockX { top: 4px; }
+  body.look .block:is(.wink, .tiny.grow):is(:hover, .editing) .resizeHandle { height: 4px !important; }
+  body.look .block.growW:is(:hover, .editing) { min-width: 190px; } body.look .block.growW.growL:is(:hover, .editing) { margin-left: calc(var(--lw) - 190px); }
+  body.look .block.wink.free:not(.banded) { overflow: visible; } body.look .block.wink.free:not(.banded)::before { border-radius: 6px 0 0 6px; }
+  body.look .block.wink.free:not(.banded):not(:hover)::after { content: ""; position: absolute; inset: -5px 0; background: none; pointer-events: auto; }
+}
+/* an event that is over and was timed: a strip at the day's right edge */
+.evStrip { position: absolute; width: 5px; border-radius: 3px; background: color-mix(in srgb, var(--c) 72%, #fff); z-index: 4; cursor: pointer; } .evStrip::before { content: ""; position: absolute; inset: 0 -3px 0 -4px; } .evStrip:hover { background: var(--c); }
+/* the box with name and time next to a block */
+#blkTip { position: fixed; z-index: 95; max-width: 260px; padding: 6px 9px; border-radius: 8px; background: #1f2937; color: #f3f4f6; font: 400 11.5px/1.4 var(--pf), sans-serif; white-space: pre-line; pointer-events: none; box-shadow: 0 6px 20px rgba(15,22,34,.3); display: none; } #blkTip b { font-weight: 600; }
+/* tracker: times smaller still */
+body.twoBars:not(.mv) #rightBar .stCell.hmv { font-size: 8px; letter-spacing: -.3px; }
+/* the middle bar keeps its width whatever the table says; drag its right edge */
+body.twoBars.barL #sgPanel .sgWrap { width: 100%; min-width: 0; } body.twoBars.barL #sgPanel .sgTable { width: 100%; } body.twoBars.barL #sgPanel .sgTable tr:not(.sgSum) td.sgName { width: 100%; max-width: 0; }
+body.twoBars.barL #rbGrip { position: absolute; right: -3px; top: 0; bottom: 0; width: 8px; z-index: 5; }
+/* top bar: masterplan, calendar, timer (ends with the middle bar) | Growth, S+M, zoom, settings | scheduler, medium tasks */
+body.barL #topBar #calTopBtn { order: 1; } body.barL #topBar #mpTopBtn { order: 0; } body.barL #topBar #tbTimer { order: 2; flex: 0 0 auto; } body.barL #topBar #tbRight { order: 3; width: auto !important; margin-left: 4px; } body.barL #topBar #cmdForm { order: 4; } body.barL #topBar #medBtn { order: 5; width: 34px; }
+body.barL #topBar #tbRight #tbGrowth { order: -2; } body.barL #topBar #tbRight #tbMails { order: -1; } body.barL #topBar #tbRight .iconBtn, body.barL #topBar #tbRight #rbZoom .zBtn { flex: 0 0 30px; min-width: 30px; } body.barL #topBar #tbRight .tbStat { flex: 0 0 auto; min-width: 44px; }
+body.barL #medPanel { left: auto; right: 8px; }
+#lbFoot { display: none; } body.twoBars #lbFoot { display: flex; align-items: center; gap: 4px; position: absolute; left: 6px; right: 4px; bottom: 4px; height: 32px; }
+#lbFoot .iconBtn { width: 32px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--nInk2); display: inline-flex; align-items: center; justify-content: center; padding: 0; } #lbFoot .iconBtn:hover, #lbFoot .iconBtn.on { background: var(--nHair); } #lbFoot #syncBtn { margin-left: auto; } #lbFoot #syncDot { width: 10px; height: 10px; }
+/* sync state on the settings button (two bars): green = synced, amber = saving takes long, red with a mark = not synced */
+body.twoBars #syncBtn { display: none !important; }
+body.twoBars #topBar #settingsBtn { position: relative; transition: background .2s; }
+body.twoBars #topBar #settingsBtn:is([data-sync=ok], [data-sync=saving]) { background: #d9f3e0; color: #1c6b41; }
+body.twoBars #topBar #settingsBtn[data-sync=saving] { background: #ffe9b0; color: #7a5200; transition: background .2s 8s, color .2s 8s; }
+body.twoBars #topBar #settingsBtn[data-sync=err] { background: #ffc9c9; color: #9b1c1c; }
+body.twoBars #topBar #settingsBtn[data-sync=err]::after { content: "!"; position: absolute; top: -4px; right: -4px; width: 15px; height: 15px; border-radius: 50%; background: #d92d20; color: #fff; font: 700 11px/16px var(--pf), sans-serif; text-align: center; }
+/* the three things used most get a colour */
+.beeIc { display: none; } body.twoBars:is(.beeY, .beeP) #mpTopBtn .nIc { display: none; } body.twoBars:is(.beeY, .beeP) #mpTopBtn .beeIc { display: block; width: 30px; height: 30px; }
+.beeIc .bw { fill: #fff; stroke: #3a2a10; stroke-width: 1; fill-opacity: .9; } .beeIc .bb { fill: #ffd21f; stroke: #3a2a10; stroke-width: 1.1; } .beeIc :is(.ba, .bs) { fill: none; stroke: #3a2a10; stroke-linecap: round; stroke-width: 1.2; } .beeIc .bs { stroke-width: 1.9; stroke-linecap: butt; }
+body.look.twoBars.beeP #topBar #mpTopBtn { background: #ff3d8b; border-radius: 10px; } body.look.twoBars.beeP #topBar #mpTopBtn:hover { background: #f0257a; }
+body.beeP .beeIc .bw { stroke: none; } body.beeP .beeIc .bb { stroke: none; } body.beeP .beeIc .ba { stroke: #ffd21f; stroke-width: 1.5; } body.beeP .beeIc .bs { stroke: #ff3d8b; stroke-width: 1.7; } body.beeP #mpTopBtn:hover .beeIc .bs { stroke: #f0257a; }
+body.look.twoBars.tmO #tbTimer .poolStartIn:not(:focus) { background: #fff; border: 2px solid #0f9c8d !important; color: #0a7266; }
+body.look.twoBars.tmY #tbTimer .poolStartIn:not(:focus) { background: #ffd23f; color: #3a2a10; } body.look.twoBars.tmY #tbTimer .poolStartIn:not(:focus)::placeholder { color: #3a2a10; }
+body.look.twoBars.scY #topBar #cmdInput:not(:focus) { background: #ffefb3; } body.look.twoBars.scC #topBar #cmdInput:not(:focus) { background: #ffdccf; } body.look.twoBars:is(.scY, .scC) #cmdInput:not(:focus)::placeholder { color: #5f4a20; } body.look.twoBars.scC #cmdInput:not(:focus)::placeholder { color: #7a3a24; }
 </style>
 </head>
-<body class="notranslate look">
+<body class="notranslate look beeP scY">
 <div id="topBar">
-      <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.6c2.2 0 3.6 1.9 3.6 4.6S12 17.4 10 17.4s-3.6-3.5-3.6-6.2S7.8 6.6 10 6.6zM6.7 10.2h6.6M6.6 13.4h6.8M8.6 6.7C8.4 5 7.6 3.6 6.4 2.9M11.4 6.7c.2-1.7 1-3.1 2.2-3.8M6.6 9C4.600 9.600 2.500 8.900 2.300 7.300 2.100 5.700 5 5.200 7.600 7.400M13.400 9c2 .6 4.100-.1 4.300-1.700.2-1.600-2.700-2.100-5.300.1"/></svg></button>
+      <button class="iconBtn" id="mpTopBtn" title="Masterplan &amp; tasks"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.6c2.2 0 3.6 1.9 3.6 4.6S12 17.4 10 17.4s-3.6-3.5-3.6-6.2S7.8 6.6 10 6.6zM6.7 10.2h6.6M6.6 13.4h6.8M8.6 6.7C8.4 5 7.6 3.6 6.4 2.9M11.4 6.7c.2-1.7 1-3.1 2.2-3.8M6.6 9C4.600 9.600 2.500 8.900 2.300 7.300 2.100 5.700 5 5.200 7.600 7.400M13.400 9c2 .6 4.100-.1 4.300-1.700.2-1.600-2.700-2.100-5.300.1"/></svg><svg class="beeIc" viewBox="0 0 24 24" aria-hidden="true"><g class="bw"><ellipse cx="6.700" cy="9.300" rx="5" ry="3.100" transform="rotate(24 6.700 9.300)"/><ellipse cx="17.300" cy="9.300" rx="5" ry="3.100" transform="rotate(-24 17.300 9.300)"/></g><path class="ba" d="M10.300 5.200C9.900 3.700 9 2.700 7.800 2.300M13.700 5.200c.4-1.500 1.300-2.500 2.500-2.900"/><path class="bb" d="M12 4.800c3 0 4.700 2.600 4.700 6.600 0 4.700-2.100 9.700-4.700 10.400-2.600-.7-4.700-5.700-4.700-10.400 0-4 1.700-6.600 4.700-6.600z"/><path class="bs" d="M7.700 9.900h8.600M7.500 13.400h9M8.700 16.900h6.600"/></svg></button>
       <button class="iconBtn" id="calTopBtn" title="Import events from Google Calendar"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.200" width="14" height="12.800" rx="2.400"/><path d="M3 8.200h14M7 2.500v3M13 2.500v3M10 10.500v4M8 12.500h4"/></svg></button>
       <button class="iconBtn" id="medBtn" title="Medium tasks"><svg class="nIc" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.800 9.600v4.200a3 3 0 0 1-3 3H6.200a3 3 0 0 1-3-3V6.200a3 3 0 0 1 3-3h6.300"/><path d="M6.900 9.300l3 3 7.200-8"/></svg></button>
       <div id="tbTimer"></div>
@@ -1541,7 +1590,7 @@ body.twoBars #rightBar #sgPanel { flex: 0 0 auto; margin: 0; }
       </div>
 </div>
 <div id="body">
-  <aside id="leftBar"></aside>
+  <aside id="leftBar"><div id="lbFoot"></div></aside>
   <div id="gridWrap">
     <div id="checkPop"></div>
     <div class="weekNav">
@@ -2065,7 +2114,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 <script>
 "use strict";
-/* build v356 */
+/* build v357 */
 /* ═══════════════ Constants ═══════════════ */
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Mon–Sat
@@ -3102,7 +3151,7 @@ if (IS_BROWSER) (function () {
   /* ── Supabase ── */
   const oldKey = (k) => /^eyJ/.test(k || "");   // v355: Supabase's older key type (a JWT), to be retired in early 2027; the new one (sb_publishable_…) belongs in the apikey header only
   function sbHeaders(c) { c = c || cfg; const h = { apikey: c.key, "Content-Type": "application/json" }; if (!/^sb_/.test(c.key || "")) h.Authorization = "Bearer " + c.key; return h; }
-  function setDot(cls, title) { const d = $("syncDot"); d.className = cls || ""; d.title = title || "Sync status"; const b = $("syncBtn"); if (b) b.title = d.title; }
+  function setDot(cls, title) { const d = $("syncDot"); d.className = cls || ""; d.title = title || "Sync status"; const b = $("syncBtn"); if (b) b.title = d.title; const g = $("settingsBtn"); if (g) { g.dataset.sync = cls || ""; g.title = layoutMode === "twoBars" ? "Settings · " + d.title : "Settings"; } }
   const syncOn = () => !!(cfg && cfg.url && cfg.key && cfg.pid);
   const sameVer = (a, b) => !!a && !!b && Date.parse(a) === Date.parse(b);
   async function fetchRowAt(c, cols) {   // v324: also for settings that aren't saved yet (Save & test checks first)
@@ -4050,6 +4099,22 @@ if (IS_BROWSER) (function () {
   function blockBand(b, catById) { if (b.oneoff || !b.catId) return null; if (b.event) { const c = dispCat(b, catById); return c ? c.color : null; } return b.label ? GREY : null; }
   function blockColor(b, catById) { if (b.oneoff) return b.color || GREY; if (b.event) return EVENT_COLOR; const c = dispCat(b, catById); return c ? c.color : "#888"; }
 
+  /* v357: places where a long word may break ("Buch-versenden"), only shown if needed */
+  const shyWord = (w) => w.length < 8 ? w : w.replace(/([aeiouyäöü])((?:[^aeiouyäöü\W\d_]*?))((?:sch|sh|ch|ck|ph|th|qu|[^aeiouyäöü\W\d_]))(?=[aeiouyäöü])/gi, (m, v, c, k, at) => at + v.length + c.length < 3 || w.length - (at + v.length + c.length) < 3 ? m : v + c + "\u00AD" + k);
+  const shy = (t) => t.replace(/[A-Za-zÀ-ÿ]+/g, shyWord);
+  function laneW(ci, n) { const g = $("grid"); return (g && g.clientWidth ? (g.clientWidth - LABEL_W) * colFrac(ci).w : 120) / (n || 1) - 3; }
+  function nameFit(el, ci, n, hPx) {   // how many lines the name may take, so that the time still fits below
+    const lw = laneW(ci, n), slim = colWeight(ci) < 1, narrow = slim || lw < 100, th = (slim ? 10.2 : 12.5) * (lw - (narrow ? 9 : 15) < (slim ? 48 : 60) ? 2 : 1);
+    el.classList.toggle("narrow", narrow); el.classList.toggle("vert", lw < 46 && hPx >= 32); el.style.setProperty("--nl", Math.max(1, Math.floor((hPx - 5 - th) / (slim ? 11.1 : 13.8)))); el.style.setProperty("--lw", lw.toFixed(1) + "px"); return narrow;
+  }
+  /* v357 (owner): a plain event that is over and during which something was timed (≥ 15 min or half of it) is a strip at the day's right edge; a click shows it in full */
+  let evPeek = null;
+  function evTimedOver(b, all, past, nowSlot) {
+    if (!b.event || b.catId || !(past || b.startSlot + b.lenSlots <= nowSlot)) return false;
+    const s = b.startSlot, e = s + b.lenSlots; let sum = 0;
+    for (const a of all) if (a.kind === "actual" && a.day === b.day) sum += Math.max(0, Math.min(e, a.startSlot + a.lenSlots) - Math.max(s, a.startSlot));
+    return sum >= Math.min(15 / SLOT_MIN, b.lenSlots / 2) - 1e-6;
+  }
   function renderBlocks() {
     const layer = $("blocksLayer"); if (!layer) return;
     const catById = {}; for (const c of state.categories) catById[c.id] = c;
@@ -4084,7 +4149,8 @@ if (IS_BROWSER) (function () {
             const color = tcat.color, ink = textOn(color);
             const lb = document.createElement("div"); lb.id = "liveBlock"; lb.className = "block actual live" + (colWeight(todayCol) < 1 ? " slimCol" : "");
             lb.style.cssText = "--c:" + color + ";background:" + color + ";color:" + ink + ";top:" + (sSlot * SLOT_PX + 1) + "px;height:" + Math.max(3, (eSlot - sSlot) * SLOT_PX - 2) + "px;left:" + colCss(todayCol, 0, 1, 1).left + ";width:" + colCss(todayCol, 0, 1, 1).width + ";pointer-events:none;";
-            lb.innerHTML = '<span class="blockLabel">' + tcat.name.replace(/</g, "&lt;") + '</span><span class="blockTime">' + clock(state.timer.startMs) + "–" + clock(Date.now()) + "</span>";
+            nameFit(lb, todayCol, 1, Math.max(3, (eSlot - sSlot) * SLOT_PX - 2));
+            lb.innerHTML = '<span class="blockLabel">' + shy(tcat.name).replace(/</g, "&lt;") + '</span><span class="blockTime">' + clock(state.timer.startMs) + "–" + clock(Date.now()) + "</span>";
             layer.appendChild(lb);
           }
         }
@@ -4117,15 +4183,19 @@ if (IS_BROWSER) (function () {
         if (cmp === 0) { const t0 = state.timer && new Date(state.timer.startMs); cut = !t0 ? nowSlot : ymd(t0) === todayDS ? (t0.getHours() * 60 + t0.getMinutes() + t0.getSeconds() / 60) / SLOT_MIN : 0; }
         if (cut > 0) { const cc = colCss(ci), pc = document.createElement("div"); pc.className = "pastDayCol"; pc.style.cssText = "left:calc(" + cc.left + " + 2px);width:calc(" + cc.width + " - 4px);" + (cut < TOTAL_SLOTS ? "bottom:auto;height:" + Math.round(Math.min(cut, TOTAL_SLOTS) * SLOT_PX) + "px;" : ""); layer.appendChild(pc); } }
       let dayBlocks = blocks.filter((b) => b.day === day && (b.event || b.oneoff || catById[b.catId]) && !evOver(b));   // v286: an event assigned to a task leaves the grid once over
+      const strips = cmp > 0 ? [] : dayBlocks.filter((b) => evTimedOver(b, blocks, cmp < 0, nowSlot)), peek = strips.find((b) => b.id === evPeek);
+      if (strips.length) dayBlocks = dayBlocks.filter((b) => !strips.includes(b));
       if (cmp < 0) dayBlocks = dayBlocks.filter((b) => b.kind === "actual" || b.event);                                  // past day: actual + events
       else if (cmp > 0) dayBlocks = dayBlocks.filter((b) => b.kind !== "actual");                                         // future day: plans + events
       else dayBlocks = dayBlocks.filter((b) => b.kind === "actual" || (b.startSlot + b.lenSlots) > nowSlot);   // today: drop plans & meetings already elapsed
+      if (peek) dayBlocks.push(peek);
+      for (const b of strips) { if (b === peek) continue; const cc = colCss(ci), d = document.createElement("div"); d.className = "evStrip"; d.style.cssText = "--c:" + blockColor(b, catById) + ";left:calc(" + cc.left + " + " + cc.width + " - 7px);top:" + (b.startSlot * SLOT_PX + 1) + "px;height:" + Math.max(6, b.lenSlots * SLOT_PX - 2) + "px;"; d._tip = { n: blockName(b, catById), t: minLabel(b.startSlot) + "–" + minLabel(b.startSlot + b.lenSlots), d: "event, click to show it" }; d.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); evPeek = b.id; blkTipHide(); renderBlocks(); }); layer.appendChild(d); }
       // today: slide a plan block's front past "now" AND past any tracked (actual) block covering its start, so it never overlaps tracked time
       const acts = dayBlocks.filter((b) => b.kind === "actual");
       const vGeom = {};
       for (const b of dayBlocks) {
         let vs = b.startSlot, ve = b.startSlot + b.lenSlots;
-        if (cmp === 0 && b.kind !== "actual") {
+        if (cmp === 0 && b.kind !== "actual" && b !== peek) {
           if (vs < nowSlot) vs = Math.min(nowSlot, ve);
           let changed = true, guard = 0;
           while (changed && guard++ < 40) { changed = false; for (const a of acts) { const ae = a.startSlot + a.lenSlots; if (a.startSlot <= vs + 1e-4 && ae > vs + 1e-4 && ae <= ve + 1e-4) { vs = ae; changed = true; } } }
@@ -4144,24 +4214,31 @@ if (IS_BROWSER) (function () {
         const el = document.createElement("div");
         const band = blockBand(b, catById);
         el.className = "block" + (b.event ? " event" : "") + (band ? " banded" : "") + (isAct ? " actual" : " plan") + (selectedId === b.id ? " selected" : "") + (cmp < 0 ? " pastBlock" : "");
-        if (hPx < 14) el.classList.add("wink"); else if (hPx < 32) el.classList.add("tiny"); if (colWeight(ci) < 1) el.classList.add("slimCol"); if (isZugBlock(b)) el.classList.add("zug");   // v350: short blocks on one line
+        if (hPx < 14) el.classList.add("wink"); else if (hPx < 32) el.classList.add("tiny"); if (colWeight(ci) < 1) el.classList.add("slimCol"); const nrw = nameFit(el, ci, p.nCols, hPx); if (isZugBlock(b)) el.classList.add("zug");   // v350: short blocks on one line
         el.dataset.id = b.id;
         const cg = colCss(ci, p.col, p.nCols, 1);
         el.style.cssText =
           "--c:" + color + ";background:" + color + ";color:" + ink +
           ";top:" + (vs * SLOT_PX + 1) + "px;height:" + hPx + "px" +
-          ";left:" + cg.left + ";width:" + cg.width + ";";
+          ";left:" + cg.left + ";width:" + (strips.some((x) => x !== peek && x.startSlot < vs + vl && x.startSlot + x.lenSlots > vs) ? (p.col === p.nCols - 1 ? cg.width.replace(/- 3px\)$/, "- 10px)") : cg.width) : cg.width) + ";";
+        nameFit(el, ci, p.nCols, hPx);   // (cssText above wipes the variables)
+        if (hPx < 24) {   // a short block grows under the mouse
+          el.classList.add("grow"); if (laneW(ci, p.nCols) < 190) { el.classList.add("growW"); if (ci === NC - 1 || p.col > 0) el.classList.add("growL"); }
+          const end = vs + vl, gap = (o) => (vGeom[o.id].s - end) * SLOT_PX, back = (o) => (vs - vGeom[o.id].s - vGeom[o.id].l) * SLOT_PX;
+          if (shown.some((o) => o !== b && vGeom[o.id].l * SLOT_PX < 24 && gap(o) > -1 && gap(o) < 25 - hPx)) el.style.setProperty("--up", (hPx - 25).toFixed(1) + "px");
+          if (!shown.some((o) => o !== b && ((gap(o) > -1 && gap(o) < 10) || (back(o) > -1 && back(o) < 10)))) el.classList.add("free");
+        }
         if (band) el.style.setProperty("--band", band);
         if (band) el.style.boxShadow = "0 1px 3px rgba(0,0,0,0.18), inset -22px 0 0 0 " + band;   // v332: 22 px (v328: 11)   // event assigned to a task / a specific thing within a task → band on the right in the task's colour (v328: 11 px, was 8; also for "Growth, Fred")
         const nm = blockName(b, catById);
         const tLabel = isAct && b.startMs ? (clock(b.startMs) + "–" + clock(b.endMs)) : (minLabel(vs) + "–" + minLabel(vs + vl));
-        let inner = '<span class="blockLabel">' + nm.replace(/</g, "&lt;") + "</span>";
-        if (hPx >= 22) inner += '<span class="blockTime">' + tLabel + "</span>";
+        let inner = '<span class="blockLabel">' + (nrw || laneW(ci, p.nCols) < 150 ? shy(nm) : nm).replace(/</g, "&lt;") + "</span>";
+        inner += '<span class="blockTime' + (hPx >= 22 ? "" : " tHid") + '">' + tLabel + "</span>";
         inner += '<button class="blockX" style="color:' + (ink === "#ffffff" ? "rgba(255,255,255,0.8)" : "rgba(0,0,0,0.5)") + '">&times;</button>';
         const handleH = Math.max(4, Math.min(COARSE ? 14 : 9, Math.floor(hPx / 3)));
         inner += '<div class="resizeHandle top" style="height:' + handleH + 'px;"></div><div class="resizeHandle bot" style="height:' + handleH + 'px;"></div>';
         el.innerHTML = inner;
-        el.title = nm + "  " + tLabel + " (" + (isAct ? fmtHM((b.endMs - b.startMs) / 3600000) : fmtHM(vl / SPH)) + ")" + (!isAct && isZugBlock(b) ? "\nReminders: " + (zugRems(b).map((r) => zugClock(zugStart(b) - r.m) + (r.s ? " \u{1F514}" : "")).join(", ") || "none") : "");
+        el._tip = { n: nm, t: tLabel, d: (isAct ? fmtHM((b.endMs - b.startMs) / 3600000) : fmtHM(vl / SPH)), x: (!isAct && isZugBlock(b) ? "\nReminders: " + (zugRems(b).map((r) => zugClock(zugStart(b) - r.m) + (r.s ? " \u{1F514}" : "")).join(", ") || "none") : "") }; el.setAttribute("aria-label", nm + " " + tLabel);
         el.querySelector(".blockX").addEventListener("pointerdown", (e) => { e.stopPropagation(); const doDel = () => { snap(); removeBlock(b.id); if (selectedId === b.id) selectedId = null; commit(); }; if (isPastBlock(b)) confirmBox("Do you really want to delete this past block?", (ok) => { if (ok) doDel(); }); else doDel(); });
         el.querySelector(".resizeHandle.top").addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); startBlockDrag(e, b, "resizeTop"); });
         el.querySelector(".resizeHandle.bot").addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); startBlockDrag(e, b, "resize"); });
@@ -4201,6 +4278,24 @@ if (IS_BROWSER) (function () {
       if (swCat) w.blocks = w.blocks.filter((b) => !(b.catId === swCat.id && b.day === blk.day && (b.startSlot + b.lenSlots) === blk.startSlot));
     }
   }
+  /* v357: the box with name, time and length: at once on a strip, soon where the name is cut off or the block is small, else after a moment (was the browser's slow own one) */
+  let tipT = 0, tipOn = null, tipXY = [0, 0];
+  const blkTipEl = document.createElement("div"); blkTipEl.id = "blkTip"; document.body.appendChild(blkTipEl);
+  function blkTipHide() { clearTimeout(tipT); tipT = 0; tipOn = null; blkTipEl.style.display = "none"; }
+  document.addEventListener("pointerover", (e) => {
+    if (MV || e.pointerType === "touch" || !e.target.closest) return;
+    const el = e.target.closest(".block, .evStrip"); if (el === tipOn) return; blkTipHide(); if (!el || !el._tip || e.buttons || drag) return;
+    tipOn = el; const lb = el.querySelector(".blockLabel"), cut = lb && !el.matches(".wink, .grow") && (lb.scrollHeight > lb.clientHeight + 2 || lb.scrollWidth > lb.clientWidth + 1);
+    tipT = setTimeout(() => {
+      if (tipOn !== el || !el.isConnected || drag || el.classList.contains("editing")) return;
+      const q = el._tip, r = el.getBoundingClientRect(), b = document.createElement("b"); b.textContent = q.n; blkTipEl.textContent = ""; blkTipEl.append(b, "\n" + q.t + " (" + q.d + ")" + (q.x || "")); blkTipEl.style.display = "block";
+      const w = blkTipEl.offsetWidth, h = blkTipEl.offsetHeight, right = r.right + 8 + w < window.innerWidth - 4;
+      blkTipEl.style.left = Math.round(right ? r.right + 8 : Math.max(4, r.left - w - 8)) + "px"; blkTipEl.style.top = Math.round(Math.max(4, Math.min(window.innerHeight - h - 4, tipXY[1] - h / 2))) + "px";
+    }, el.matches(".evStrip") ? 0 : cut || el.matches(".vert") ? 150 : 500);
+  });
+  document.addEventListener("pointermove", (e) => { tipXY = [e.clientX, e.clientY]; }, true);
+  document.addEventListener("pointerdown", (e) => { blkTipHide(); if (evPeek != null && !(e.target.closest && e.target.closest('.block[data-id="' + evPeek + '"], .blkEd, dialog'))) { evPeek = null; setTimeout(() => { if (!drag) renderBlocks(); }, 0); } }, true);
+  document.addEventListener("scroll", blkTipHide, true); document.addEventListener("pointerleave", blkTipHide);
   function findBlock(id) { return curBlocks().find((b) => b.id === id); }
 
   function renderActionBar() { $("actionBar").classList.remove("show"); placeBlockEditor(); }   // v282: the action bar is retired (CSS hides it too)
@@ -7496,7 +7591,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     try { const h = await fetchRow("updated_at"); lastPull = Date.now(); if (h && !sameVer(h.updated_at, syncedAt)) pullRemote(true); } catch (e) {}
   }, 45000);
 
-  const BUILD = "v356";
+  const BUILD = "v357";
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then((reg) => { if (reg) { reg.update(); reg.addEventListener("updatefound", () => { const nw = reg.installing; if (nw) nw.addEventListener("statechange", () => { if (nw.state !== "activated" || !navigator.serviceWorker.controller) return; const go = () => { flushNoteSave(); location.reload(); }; try { caches.has("weekplan-" + BUILD).then((same) => { if (!same) go(); }, go); } catch (e) { go(); } }); }); } }).catch(() => {});   // a newer build replacing an active one → reload once so the fresh code shows — unless this page already IS that build (v262: the page itself is fetched fresh, so the reload used to hit a page you had just started using)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // v262: ask the browser not to clear Plapp's storage (plan, note history, earlier versions) when the device runs low on space
 
@@ -8516,7 +8611,9 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const grip = $("rbGrip"), bar = $("rightBar");
     if (grip && bar) grip.addEventListener("pointerdown", (e) => {
       e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (er) {}
-      const move = (ev) => { let w = window.innerWidth - ev.clientX; w = Math.max(170, Math.min(720, w)); bar.style.width = w + "px"; ui.rightBarW = w; };
+      const left = document.body.classList.contains("barL"), x0 = bar.getBoundingClientRect().left;
+      const move = (ev) => { if (left) { ui.barLW = Math.round(Math.max(BAR_MIN, Math.min(BAR_MAX, ev.clientX - x0))); layoutChrome(); fitStreakNames($("streakBody")); fitWeekDots($("streakBody")); return; }
+        let w = window.innerWidth - ev.clientX; w = Math.max(170, Math.min(720, w)); bar.style.width = w + "px"; ui.rightBarW = w; };
       const up = () => { grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); saveUI(); };
       grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up);
     });
@@ -8573,8 +8670,10 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   function gridPadH() { const p = $("gridPad"); return p ? p.offsetHeight : 0; }
   /* v280: the side bar is never narrower than the Stretch Goal table needs (its natural width, at most 420 px) — on a small screen the
      table used to be cut off at the right (the Plan column). A wider width dragged by hand (ui.rightBarW) still wins. */
+  const BAR_MIN = 318, BAR_MAX = 480;
   function fitSideBar() {
     const rb = $("rightBar"), inner = $("rbInner"), t = document.querySelector("#sgPanel table"); if (!rb || !inner || !t || !t.offsetWidth) return;
+    if (document.body.classList.contains("barL")) { const w = Math.round(Math.max(BAR_MIN, Math.min(BAR_MAX, +ui.barLW || 330))); if (Math.abs(rb.offsetWidth - w) > 0.6) rb.style.width = w + "px"; return; }   // v357: the same width whatever stands in the table
     const w0 = t.style.width; t.style.width = "max-content"; const tw = Math.min(420, t.offsetWidth); t.style.width = w0;
     const cs = getComputedStyle(inner), chrome = rb.offsetWidth - inner.clientWidth + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
     const want = Math.max((!document.body.classList.contains("barL") && +ui.rightBarW) || 264, Math.ceil(tw + chrome));
@@ -8585,7 +8684,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const tr = $("tbRight"), tb = $("topBar"), sg = $("sgPanel"); if (!tr || !tb) return;
     if (MV || window.innerWidth <= 760 || !sg || !sg.offsetWidth) { tr.style.width = ""; tr.style.marginLeft = ""; tb.style.paddingRight = ""; return; }
     const r = sg.getBoundingClientRect();
-    if (document.body.classList.contains("barL")) { tr.style.width = Math.round(r.width) + "px"; tr.style.marginLeft = ""; tb.style.paddingRight = "8px"; return; }
+    const tt = $("tbTimer"); if (document.body.classList.contains("barL")) { tr.style.width = tr.style.marginLeft = ""; tb.style.paddingRight = "8px"; tt.style.width = Math.max(150, Math.round(r.right - tt.getBoundingClientRect().left)) + "px"; return; }   // the timer ends where the middle bar ends
+    tt.style.width = "";
     tb.style.paddingRight = Math.max(4, Math.round(window.innerWidth - r.right)) + "px"; tr.style.width = Math.round(r.width) + "px";
     // v284: the scheduler ends where the grid ends (right edge of the grid box); the room up to the side bar's buttons stays empty
     const gs = $("gridScroll"), gap = parseFloat(getComputedStyle(tb).columnGap) || 6;
@@ -8606,6 +8706,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     if (JSON.stringify(COLW) !== JSON.stringify(want)) { COLW = want; buildGrid(); renderDayHeaders(); renderBlocks(); }
     pairColsNow = plan.cols;
     if (mode !== layoutMode) applyLayoutMode(mode);
+    { const w = Math.round(laneW(0)); if (Math.abs(w - (layoutChrome.w || 0)) > 2 && !drag) { layoutChrome.w = w; renderBlocks(); } }
     const pad = $("gridPad"), pp = $("pairPanel");
     const setPad = (h) => { if (!pad || Math.abs(pad.offsetHeight - h) < 0.5) return; const d = h - pad.offsetHeight; pad.style.height = h + "px"; gs.scrollTop = Math.max(0, gs.scrollTop + d); };   // keeps the hours in view where they were
     if (mode !== "pairGrid") { setPad(0); fitSideBar(); fitTopRight(); return; }
@@ -8640,6 +8741,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   const nbRow = (el) => { const r = el.getBoundingClientRect(); return { top: r.top, h: parseFloat(getComputedStyle(el).lineHeight) || 16, own: (() => { const k = el.querySelector && el.querySelector("ul, ol"); return (k ? k.getBoundingClientRect().top : r.bottom) - r.top; })() }; };
   function nbHold(change) {
     const dock = $("noteDock"), a = nbLine(), b = a && nbRow(a.el); dock.style.paddingTop = ""; change(); if (!a) return;
+    const box = a.el.closest && a.el.closest(".nsSized"); if (box) box.scrollTop += nbRow(a.el).top - box.getBoundingClientRect().top - 6;   // a note set shorter than its text
     const c = nbRow(a.el); let goal = b.top;
     if (a.y != null && (a.y < goal || a.y > goal + c.own)) goal = a.y - c.h / 2;   // the line has fewer rows now: keep it under the pointer
     if (nbIsOpen()) goal = Math.max(goal, dock.getBoundingClientRect().top + 2);   // not behind the tabs
@@ -8655,20 +8757,26 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
     const dock = $("noteDock"), still = Math.abs(dock.scrollTop - nb.st1) < 2; nb.over = false;
     nbHold(() => document.body.classList.remove("nbOpen")); if (still) dock.scrollTop = nb.st0; dotsSoon();
   }
-  function nbLater(open) { clearTimeout(nb.t); nb.t = setTimeout(() => { nb.t = 0; if (open) { if (nb.over && !nb.down && !nb.mute) nbOpen(); } else if (!nb.over && !nbBusy()) nbClose(); }, open ? 250 : 350); }
+  function nbLater(open) { clearTimeout(nb.t); nb.t = setTimeout(() => { nb.t = 0; if (open) { if (nb.over && !nb.down && !nb.mute) nbOpen(); } else if (!nb.over && !nbBusy()) nbClose(); }, open ? 250 : 120); }
   function setupSlimNotes() {
-    const lb = $("leftBar"), body = $("noteBody"); if (MV || !lb) return;
+    const lb = $("notePanel"), on2 = () => layoutMode === "twoBars", body = $("noteBody"); if (MV || !lb) return;
     lb.addEventListener("pointerenter", (e) => { if (e.pointerType === "touch") return; nb.over = true; nb.x = e.clientX; nb.y = e.clientY; if (!e.buttons) nbLater(true); else clearTimeout(nb.t); });
-    lb.addEventListener("pointermove", (e) => { nb.x = e.clientX; nb.y = e.clientY; if (!nbIsOpen() && !nb.t && !e.buttons) nbLater(true); });
+    lb.addEventListener("pointermove", (e) => { nb.x = e.clientX; nb.y = e.clientY; if (on2() && !nbIsOpen() && !nb.t && !e.buttons) nbLater(true); });
     lb.addEventListener("pointerleave", () => { nb.over = false; nb.mute = false; nbLater(false); });
-    lb.addEventListener("pointerdown", () => { nb.down = true; }, true);
+    lb.addEventListener("pointerdown", () => { if (on2()) nb.down = true; }, true);
     for (const t of ["pointerup", "pointercancel"]) document.addEventListener(t, () => { if (nb.down) { nb.down = false; if (document.activeElement === body) setTimeout(nbOpen, 0); } if (nbIsOpen() && !nb.over) nbLater(false); });
     body.addEventListener("focus", () => { if (layoutMode === "twoBars" && !nb.down) requestAnimationFrame(() => { if (document.activeElement === body) nbOpen(); }); });
     body.addEventListener("blur", () => { if (nbIsOpen() && !nb.over) nbLater(false); });
-    document.addEventListener("pointerdown", (e) => { if (!nbIsOpen() || e.target.closest("#leftBar, dialog, #toast, .nPop, .sPop")) return; if (document.activeElement === body) body.blur(); nb.over = false; nbClose(); }, true);
+    document.addEventListener("pointerdown", (e) => { if (!nbIsOpen() || e.target.closest("#notePanel, dialog, #toast, .nPop, .sPop")) return; if (document.activeElement === body) body.blur(); nb.over = false; nbClose(); }, true);
     document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || !nbIsOpen() || document.querySelector(".nPop, .sPop, dialog[open]")) return; e.preventDefault(); e.stopPropagation(); nb.mute = nb.over; if (document.activeElement === body) body.blur(); nbClose(); }, true);
   }
+  function footButtons(on) {   // v357 (owner): the reminders sit below the sticky notes, the countdown left of the settings; the settings button shows the sync state (setDot), so no dot
+    const f = $("lbFoot"), put = (id, before) => before.parentElement.insertBefore($(id), before); if (!f) return;
+    if (on) { f.appendChild($("remBtn")); put("ftBtn", $("settingsBtn")); return; }
+    if (f.contains($("remBtn"))) { put("remBtn", $("cmdForm")); put("ftBtn", $("remBtn")); }
+  }
   function applyLayoutMode(mode) {
+    footButtons(mode === "twoBars");
     document.body.classList.toggle("twoBars", mode === "twoBars"); document.body.classList.remove("nbOpen"); $("noteDock").style.paddingTop = "";
     const p = $("notePanel"), body = $("noteBody"), rb = $("rbInner"), foot = $("rbFooter"), pin = $("pairInner"), d3 = $("rbDiv3"); if (!p || !body || !rb || !pin || !d3) return;
     const moving = [$("streakPanel"), $("rbDiv2"), $("deadlinePanel")], ae = document.activeElement;
@@ -8729,7 +8837,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   const NS_MIN = 30, nsScr = {};
   function nsApplyH() {
     const dock = $("noteDock"), body = $("noteBody"); if (!dock || !body) return;
-    const H = layoutMode === "twoBars" ? {} : ui.nsH || {};
+    const H = ui.nsH || {};
     const set = (el, id) => { const h = +H[id] || 0; el.classList.toggle("nsSized", h > 0); if (h > 0) el.style.setProperty("--nsH", h + "px"); else el.style.removeProperty("--nsH"); };
     dock.querySelectorAll(".nsPrev").forEach((p) => set(p, p.dataset.nid));
     set(body, curNote().id);
@@ -8887,8 +8995,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
   const ZUG_LATE = 75000, ZUG_MS = 2000, ZUG_BG = "#ffe600", SUN_BG = "#ffb300", zugSeen = new Set();
   var remRowSig = null;   // what the field showed last time (var: renderPool may run before this line)
-  const ALERT_FONT = "'Arial Black',Inter,Arial,sans-serif";
-  const ZUG_SVG = '<svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block" role="img" aria-label="Zug"><rect width="100" height="100" fill="#ffe600"/><text x="50" y="51" text-anchor="middle" dominant-baseline="central" textLength="86" lengthAdjust="spacingAndGlyphs" style="font:900 46px \'Arial Black\',Inter,Arial,sans-serif;fill:#fff;stroke:#1a1a1a;stroke-width:2.2px;stroke-linejoin:round;paint-order:stroke">ZUG</text></svg>';
+  const ALERT_FONT = "'Arial Black',Arial,sans-serif";
+  const ZUG_SVG = '<svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block" role="img" aria-label="Zug"><rect width="100" height="100" fill="#ffe600"/><text x="50" y="51" text-anchor="middle" dominant-baseline="central" textLength="86" lengthAdjust="spacingAndGlyphs" style="font:900 46px \'Arial Black\',Arial,sans-serif;fill:#fff;stroke:#1a1a1a;stroke-width:2.2px;stroke-linejoin:round;paint-order:stroke">ZUG</text></svg>';
   /* Reminder times are one string (so a sync merge takes it as a whole): minutes before, "!" = with sound, e.g. "10 5! 0!"; a minus = minutes after;
      "" = none. A Zug block: b.rem, else "5! 0!" (v310; the "all Zugs" standard of v308 is gone). A reminder: r.rem. */
   function zugParse(x) { const seen = {}; return String(x == null ? "" : x).split(/\s+/).map((k) => /^(-?\d+)(!?)$/.exec(k)).filter(Boolean).map((q) => ({ m: +q[1], s: !!q[2] })).filter((r) => !seen[r.m] && (seen[r.m] = 1)).sort((a, b) => b.m - a.m); }
@@ -9190,7 +9298,8 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
   }
   function remPanPlace() {
     const p = remPan; if (!p) return; const b = $("remBtn").getBoundingClientRect(), w = p.el.offsetWidth;
-    p.el.style.left = Math.round(Math.max(6, Math.min(b.left, window.innerWidth - w - 6))) + "px"; p.el.style.top = Math.round(b.bottom + 6) + "px"; p.el.style.maxHeight = Math.round(window.innerHeight - b.bottom - 16) + "px";
+    p.el.style.left = Math.round(Math.max(6, Math.min(b.left, window.innerWidth - w - 6))) + "px"; if (b.top > window.innerHeight / 2) { p.el.style.maxHeight = Math.round(b.top - 16) + "px"; p.el.style.top = Math.round(Math.max(6, b.top - 6 - p.el.offsetHeight)) + "px"; return; }   // the bell sits at the bottom left
+    p.el.style.top = Math.round(b.bottom + 6) + "px"; p.el.style.maxHeight = Math.round(window.innerHeight - b.bottom - 16) + "px";
   }
   function remPanSync() { const p = remPan; if (p && !p.busy && JSON.stringify(state.reminders || []) !== p.sig && !remEditing(p.el)) { remPanDraw(); remPanPlace(); } }   // undo, sync, a tick in the field
   function remSet(id, fn) { const r = (state.reminders || []).find((x) => x.id === id); if (!r) return; const before = JSON.stringify(r), c = remUp(JSON.parse(before)); fn(c); if (JSON.stringify(c) === before) return; const p = remPan; if (p) p.busy = true; snap(); Object.assign(r, c); commit(); if (p) p.busy = false; }
@@ -9354,7 +9463,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
         const d = s.dates[i], st = habitStatus(hb, d), val = (hb.entries || {})[d], uk = utkDay(hb, d) ? utkView(hb, d, val) : null;
         const cls = uk ? uk.cls : st === "ach" ? "ach" : st === "miss" ? "miss" : st === "na" ? "na" : "blank";
         const glyph = uk ? uk.glyph : habitGlyph(hb, ty, st, val, false, d);
-        h += '<td><div class="stCell ' + cls + (d === today ? " today" : "") + (d > today ? " future" : "") + (dayOff(defFor(hb.id, d), d) || (builtinKind(hb) === "eow" && i < 5) ? " off" : "") + '" data-h="' + hb.id + '" data-d="' + d + '"' + (uk ? ' title="' + esc(uk.tip) + '"' : builtinKind(hb) === "mails" && hb.sm && d >= hb.sm.from && d <= today && val == null ? ' title="' + esc(smTip(hb, d)) + '"' : builtinKind(hb) === "mails" && d >= MAILS_RULE3_FROM && (state.inbox0 || {})[d] ? ' title="Inbox at zero: ' + esc(state.inbox0[d]) + '"' : sunPenalty(hb, d) ? ' title="Missed because Sunday was missed"' : builtinKind(hb) === "eow" ? ' title="' + (i === 5 ? "End-of-week reflection with Claude, by Saturday: " + (st === "ach" ? "done" : st === "miss" ? "missed" : "not yet") + ". Click to open it." : esc(nm) + " is only for Sat") + '"' : dayOff(defFor(hb.id, d), d) ? ' title="' + esc(nm) + " is only for " + esc(daysText(defFor(hb.id, d).days)) + '"' : st === "na" ? ' title="untracked"' : typeof val === "number" && ruleNote(hb, d) ? ' title="' + esc(ruleNote(hb, d)) + '"' : "") + ">" + glyph + "</div></td>";
+        h += '<td><div class="stCell ' + cls + (hb.hm && typeof val === "number" ? " hmv" : "") + (d === today ? " today" : "") + (d > today ? " future" : "") + (dayOff(defFor(hb.id, d), d) || (builtinKind(hb) === "eow" && i < 5) ? " off" : "") + '" data-h="' + hb.id + '" data-d="' + d + '"' + (uk ? ' title="' + esc(uk.tip) + '"' : builtinKind(hb) === "mails" && hb.sm && d >= hb.sm.from && d <= today && val == null ? ' title="' + esc(smTip(hb, d)) + '"' : builtinKind(hb) === "mails" && d >= MAILS_RULE3_FROM && (state.inbox0 || {})[d] ? ' title="Inbox at zero: ' + esc(state.inbox0[d]) + '"' : sunPenalty(hb, d) ? ' title="Missed because Sunday was missed"' : builtinKind(hb) === "eow" ? ' title="' + (i === 5 ? "End-of-week reflection with Claude, by Saturday: " + (st === "ach" ? "done" : st === "miss" ? "missed" : "not yet") + ". Click to open it." : esc(nm) + " is only for Sat") + '"' : dayOff(defFor(hb.id, d), d) ? ' title="' + esc(nm) + " is only for " + esc(daysText(defFor(hb.id, d).days)) + '"' : st === "na" ? ' title="untracked"' : typeof val === "number" && ruleNote(hb, d) ? ' title="' + esc(ruleNote(hb, d)) + '"' : "") + ">" + glyph + "</div></td>";
       }
       { const role = sunRole(hb); let c = "";
         if (role === "bank" || (role === "fill" && +hb.fill > 0)) c = '<td class="stSunTd"><div class="stCell stEntry" data-h="' + hb.id + '" data-plus="' + s.dates[0] + '" title="' + esc(hb.name) + (role === "bank" ? ": type the " + (hb.hm ? "hours" : "amount") + " you did — added to " + esc(bankDay(bankTo(hb, s.dates[0]))) + "; extra carries over (a negative number takes some back)" : ': type the minutes you did — they fill each day from ' + esc(bankDay(bankStart(s.dates[0]))) + " on, up to " + hb.fill + (/\bbankAvg/.test(hb.rule || "") ? ", after making up for days that are short" : "") + ' (a negative number takes minutes back)') + '">+</div></td>';
@@ -9364,7 +9473,7 @@ let mpNow = false;   // v344 (owner, 29 Dec 2026): the masterplan's switch. fals
             const cls = num ? "blank stSunNum" : uk ? uk.cls : st === "ach" ? "ach" : st === "miss" ? "miss" : st === "na" ? "na" : "blank";   // v325: a number Sunday (H1) looks like an untapped Sunday cell (H4) — was a white entry box (v266)
             const glyph = num ? (typeof val === "number" ? (hb.hm ? fmtHM(val) : fmtNum(val)) : "") : uk ? uk.glyph : habitGlyph(hb, ty, st, val);
             const tip = num ? esc(hb.name) + " on Sunday " + esc(fmtDeadline(sun)) + ": type the value. It counts in the average (never missed)." : esc(hb.name) + " on Sunday " + esc(fmtDeadline(sun)) + ": tap to cycle achieved → missed" + (utNo(hb, sun) ? "" : " → UT") + ". Missed counts in this week.";
-            c = '<td class="stSunTd"><div class="stCell ' + cls + (sun === today ? " today" : "") + (sun > today ? " future" : "") + '" data-h="' + hb.id + '" data-d="' + sun + '" title="' + tip + '">' + glyph + "</div></td>";
+            c = '<td class="stSunTd"><div class="stCell ' + cls + (hb.hm && typeof val === "number" ? " hmv" : "") + (sun === today ? " today" : "") + (sun > today ? " future" : "") + '" data-h="' + hb.id + '" data-d="' + sun + '" title="' + tip + '">' + glyph + "</div></td>";
           }
         }   // (v325: an "avg:…" role from before shows nothing)
         h += c || '<td class="stSunTd"><div class="stCell na off' + (sun === today ? " today" : "") + (sun > today ? " future" : "") + '" title="' + esc(nm) + (role === "day" ? ": Sundays are tracked from " + esc(hb.sunFrom || state.sunFrom ? fmtDeadline(hb.sunFrom || state.sunFrom) : "—") + " on" : " isn't tracked on Sundays") + '"></div></td>'; }
